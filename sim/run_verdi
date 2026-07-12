@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source ~/verdi.env
+
+
+TOP=../rtl/anc_fxlms_24k_bram.sv
+TB=../tb/tb_anc_fxlms_24k_merged.sv
+DIV=../rtl/udiv64_seq.sv 
+NLMS=../rtl/nlms_gain_div_q23.sv
+
+
+verdi -sv ${DIV} ${NLMS} ${TOP} ${TB} &

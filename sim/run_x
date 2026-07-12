@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+source ~/verdi.env
+source ~/xc2403.env 
+set -euo pipefail
+
+DIV=../rtl/udiv64_seq.sv 
+NLMS=../rtl/nlms_gain_div_q23.sv
+
+TOP=../rtl/anc_fxlms_24k_bram.sv
+TB=../tb/tb_anc_fxlms_24k_merged.sv
+INCDIR=.
+
+
+xrun -64bit -clean \
+     -sv -timescale 1ns/1ps -access +rwc \
+     +incdir+${INCDIR} \
+     ${TB} ${TOP} ${NLMS} ${DIV}
+
+
+
