@@ -10,7 +10,7 @@ module tb_anc_fxlms_24k_merged_v4;
   localparam int NS_ANC   = 48000;
 
   logic clk = 0;
-  always #2.5 clk = ~clk; // 200 MHz
+  always #10 clk = ~clk; // 50 MHz
   longint tb_cycle_count = 0;
   always @(posedge clk) tb_cycle_count++;
 
@@ -572,12 +572,12 @@ module tb_anc_fxlms_24k_merged_v4;
     $finish;
   end
 
-`ifdef FSDB
+//`ifdef FSDB
   initial begin
     $fsdbDumpfile("test_fxlms.fsdb");
     //$fsdbDumpvars;
     $fsdbDumpvars("+mda")  ;
   end
-`endif 
+//`endif 
 
 endmodule
