@@ -16,7 +16,7 @@
 
 #define MAP_LEN 0x10000u
 #define MAX_BTT 0x3fffu
-#define CHUNK_BTT (MAX_BTT & ~3u)
+#define CHUNK_BTT (MAX_BTT & ~7u)
 #define MM2S_CR 0x00u
 #define MM2S_SR 0x04u
 #define MM2S_SA 0x18u
@@ -55,6 +55,8 @@ static int dma_once(uint64_t src, uint64_t dst, size_t len, unsigned timeout_ms)
     while (rd(MM2S_CR) & RESET) if (ns() >= end) return -1;
     wr(S2MM_CR, RESET);
     while (rd(S2MM_CR) & RESET) if (ns() >= end) return -1;
+    wr(MM2S_SR, 0x00007000u);
+    wr(S2MM_SR, 0x00007000u);
     wr(S2MM_CR, RUNSTOP); wr(S2MM_DA, (uint32_t)dst); wr(S2MM_LEN, (uint32_t)len);
     wr(MM2S_CR, RUNSTOP); wr(MM2S_SA, (uint32_t)src); wr(MM2S_LEN, (uint32_t)len);
     while (ns() < end) {
@@ -80,7 +82,7 @@ int main(int argc, char **argv) {
     char path[512]; uint64_t base, map_size;
     snprintf(path, sizeof path, "%s/addr", sysfs); if (file_number(path, &base)) { perror(path); return 1; }
     snprintf(path, sizeof path, "%s/size", sysfs); if (file_number(path, &map_size)) { perror(path); return 1; }
-    size_t half = (size_t)map_size / 2u; if (!half || bytes > half || bytes < 8 || (bytes & 3u)) { fprintf(stderr, "bytes must be at least 8, 4-byte aligned, and fit in one half of the UIO buffer (%zu)\n", half); return 1; }
+    size_t half = (size_t)map_size / 2u; if (!half || bytes > half || bytes < 8 || (bytes & 7u)) { fprintf(stderr, "bytes must be at least 8, 8-byte aligned, and fit in one half of the UIO buffer (%zu)\n", half); return 1; }
     int fd = open(dev, O_RDWR | O_SYNC), bf = open(bufdev, O_RDWR | O_SYNC); if (fd < 0 || bf < 0) { perror("open UIO"); return 1; }
     r = mmap(NULL, MAP_LEN, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); uint8_t *m = mmap(NULL, (size_t)map_size, PROT_READ | PROT_WRITE, MAP_SHARED, bf, 0);
     if (r == MAP_FAILED || m == MAP_FAILED) { perror("mmap UIO"); return 1; }
