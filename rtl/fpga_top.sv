@@ -19,6 +19,9 @@ module fpga_top (
  wire        pl_resetn;
  wire        dma_base_resetn;
  wire        dma_sw_reset;
+ wire        replay_enable;
+ wire        replay_busy;
+ wire        replay_sample_valid;
  wire        dma_resetn;
  wire [39:0] ctrl_axi_awaddr;
  wire [2:0]  ctrl_axi_awprot;
@@ -110,7 +113,10 @@ module fpga_top (
    .s_axi_rvalid  (ctrl_axi_rvalid),
    .s_axi_rready  (ctrl_axi_rready),
    .scratch       (scratch_reg),
-   .dma_sw_reset  (dma_sw_reset)
+   .dma_sw_reset  (dma_sw_reset),
+   .replay_enable (replay_enable),
+   .replay_busy   (replay_busy),
+   .replay_sample_valid (replay_sample_valid)
  );
 
  dma_reset_ctrl phase2_dma_reset_i (
@@ -121,19 +127,13 @@ module fpga_top (
    .dma_resetn  (dma_resetn)
  );
 
- audio_axis_loopback phase2_loopback_i (
-   .aclk          (pl_clk),
-   .aresetn       (dma_resetn),
-   .s_axis_tdata  (dma_mm2s_tdata),
-   .s_axis_tkeep  (dma_mm2s_tkeep),
-   .s_axis_tlast  (dma_mm2s_tlast),
-   .s_axis_tvalid (dma_mm2s_tvalid),
-   .s_axis_tready (dma_mm2s_tready),
-   .m_axis_tdata  (dma_s2mm_tdata),
-   .m_axis_tkeep  (dma_s2mm_tkeep),
-   .m_axis_tlast  (dma_s2mm_tlast),
-   .m_axis_tvalid (dma_s2mm_tvalid),
-   .m_axis_tready (dma_s2mm_tready)
+ fxlms_replay_stream phase3_replay_i (
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable),
+   .s_tdata(dma_mm2s_tdata), .s_tkeep(dma_mm2s_tkeep), .s_tlast(dma_mm2s_tlast),
+   .s_tvalid(dma_mm2s_tvalid), .s_tready(dma_mm2s_tready),
+   .m_tdata(dma_s2mm_tdata), .m_tkeep(dma_s2mm_tkeep), .m_tlast(dma_s2mm_tlast),
+   .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
+   .busy(replay_busy), .sample_valid(replay_sample_valid)
  );
 
 

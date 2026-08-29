@@ -6,6 +6,8 @@
 //   0x00 SCRATCH   read/write, reset value 0
 //   0x04 VERSION   read-only, 0x46584c31 ("FXL1")
 //   0x08 DMA_RESET read/write bit 0, active high
+//   0x0c REPLAY_ENABLE read/write bit 0
+//   0x10 REPLAY_STATUS read-only: bit 0 busy, bit 1 sample accepted
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
   parameter logic [31:0] VERSION_VALUE = 32'h4658_4c31
@@ -32,7 +34,10 @@ module axi_control_regs #(
   output logic                      s_axi_rvalid,
   input  logic                      s_axi_rready,
   output logic [31:0]               scratch,
-  output logic                      dma_sw_reset
+  output logic                      dma_sw_reset,
+  output logic                      replay_enable,
+  input logic                       replay_busy,
+  input logic                       replay_sample_valid
 );
 
   logic [AXI_ADDR_WIDTH-1:0] awaddr_q;
@@ -70,6 +75,7 @@ module axi_control_regs #(
       s_axi_bvalid <= 1'b0;
       scratch      <= '0;
       dma_sw_reset <= 1'b0;
+      replay_enable <= 1'b0;
     end else begin
       if (aw_take) begin
         awaddr_q   <= s_axi_awaddr;
@@ -92,6 +98,7 @@ module axi_control_regs #(
                 scratch[byte_index*8 +: 8] <= write_data[byte_index*8 +: 8];
           end
           4'h2: if (write_strb[0]) dma_sw_reset <= write_data[0];
+          4'h3: if (write_strb[0]) replay_enable <= write_data[0];
           default: ;
         endcase
       end else if (s_axi_bvalid && s_axi_bready) begin
@@ -110,6 +117,8 @@ module axi_control_regs #(
           4'h0: s_axi_rdata <= scratch;
           4'h1: s_axi_rdata <= VERSION_VALUE;
           4'h2: s_axi_rdata <= {31'b0, dma_sw_reset};
+          4'h3: s_axi_rdata <= {31'b0, replay_enable};
+          4'h4: s_axi_rdata <= {30'b0, replay_sample_valid, replay_busy};
           default: s_axi_rdata <= 32'b0;
         endcase
         s_axi_rvalid <= 1'b1;
