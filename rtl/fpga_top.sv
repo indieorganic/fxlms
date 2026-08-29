@@ -20,6 +20,26 @@ module fpga_top (
  wire        dma_base_resetn;
  wire        dma_sw_reset;
  wire        dma_resetn;
+ wire [39:0] ctrl_axi_awaddr;
+ wire [2:0]  ctrl_axi_awprot;
+ wire        ctrl_axi_awvalid;
+ wire        ctrl_axi_awready;
+ wire [31:0] ctrl_axi_wdata;
+ wire [3:0]  ctrl_axi_wstrb;
+ wire        ctrl_axi_wvalid;
+ wire        ctrl_axi_wready;
+ wire [1:0]  ctrl_axi_bresp;
+ wire        ctrl_axi_bvalid;
+ wire        ctrl_axi_bready;
+ wire [39:0] ctrl_axi_araddr;
+ wire [2:0]  ctrl_axi_arprot;
+ wire        ctrl_axi_arvalid;
+ wire        ctrl_axi_arready;
+ wire [31:0] ctrl_axi_rdata;
+ wire [1:0]  ctrl_axi_rresp;
+ wire        ctrl_axi_rvalid;
+ wire        ctrl_axi_rready;
+ wire [31:0] scratch_reg;
  wire [63:0] dma_mm2s_tdata;
  wire [7:0]  dma_mm2s_tkeep;
  wire        dma_mm2s_tlast;
@@ -37,6 +57,25 @@ module fpga_top (
    .M_AXIS_MM2S_tlast  (dma_mm2s_tlast),
    .M_AXIS_MM2S_tvalid (dma_mm2s_tvalid),
    .M_AXIS_MM2S_tready (dma_mm2s_tready),
+   .M_AXI_CTRL_araddr  (ctrl_axi_araddr),
+   .M_AXI_CTRL_arprot  (ctrl_axi_arprot),
+   .M_AXI_CTRL_arready (ctrl_axi_arready),
+   .M_AXI_CTRL_arvalid (ctrl_axi_arvalid),
+   .M_AXI_CTRL_awaddr  (ctrl_axi_awaddr),
+   .M_AXI_CTRL_awprot  (ctrl_axi_awprot),
+   .M_AXI_CTRL_awready (ctrl_axi_awready),
+   .M_AXI_CTRL_awvalid (ctrl_axi_awvalid),
+   .M_AXI_CTRL_bready  (ctrl_axi_bready),
+   .M_AXI_CTRL_bresp   (ctrl_axi_bresp),
+   .M_AXI_CTRL_bvalid  (ctrl_axi_bvalid),
+   .M_AXI_CTRL_rdata   (ctrl_axi_rdata),
+   .M_AXI_CTRL_rready  (ctrl_axi_rready),
+   .M_AXI_CTRL_rresp   (ctrl_axi_rresp),
+   .M_AXI_CTRL_rvalid  (ctrl_axi_rvalid),
+   .M_AXI_CTRL_wdata   (ctrl_axi_wdata),
+   .M_AXI_CTRL_wready  (ctrl_axi_wready),
+   .M_AXI_CTRL_wstrb   (ctrl_axi_wstrb),
+   .M_AXI_CTRL_wvalid  (ctrl_axi_wvalid),
    .S_AXIS_S2MM_tdata  (dma_s2mm_tdata),
    .S_AXIS_S2MM_tkeep  (dma_s2mm_tkeep),
    .S_AXIS_S2MM_tlast  (dma_s2mm_tlast),
@@ -44,9 +83,34 @@ module fpga_top (
    .S_AXIS_S2MM_tready (dma_s2mm_tready),
    .dma_base_resetn    (dma_base_resetn),
    .dma_resetn         (dma_resetn),
-   .dma_sw_reset       (dma_sw_reset),
    .pl_clk             (pl_clk),
    .pl_resetn          (pl_resetn)
+ );
+
+ axi_control_regs phase2_control_regs_i (
+   .s_axi_aclk    (pl_clk),
+   .s_axi_aresetn (dma_base_resetn),
+   .s_axi_awaddr  (ctrl_axi_awaddr),
+   .s_axi_awprot  (ctrl_axi_awprot),
+   .s_axi_awvalid (ctrl_axi_awvalid),
+   .s_axi_awready (ctrl_axi_awready),
+   .s_axi_wdata   (ctrl_axi_wdata),
+   .s_axi_wstrb   (ctrl_axi_wstrb),
+   .s_axi_wvalid  (ctrl_axi_wvalid),
+   .s_axi_wready  (ctrl_axi_wready),
+   .s_axi_bresp   (ctrl_axi_bresp),
+   .s_axi_bvalid  (ctrl_axi_bvalid),
+   .s_axi_bready  (ctrl_axi_bready),
+   .s_axi_araddr  (ctrl_axi_araddr),
+   .s_axi_arprot  (ctrl_axi_arprot),
+   .s_axi_arvalid (ctrl_axi_arvalid),
+   .s_axi_arready (ctrl_axi_arready),
+   .s_axi_rdata   (ctrl_axi_rdata),
+   .s_axi_rresp   (ctrl_axi_rresp),
+   .s_axi_rvalid  (ctrl_axi_rvalid),
+   .s_axi_rready  (ctrl_axi_rready),
+   .scratch       (scratch_reg),
+   .dma_sw_reset  (dma_sw_reset)
  );
 
  dma_reset_ctrl phase2_dma_reset_i (

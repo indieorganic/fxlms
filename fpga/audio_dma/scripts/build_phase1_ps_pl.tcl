@@ -45,125 +45,42 @@ set_property -dict [list \
 set_property CONFIG.PSU__USE__FABRIC__RST {1} $ps
 set_property CONFIG.PSU__NUM_FABRIC_RESETS {1} $ps
 
-# Remove only Phase-I cells when rerunning this script. The PS configuration
-# and any unrelated project sources are preserved.
-set phase1_cells [list \
-  phase1_axi_smc \
-  phase1_rst \
-  phase1_scratch_gpio \
-  phase1_version_gpio \
-  phase1_irq_slice \
-  phase1_version_const]
-set phase1_existing true
-foreach cell_name $phase1_cells {
-  if {![llength [get_bd_cells -quiet $cell_name]]} {
-    set phase1_existing false
-  }
+# Phase I exports one AXI4-Lite master to the standalone register bank. No AXI
+# GPIO is instantiated, so Linux does not create an AXI-GPIO platform device.
+if {![llength [get_bd_cells -quiet phase1_axi_smc]]} {
+  set axi_smc [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 phase1_axi_smc]
+  set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $axi_smc
+} else {
+  set axi_smc [get_bd_cells phase1_axi_smc]
+}
+if {![llength [get_bd_cells -quiet phase1_rst]]} {
+  set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 phase1_rst]
+} else {
+  set rst [get_bd_cells phase1_rst]
 }
 
-# Preserve existing Phase-I IP instances on normal reruns. Recreating an IP
-# with the same BD cell name causes Vivado to allocate a new generated XCI
-# suffix, needlessly changing the source BD and accumulating output products.
-if {!$phase1_existing} {
-foreach cell_name $phase1_cells {
-  set cell [get_bd_cells -quiet $cell_name]
-  if {[llength $cell]} {
-    # Vivado can retain dangling named nets when a connected cell is deleted.
-    # Remove both scalar and interface nets first so reruns are deterministic.
-    set intf_pins [get_bd_intf_pins -quiet -of_objects $cell]
-    if {[llength $intf_pins]} {
-      set intf_nets [get_bd_intf_nets -quiet -of_objects $intf_pins]
-      if {[llength $intf_nets]} {
-        delete_bd_objs $intf_nets
-      }
-    }
-    set pins [get_bd_pins -quiet -of_objects $cell]
-    if {[llength $pins]} {
-      set nets [get_bd_nets -quiet -of_objects $pins]
-      if {[llength $nets]} {
-        delete_bd_objs $nets
-      }
-    }
-    delete_bd_objs $cell
-  }
+if {![llength [get_bd_intf_nets -quiet -of_objects [get_bd_intf_pins $ps/M_AXI_HPM0_FPD]]]} {
+  connect_bd_intf_net [get_bd_intf_pins $ps/M_AXI_HPM0_FPD] [get_bd_intf_pins $axi_smc/S00_AXI]
 }
+if {![llength [get_bd_intf_ports -quiet M_AXI_CTRL]]} {
+  make_bd_intf_pins_external [get_bd_intf_pins $axi_smc/M00_AXI]
+  set_property name M_AXI_CTRL [get_bd_intf_ports M00_AXI_0]
+}
+set_property -dict [list CONFIG.PROTOCOL AXI4LITE CONFIG.DATA_WIDTH 32 \
+  CONFIG.ADDR_WIDTH 40] [get_bd_intf_ports M_AXI_CTRL]
 
-set axi_smc [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 phase1_axi_smc]
-set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {2}] $axi_smc
-
-set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 phase1_rst]
-
-# Channel 1 is a 32-bit software scratch register. Channel 2 is a one-bit
-# input driven by scratch bit 0. Changing bit 0 can therefore exercise the
-# AXI GPIO interrupt path from userspace.
-set scratch [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 phase1_scratch_gpio]
-set_property -dict [list \
-  CONFIG.C_GPIO_WIDTH {32} \
-  CONFIG.C_ALL_OUTPUTS {1} \
-  CONFIG.C_IS_DUAL {1} \
-  CONFIG.C_GPIO2_WIDTH {1} \
-  CONFIG.C_ALL_INPUTS_2 {1} \
-  CONFIG.C_INTERRUPT_PRESENT {1}] $scratch
-
-# A read-only AXI GPIO exposes a fixed hardware build signature: "FXL1".
-set version [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 phase1_version_gpio]
-set_property -dict [list \
-  CONFIG.C_GPIO_WIDTH {32} \
-  CONFIG.C_ALL_INPUTS {1} \
-  CONFIG.C_INTERRUPT_PRESENT {0}] $version
-
-set irq_slice [create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 phase1_irq_slice]
-set_property -dict [list \
-  CONFIG.DIN_WIDTH {32} \
-  CONFIG.DIN_FROM {0} \
-  CONFIG.DIN_TO {0} \
-  CONFIG.DOUT_WIDTH {1}] $irq_slice
-
-set version_const [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 phase1_version_const]
-set_property -dict [list \
-  CONFIG.CONST_WIDTH {32} \
-  CONFIG.CONST_VAL {0x46584C31}] $version_const
-
-# Clock and reset distribution.
-connect_bd_net [get_bd_pins $ps/pl_clk0] \
-  [get_bd_pins $axi_smc/aclk] \
-  [get_bd_pins $rst/slowest_sync_clk] \
-  [get_bd_pins $scratch/s_axi_aclk] \
-  [get_bd_pins $version/s_axi_aclk] \
-  [get_bd_pins $ps/maxihpm0_fpd_aclk] \
+connect_bd_net [get_bd_pins $ps/pl_clk0] [get_bd_pins $axi_smc/aclk] \
+  [get_bd_pins $rst/slowest_sync_clk] [get_bd_pins $ps/maxihpm0_fpd_aclk] \
   [get_bd_pins $ps/saxihp0_fpd_aclk]
-
 connect_bd_net [get_bd_pins $ps/pl_resetn0] [get_bd_pins $rst/ext_reset_in]
 connect_bd_net [get_bd_pins $rst/interconnect_aresetn] [get_bd_pins $axi_smc/aresetn]
-connect_bd_net [get_bd_pins $rst/peripheral_aresetn] \
-  [get_bd_pins $scratch/s_axi_aresetn] \
-  [get_bd_pins $version/s_axi_aresetn]
 
-# AXI-Lite control path.
-connect_bd_intf_net [get_bd_intf_pins $ps/M_AXI_HPM0_FPD] [get_bd_intf_pins $axi_smc/S00_AXI]
-connect_bd_intf_net [get_bd_intf_pins $axi_smc/M00_AXI] [get_bd_intf_pins $scratch/S_AXI]
-connect_bd_intf_net [get_bd_intf_pins $axi_smc/M01_AXI] [get_bd_intf_pins $version/S_AXI]
-
-# Fixed version value and software-generated interrupt test loop.
-connect_bd_net [get_bd_pins $version_const/dout] [get_bd_pins $version/gpio_io_i]
-connect_bd_net [get_bd_pins $scratch/gpio_io_o] [get_bd_pins $irq_slice/Din]
-connect_bd_net [get_bd_pins $irq_slice/Dout] [get_bd_pins $scratch/gpio2_io_i]
-connect_bd_net [get_bd_pins $scratch/ip2intc_irpt] [get_bd_pins $ps/pl_ps_irq0]
-
-# Stable Phase-I address map.
 assign_bd_address
-set scratch_seg [get_bd_addr_segs $scratch/S_AXI/Reg]
-set version_seg [get_bd_addr_segs $version/S_AXI/Reg]
-set scratch_map [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] -filter {NAME =~ "*phase1_scratch_gpio*"}]
-set version_map [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] -filter {NAME =~ "*phase1_version_gpio*"}]
-if {[llength $scratch_map] == 1} {
-  set_property offset 0xA0000000 $scratch_map
-  set_property range 64K $scratch_map
-}
-if {[llength $version_map] == 1} {
-  set_property offset 0xA0010000 $version_map
-  set_property range 64K $version_map
-}
+set ctrl_map [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] \
+  -filter {NAME =~ "*M_AXI_CTRL*"}]
+if {[llength $ctrl_map] == 1} {
+  set_property offset 0xA0000000 $ctrl_map
+  set_property range 64K $ctrl_map
 }
 
 regenerate_bd_layout
@@ -183,8 +100,6 @@ update_compile_order -fileset sources_1
 write_hw_platform -fixed -force -file [file join $project_dir audio_dma_phase1.xsa]
 
 puts "PHASE1_STATUS: COMPLETE"
-puts "PHASE1_SCRATCH_BASE: 0xA0000000"
-puts "PHASE1_VERSION_BASE: 0xA0010000"
-puts "PHASE1_VERSION_VALUE: 0x46584C31"
+puts "PHASE1_CONTROL_BASE: 0xA0000000"
 
 close_project
