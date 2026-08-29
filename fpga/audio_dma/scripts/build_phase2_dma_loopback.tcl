@@ -91,6 +91,56 @@ if {![llength [get_bd_cells -quiet phase2_axi_dma]]} {
   }
 }
 
+# DMA reset control register. Bit 0 is an active-high, level-sensitive reset
+# request. The board button and synchronized reset release are implemented in
+# dma_reset_ctrl.sv above the BD. This block only supplies the software bit.
+set dma [get_bd_cells phase2_axi_dma]
+if {![llength [get_bd_cells -quiet phase2_reset_gpio]]} {
+  set_property CONFIG.NUM_MI {4} $ctrl_smc
+  set reset_gpio [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 phase2_reset_gpio]
+  set_property -dict [list \
+    CONFIG.C_GPIO_WIDTH {1} \
+    CONFIG.C_ALL_OUTPUTS {1} \
+    CONFIG.C_DOUT_DEFAULT {0x00000000} \
+    CONFIG.C_INTERRUPT_PRESENT {0}] $reset_gpio
+
+  connect_bd_intf_net [get_bd_intf_pins $ctrl_smc/M03_AXI] \
+                      [get_bd_intf_pins $reset_gpio/S_AXI]
+  connect_bd_net [get_bd_pins $ps/pl_clk0] [get_bd_pins $reset_gpio/s_axi_aclk]
+  connect_bd_net [get_bd_pins $rst/peripheral_aresetn] \
+                 [get_bd_pins $reset_gpio/s_axi_aresetn]
+
+  make_bd_pins_external [get_bd_pins $reset_gpio/gpio_io_o]
+  set_property name dma_sw_reset [get_bd_ports gpio_io_o_0]
+
+  assign_bd_address
+  set reset_map [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] \
+    -filter {NAME =~ "*phase2_reset_gpio*Reg*"}]
+  if {[llength $reset_map] == 1} {
+    set_property offset 0xA0030000 $reset_map
+    set_property range 64K $reset_map
+  }
+}
+
+# Replace the DMA's direct proc_sys_reset connection with a DMA-only reset
+# generated in fpga_top.sv. Also export the original synchronized reset as an
+# input to that reset controller.
+set dma_reset_net [get_bd_nets -quiet -of_objects [get_bd_pins $dma/axi_resetn]]
+if {[llength $dma_reset_net]} {
+  disconnect_bd_net $dma_reset_net [get_bd_pins $dma/axi_resetn]
+}
+if {![llength [get_bd_ports -quiet dma_base_resetn]]} {
+  create_bd_port -dir O -type rst dma_base_resetn
+  set_property CONFIG.POLARITY ACTIVE_LOW [get_bd_ports dma_base_resetn]
+  connect_bd_net [get_bd_pins $rst/peripheral_aresetn] \
+                 [get_bd_ports dma_base_resetn]
+}
+if {![llength [get_bd_ports -quiet dma_resetn]]} {
+  create_bd_port -dir I -type rst dma_resetn
+  set_property CONFIG.POLARITY ACTIVE_LOW [get_bd_ports dma_resetn]
+}
+connect_bd_net [get_bd_ports dma_resetn] [get_bd_pins $dma/axi_resetn]
+
 # The exported streams use the same PL clock as the DMA.  Record that
 # association explicitly so IP Integrator can validate interface timing.
 set_property CONFIG.ASSOCIATED_BUSIF {M_AXIS_MM2S:S_AXIS_S2MM} [get_bd_ports pl_clk]
@@ -105,8 +155,10 @@ set wrapper [make_wrapper -files [get_files ${bd_name}.bd] -top -force]
 add_files -norecurse $wrapper
 
 set custom_rtl [file join $repo_dir rtl audio_axis_loopback.sv]
+set reset_rtl  [file join $repo_dir rtl dma_reset_ctrl.sv]
 set fpga_top   [file join $repo_dir rtl fpga_top.sv]
 if {![llength [get_files -quiet $custom_rtl]]} { add_files -norecurse $custom_rtl }
+if {![llength [get_files -quiet $reset_rtl]]}  { add_files -norecurse $reset_rtl }
 if {![llength [get_files -quiet $fpga_top]]}   { add_files -norecurse $fpga_top }
 set_property top fpga_top [get_filesets sources_1]
 update_compile_order -fileset sources_1

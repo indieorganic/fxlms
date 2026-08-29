@@ -17,6 +17,9 @@ module fpga_top (
 
  wire        pl_clk;
  wire        pl_resetn;
+ wire        dma_base_resetn;
+ wire        dma_sw_reset;
+ wire        dma_resetn;
  wire [63:0] dma_mm2s_tdata;
  wire [7:0]  dma_mm2s_tkeep;
  wire        dma_mm2s_tlast;
@@ -39,13 +42,24 @@ module fpga_top (
    .S_AXIS_S2MM_tlast  (dma_s2mm_tlast),
    .S_AXIS_S2MM_tvalid (dma_s2mm_tvalid),
    .S_AXIS_S2MM_tready (dma_s2mm_tready),
+   .dma_base_resetn    (dma_base_resetn),
+   .dma_resetn         (dma_resetn),
+   .dma_sw_reset       (dma_sw_reset),
    .pl_clk             (pl_clk),
    .pl_resetn          (pl_resetn)
  );
 
+ dma_reset_ctrl phase2_dma_reset_i (
+   .clk         (pl_clk),
+   .base_resetn (dma_base_resetn),
+   .reset_btn_n (RESET_BTN_n),
+   .sw_reset    (dma_sw_reset),
+   .dma_resetn  (dma_resetn)
+ );
+
  audio_axis_loopback phase2_loopback_i (
    .aclk          (pl_clk),
-   .aresetn       (pl_resetn & RESET_BTN_n),
+   .aresetn       (dma_resetn),
    .s_axis_tdata  (dma_mm2s_tdata),
    .s_axis_tkeep  (dma_mm2s_tkeep),
    .s_axis_tlast  (dma_mm2s_tlast),
@@ -70,6 +84,6 @@ module fpga_top (
   end
 
 
- assign LED = {1'b0, clk_div[24], RESET_BTN_n, pl_resetn} ;
+ assign LED = {dma_sw_reset, clk_div[24], RESET_BTN_n, pl_resetn} ;
 
 endmodule
