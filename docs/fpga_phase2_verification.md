@@ -131,7 +131,7 @@ cat /proc/interrupts
 Read the Phase-I build signature:
 
 ```bash
-devmem 0xA0010000 32
+devmem 0xA0000004 32
 ```
 
 Expected value:
@@ -148,6 +148,13 @@ devmem 0xA0000000 32
 ```
 
 Expected readback is `0x12345678`.
+
+Exercise the active-high DMA reset request:
+
+```bash
+devmem 0xA0000008 32 1
+devmem 0xA0000008 32 0
+```
 
 Inspect the AXI DMA status registers:
 

@@ -4,7 +4,7 @@ CFLAGS += -std=c11 -Wall -Wextra -Werror
 
 .PHONY: all clean
 
-all: phase2_dma_test phase2_dma_benchmark
+all: phase2_dma_test phase2_dma_benchmark phase2_wav_dma_test
 
 phase2_dma_test: phase2_dma_test.c
 	$(CC) $(CFLAGS) -o $@ $<
@@ -12,5 +12,8 @@ phase2_dma_test: phase2_dma_test.c
 phase2_dma_benchmark: phase2_dma_benchmark.c
 	$(CC) $(CFLAGS) -o $@ $<
 
+phase2_wav_dma_test: phase2_wav_dma_test.c
+	$(CC) $(CFLAGS) -o $@ $<
+
 clean:
-	$(RM) phase2_dma_test phase2_dma_benchmark
+	$(RM) phase2_dma_test phase2_dma_benchmark phase2_wav_dma_test

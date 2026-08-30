@@ -40,19 +40,16 @@ The script is rerunnable. It updates the existing project and regenerates:
 
 | Address range | Peripheral | Relevant offsets |
 |---|---|---|
-| `0xA0000000–0xA000FFFF` | Scratch/interrupt AXI GPIO | channel 1 data `+0x000`, channel 2 data `+0x008`, GIER `+0x11C`, IPISR `+0x120`, IPIER `+0x128` |
-| `0xA0010000–0xA001FFFF` | Version AXI GPIO | signature data `+0x000` |
+| `0xA0000000–0xA000FFFF` | External `axi_control_regs` RTL | scratch `+0x00`, version `+0x04`, DMA reset `+0x08` |
 
-The expected read at `0xA0010000` is:
+The expected read at `0xA0000004` is:
 
 ```text
 0x46584C31
 ```
 
-Scratch channel 1 is configured as output. Its bit 0 is looped into input
-channel 2 so software can exercise the fabric interrupt. The AXI GPIO global
-interrupt enable and channel-2 interrupt enable must be configured before
-toggling scratch bit 0. Software must clear the corresponding IP status bit.
+The register bank is standalone synthesizable SystemVerilog outside the block
+design. No AXI GPIO instance or AXI-GPIO Linux driver is required.
 
 ## Verification performed
 

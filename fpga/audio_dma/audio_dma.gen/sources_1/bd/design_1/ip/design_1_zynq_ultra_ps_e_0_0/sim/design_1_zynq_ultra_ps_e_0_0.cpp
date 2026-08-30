@@ -94,7 +94,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("DATA_WIDTH", "32");
-    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ID_WIDTH", "16");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "40");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "16");
@@ -191,7 +191,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("DATA_WIDTH", "128");
-    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "49");
     S_AXI_HP0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "1");
@@ -324,7 +324,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("DATA_WIDTH", "32");
-    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ID_WIDTH", "16");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "40");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "16");
@@ -421,7 +421,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("DATA_WIDTH", "128");
-    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "49");
     S_AXI_HP0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "1");
@@ -554,7 +554,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("DATA_WIDTH", "32");
-    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ID_WIDTH", "16");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "40");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "16");
@@ -651,7 +651,7 @@ void design_1_zynq_ultra_ps_e_0_0::before_end_of_elaboration()
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("DATA_WIDTH", "128");
-    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "49");
     S_AXI_HP0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "1");
@@ -773,7 +773,7 @@ design_1_zynq_ultra_ps_e_0_0::design_1_zynq_ultra_ps_e_0_0(const sc_core::sc_mod
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("DATA_WIDTH", "32");
-    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ID_WIDTH", "16");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "40");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "16");
@@ -851,7 +851,7 @@ design_1_zynq_ultra_ps_e_0_0::design_1_zynq_ultra_ps_e_0_0(const sc_core::sc_mod
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("DATA_WIDTH", "128");
-    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "49");
     S_AXI_HP0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "1");
@@ -1003,7 +1003,7 @@ design_1_zynq_ultra_ps_e_0_0::design_1_zynq_ultra_ps_e_0_0(const sc_core::sc_mod
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("DATA_WIDTH", "32");
-    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    M_AXI_HPM0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ID_WIDTH", "16");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "40");
     M_AXI_HPM0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "16");
@@ -1081,7 +1081,7 @@ design_1_zynq_ultra_ps_e_0_0::design_1_zynq_ultra_ps_e_0_0(const sc_core::sc_mod
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "16");
     S_AXI_HP0_FPD_transactor_param_props.addLong("DATA_WIDTH", "128");
-    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_FPD_transactor_param_props.addLong("FREQ_HZ", "60000000");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_FPD_transactor_param_props.addLong("ADDR_WIDTH", "49");
     S_AXI_HP0_FPD_transactor_param_props.addLong("AWUSER_WIDTH", "1");

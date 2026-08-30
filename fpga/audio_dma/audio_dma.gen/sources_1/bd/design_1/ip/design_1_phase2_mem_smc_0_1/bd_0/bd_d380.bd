@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xACE05CBD2C10F66E",
+      "boundary_crc": "0xACE05CBD2DB0E1A2",
       "design_src": "SBD",
       "device": "xczu15eg-ffvb1156-2-i",
       "name": "bd_d380",
@@ -87,7 +87,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -222,7 +222,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -357,7 +357,7 @@
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -469,7 +469,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {
@@ -1095,7 +1095,7 @@
                 "value": "16"
               },
               "NUM_SEG": {
-                "value": "3"
+                "value": "2"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "2"
@@ -1146,27 +1146,6 @@
                 "value": "1"
               },
               "SEG001_SUPPORTS_WRITE": {
-                "value": "1"
-              },
-              "SEG002_BASE_ADDR": {
-                "value": "0x00000000E0000000"
-              },
-              "SEG002_SECURE_READ": {
-                "value": "0"
-              },
-              "SEG002_SECURE_WRITE": {
-                "value": "0"
-              },
-              "SEG002_SEP_ROUTE": {
-                "value": "0b0000000000000000000000000000000000000000000000000000000000000000"
-              },
-              "SEG002_SIZE": {
-                "value": "28"
-              },
-              "SEG002_SUPPORTS_READ": {
-                "value": "1"
-              },
-              "SEG002_SUPPORTS_WRITE": {
                 "value": "1"
               },
               "SUPPORTS_NARROW": {
@@ -1305,7 +1284,7 @@
                 "value": "1"
               },
               "NUM_SEG": {
-                "value": "3"
+                "value": "2"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "2"
@@ -1335,15 +1314,6 @@
                 "value": "128"
               },
               "SEP001_WDATA_WIDTH": {
-                "value": "128"
-              },
-              "SEP002_PROTOCOL": {
-                "value": "AXI4"
-              },
-              "SEP002_RDATA_WIDTH": {
-                "value": "128"
-              },
-              "SEP002_WDATA_WIDTH": {
                 "value": "128"
               },
               "SUPPORTS_NARROW": {
@@ -1943,7 +1913,7 @@
                 "value": "2"
               },
               "NUM_SEG": {
-                "value": "3"
+                "value": "2"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "16"
@@ -1994,27 +1964,6 @@
                 "value": "1"
               },
               "SEG001_SUPPORTS_WRITE": {
-                "value": "1"
-              },
-              "SEG002_BASE_ADDR": {
-                "value": "0x00000000E0000000"
-              },
-              "SEG002_SECURE_READ": {
-                "value": "0"
-              },
-              "SEG002_SECURE_WRITE": {
-                "value": "0"
-              },
-              "SEG002_SEP_ROUTE": {
-                "value": "0b0000000000000000000000000000000000000000000000000000000000000000"
-              },
-              "SEG002_SIZE": {
-                "value": "28"
-              },
-              "SEG002_SUPPORTS_READ": {
-                "value": "1"
-              },
-              "SEG002_SUPPORTS_WRITE": {
                 "value": "1"
               },
               "SUPPORTS_NARROW": {
@@ -2156,7 +2105,7 @@
                 "value": "1"
               },
               "NUM_SEG": {
-                "value": "3"
+                "value": "2"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "16"
@@ -2186,15 +2135,6 @@
                 "value": "128"
               },
               "SEP001_WDATA_WIDTH": {
-                "value": "128"
-              },
-              "SEP002_PROTOCOL": {
-                "value": "AXI4"
-              },
-              "SEP002_RDATA_WIDTH": {
-                "value": "128"
-              },
-              "SEP002_WDATA_WIDTH": {
                 "value": "128"
               },
               "SUPPORTS_NARROW": {

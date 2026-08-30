@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Phase-II ZynqMP AXI DMA -> custom RTL -> AXI DMA loopback test.
 //
-// This program intentionally does not DMA from malloc() memory. It requires a
-// physically contiguous udmabuf allocation and a UIO mapping for the AXI DMA
-// register bank at 0xA0020000.
+// This program intentionally does not DMA from malloc() memory. It maps both
+// the AXI DMA registers and a device-tree-reserved DDR window through UIO. UIO
+// mappings are uncached, so no u-dma-buf module or cache sync API is required.
 
 #define _POSIX_C_SOURCE 200809L
 
@@ -54,8 +54,8 @@
 
 struct options {
     const char *uio_dev;
-    const char *dma_dev;
-    const char *sysfs_dir;
+    const char *buffer_uio_dev;
+    const char *buffer_uio_sysfs;
     size_t frames;
     unsigned iterations;
     unsigned timeout_ms;
@@ -103,47 +103,6 @@ static int read_u64_file(const char *path, uint64_t *value)
     if (errno || end == text)
         return -1;
     *value = (uint64_t)parsed;
-    return 0;
-}
-
-static int write_text_file(const char *path, const char *text)
-{
-    int fd = open(path, O_WRONLY);
-    size_t length = strlen(text);
-    ssize_t count;
-
-    if (fd < 0)
-        return -1;
-    count = write(fd, text, length);
-    close(fd);
-    return count == (ssize_t)length ? 0 : -1;
-}
-
-static int udmabuf_sync(const char *dir, size_t offset, size_t size,
-                        unsigned direction, bool for_device)
-{
-    char path[512];
-    char value[64];
-
-#define WRITE_ATTR(name, format, item) do {                                      \
-    snprintf(path, sizeof(path), "%s/%s", dir, name);                           \
-    snprintf(value, sizeof(value), format, item);                                \
-    if (write_text_file(path, value) != 0) {                                     \
-        fprintf(stderr, "cannot write %s: %s\n", path, strerror(errno));        \
-        return -1;                                                               \
-    }                                                                            \
-} while (0)
-
-    WRITE_ATTR("sync_offset", "%zu", offset);
-    WRITE_ATTR("sync_size", "%zu", size);
-    WRITE_ATTR("sync_direction", "%u", direction);
-    snprintf(path, sizeof(path), "%s/%s", dir,
-             for_device ? "sync_for_device" : "sync_for_cpu");
-    if (write_text_file(path, "1") != 0) {
-        fprintf(stderr, "cannot write %s: %s\n", path, strerror(errno));
-        return -1;
-    }
-#undef WRITE_ATTR
     return 0;
 }
 
@@ -233,10 +192,10 @@ static int run_transfer(uint64_t src_phys, uint64_t dst_phys, size_t bytes,
 static void usage(const char *program)
 {
     fprintf(stderr,
-            "Usage: %s [--uio DEV] [--udmabuf DEV] [--sysfs DIR]\n"
+            "Usage: %s [--uio DEV] [--buffer-uio DEV] [--buffer-sysfs DIR]\n"
             "          [--frames N] [--iterations N] [--timeout-ms N]\n"
-            "Defaults: /dev/uio0, /dev/udmabuf0,\n"
-            "          /sys/class/u-dma-buf/udmabuf0, 257 frames, 1 iteration\n",
+            "Defaults: DMA /dev/uio0, buffer /dev/uio1,\n"
+            "          /sys/class/uio/uio1/maps/map0, 257 frames, 1 iteration\n",
             program);
 }
 
@@ -257,8 +216,8 @@ int main(int argc, char **argv)
 {
     struct options opt = {
         .uio_dev = "/dev/uio0",
-        .dma_dev = "/dev/udmabuf0",
-        .sysfs_dir = "/sys/class/u-dma-buf/udmabuf0",
+        .buffer_uio_dev = "/dev/uio1",
+        .buffer_uio_sysfs = "/sys/class/uio/uio1/maps/map0",
         .frames = 257,
         .iterations = 1,
         .timeout_ms = 1000,
@@ -277,8 +236,10 @@ int main(int argc, char **argv)
             usage(argv[0]);
             return EXIT_SUCCESS;
         } else if (!strcmp(argv[i], "--uio") && ++i < argc) opt.uio_dev = argv[i];
-        else if (!strcmp(argv[i], "--udmabuf") && ++i < argc) opt.dma_dev = argv[i];
-        else if (!strcmp(argv[i], "--sysfs") && ++i < argc) opt.sysfs_dir = argv[i];
+        else if (!strcmp(argv[i], "--buffer-uio") && ++i < argc)
+            opt.buffer_uio_dev = argv[i];
+        else if (!strcmp(argv[i], "--buffer-sysfs") && ++i < argc)
+            opt.buffer_uio_sysfs = argv[i];
         else if (!strcmp(argv[i], "--frames") && ++i < argc)
             opt.frames = parse_unsigned(argv[i], "frame count");
         else if (!strcmp(argv[i], "--iterations") && ++i < argc)
@@ -291,14 +252,14 @@ int main(int argc, char **argv)
         }
     }
 
-    snprintf(path, sizeof(path), "%s/phys_addr", opt.sysfs_dir);
+    snprintf(path, sizeof(path), "%s/addr", opt.buffer_uio_sysfs);
     if (read_u64_file(path, &phys_addr) != 0) {
-        fprintf(stderr, "cannot read udmabuf physical address from %s\n", path);
+        fprintf(stderr, "cannot read reserved-buffer physical address from %s\n", path);
         return EXIT_FAILURE;
     }
-    snprintf(path, sizeof(path), "%s/size", opt.sysfs_dir);
+    snprintf(path, sizeof(path), "%s/size", opt.buffer_uio_sysfs);
     if (read_u64_file(path, &buffer_size_u64) != 0 || buffer_size_u64 > SIZE_MAX) {
-        fprintf(stderr, "cannot read valid udmabuf size from %s\n", path);
+        fprintf(stderr, "cannot read valid reserved-buffer size from %s\n", path);
         return EXIT_FAILURE;
     }
     buffer_size = (size_t)buffer_size_u64;
@@ -306,7 +267,7 @@ int main(int argc, char **argv)
     bytes = opt.frames * sizeof(uint64_t);
     if (opt.frames > UINT32_MAX / sizeof(uint64_t) || half_size == 0 ||
         bytes > half_size || bytes > DMA_MAX_LENGTH) {
-        fprintf(stderr, "requested transfer does not fit in two udmabuf halves\n");
+        fprintf(stderr, "requested transfer does not fit in two reserved-buffer halves\n");
         fprintf(stderr, "current DMA maximum is %u bytes (%u complete frames)\n",
                 DMA_MAX_LENGTH, DMA_MAX_LENGTH / 8u);
         return EXIT_FAILURE;
@@ -324,16 +285,16 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    dma_fd = open(opt.dma_dev, O_RDWR | O_SYNC);
+    dma_fd = open(opt.buffer_uio_dev, O_RDWR | O_SYNC);
     if (dma_fd < 0) {
-        fprintf(stderr, "cannot open %s: %s\n", opt.dma_dev, strerror(errno));
+        fprintf(stderr, "cannot open %s: %s\n", opt.buffer_uio_dev, strerror(errno));
         munmap((void *)regs, DMA_MAP_SIZE);
         close(uio_fd);
         return EXIT_FAILURE;
     }
     buffer = mmap(NULL, buffer_size, PROT_READ | PROT_WRITE, MAP_SHARED, dma_fd, 0);
     if (buffer == MAP_FAILED) {
-        fprintf(stderr, "cannot map %s: %s\n", opt.dma_dev, strerror(errno));
+        fprintf(stderr, "cannot map %s: %s\n", opt.buffer_uio_dev, strerror(errno));
         close(dma_fd);
         munmap((void *)regs, DMA_MAP_SIZE);
         close(uio_fd);
@@ -343,7 +304,7 @@ int main(int argc, char **argv)
     destination = (uint64_t *)(buffer + half_size);
 
     printf("DMA regs=%s, buffer=%s phys=0x%016" PRIx64 " size=%zu\n",
-           opt.uio_dev, opt.dma_dev, phys_addr, buffer_size);
+           opt.uio_dev, opt.buffer_uio_dev, phys_addr, buffer_size);
     printf("Testing %zu frames (%zu bytes), %u iteration(s)\n",
            opt.frames, bytes, opt.iterations);
 
@@ -353,15 +314,14 @@ int main(int argc, char **argv)
             source[i] = test_frame(i, iteration);
             destination[i] = UINT64_C(0xdeadbeefdeadbeef);
         }
-        if (udmabuf_sync(opt.sysfs_dir, 0, bytes, 1, true) != 0 ||
-            udmabuf_sync(opt.sysfs_dir, half_size, bytes, 2, true) != 0)
-            goto cleanup;
+        /* UIO uses an uncached mapping. Order CPU stores before DMA starts. */
+        __sync_synchronize();
 
         if (run_transfer(phys_addr, phys_addr + half_size, bytes, opt.timeout_ms) != 0)
             goto cleanup;
 
-        if (udmabuf_sync(opt.sysfs_dir, half_size, bytes, 2, false) != 0)
-            goto cleanup;
+        /* Order completed DMA writes before CPU comparison loads. */
+        __sync_synchronize();
         for (size_t i = 0; i < opt.frames; ++i) {
             if (destination[i] != source[i]) {
                 if (bad < 8)

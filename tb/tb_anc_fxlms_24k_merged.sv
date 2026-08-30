@@ -572,12 +572,12 @@ module tb_anc_fxlms_24k_merged_v4;
     $finish;
   end
 
-//`ifdef FSDB
+`ifdef FSDB
   initial begin
     $fsdbDumpfile("test_fxlms.fsdb");
     //$fsdbDumpvars;
     $fsdbDumpvars("+mda")  ;
   end
-//`endif 
+`endif 
 
 endmodule

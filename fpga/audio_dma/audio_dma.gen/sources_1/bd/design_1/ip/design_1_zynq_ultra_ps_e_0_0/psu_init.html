@@ -1059,10 +1059,10 @@ inout
 MIO 36
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
-PCIE
+GPIO1 MIO
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
-reset_n
+gpio1[36]
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
 cmos
@@ -1074,7 +1074,7 @@ slow
 pullup
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
-out
+inout
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
 12
@@ -2505,13 +2505,13 @@ IOPLL
 PL0 freq (MHz)
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
-100
+60
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
 RPLL
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
-100.000000
+60.000000
 </TD>
 </TR>
 <TR valign="top">
@@ -2545,20 +2545,6 @@ APLL
 <TR valign="top">
 <TD width=10% BGCOLOR=#FBF5EF>
 DBG FPD freq (MHz)
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-250
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-IOPLL
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-250.000000
-</TD>
-</TR>
-<TR valign="top">
-<TD width=10% BGCOLOR=#FBF5EF>
-PCIE freq (MHz)
 </TD>
 <TD width=10% BGCOLOR=#FBF5EF>
 250
@@ -2950,20 +2936,6 @@ C_DDR_RAM_HIGHADDR
 </TD>
 <TD width=10% BGCOLOR=#E0F8F7>
 <B>Ref freq (MHz)</B>
-</TD>
-</TR>
-<TR valign="top">
-<TD width=10% BGCOLOR=#FBF5EF>
-PCIe
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-GT Lane0
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-Ref Clk0
-</TD>
-<TD width=10% BGCOLOR=#FBF5EF>
-100
 </TD>
 </TR>
 <TR valign="top">

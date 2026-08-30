@@ -146,7 +146,7 @@ module design_1_zynq_ultra_ps_e_0_0 (
   input bit_as_bool saxigp2_rready,
   input bit [3 : 0] saxigp2_awqos,
   input bit [3 : 0] saxigp2_arqos,
-  input bit [2 : 0] pl_ps_irq0,
+  input bit [1 : 0] pl_ps_irq0,
   output bit_as_bool pl_resetn0,
   output bit_as_bool pl_clk0
 );
@@ -238,7 +238,7 @@ module design_1_zynq_ultra_ps_e_0_0 (maxihpm0_fpd_aclk,maxigp0_awid,maxigp0_awad
   input bit saxigp2_rready;
   input bit [3 : 0] saxigp2_awqos;
   input bit [3 : 0] saxigp2_arqos;
-  input bit [2 : 0] pl_ps_irq0;
+  input bit [1 : 0] pl_ps_irq0;
   output wire pl_resetn0;
   output wire pl_clk0;
 endmodule

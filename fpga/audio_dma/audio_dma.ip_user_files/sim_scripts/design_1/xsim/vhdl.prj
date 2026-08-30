@@ -1,0 +1,11 @@
+vhdl xil_defaultlib  \
+"../../../bd/design_1/ip/design_1_phase1_axi_smc_3/bd_0/ip/ip_1/sim/bd_c31f_psr_aclk_0.vhd" \
+"../../../bd/design_1/ip/design_1_phase1_rst_3/sim/design_1_phase1_rst_3.vhd" \
+"../../../bd/design_1/ip/design_1_phase1_scratch_gpio_3/sim/design_1_phase1_scratch_gpio_3.vhd" \
+"../../../bd/design_1/ip/design_1_phase1_version_gpio_3/sim/design_1_phase1_version_gpio_3.vhd" \
+"../../../bd/design_1/ip/design_1_phase2_axi_dma_0_1/sim/design_1_phase2_axi_dma_0.vhd" \
+"../../../bd/design_1/ip/design_1_phase2_mem_smc_0_1/bd_0/ip/ip_1/sim/bd_d380_psr_aclk_0.vhd" \
+"../../../bd/design_1/ip/design_1_phase2_reset_gpio_0/sim/design_1_phase2_reset_gpio_0.vhd" \
+
+# Do not sort compile order
+nosort

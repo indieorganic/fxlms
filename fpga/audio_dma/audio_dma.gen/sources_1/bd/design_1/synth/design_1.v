@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-//Date        : Fri Aug 28 13:48:09 2026
+//Date        : Sun Aug 30 00:39:09 2026
 //Host        : prime running 64-bit Ubuntu 22.04.5 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,31 +10,73 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=10,numReposBlks=10,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (M_AXIS_MM2S_tdata,
     M_AXIS_MM2S_tkeep,
     M_AXIS_MM2S_tlast,
     M_AXIS_MM2S_tready,
     M_AXIS_MM2S_tvalid,
+    M_AXI_CTRL_araddr,
+    M_AXI_CTRL_arprot,
+    M_AXI_CTRL_arready,
+    M_AXI_CTRL_arvalid,
+    M_AXI_CTRL_awaddr,
+    M_AXI_CTRL_awprot,
+    M_AXI_CTRL_awready,
+    M_AXI_CTRL_awvalid,
+    M_AXI_CTRL_bready,
+    M_AXI_CTRL_bresp,
+    M_AXI_CTRL_bvalid,
+    M_AXI_CTRL_rdata,
+    M_AXI_CTRL_rready,
+    M_AXI_CTRL_rresp,
+    M_AXI_CTRL_rvalid,
+    M_AXI_CTRL_wdata,
+    M_AXI_CTRL_wready,
+    M_AXI_CTRL_wstrb,
+    M_AXI_CTRL_wvalid,
     S_AXIS_S2MM_tdata,
     S_AXIS_S2MM_tkeep,
     S_AXIS_S2MM_tlast,
     S_AXIS_S2MM_tready,
     S_AXIS_S2MM_tvalid,
+    dma_base_resetn,
+    dma_resetn,
     pl_clk,
     pl_resetn);
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TDATA" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXIS_MM2S, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 100000000, HAS_TKEEP 1, HAS_TLAST 1, HAS_TREADY 1, HAS_TSTRB 0, INSERT_VIP 0, LAYERED_METADATA undef, PHASE 0.0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0" *) output [63:0]M_AXIS_MM2S_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TDATA" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXIS_MM2S, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 60000000, HAS_TKEEP 1, HAS_TLAST 1, HAS_TREADY 1, HAS_TSTRB 0, INSERT_VIP 0, LAYERED_METADATA undef, PHASE 0.0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0" *) output [63:0]M_AXIS_MM2S_tdata;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TKEEP" *) output [7:0]M_AXIS_MM2S_tkeep;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TLAST" *) output M_AXIS_MM2S_tlast;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TREADY" *) input M_AXIS_MM2S_tready;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_MM2S TVALID" *) output M_AXIS_MM2S_tvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TDATA" *) (* X_INTERFACE_MODE = "Slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXIS_S2MM, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 100000000, HAS_TKEEP 1, HAS_TLAST 1, HAS_TREADY 1, HAS_TSTRB 0, INSERT_VIP 0, LAYERED_METADATA undef, PHASE 0.0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0" *) input [63:0]S_AXIS_S2MM_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL ARADDR" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI_CTRL, ADDR_WIDTH 40, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, DATA_WIDTH 32, FREQ_HZ 60000000, HAS_BRESP 1, HAS_BURST 0, HAS_CACHE 0, HAS_LOCK 0, HAS_PROT 1, HAS_QOS 0, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 1, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0.0, PROTOCOL AXI4LITE, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0" *) output [39:0]M_AXI_CTRL_araddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL ARPROT" *) output [2:0]M_AXI_CTRL_arprot;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL ARREADY" *) input M_AXI_CTRL_arready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL ARVALID" *) output M_AXI_CTRL_arvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL AWADDR" *) output [39:0]M_AXI_CTRL_awaddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL AWPROT" *) output [2:0]M_AXI_CTRL_awprot;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL AWREADY" *) input M_AXI_CTRL_awready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL AWVALID" *) output M_AXI_CTRL_awvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL BREADY" *) output M_AXI_CTRL_bready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL BRESP" *) input [1:0]M_AXI_CTRL_bresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL BVALID" *) input M_AXI_CTRL_bvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL RDATA" *) input [31:0]M_AXI_CTRL_rdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL RREADY" *) output M_AXI_CTRL_rready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL RRESP" *) input [1:0]M_AXI_CTRL_rresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL RVALID" *) input M_AXI_CTRL_rvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL WDATA" *) output [31:0]M_AXI_CTRL_wdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL WREADY" *) input M_AXI_CTRL_wready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL WSTRB" *) output [3:0]M_AXI_CTRL_wstrb;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_CTRL WVALID" *) output M_AXI_CTRL_wvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TDATA" *) (* X_INTERFACE_MODE = "Slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXIS_S2MM, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 60000000, HAS_TKEEP 1, HAS_TLAST 1, HAS_TREADY 1, HAS_TSTRB 0, INSERT_VIP 0, LAYERED_METADATA undef, PHASE 0.0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0" *) input [63:0]S_AXIS_S2MM_tdata;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TKEEP" *) input [7:0]S_AXIS_S2MM_tkeep;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TLAST" *) input S_AXIS_S2MM_tlast;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TREADY" *) output S_AXIS_S2MM_tready;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TVALID" *) input S_AXIS_S2MM_tvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.PL_CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.PL_CLK, ASSOCIATED_BUSIF M_AXIS_MM2S:S_AXIS_S2MM, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output pl_clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.DMA_BASE_RESETN RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.DMA_BASE_RESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) output [0:0]dma_base_resetn;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.DMA_RESETN RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.DMA_RESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) input dma_resetn;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.PL_CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.PL_CLK, ASSOCIATED_BUSIF M_AXIS_MM2S:S_AXIS_S2MM:M_AXI_CTRL, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 60000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output pl_clk;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.PL_RESETN RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.PL_RESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) output pl_resetn;
 
   wire [63:0]M_AXIS_MM2S_tdata;
@@ -42,32 +84,36 @@ module design_1
   wire M_AXIS_MM2S_tlast;
   wire M_AXIS_MM2S_tready;
   wire M_AXIS_MM2S_tvalid;
+  wire [39:0]M_AXI_CTRL_araddr;
+  wire [2:0]M_AXI_CTRL_arprot;
+  wire M_AXI_CTRL_arready;
+  wire M_AXI_CTRL_arvalid;
+  wire [39:0]M_AXI_CTRL_awaddr;
+  wire [2:0]M_AXI_CTRL_awprot;
+  wire M_AXI_CTRL_awready;
+  wire M_AXI_CTRL_awvalid;
+  wire M_AXI_CTRL_bready;
+  wire [1:0]M_AXI_CTRL_bresp;
+  wire M_AXI_CTRL_bvalid;
+  wire [31:0]M_AXI_CTRL_rdata;
+  wire M_AXI_CTRL_rready;
+  wire [1:0]M_AXI_CTRL_rresp;
+  wire M_AXI_CTRL_rvalid;
+  wire [31:0]M_AXI_CTRL_wdata;
+  wire M_AXI_CTRL_wready;
+  wire [3:0]M_AXI_CTRL_wstrb;
+  wire M_AXI_CTRL_wvalid;
   wire [63:0]S_AXIS_S2MM_tdata;
   wire [7:0]S_AXIS_S2MM_tkeep;
   wire S_AXIS_S2MM_tlast;
   wire S_AXIS_S2MM_tready;
   wire S_AXIS_S2MM_tvalid;
-  wire [8:0]phase1_axi_smc_M00_AXI_ARADDR;
-  wire phase1_axi_smc_M00_AXI_ARREADY;
-  wire phase1_axi_smc_M00_AXI_ARVALID;
-  wire [8:0]phase1_axi_smc_M00_AXI_AWADDR;
-  wire phase1_axi_smc_M00_AXI_AWREADY;
-  wire phase1_axi_smc_M00_AXI_AWVALID;
-  wire phase1_axi_smc_M00_AXI_BREADY;
-  wire [1:0]phase1_axi_smc_M00_AXI_BRESP;
-  wire phase1_axi_smc_M00_AXI_BVALID;
-  wire [31:0]phase1_axi_smc_M00_AXI_RDATA;
-  wire phase1_axi_smc_M00_AXI_RREADY;
-  wire [1:0]phase1_axi_smc_M00_AXI_RRESP;
-  wire phase1_axi_smc_M00_AXI_RVALID;
-  wire [31:0]phase1_axi_smc_M00_AXI_WDATA;
-  wire phase1_axi_smc_M00_AXI_WREADY;
-  wire [3:0]phase1_axi_smc_M00_AXI_WSTRB;
-  wire phase1_axi_smc_M00_AXI_WVALID;
-  wire [8:0]phase1_axi_smc_M01_AXI_ARADDR;
+  wire [0:0]dma_base_resetn;
+  wire dma_resetn;
+  wire [9:0]phase1_axi_smc_M01_AXI_ARADDR;
   wire phase1_axi_smc_M01_AXI_ARREADY;
   wire phase1_axi_smc_M01_AXI_ARVALID;
-  wire [8:0]phase1_axi_smc_M01_AXI_AWADDR;
+  wire [9:0]phase1_axi_smc_M01_AXI_AWADDR;
   wire phase1_axi_smc_M01_AXI_AWREADY;
   wire phase1_axi_smc_M01_AXI_AWVALID;
   wire phase1_axi_smc_M01_AXI_BREADY;
@@ -79,30 +125,8 @@ module design_1
   wire phase1_axi_smc_M01_AXI_RVALID;
   wire [31:0]phase1_axi_smc_M01_AXI_WDATA;
   wire phase1_axi_smc_M01_AXI_WREADY;
-  wire [3:0]phase1_axi_smc_M01_AXI_WSTRB;
   wire phase1_axi_smc_M01_AXI_WVALID;
-  wire [9:0]phase1_axi_smc_M02_AXI_ARADDR;
-  wire phase1_axi_smc_M02_AXI_ARREADY;
-  wire phase1_axi_smc_M02_AXI_ARVALID;
-  wire [9:0]phase1_axi_smc_M02_AXI_AWADDR;
-  wire phase1_axi_smc_M02_AXI_AWREADY;
-  wire phase1_axi_smc_M02_AXI_AWVALID;
-  wire phase1_axi_smc_M02_AXI_BREADY;
-  wire [1:0]phase1_axi_smc_M02_AXI_BRESP;
-  wire phase1_axi_smc_M02_AXI_BVALID;
-  wire [31:0]phase1_axi_smc_M02_AXI_RDATA;
-  wire phase1_axi_smc_M02_AXI_RREADY;
-  wire [1:0]phase1_axi_smc_M02_AXI_RRESP;
-  wire phase1_axi_smc_M02_AXI_RVALID;
-  wire [31:0]phase1_axi_smc_M02_AXI_WDATA;
-  wire phase1_axi_smc_M02_AXI_WREADY;
-  wire phase1_axi_smc_M02_AXI_WVALID;
-  wire [0:0]phase1_irq_slice_Dout;
   wire [0:0]phase1_rst_interconnect_aresetn;
-  wire [0:0]phase1_rst_peripheral_aresetn;
-  wire [31:0]phase1_scratch_gpio_gpio_io_o;
-  wire phase1_scratch_gpio_ip2intc_irpt;
-  wire [31:0]phase1_version_const_dout;
   wire [31:0]phase2_axi_dma_M_AXI_MM2S_ARADDR;
   wire [1:0]phase2_axi_dma_M_AXI_MM2S_ARBURST;
   wire [3:0]phase2_axi_dma_M_AXI_MM2S_ARCACHE;
@@ -134,7 +158,7 @@ module design_1
   wire phase2_axi_dma_M_AXI_S2MM_WVALID;
   wire phase2_axi_dma_mm2s_introut;
   wire phase2_axi_dma_s2mm_introut;
-  wire [2:0]phase2_irq_concat_dout;
+  wire [1:0]phase2_irq_concat_dout;
   wire [48:0]phase2_mem_smc_M00_AXI_ARADDR;
   wire [1:0]phase2_mem_smc_M00_AXI_ARBURST;
   wire [3:0]phase2_mem_smc_M00_AXI_ARCACHE;
@@ -210,24 +234,26 @@ module design_1
   wire [3:0]zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_WSTRB;
   wire zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_WVALID;
 
-  design_1_phase1_axi_smc_3 phase1_axi_smc
-       (.M00_AXI_araddr(phase1_axi_smc_M00_AXI_ARADDR),
-        .M00_AXI_arready(phase1_axi_smc_M00_AXI_ARREADY),
-        .M00_AXI_arvalid(phase1_axi_smc_M00_AXI_ARVALID),
-        .M00_AXI_awaddr(phase1_axi_smc_M00_AXI_AWADDR),
-        .M00_AXI_awready(phase1_axi_smc_M00_AXI_AWREADY),
-        .M00_AXI_awvalid(phase1_axi_smc_M00_AXI_AWVALID),
-        .M00_AXI_bready(phase1_axi_smc_M00_AXI_BREADY),
-        .M00_AXI_bresp(phase1_axi_smc_M00_AXI_BRESP),
-        .M00_AXI_bvalid(phase1_axi_smc_M00_AXI_BVALID),
-        .M00_AXI_rdata(phase1_axi_smc_M00_AXI_RDATA),
-        .M00_AXI_rready(phase1_axi_smc_M00_AXI_RREADY),
-        .M00_AXI_rresp(phase1_axi_smc_M00_AXI_RRESP),
-        .M00_AXI_rvalid(phase1_axi_smc_M00_AXI_RVALID),
-        .M00_AXI_wdata(phase1_axi_smc_M00_AXI_WDATA),
-        .M00_AXI_wready(phase1_axi_smc_M00_AXI_WREADY),
-        .M00_AXI_wstrb(phase1_axi_smc_M00_AXI_WSTRB),
-        .M00_AXI_wvalid(phase1_axi_smc_M00_AXI_WVALID),
+  design_1_phase1_axi_smc_4 phase1_axi_smc
+       (.M00_AXI_araddr(M_AXI_CTRL_araddr),
+        .M00_AXI_arprot(M_AXI_CTRL_arprot),
+        .M00_AXI_arready(M_AXI_CTRL_arready),
+        .M00_AXI_arvalid(M_AXI_CTRL_arvalid),
+        .M00_AXI_awaddr(M_AXI_CTRL_awaddr),
+        .M00_AXI_awprot(M_AXI_CTRL_awprot),
+        .M00_AXI_awready(M_AXI_CTRL_awready),
+        .M00_AXI_awvalid(M_AXI_CTRL_awvalid),
+        .M00_AXI_bready(M_AXI_CTRL_bready),
+        .M00_AXI_bresp(M_AXI_CTRL_bresp),
+        .M00_AXI_bvalid(M_AXI_CTRL_bvalid),
+        .M00_AXI_rdata(M_AXI_CTRL_rdata),
+        .M00_AXI_rready(M_AXI_CTRL_rready),
+        .M00_AXI_rresp(M_AXI_CTRL_rresp),
+        .M00_AXI_rvalid(M_AXI_CTRL_rvalid),
+        .M00_AXI_wdata(M_AXI_CTRL_wdata),
+        .M00_AXI_wready(M_AXI_CTRL_wready),
+        .M00_AXI_wstrb(M_AXI_CTRL_wstrb),
+        .M00_AXI_wvalid(M_AXI_CTRL_wvalid),
         .M01_AXI_araddr(phase1_axi_smc_M01_AXI_ARADDR),
         .M01_AXI_arready(phase1_axi_smc_M01_AXI_ARREADY),
         .M01_AXI_arvalid(phase1_axi_smc_M01_AXI_ARVALID),
@@ -243,24 +269,7 @@ module design_1
         .M01_AXI_rvalid(phase1_axi_smc_M01_AXI_RVALID),
         .M01_AXI_wdata(phase1_axi_smc_M01_AXI_WDATA),
         .M01_AXI_wready(phase1_axi_smc_M01_AXI_WREADY),
-        .M01_AXI_wstrb(phase1_axi_smc_M01_AXI_WSTRB),
         .M01_AXI_wvalid(phase1_axi_smc_M01_AXI_WVALID),
-        .M02_AXI_araddr(phase1_axi_smc_M02_AXI_ARADDR),
-        .M02_AXI_arready(phase1_axi_smc_M02_AXI_ARREADY),
-        .M02_AXI_arvalid(phase1_axi_smc_M02_AXI_ARVALID),
-        .M02_AXI_awaddr(phase1_axi_smc_M02_AXI_AWADDR),
-        .M02_AXI_awready(phase1_axi_smc_M02_AXI_AWREADY),
-        .M02_AXI_awvalid(phase1_axi_smc_M02_AXI_AWVALID),
-        .M02_AXI_bready(phase1_axi_smc_M02_AXI_BREADY),
-        .M02_AXI_bresp(phase1_axi_smc_M02_AXI_BRESP),
-        .M02_AXI_bvalid(phase1_axi_smc_M02_AXI_BVALID),
-        .M02_AXI_rdata(phase1_axi_smc_M02_AXI_RDATA),
-        .M02_AXI_rready(phase1_axi_smc_M02_AXI_RREADY),
-        .M02_AXI_rresp(phase1_axi_smc_M02_AXI_RRESP),
-        .M02_AXI_rvalid(phase1_axi_smc_M02_AXI_RVALID),
-        .M02_AXI_wdata(phase1_axi_smc_M02_AXI_WDATA),
-        .M02_AXI_wready(phase1_axi_smc_M02_AXI_WREADY),
-        .M02_AXI_wvalid(phase1_axi_smc_M02_AXI_WVALID),
         .S00_AXI_araddr(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARADDR),
         .S00_AXI_arburst(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARBURST),
         .S00_AXI_arcache(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARCACHE),
@@ -302,65 +311,16 @@ module design_1
         .S00_AXI_wvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_WVALID),
         .aclk(pl_clk),
         .aresetn(phase1_rst_interconnect_aresetn));
-  design_1_phase1_irq_slice_3 phase1_irq_slice
-       (.Din(phase1_scratch_gpio_gpio_io_o),
-        .Dout(phase1_irq_slice_Dout));
   design_1_phase1_rst_3 phase1_rst
        (.aux_reset_in(1'b1),
         .dcm_locked(1'b1),
         .ext_reset_in(pl_resetn),
         .interconnect_aresetn(phase1_rst_interconnect_aresetn),
         .mb_debug_sys_rst(1'b0),
-        .peripheral_aresetn(phase1_rst_peripheral_aresetn),
+        .peripheral_aresetn(dma_base_resetn),
         .slowest_sync_clk(pl_clk));
-  design_1_phase1_scratch_gpio_3 phase1_scratch_gpio
-       (.gpio2_io_i(phase1_irq_slice_Dout),
-        .gpio_io_o(phase1_scratch_gpio_gpio_io_o),
-        .ip2intc_irpt(phase1_scratch_gpio_ip2intc_irpt),
-        .s_axi_aclk(pl_clk),
-        .s_axi_araddr(phase1_axi_smc_M00_AXI_ARADDR),
-        .s_axi_aresetn(phase1_rst_peripheral_aresetn),
-        .s_axi_arready(phase1_axi_smc_M00_AXI_ARREADY),
-        .s_axi_arvalid(phase1_axi_smc_M00_AXI_ARVALID),
-        .s_axi_awaddr(phase1_axi_smc_M00_AXI_AWADDR),
-        .s_axi_awready(phase1_axi_smc_M00_AXI_AWREADY),
-        .s_axi_awvalid(phase1_axi_smc_M00_AXI_AWVALID),
-        .s_axi_bready(phase1_axi_smc_M00_AXI_BREADY),
-        .s_axi_bresp(phase1_axi_smc_M00_AXI_BRESP),
-        .s_axi_bvalid(phase1_axi_smc_M00_AXI_BVALID),
-        .s_axi_rdata(phase1_axi_smc_M00_AXI_RDATA),
-        .s_axi_rready(phase1_axi_smc_M00_AXI_RREADY),
-        .s_axi_rresp(phase1_axi_smc_M00_AXI_RRESP),
-        .s_axi_rvalid(phase1_axi_smc_M00_AXI_RVALID),
-        .s_axi_wdata(phase1_axi_smc_M00_AXI_WDATA),
-        .s_axi_wready(phase1_axi_smc_M00_AXI_WREADY),
-        .s_axi_wstrb(phase1_axi_smc_M00_AXI_WSTRB),
-        .s_axi_wvalid(phase1_axi_smc_M00_AXI_WVALID));
-  design_1_phase1_version_const_3 phase1_version_const
-       (.dout(phase1_version_const_dout));
-  design_1_phase1_version_gpio_3 phase1_version_gpio
-       (.gpio_io_i(phase1_version_const_dout),
-        .s_axi_aclk(pl_clk),
-        .s_axi_araddr(phase1_axi_smc_M01_AXI_ARADDR),
-        .s_axi_aresetn(phase1_rst_peripheral_aresetn),
-        .s_axi_arready(phase1_axi_smc_M01_AXI_ARREADY),
-        .s_axi_arvalid(phase1_axi_smc_M01_AXI_ARVALID),
-        .s_axi_awaddr(phase1_axi_smc_M01_AXI_AWADDR),
-        .s_axi_awready(phase1_axi_smc_M01_AXI_AWREADY),
-        .s_axi_awvalid(phase1_axi_smc_M01_AXI_AWVALID),
-        .s_axi_bready(phase1_axi_smc_M01_AXI_BREADY),
-        .s_axi_bresp(phase1_axi_smc_M01_AXI_BRESP),
-        .s_axi_bvalid(phase1_axi_smc_M01_AXI_BVALID),
-        .s_axi_rdata(phase1_axi_smc_M01_AXI_RDATA),
-        .s_axi_rready(phase1_axi_smc_M01_AXI_RREADY),
-        .s_axi_rresp(phase1_axi_smc_M01_AXI_RRESP),
-        .s_axi_rvalid(phase1_axi_smc_M01_AXI_RVALID),
-        .s_axi_wdata(phase1_axi_smc_M01_AXI_WDATA),
-        .s_axi_wready(phase1_axi_smc_M01_AXI_WREADY),
-        .s_axi_wstrb(phase1_axi_smc_M01_AXI_WSTRB),
-        .s_axi_wvalid(phase1_axi_smc_M01_AXI_WVALID));
   design_1_phase2_axi_dma_0 phase2_axi_dma
-       (.axi_resetn(phase1_rst_peripheral_aresetn),
+       (.axi_resetn(dma_resetn),
         .m_axi_mm2s_aclk(pl_clk),
         .m_axi_mm2s_araddr(phase2_axi_dma_M_AXI_MM2S_ARADDR),
         .m_axi_mm2s_arburst(phase2_axi_dma_M_AXI_MM2S_ARBURST),
@@ -400,31 +360,30 @@ module design_1
         .mm2s_introut(phase2_axi_dma_mm2s_introut),
         .s2mm_introut(phase2_axi_dma_s2mm_introut),
         .s_axi_lite_aclk(pl_clk),
-        .s_axi_lite_araddr(phase1_axi_smc_M02_AXI_ARADDR),
-        .s_axi_lite_arready(phase1_axi_smc_M02_AXI_ARREADY),
-        .s_axi_lite_arvalid(phase1_axi_smc_M02_AXI_ARVALID),
-        .s_axi_lite_awaddr(phase1_axi_smc_M02_AXI_AWADDR),
-        .s_axi_lite_awready(phase1_axi_smc_M02_AXI_AWREADY),
-        .s_axi_lite_awvalid(phase1_axi_smc_M02_AXI_AWVALID),
-        .s_axi_lite_bready(phase1_axi_smc_M02_AXI_BREADY),
-        .s_axi_lite_bresp(phase1_axi_smc_M02_AXI_BRESP),
-        .s_axi_lite_bvalid(phase1_axi_smc_M02_AXI_BVALID),
-        .s_axi_lite_rdata(phase1_axi_smc_M02_AXI_RDATA),
-        .s_axi_lite_rready(phase1_axi_smc_M02_AXI_RREADY),
-        .s_axi_lite_rresp(phase1_axi_smc_M02_AXI_RRESP),
-        .s_axi_lite_rvalid(phase1_axi_smc_M02_AXI_RVALID),
-        .s_axi_lite_wdata(phase1_axi_smc_M02_AXI_WDATA),
-        .s_axi_lite_wready(phase1_axi_smc_M02_AXI_WREADY),
-        .s_axi_lite_wvalid(phase1_axi_smc_M02_AXI_WVALID),
+        .s_axi_lite_araddr(phase1_axi_smc_M01_AXI_ARADDR),
+        .s_axi_lite_arready(phase1_axi_smc_M01_AXI_ARREADY),
+        .s_axi_lite_arvalid(phase1_axi_smc_M01_AXI_ARVALID),
+        .s_axi_lite_awaddr(phase1_axi_smc_M01_AXI_AWADDR),
+        .s_axi_lite_awready(phase1_axi_smc_M01_AXI_AWREADY),
+        .s_axi_lite_awvalid(phase1_axi_smc_M01_AXI_AWVALID),
+        .s_axi_lite_bready(phase1_axi_smc_M01_AXI_BREADY),
+        .s_axi_lite_bresp(phase1_axi_smc_M01_AXI_BRESP),
+        .s_axi_lite_bvalid(phase1_axi_smc_M01_AXI_BVALID),
+        .s_axi_lite_rdata(phase1_axi_smc_M01_AXI_RDATA),
+        .s_axi_lite_rready(phase1_axi_smc_M01_AXI_RREADY),
+        .s_axi_lite_rresp(phase1_axi_smc_M01_AXI_RRESP),
+        .s_axi_lite_rvalid(phase1_axi_smc_M01_AXI_RVALID),
+        .s_axi_lite_wdata(phase1_axi_smc_M01_AXI_WDATA),
+        .s_axi_lite_wready(phase1_axi_smc_M01_AXI_WREADY),
+        .s_axi_lite_wvalid(phase1_axi_smc_M01_AXI_WVALID),
         .s_axis_s2mm_tdata(S_AXIS_S2MM_tdata),
         .s_axis_s2mm_tkeep(S_AXIS_S2MM_tkeep),
         .s_axis_s2mm_tlast(S_AXIS_S2MM_tlast),
         .s_axis_s2mm_tready(S_AXIS_S2MM_tready),
         .s_axis_s2mm_tvalid(S_AXIS_S2MM_tvalid));
-  design_1_phase2_irq_concat_0 phase2_irq_concat
-       (.In0(phase1_scratch_gpio_ip2intc_irpt),
-        .In1(phase2_axi_dma_mm2s_introut),
-        .In2(phase2_axi_dma_s2mm_introut),
+  design_1_phase2_irq_concat_3 phase2_irq_concat
+       (.In0(phase2_axi_dma_mm2s_introut),
+        .In1(phase2_axi_dma_s2mm_introut),
         .dout(phase2_irq_concat_dout));
   design_1_phase2_mem_smc_0 phase2_mem_smc
        (.M00_AXI_araddr(phase2_mem_smc_M00_AXI_ARADDR),
