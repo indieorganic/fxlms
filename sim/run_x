@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source ~/verdi.env
+#source ~/verdi.env
 source ~/xc2403.env 
 set -euo pipefail
 
@@ -12,7 +12,7 @@ INCDIR=.
 
 
 xrun -64bit -clean \
-     -sv -timescale 1ns/1ps -access +rwc \
+     +define+FSDB -sv -timescale 1ns/1ps -access +rwc \
      +incdir+${INCDIR} \
      ${TB} ${TOP} ${NLMS} ${DIV}
 

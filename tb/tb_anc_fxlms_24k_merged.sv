@@ -575,8 +575,8 @@ module tb_anc_fxlms_24k_merged_v4;
 `ifdef FSDB
   initial begin
     $fsdbDumpfile("test_fxlms.fsdb");
-    //$fsdbDumpvars;
-    $fsdbDumpvars("+mda")  ;
+    $fsdbDumpvars;
+    //$fsdbDumpvars("+mda")  ;
   end
 `endif 
 
