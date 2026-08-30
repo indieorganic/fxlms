@@ -8,8 +8,11 @@
 //   0x08 DMA_RESET read/write bit 0, active high
 //   0x0c REPLAY_ENABLE read/write bit 0
 //   0x10 REPLAY_STATUS read-only: bit 0 busy, bit 1 sample accepted
+//   0x14 COEF_ADDR write: set the shat load-address counter, read: current value
+//   0x18 COEF_DATA write: commit shat[COEF_ADDR] = data[23:0], then COEF_ADDR++
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
+  parameter int unsigned COEF_ADDR_WIDTH = 10,
   parameter logic [31:0] VERSION_VALUE = 32'h4658_4c31
 ) (
   input  logic                      s_axi_aclk,
@@ -37,8 +40,13 @@ module axi_control_regs #(
   output logic                      dma_sw_reset,
   output logic                      replay_enable,
   input logic                       replay_busy,
-  input logic                       replay_sample_valid
+  input logic                       replay_sample_valid,
+  output logic                      coef_load,
+  output logic [COEF_ADDR_WIDTH-1:0] coef_load_addr,
+  output logic signed [23:0]        coef_load_data
 );
+
+  logic [COEF_ADDR_WIDTH-1:0] coef_addr_q;
 
   logic [AXI_ADDR_WIDTH-1:0] awaddr_q;
   logic [31:0]               wdata_q;
@@ -76,7 +84,13 @@ module axi_control_regs #(
       scratch      <= '0;
       dma_sw_reset <= 1'b0;
       replay_enable <= 1'b0;
+      coef_addr_q    <= '0;
+      coef_load      <= 1'b0;
+      coef_load_addr <= '0;
+      coef_load_data <= '0;
     end else begin
+      coef_load <= 1'b0;
+
       if (aw_take) begin
         awaddr_q   <= s_axi_awaddr;
         aw_pending <= 1'b1;
@@ -99,6 +113,13 @@ module axi_control_regs #(
           end
           4'h2: if (write_strb[0]) dma_sw_reset <= write_data[0];
           4'h3: if (write_strb[0]) replay_enable <= write_data[0];
+          4'h5: coef_addr_q <= write_data[COEF_ADDR_WIDTH-1:0];
+          4'h6: begin
+            coef_load_addr <= coef_addr_q;
+            coef_load_data <= write_data[23:0];
+            coef_load      <= 1'b1;
+            coef_addr_q    <= coef_addr_q + 1'b1;
+          end
           default: ;
         endcase
       end else if (s_axi_bvalid && s_axi_bready) begin
@@ -119,6 +140,7 @@ module axi_control_regs #(
           4'h2: s_axi_rdata <= {31'b0, dma_sw_reset};
           4'h3: s_axi_rdata <= {31'b0, replay_enable};
           4'h4: s_axi_rdata <= {30'b0, replay_sample_valid, replay_busy};
+          4'h5: s_axi_rdata <= {{(32-COEF_ADDR_WIDTH){1'b0}}, coef_addr_q};
           default: s_axi_rdata <= 32'b0;
         endcase
         s_axi_rvalid <= 1'b1;

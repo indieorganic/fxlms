@@ -27,6 +27,13 @@
         status = "okay";
     };
 
+    phase3_ctrl_regs: ctrl-uio@a0000000 {
+        compatible = "generic-uio";
+        linux,uio-name = "phase3-fxlms-ctrl";
+        reg = <0x0 0xa0000000 0x0 0x00010000>;
+        status = "okay";
+    };
+
     phase2_dma_buffer: dma-buffer-uio@70000000 {
         compatible = "generic-uio";
         linux,uio-name = "phase2-dma-buffer";

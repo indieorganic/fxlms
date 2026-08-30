@@ -12,7 +12,10 @@ module fxlms_replay_stream #(
   input logic s_tlast, input logic s_tvalid, output logic s_tready,
   output logic [63:0] m_tdata, output logic [7:0] m_tkeep,
   output logic m_tlast, output logic m_tvalid, input logic m_tready,
-  output logic busy, output logic sample_valid
+  output logic busy, output logic sample_valid,
+  input logic coef_load,
+  input logic [$clog2(PATH_LEN)-1:0] coef_load_addr,
+  input logic signed [DW-1:0] coef_load_data
 );
   logic start_anc, sample_tick;
   logic signed [DW-1:0] x_in, err_in, y_out;
@@ -22,10 +25,19 @@ module fxlms_replay_stream #(
   logic [7:0] keep_q;
   logic last_q;
   logic valid_q;
+  logic anc_started;
+  logic core_idle;
 
   // Disabled mode is a transparent Phase-II loopback, preserving the
   // existing DMA smoke test while software prepares replay vectors.
-  assign s_tready = !enable ? m_tready : (!pending && !valid_q && !start_anc);
+  //
+  // A new sample_tick must wait for core_idle, not just for the previous
+  // pending/valid_q bookkeeping to clear: y_valid pulses once y_out is ready,
+  // well before the core finishes its coefficient-update phase and actually
+  // returns to IDLE. Accepting a new sample (and asserting sample_tick)
+  // before that leaves the core still busy, so the tick is silently dropped
+  // and the core stalls forever waiting for one that never arrives.
+  assign s_tready = !enable ? m_tready : (!pending && !valid_q && !start_anc && core_idle);
   assign m_tdata = enable ? {{(64-2*DW){1'b0}}, e_frame[2*DW-1:DW], y_out} : s_tdata;
   assign m_tkeep = enable ? keep_q : s_tkeep;
   assign m_tlast = enable ? last_q : s_tlast;
@@ -33,9 +45,9 @@ module fxlms_replay_stream #(
 
   anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN)) core (
     .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(1'b0),
-    .start_anc(start_anc), .load_shat(1'b0), .shat_load_addr('0),
-    .shat_load_data('0), .id_done(), .anc_active(), .probe_in('0),
-    .mic_in('0), .x_in(x_in), .err_in(err_in), .y_out(y_out),
+    .start_anc(start_anc), .load_shat(coef_load), .shat_load_addr(coef_load_addr),
+    .shat_load_data(coef_load_data), .id_done(), .anc_active(), .idle(core_idle),
+    .probe_in('0), .mic_in('0), .x_in(x_in), .err_in(err_in), .y_out(y_out),
     .y_valid(y_valid)
   );
 
@@ -43,12 +55,13 @@ module fxlms_replay_stream #(
     if (!rst_n) begin
       start_anc <= 1'b0; sample_tick <= 1'b0; pending <= 1'b0;
       valid_q <= 1'b0; e_frame <= '0; keep_q <= '0; last_q <= 1'b0;
-      sample_valid <= 1'b0;
+      sample_valid <= 1'b0; anc_started <= 1'b0;
     end else begin
       sample_tick <= 1'b0; sample_valid <= 1'b0;
-      if (enable && !start_anc && !pending && !valid_q)
+      if (enable && !anc_started && !pending && !valid_q) begin
         start_anc <= 1'b1;
-      else if (start_anc)
+        anc_started <= 1'b1;
+      end else if (start_anc)
         start_anc <= 1'b0;
       if (enable && s_tvalid && s_tready) begin
         x_in <= $signed(s_tdata[DW-1:0]);

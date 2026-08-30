@@ -22,6 +22,9 @@ module fpga_top (
  wire        replay_enable;
  wire        replay_busy;
  wire        replay_sample_valid;
+ wire        coef_load;
+ wire [9:0]  coef_load_addr;
+ wire signed [23:0] coef_load_data;
  wire        dma_resetn;
  wire [39:0] ctrl_axi_awaddr;
  wire [2:0]  ctrl_axi_awprot;
@@ -116,7 +119,10 @@ module fpga_top (
    .dma_sw_reset  (dma_sw_reset),
    .replay_enable (replay_enable),
    .replay_busy   (replay_busy),
-   .replay_sample_valid (replay_sample_valid)
+   .replay_sample_valid (replay_sample_valid),
+   .coef_load      (coef_load),
+   .coef_load_addr (coef_load_addr),
+   .coef_load_data (coef_load_data)
  );
 
  dma_reset_ctrl phase2_dma_reset_i (
@@ -133,7 +139,9 @@ module fpga_top (
    .s_tvalid(dma_mm2s_tvalid), .s_tready(dma_mm2s_tready),
    .m_tdata(dma_s2mm_tdata), .m_tkeep(dma_s2mm_tkeep), .m_tlast(dma_s2mm_tlast),
    .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
-   .busy(replay_busy), .sample_valid(replay_sample_valid)
+   .busy(replay_busy), .sample_valid(replay_sample_valid),
+   .coef_load(coef_load), .coef_load_addr(coef_load_addr),
+   .coef_load_data(coef_load_data)
  );
 
 

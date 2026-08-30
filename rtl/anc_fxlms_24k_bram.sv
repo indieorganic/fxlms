@@ -19,6 +19,7 @@ module anc_fxlms_24k_bram #(
   input  logic signed [DW-1:0] shat_load_data,
   output logic id_done,
   output logic anc_active,
+  output logic idle,
 
   input  logic signed [DW-1:0] probe_in,
   input  logic signed [DW-1:0] mic_in,
@@ -53,6 +54,16 @@ module anc_fxlms_24k_bram #(
   } st_t;
 
   st_t st;
+
+  // A caller must not assert sample_tick while the core is busy: sample_tick
+  // is only consumed in the IDLE state, so a tick that arrives mid-sample is
+  // silently dropped and the core stalls waiting for another one that never
+  // comes. Expose the true busy/idle status so a streaming wrapper can gate
+  // its own readiness on it instead of inferring completion from y_valid,
+  // which pulses once y_out is ready but well before the coefficient-update
+  // phase (ANC_ERR/ANC_UPDATE, or ID_ERR..ID_UPDATE) finishes and the core
+  // actually returns to IDLE.
+  assign idle = (st == IDLE);
 
   logic [$clog2(CTRL_LEN):0] idx;
   logic signed [63:0] acc;
