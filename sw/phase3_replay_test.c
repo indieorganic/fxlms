@@ -30,6 +30,7 @@
 #define FRAME_BYTES 8u
 #define CHUNK_FRAMES 2000u  /* 16000 bytes/chunk, under DMA_MAX_BTT */
 
+#define CTRL_DMA_RESET     0x08u
 #define CTRL_REPLAY_ENABLE 0x0cu
 #define CTRL_COEF_ADDR     0x14u
 #define CTRL_COEF_DATA     0x18u
@@ -158,6 +159,18 @@ int main(int argc, char **argv) {
     if (cfd < 0) { perror("ctrl UIO open"); return 1; }
     ctrl = mmap(NULL, CTRL_MAP, PROT_READ | PROT_WRITE, MAP_SHARED, cfd, 0);
     if (ctrl == MAP_FAILED) { perror("ctrl UIO mmap"); return 1; }
+
+    // The FxLMS core and replay wrapper only reset on dma_resetn, which is
+    // otherwise only asserted at bitstream load. Without this pulse, a
+    // second run inherits w_ctrl/x_hist/xf_hist and the wrapper's
+    // pending/valid_q/anc_started state left over from the previous run
+    // instead of starting from the same all-zero state the reference
+    // vectors assume, and the comparison against y_q23_int.txt diverges.
+    printf("Resetting FxLMS core state...\n");
+    ctrl_rw(CTRL_DMA_RESET, 1);
+    { uint64_t until = now_ns() + 10000; while (now_ns() < until) ctrl_rr(CTRL_DMA_RESET); }
+    ctrl_rw(CTRL_DMA_RESET, 0);
+    { uint64_t until = now_ns() + 10000; while (now_ns() < until) ctrl_rr(CTRL_DMA_RESET); }
 
     printf("Loading secondary-path coefficients...\n");
     ctrl_rw(CTRL_COEF_ADDR, 0);

@@ -59,6 +59,16 @@ MATLAB's reference exactly, or `FAIL` with the mismatch count, mean absolute
 error, and max absolute error otherwise (mirroring the `Y_COMPARE` line in
 `sim/rtl_dump/tb_status.log`).
 
+The core and replay wrapper only reset on `dma_resetn`, which is otherwise
+only asserted at bitstream load, so each run pulses `DMA_RESET` (control
+register `0x08`) before loading coefficients. Without that pulse, a second
+run in the same boot would inherit `w_ctrl`/`x_hist`/`xf_hist` and the
+wrapper's `pending`/`valid_q`/`anc_started` state left over from the previous
+run instead of starting from the same all-zero state the reference vectors
+assume, and the comparison against `y_q23_int.txt` would diverge (this is
+also why the FPGA's own reset button or a reboot "fixes" a run that just
+failed: it re-establishes that zero state).
+
 ## What this does and does not verify
 
 This replays `x[n]` and a precomputed `e[n]` together (open-loop, matching the
