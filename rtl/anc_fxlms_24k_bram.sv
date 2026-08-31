@@ -61,7 +61,7 @@ module anc_fxlms_24k_bram #(
   // comes. Expose the true busy/idle status so a streaming wrapper can gate
   // its own readiness on it instead of inferring completion from y_valid,
   // which pulses once y_out is ready but well before the coefficient-update
-  // phase (ANC_ERR/ANC_UPDATE, or ID_ERR..ID_UPDATE) finishes and the core
+  // phase (ANC_UPDATE, or ID_ERR..ID_UPDATE) finishes and the core
   // actually returns to IDLE.
   assign idle = (st == IDLE);
 
@@ -71,23 +71,51 @@ module anc_fxlms_24k_bram #(
   logic signed [63:0] acc_xf;
 
   logic signed [63:0] pwr_acc;
-  logic signed [63:0] tmp64;
-
-  logic signed [63:0] prod_full;
-  logic signed [63:0] prod_q23;
 
   logic signed [63:0] pwr_next;
-  logic signed [63:0] upd_term;
   logic signed [63:0] norm_gain_q23;
-  logic signed [63:0] dot_y_terms;
-  logic signed [63:0] dot_xf_terms;
-  
-
-
+  logic signed [63:0] y_term, xf_term;
 
   logic signed [DW-1:0] zhat, eid;
   logic signed [DW-1:0] y_reg, xf_reg;
   logic signed [DW-1:0] e_reg;
+
+  // ---------------------------
+  // Shared MAC lanes
+  // ---------------------------
+  // Two registered signed DW x DW multiply lanes, shared by every dot
+  // product and coefficient update in the FSM below: mac{0,1}_a/b are
+  // combinational (blocking-assigned inside whichever state uses them,
+  // exactly like the existing addr/addr_next scratch variables), and
+  // mac{0,1}_raw is the ONE registered product, valid one cycle after its
+  // operands are set. No shift or saturation is applied inside a lane --
+  // each call site applies whatever its original inline code applied
+  // (some sites shift without saturating; others saturate every term),
+  // now reading a registered product instead of a live one. This breaks
+  // every combinational multiply chain into single-multiply pipeline
+  // stages, which is what actually removes the nested-multiply critical
+  // path noted in docs/two_shared_macs_fxlms_plan.md.
+  logic signed [DW-1:0] mac0_a, mac0_b, mac1_a, mac1_b;
+  logic signed [63:0]   mac0_raw, mac1_raw;
+
+  // ID_UPDATE's second multiply (norm_gain_q23 * prod_q23) is NOT a DW x DW
+  // sample product: both operands are the 64-bit intermediates the
+  // original code used, and norm_gain_q23 in particular can legitimately
+  // exceed 24-bit range (a near-zero accumulated power drives the
+  // normalized gain very large). Forcing this through a 24-bit shared lane
+  // would silently truncate it and break bit-exactness, and widening both
+  // shared lanes to 64 bits just for this one case would give away most of
+  // the DSP savings the refactor is for. It is kept as one dedicated wide
+  // multiplier instead -- three registered multipliers total (two narrow,
+  // shared across every other state; one wide, used only here), still far
+  // fewer than the current design's multiple per-state inline multiplies.
+  logic signed [63:0] gain_mul_a, gain_mul_b, gain_mul_raw;
+
+  // 3-stage sub-sequencer shared by ID_UPDATE and ANC_UPDATE (mutually
+  // exclusive states): 0 = load stage-1 operands, 1 = load stage-2
+  // operands from stage-1's registered result, 2 = write back from
+  // stage-2's registered result.
+  logic [1:0] upd_stage;
 
   // ---------------------------
   // helpers
@@ -111,26 +139,13 @@ module anc_fxlms_24k_bram #(
 
 
 
-  function automatic q23_t mul_q23 (input q23_t a, input q23_t b);
-    logic signed [47:0] mult;
-    logic signed [63:0] shifted;
-    begin
-      mult    = a * b;
-      shifted = $signed(mult) >>> FRAC_W;
-      mul_q23 = sat24(shifted);
-    end
-  endfunction
-
-
-
-
   function automatic int mod_addr(int base, int idx, int len);
     int tmp;
     begin
       tmp = base - idx - 1;
       if (tmp < 0) tmp = tmp + len;
       mod_addr = tmp;
-    end   
+    end
   endfunction
 
 
@@ -152,7 +167,7 @@ module anc_fxlms_24k_bram #(
   endfunction
 
 
-   integer i, addr, addr_next; 
+   integer i, addr, addr_next;
 
    reg div_start;
    wire div_busy, div_done, div_valid;
@@ -186,6 +201,7 @@ module anc_fxlms_24k_bram #(
 	      id_done <= 0;
 	      anc_active <= 0;
 	      div_start <= 1'b0;
+	      upd_stage <= 2'd0;
 
       for (i=0;i<PATH_LEN;i++) begin
         u_hist[i] <= '0;
@@ -196,7 +212,7 @@ module anc_fxlms_24k_bram #(
         xf_hist[i] <= '0;
         w_ctrl[i]  <= '0;
       end
-      
+
     end else begin
       y_valid <= 0;
 
@@ -210,7 +226,7 @@ module anc_fxlms_24k_bram #(
       IDLE: begin
         if (start_id) begin
           anc_active <= 0;
-        end        
+        end
         else if (start_anc) begin
           anc_active <= 1;
         end
@@ -237,18 +253,23 @@ module anc_fxlms_24k_bram #(
         end
       end
 
-     
+
 
       // ========================
-      // ID: dot(shat, u_hist)
+      // ID: dot(shat, u_hist). MAC0 loads tap idx's operands while
+      // idx<PATH_LEN and accumulates tap idx-1's registered, Q23-shifted
+      // (unsaturated -- matching the original's per-term treatment)
+      // product while idx>=1: a 1-deep pipelined dot product needing
+      // PATH_LEN+1 cycles (one fill, one drain) instead of PATH_LEN.
       ID_DOT: begin
-        addr = mod_addr(u_wr_ptr, idx, PATH_LEN);
-        
-        prod_full = $signed(shat[idx]) * $signed(u_hist[addr]);
-        prod_q23  = (prod_full >>> 23);
-        acc   <= acc + prod_q23;
- 
-        if (idx == PATH_LEN-1) begin
+        if (idx < PATH_LEN) begin
+          addr = mod_addr(u_wr_ptr, idx, PATH_LEN);
+          mac0_a = shat[idx];
+          mac0_b = u_hist[addr];
+        end
+        if (idx >= 1) acc <= acc + (mac0_raw >>> 23);
+
+        if (idx == PATH_LEN) begin
           idx  <= 0;
           st <= ID_ERR;
         end else idx++;
@@ -256,28 +277,36 @@ module anc_fxlms_24k_bram #(
 
       ID_ERR: begin
           zhat <= sat24(acc);
-          eid  <= sat24(mic_in - sat24(acc)); 
+          eid  <= sat24(mic_in - sat24(acc));
           pwr_acc <= 64'd1; //EPSILON;
           st   <= ID_PWR;
-          //norm_gain_q23 <= $signed(MU_ID_Q23);             
+          //norm_gain_q23 <= $signed(MU_ID_Q23);
       end
 
+      // ID_PWR: MAC0 squares u_hist[idx] (plain index -- order doesn't
+      // matter for a sum of squares, matching the original) while
+      // idx<PATH_LEN, and accumulates tap idx-1's registered result while
+      // idx>=1. Same pipelined-loop shape as ID_DOT, reusing MAC0.
       ID_PWR: begin
-          prod_full = $signed(u_hist[idx]) * $signed(u_hist[idx]);
-          prod_q23  = (prod_full >>> PWR_SHIFT);
-          pwr_next  = pwr_acc + prod_q23;
-          pwr_acc   <= pwr_next;
-          if (idx == PATH_LEN-1) begin
+          if (idx < PATH_LEN) begin
+            mac0_a = u_hist[idx];
+            mac0_b = u_hist[idx];
+          end
+          if (idx >= 1) pwr_next = pwr_acc + (mac0_raw >>> PWR_SHIFT);
+          else pwr_next = pwr_acc;
+          pwr_acc <= pwr_next;
+
+          if (idx == PATH_LEN) begin
             if (pwr_next != 0) begin
-              //norm_gain_q23 <= ($signed(MU_ID_Q23) <<< 23) / $signed(pwr_next);
               div_start <= 1'b1;
               st   <= ID_DIV_WAIT;
-            end  
+            end
             else begin
               norm_gain_q23 <= '0;
+              upd_stage <= 2'd0;
               st <= ID_UPDATE;
             end
-            idx   <= '0;            
+            idx   <= '0;
           end else begin
             idx <= idx + 1'b1;
           end
@@ -293,103 +322,154 @@ module anc_fxlms_24k_bram #(
       ID_DIV_LATCH: begin
           norm_gain_q23 <= gain_q23;
           idx <= 0;
+          upd_stage <= 2'd0;
           st <= ID_UPDATE;
       end
 
 
       // ========================
+      // ID_UPDATE: shat[idx] += (norm_gain_q23 * ((eid*u_hist[addr])>>>23)) >>> 23,
+      // one tap per 3 cycles. Stage 0 loads MAC0 with (eid, u_hist[addr]);
+      // stage 1 loads the dedicated wide gain multiplier with
+      // (norm_gain_q23, stage-0's registered result >>> 23) -- neither
+      // intermediate is saturated, exactly matching the original, which
+      // only saturates the final shat write; stage 2 writes shat[idx].
       ID_UPDATE: begin
-
-          addr = mod_addr(u_wr_ptr, idx, PATH_LEN);
-          prod_full = $signed(eid) * $signed(u_hist[addr]);
-          prod_q23  = (prod_full >>> 23);
-          upd_term  = ($signed(norm_gain_q23) * $signed(prod_q23)) >>> 23;
-          shat[idx] <= satcoef($signed(shat[idx]) + upd_term);
-          if (idx == PATH_LEN-1) begin
-            st <= DONE;
-          end else begin
-            idx <= idx + 1;
+        case (upd_stage)
+          2'd0: begin
+            addr = mod_addr(u_wr_ptr, idx, PATH_LEN);
+            mac0_a = eid;
+            mac0_b = u_hist[addr];
+            upd_stage <= 2'd1;
           end
-     
-     
+          2'd1: begin
+            gain_mul_a = norm_gain_q23;
+            gain_mul_b = (mac0_raw >>> 23);
+            upd_stage <= 2'd2;
+          end
+          2'd2: begin
+            shat[idx] <= satcoef($signed(shat[idx]) + (gain_mul_raw >>> 23));
+            if (idx == PATH_LEN-1) begin
+              st <= DONE;
+            end else begin
+              idx <= idx + 1;
+              upd_stage <= 2'd0;
+            end
+          end
+        endcase
       end
 
       DONE: begin
           st <= IDLE;
-      end  
+      end
 
       // ========================
-      // ANC: compute y = dot(w, x) and xf = dot(shat, x) in one pass.
+      // ANC: compute y = dot(w, x) and xf = dot(shat, x) in one pass, one
+      // tap per cycle. MAC0 loads the y-term (w_ctrl[idx]*x_hist[addr])
+      // while idx<CTRL_LEN; MAC1 loads the xf-term (shat[idx]*x_hist[addr])
+      // while idx<PATH_LEN (xf only sums the first PATH_LEN taps). Both
+      // lanes accumulate their previous tap's registered, Q23-shifted,
+      // per-term-SATURATED product while idx>=1 (xf additionally requires
+      // idx<=PATH_LEN) -- the saturation mirrors mul_q23's per-call
+      // saturation, since summing already-saturated terms one at a time
+      // gives the identical 64-bit accumulator value as the original's
+      // pairwise mul_q23()+mul_q23() sum (64-bit addition is associative;
+      // only the per-term saturation, which this preserves, can change the
+      // result). CTRL_LEN+1 cycles (one fill, one drain) instead of
+      // CTRL_LEN/2.
       ANC_DOT: begin
         addr = mod_addr(x_wr_ptr, idx, CTRL_LEN);
-        addr_next = mod_addr(x_wr_ptr, idx + 1, CTRL_LEN);
+        if (idx < CTRL_LEN) begin
+          mac0_a = w_ctrl[idx];
+          mac0_b = x_hist[addr];
+        end
+        if (idx < PATH_LEN) begin
+          mac1_a = shat[idx];
+          mac1_b = x_hist[addr];
+        end
 
-        dot_y_terms = $signed(mul_q23(w_ctrl[idx], x_hist[addr])) +
-                      $signed(mul_q23(w_ctrl[idx + 1], x_hist[addr_next]));
+        y_term  = (idx >= 1) ? $signed(sat24(mac0_raw >>> 23)) : 64'sd0;
+        xf_term = (idx >= 1 && idx <= PATH_LEN) ? $signed(sat24(mac1_raw >>> 23)) : 64'sd0;
+        acc_y  <= acc_y  + y_term;
+        acc_xf <= acc_xf + xf_term;
 
-        dot_xf_terms = 0;
-        if (idx < PATH_LEN)
-          dot_xf_terms = dot_xf_terms + $signed(mul_q23(shat[idx], x_hist[addr]));
-        if (idx + 1 < PATH_LEN)
-          dot_xf_terms = dot_xf_terms + $signed(mul_q23(shat[idx + 1], x_hist[addr_next]));
-
-        acc_y <= acc_y + dot_y_terms;
-        acc_xf <= acc_xf + dot_xf_terms;
-
-        if (idx == PATH_LEN-2) begin
-          xf_reg <= sat24(acc_xf + dot_xf_terms);
-          xf_hist[xf_wr_ptr] <= sat24(acc_xf + dot_xf_terms);
+        if (idx == PATH_LEN) begin
+          xf_reg <= sat24(acc_xf + xf_term);
+          xf_hist[xf_wr_ptr] <= sat24(acc_xf + xf_term);
           xf_wr_ptr <= (xf_wr_ptr + 1) % CTRL_LEN;
         end
 
-        if (idx == CTRL_LEN-2) begin
-          y_reg <= sat24(acc_y + dot_y_terms);
-          y_out <= sat24(acc_y + dot_y_terms);
+        if (idx == CTRL_LEN) begin
+          y_reg <= sat24(acc_y + y_term);
+          y_out <= sat24(acc_y + y_term);
           y_valid <= 1'b1;
           idx <= 0;
           st <= ANC_ERR;
-        end else idx <= idx + 2;
+        end else idx <= idx + 1;
       end
 
+      // ANC_ERR: latch err_in exactly one cycle after y_valid, matching
+      // the original's ANC_DOT->ANC_ERR transition exactly. This is not
+      // just cosmetic: the bit-exact regression testbench
+      // (tb_anc_fxlms_24k_merged.sv) computes its closed-loop err_in in
+      // response to observing y_valid, so it is only guaranteed valid
+      // starting the cycle after y_valid fires, not the same cycle. The
+      // real streaming wrapper (fxlms_replay_stream) holds err_in stable
+      // for the whole sample regardless, so this costs it nothing.
       ANC_ERR: begin
         e_reg <= err_in;
-        addr = mod_addr(xf_wr_ptr, 0, CTRL_LEN);
-        addr_next = mod_addr(xf_wr_ptr, 1, CTRL_LEN);
-        w_ctrl[0] <= sat24(
-          w_ctrl[0] +
-          mul_q23(MU_ANC_Q23,
-          mul_q23(err_in, xf_hist[addr]))
-        );
-        w_ctrl[1] <= sat24(
-          w_ctrl[1] +
-          mul_q23(MU_ANC_Q23,
-          mul_q23(err_in, xf_hist[addr_next]))
-        );
-        idx <= 2;
+        upd_stage <= 2'd0;
         st <= ANC_UPDATE;
       end
 
       // ========================
+      // ANC_UPDATE: w_ctrl[k] += MU_ANC_Q23 * (e_reg * xf_hist[addr]) for
+      // every tap 0..CTRL_LEN-1 uniformly (the original special-cased taps
+      // 0/1 in ANC_ERR using live err_in instead of e_reg; since ANC_ERR
+      // above latches e_reg from that same err_in one cycle after y_valid,
+      // before any tap here runs, using e_reg uniformly for every tap is
+      // bit-identical). Two taps per 3-cycle stage, mirroring the nested
+      // mul_q23(MU_ANC_Q23, mul_q23(e_reg, xf_hist[addr])) calls exactly:
+      // stage 0 computes+saturates err*xf for both taps (MAC0/MAC1);
+      // stage 1 computes+saturates MU_ANC*stage-0 for both taps, reusing
+      // the same lanes; stage 2 writes both w_ctrl entries.
       ANC_UPDATE: begin
-        addr = mod_addr(xf_wr_ptr, idx, CTRL_LEN);
-        addr_next = mod_addr(xf_wr_ptr, idx + 1, CTRL_LEN);
-        w_ctrl[idx] <= sat24(
-          w_ctrl[idx] +
-          mul_q23(MU_ANC_Q23,
-          mul_q23(e_reg, xf_hist[addr]))
-        );
-        w_ctrl[idx + 1] <= sat24(
-          w_ctrl[idx + 1] +
-          mul_q23(MU_ANC_Q23,
-          mul_q23(e_reg, xf_hist[addr_next]))
-        );
-
-        if (idx == CTRL_LEN-2) begin
-          st <= DONE;
-        end else idx <= idx + 2;
+        case (upd_stage)
+          2'd0: begin
+            addr      = mod_addr(xf_wr_ptr, idx,     CTRL_LEN);
+            addr_next = mod_addr(xf_wr_ptr, idx + 1, CTRL_LEN);
+            mac0_a = e_reg; mac0_b = xf_hist[addr];
+            mac1_a = e_reg; mac1_b = xf_hist[addr_next];
+            upd_stage <= 2'd1;
+          end
+          2'd1: begin
+            mac0_a = MU_ANC_Q23; mac0_b = sat24(mac0_raw >>> 23);
+            mac1_a = MU_ANC_Q23; mac1_b = sat24(mac1_raw >>> 23);
+            upd_stage <= 2'd2;
+          end
+          2'd2: begin
+            w_ctrl[idx]     <= satcoef($signed(w_ctrl[idx])     + sat24(mac0_raw >>> 23));
+            w_ctrl[idx + 1] <= satcoef($signed(w_ctrl[idx + 1]) + sat24(mac1_raw >>> 23));
+            if (idx == CTRL_LEN-2) begin
+              st <= DONE;
+            end else begin
+              idx <= idx + 2;
+              upd_stage <= 2'd0;
+            end
+          end
+        endcase
       end
 
       endcase
+
+      // Register this cycle's shared-MAC products, using whatever
+      // mac{0,1}_a/b / gain_mul_a/b the case statement above just set
+      // (states that don't use a given lane simply leave its operands
+      // holding their previous value -- harmless, since nothing reads a
+      // lane's registered product outside the states that loaded it).
+      mac0_raw     <= mac0_a * mac0_b;
+      mac1_raw     <= mac1_a * mac1_b;
+      gain_mul_raw <= gain_mul_a * gain_mul_b;
     end
   end
 
