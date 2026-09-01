@@ -26,6 +26,14 @@ module anc_fxlms_24k_bram #(
 
   input  logic signed [DW-1:0] x_in,
   input  logic signed [DW-1:0] err_in,
+  // Phase 4: a real secondary-path model needs many cycles to turn the
+  // core's own y_out into err_in, unlike Phase 3's replay wrapper, which
+  // already has err_in latched and stable long before ANC_DOT even starts.
+  // Tie high for that pre-latched case (exactly today's behavior,
+  // ANC_ERR_WAIT below is entered and left the same cycle); drive low
+  // until a downstream secondary-path model asserts it once err_in is
+  // actually valid.
+  input  logic err_valid,
 
   output logic signed [DW-1:0] y_out,
   output logic y_valid
@@ -50,7 +58,7 @@ module anc_fxlms_24k_bram #(
     ID_DIV_WAIT,
     ID_DIV_LATCH,
     ID_DOT, ID_ERR, ID_UPDATE,
-    ANC_DOT, ANC_ERR, ANC_UPDATE
+    ANC_DOT, ANC_ERR_WAIT, ANC_ERR, ANC_UPDATE
   } st_t;
 
   st_t st;
@@ -404,8 +412,18 @@ module anc_fxlms_24k_bram #(
           y_out <= sat24(acc_y + y_term);
           y_valid <= 1'b1;
           idx <= 0;
-          st <= ANC_ERR;
+          // Go straight to ANC_ERR if err_valid is already asserted (true
+          // throughout Phase 3, where err_valid is tied high and err_in is
+          // already latched and stable) -- zero extra cycles, exactly the
+          // original ANC_DOT->ANC_ERR timing. Otherwise wait in
+          // ANC_ERR_WAIT for a downstream secondary-path model (Phase 4)
+          // to actually produce err_in.
+          st <= err_valid ? ANC_ERR : ANC_ERR_WAIT;
         end else idx <= idx + 1;
+      end
+
+      ANC_ERR_WAIT: begin
+        if (err_valid) st <= ANC_ERR;
       end
 
       // ANC_ERR: latch err_in exactly one cycle after y_valid, matching

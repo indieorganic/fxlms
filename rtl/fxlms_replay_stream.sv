@@ -47,8 +47,13 @@ module fxlms_replay_stream #(
     .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(1'b0),
     .start_anc(start_anc), .load_shat(coef_load), .shat_load_addr(coef_load_addr),
     .shat_load_data(coef_load_data), .id_done(), .anc_active(), .idle(core_idle),
-    .probe_in('0), .mic_in('0), .x_in(x_in), .err_in(err_in), .y_out(y_out),
-    .y_valid(y_valid)
+    .probe_in('0), .mic_in('0), .x_in(x_in), .err_in(err_in),
+    // err_in is already latched and held stable by this wrapper (see
+    // always_ff below) long before ANC_DOT even starts, so it is valid
+    // the instant the core wants it -- tie err_valid high permanently for
+    // the original, zero-extra-cycle Phase 3 timing.
+    .err_valid(1'b1),
+    .y_out(y_out), .y_valid(y_valid)
   );
 
   always_ff @(posedge clk or negedge rst_n) begin

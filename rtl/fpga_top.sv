@@ -25,6 +25,10 @@ module fpga_top (
  wire        coef_load;
  wire [9:0]  coef_load_addr;
  wire signed [23:0] coef_load_data;
+ wire        dplant_coef_load;
+ wire [9:0]  dplant_coef_load_addr;
+ wire signed [23:0] dplant_coef_load_data;
+ wire        mode;
  wire        dma_resetn;
  wire [39:0] ctrl_axi_awaddr;
  wire [2:0]  ctrl_axi_awprot;
@@ -56,6 +60,27 @@ module fpga_top (
  wire        dma_s2mm_tlast;
  wire        dma_s2mm_tvalid;
  wire        dma_s2mm_tready;
+
+ // Stream router: mode (from axi_control_regs) selects which wrapper's
+ // AXI-stream is actually connected to the shared DMA. The inactive
+ // wrapper always sees s_tvalid=0 on its input and m_tready=0 on its
+ // output, so it stays idle regardless of what its own loopback-mode
+ // s_tready/m_tvalid happen to read as.
+ wire        p3_s_tready, p4_s_tready;
+ wire [63:0] p3_m_tdata, p4_m_tdata;
+ wire [7:0]  p3_m_tkeep, p4_m_tkeep;
+ wire        p3_m_tlast, p4_m_tlast;
+ wire        p3_m_tvalid, p4_m_tvalid;
+ wire        p3_busy, p4_busy;
+ wire        p3_sample_valid, p4_sample_valid;
+
+ assign dma_mm2s_tready = mode ? p4_s_tready : p3_s_tready;
+ assign dma_s2mm_tdata  = mode ? p4_m_tdata  : p3_m_tdata;
+ assign dma_s2mm_tkeep  = mode ? p4_m_tkeep  : p3_m_tkeep;
+ assign dma_s2mm_tlast  = mode ? p4_m_tlast  : p3_m_tlast;
+ assign dma_s2mm_tvalid = mode ? p4_m_tvalid : p3_m_tvalid;
+ assign replay_busy          = mode ? p4_busy          : p3_busy;
+ assign replay_sample_valid  = mode ? p4_sample_valid  : p3_sample_valid;
 
  design_1 design_1_i (
    .M_AXIS_MM2S_tdata  (dma_mm2s_tdata),
@@ -122,7 +147,11 @@ module fpga_top (
    .replay_sample_valid (replay_sample_valid),
    .coef_load      (coef_load),
    .coef_load_addr (coef_load_addr),
-   .coef_load_data (coef_load_data)
+   .coef_load_data (coef_load_data),
+   .dplant_coef_load      (dplant_coef_load),
+   .dplant_coef_load_addr (dplant_coef_load_addr),
+   .dplant_coef_load_data (dplant_coef_load_data),
+   .mode           (mode)
  );
 
  dma_reset_ctrl phase2_dma_reset_i (
@@ -133,15 +162,34 @@ module fpga_top (
    .dma_resetn  (dma_resetn)
  );
 
+ // Phase 3: open-loop replay. Only actually driven when mode==0; the
+ // router above holds this wrapper's input tvalid low and its output
+ // tready low whenever mode==1, so it idles harmlessly regardless of what
+ // its own enable-gated s_tready/m_tvalid read as.
  fxlms_replay_stream phase3_replay_i (
-   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable),
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && !mode),
    .s_tdata(dma_mm2s_tdata), .s_tkeep(dma_mm2s_tkeep), .s_tlast(dma_mm2s_tlast),
-   .s_tvalid(dma_mm2s_tvalid), .s_tready(dma_mm2s_tready),
-   .m_tdata(dma_s2mm_tdata), .m_tkeep(dma_s2mm_tkeep), .m_tlast(dma_s2mm_tlast),
-   .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
-   .busy(replay_busy), .sample_valid(replay_sample_valid),
+   .s_tvalid(dma_mm2s_tvalid && !mode), .s_tready(p3_s_tready),
+   .m_tdata(p3_m_tdata), .m_tkeep(p3_m_tkeep), .m_tlast(p3_m_tlast),
+   .m_tvalid(p3_m_tvalid), .m_tready(dma_s2mm_tready && !mode),
+   .busy(p3_busy), .sample_valid(p3_sample_valid),
    .coef_load(coef_load), .coef_load_addr(coef_load_addr),
    .coef_load_data(coef_load_data)
+ );
+
+ // Phase 4: digital closed loop. Mirror image of the Phase 3 gating above,
+ // selected by mode==1.
+ fxlms_closed_loop_stream phase4_closed_loop_i (
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && mode),
+   .s_tdata(dma_mm2s_tdata), .s_tkeep(dma_mm2s_tkeep), .s_tlast(dma_mm2s_tlast),
+   .s_tvalid(dma_mm2s_tvalid && mode), .s_tready(p4_s_tready),
+   .m_tdata(p4_m_tdata), .m_tkeep(p4_m_tkeep), .m_tlast(p4_m_tlast),
+   .m_tvalid(p4_m_tvalid), .m_tready(dma_s2mm_tready && mode),
+   .busy(p4_busy), .sample_valid(p4_sample_valid),
+   .coef_load(coef_load), .coef_load_addr(coef_load_addr),
+   .coef_load_data(coef_load_data),
+   .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
+   .dplant_coef_load_data(dplant_coef_load_data)
  );
 
 

@@ -43,6 +43,7 @@ module tb_anc_fxlms_24k_merged_v4;
     .mic_in     (mic_in),
     .x_in       (x_in),
     .err_in     (err_in),
+    .err_valid  (1'b1),
     .y_out      (y_out),
     .y_valid    (y_valid)
 //    .coef_rd_en (1'b0)

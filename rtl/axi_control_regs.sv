@@ -10,6 +10,13 @@
 //   0x10 REPLAY_STATUS read-only: bit 0 busy, bit 1 sample accepted
 //   0x14 COEF_ADDR write: set the shat load-address counter, read: current value
 //   0x18 COEF_DATA write: commit shat[COEF_ADDR] = data[23:0], then COEF_ADDR++
+//   0x1c DPLANT_COEF_ADDR write: set the digital-plant (secondary-path
+//        model) s_test load-address counter, read: current value
+//   0x20 DPLANT_COEF_DATA write: commit s_test[DPLANT_COEF_ADDR] =
+//        data[23:0], then DPLANT_COEF_ADDR++
+//   0x24 MODE read/write bit 0: 0 = Phase 3 replay path, 1 = Phase 4
+//        digital closed-loop path (selects which wrapper's stream is
+//        connected to the shared DMA in fpga_top)
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
   parameter int unsigned COEF_ADDR_WIDTH = 10,
@@ -43,10 +50,15 @@ module axi_control_regs #(
   input logic                       replay_sample_valid,
   output logic                      coef_load,
   output logic [COEF_ADDR_WIDTH-1:0] coef_load_addr,
-  output logic signed [23:0]        coef_load_data
+  output logic signed [23:0]        coef_load_data,
+  output logic                      dplant_coef_load,
+  output logic [COEF_ADDR_WIDTH-1:0] dplant_coef_load_addr,
+  output logic signed [23:0]        dplant_coef_load_data,
+  output logic                      mode
 );
 
   logic [COEF_ADDR_WIDTH-1:0] coef_addr_q;
+  logic [COEF_ADDR_WIDTH-1:0] dplant_coef_addr_q;
 
   logic [AXI_ADDR_WIDTH-1:0] awaddr_q;
   logic [31:0]               wdata_q;
@@ -88,8 +100,14 @@ module axi_control_regs #(
       coef_load      <= 1'b0;
       coef_load_addr <= '0;
       coef_load_data <= '0;
+      dplant_coef_addr_q    <= '0;
+      dplant_coef_load      <= 1'b0;
+      dplant_coef_load_addr <= '0;
+      dplant_coef_load_data <= '0;
+      mode <= 1'b0;
     end else begin
       coef_load <= 1'b0;
+      dplant_coef_load <= 1'b0;
 
       if (aw_take) begin
         awaddr_q   <= s_axi_awaddr;
@@ -120,6 +138,14 @@ module axi_control_regs #(
             coef_load      <= 1'b1;
             coef_addr_q    <= coef_addr_q + 1'b1;
           end
+          4'h7: dplant_coef_addr_q <= write_data[COEF_ADDR_WIDTH-1:0];
+          4'h8: begin
+            dplant_coef_load_addr <= dplant_coef_addr_q;
+            dplant_coef_load_data <= write_data[23:0];
+            dplant_coef_load      <= 1'b1;
+            dplant_coef_addr_q    <= dplant_coef_addr_q + 1'b1;
+          end
+          4'h9: if (write_strb[0]) mode <= write_data[0];
           default: ;
         endcase
       end else if (s_axi_bvalid && s_axi_bready) begin
@@ -141,6 +167,8 @@ module axi_control_regs #(
           4'h3: s_axi_rdata <= {31'b0, replay_enable};
           4'h4: s_axi_rdata <= {30'b0, replay_sample_valid, replay_busy};
           4'h5: s_axi_rdata <= {{(32-COEF_ADDR_WIDTH){1'b0}}, coef_addr_q};
+          4'h7: s_axi_rdata <= {{(32-COEF_ADDR_WIDTH){1'b0}}, dplant_coef_addr_q};
+          4'h9: s_axi_rdata <= {31'b0, mode};
           default: s_axi_rdata <= 32'b0;
         endcase
         s_axi_rvalid <= 1'b1;
