@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xACE05CBD2C10F66E",
+      "boundary_crc": "0xACE05CBD2DB0E1A2",
       "design_src": "SBD",
       "device": "xczu15eg-ffvb1156-2-i",
       "name": "bd_d380",
@@ -87,7 +87,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -222,7 +222,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -357,7 +357,7 @@
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -469,7 +469,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
+            "value": "60000000",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {

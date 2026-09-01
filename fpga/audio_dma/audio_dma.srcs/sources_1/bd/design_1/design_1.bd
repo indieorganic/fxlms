@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x6147008348DB95F1",
+      "boundary_crc": "0x61470083018A88DC",
       "device": "xczu15eg-ffvb1156-2-i",
       "gen_directory": "../../../../audio_dma.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -29,7 +29,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "60000000",
+            "value": "80000000",
             "value_src": "user_prop"
           },
           "HAS_TKEEP": {
@@ -114,7 +114,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "60000000",
+            "value": "80000000",
             "value_src": "user_prop"
           },
           "HAS_TKEEP": {
@@ -208,7 +208,7 @@
             "value": "32"
           },
           "FREQ_HZ": {
-            "value": "60000000",
+            "value": "80000000",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -419,7 +419,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "60000000",
+            "value": "80000000",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {
@@ -1963,10 +1963,10 @@
             "value": "IOPLL"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__ACT_FREQMHZ": {
-            "value": "60.000000"
+            "value": "80.000000"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ": {
-            "value": "60"
+            "value": "80"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__SRCSEL": {
             "value": "RPLL"
