@@ -12,7 +12,21 @@ module fpga_top (
     //------------------------------------------------------------------
     // Board LEDs / GPIOs (expansion AHB peripherals)
     //------------------------------------------------------------------
-    output  wire    [3:0]  LED
+    output  wire    [3:0]  LED,
+
+    //------------------------------------------------------------------
+    // Pmod I2S2 (Phase 5) -- pins already constrained in
+    // fpga/audio_dma/audio_dma.srcs/constrs_1/new/fpga_top.xdc
+    //------------------------------------------------------------------
+    output logic i2s_dac_mclk,
+    output logic i2s_dac_lrclk,
+    output logic i2s_dac_bclk,
+    output logic i2s_dac_sdata,
+
+    output logic i2s_adc_mclk,
+    output logic i2s_adc_lrclk,
+    output logic i2s_adc_bclk,
+    input  logic i2s_adc_sdata
 );
 
  wire        pl_clk;
@@ -28,7 +42,7 @@ module fpga_top (
  wire        dplant_coef_load;
  wire [9:0]  dplant_coef_load_addr;
  wire signed [23:0] dplant_coef_load_data;
- wire        mode;
+ wire [1:0]  mode;
  wire        dma_resetn;
  wire [39:0] ctrl_axi_awaddr;
  wire [2:0]  ctrl_axi_awprot;
@@ -61,26 +75,149 @@ module fpga_top (
  wire        dma_s2mm_tvalid;
  wire        dma_s2mm_tready;
 
+ //-------------------------------------------------------------------------
+ // Phase 5: audio clock domain
+ //-------------------------------------------------------------------------
+ wire audio_clk;
+ wire audio_mmcm_locked;
+
+ audio_mmcm audio_mmcm_i (
+   .pl_clk(pl_clk), .pl_resetn(pl_resetn),
+   .audio_clk(audio_clk), .locked(audio_mmcm_locked)
+ );
+
+ // Reset synchronizer: asynchronous assert (from dma_resetn, any domain),
+ // synchronous de-assert into the audio_clk domain -- the same pattern
+ // used for every other reset in this design, just crossing into a
+ // genuinely different clock domain this time (see
+ // docs/phase5_i2s_codec_plan.md's clocking section for why that's
+ // unavoidable here).
+ logic audio_rst_n_sync1, audio_rst_n_sync2;
+ always_ff @(posedge audio_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     audio_rst_n_sync1 <= 1'b0;
+     audio_rst_n_sync2 <= 1'b0;
+   end else begin
+     audio_rst_n_sync1 <= 1'b1;
+     audio_rst_n_sync2 <= audio_rst_n_sync1;
+   end
+ end
+ wire audio_rst_n = audio_rst_n_sync2;
+
+ // audio_enable (software, pl_clk domain) synchronized into audio_clk --
+ // a slowly-changing control bit, safe with a plain 2-flop sync (see
+ // fxlms_live_stream.sv's header comment on the CDC direction/latency
+ // tradeoffs already accepted for this class of signal in this design).
+ wire audio_enable;
+ logic audio_enable_sync1, audio_enable_sync2;
+ always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+   if (!audio_rst_n) begin
+     audio_enable_sync1 <= 1'b0;
+     audio_enable_sync2 <= 1'b0;
+   end else begin
+     audio_enable_sync1 <= audio_enable;
+     audio_enable_sync2 <= audio_enable_sync1;
+   end
+ end
+ // audio_clk_gen/i2s_rx/i2s_tx only start counting once software has
+ // explicitly asserted AUDIO_ENABLE, independent of MODE -- lets the
+ // clock domain be brought up and its lock confirmed (connection plan
+ // section 12.2's clock-only test) before ever selecting MODE=2.
+ wire audio_active_rst_n = audio_rst_n && audio_enable_sync2;
+
+ wire mclk, bclk, lrclk, bclk_rise_en, bclk_fall_en;
+ wire [4:0] bit_pos;
+
+ audio_clk_gen audio_clk_gen_i (
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .mclk(mclk), .bclk(bclk), .lrclk(lrclk),
+   .bclk_rise_en(bclk_rise_en), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos)
+ );
+
+ // Same logical clocks duplicated to both ADC and DAC physical pin sets
+ // (docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md section 5).
+ assign i2s_dac_mclk = mclk;  assign i2s_adc_mclk = mclk;
+ assign i2s_dac_lrclk = lrclk; assign i2s_adc_lrclk = lrclk;
+ assign i2s_dac_bclk = bclk;  assign i2s_adc_bclk = bclk;
+
+ wire signed [23:0] adc_left_q23, adc_right_q23;
+ wire adc_frame_valid;
+
+ i2s_rx #(.DW(24)) i2s_rx_i (
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .lrclk(lrclk), .bclk_rise_en(bclk_rise_en), .bit_pos(bit_pos),
+   .sdata(i2s_adc_sdata),
+   .adc_left_q23(adc_left_q23), .adc_right_q23(adc_right_q23), .frame_valid(adc_frame_valid)
+ );
+
+ wire signed [23:0] dac_left_q23, dac_right_q23;
+
+ i2s_tx #(.DW(24)) i2s_tx_i (
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .lrclk(lrclk), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos),
+   .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23),
+   .sdata(i2s_dac_sdata)
+ );
+
+ // Channel swap / sign invert (AUDIO_CTRL), applied between i2s_rx and the
+ // FxLMS live wrapper -- per-cable-wiring correction, not part of the
+ // bit-exact FxLMS datapath itself.
+ wire audio_ch_swap, audio_ref_invert, audio_err_invert;
+ wire signed [23:0] adc_ref_raw = audio_ch_swap ? adc_right_q23 : adc_left_q23;
+ wire signed [23:0] adc_err_raw = audio_ch_swap ? adc_left_q23  : adc_right_q23;
+ wire signed [23:0] adc_ref_q23 = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
+ wire signed [23:0] adc_err_q23 = audio_err_invert ? -adc_err_raw : adc_err_raw;
+
+ //-------------------------------------------------------------------------
+ // Shared FxLMS core (Phase 5: "shared core via mux" -- see
+ // fxlms_core_arbiter.sv's header comment for why this is safe across the
+ // three mutually-exclusive, MODE-selected wrappers below).
+ //-------------------------------------------------------------------------
+ wire p3_sample_tick, p4_sample_tick, p5_sample_tick;
+ wire p3_start_anc,   p4_start_anc,   p5_start_anc;
+ wire signed [23:0] p3_x_in, p4_x_in, p5_x_in;
+ wire signed [23:0] p3_err_in, p4_err_in, p5_err_in;
+ wire p3_err_valid, p4_err_valid, p5_err_valid;
+ wire core_idle;
+ wire signed [23:0] core_y_out;
+ wire core_y_valid;
+
+ fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) core_arb_i (
+   .clk(pl_clk), .rst_n(dma_resetn), .mode(mode),
+   .load_shat(coef_load), .shat_load_addr(coef_load_addr), .shat_load_data(coef_load_data),
+   .p3_sample_tick(p3_sample_tick), .p4_sample_tick(p4_sample_tick), .p5_sample_tick(p5_sample_tick),
+   .p3_start_anc(p3_start_anc),     .p4_start_anc(p4_start_anc),     .p5_start_anc(p5_start_anc),
+   .p3_x_in(p3_x_in), .p4_x_in(p4_x_in), .p5_x_in(p5_x_in),
+   .p3_err_in(p3_err_in), .p4_err_in(p4_err_in), .p5_err_in(p5_err_in),
+   .p3_err_valid(p3_err_valid), .p4_err_valid(p4_err_valid), .p5_err_valid(p5_err_valid),
+   .idle(core_idle), .y_out(core_y_out), .y_valid(core_y_valid)
+ );
+
  // Stream router: mode (from axi_control_regs) selects which wrapper's
  // AXI-stream is actually connected to the shared DMA. The inactive
  // wrapper always sees s_tvalid=0 on its input and m_tready=0 on its
  // output, so it stays idle regardless of what its own loopback-mode
- // s_tready/m_tvalid happen to read as.
+ // s_tready/m_tvalid happen to read as. MODE=2 (Phase 5 live) has no use
+ // for the MM2S (DDR->PL) direction at all -- audio is paced by LRCLK,
+ // not DMA -- so dma_mm2s_tready is simply held low in that mode; S2MM
+ // (PL->DDR) instead carries fxlms_live_stream's optional recording tap.
  wire        p3_s_tready, p4_s_tready;
- wire [63:0] p3_m_tdata, p4_m_tdata;
- wire [7:0]  p3_m_tkeep, p4_m_tkeep;
- wire        p3_m_tlast, p4_m_tlast;
- wire        p3_m_tvalid, p4_m_tvalid;
- wire        p3_busy, p4_busy;
- wire        p3_sample_valid, p4_sample_valid;
+ wire [63:0] p3_m_tdata, p4_m_tdata, p5_m_tdata;
+ wire [7:0]  p3_m_tkeep, p4_m_tkeep, p5_m_tkeep;
+ wire        p3_m_tlast, p4_m_tlast, p5_m_tlast;
+ wire        p3_m_tvalid, p4_m_tvalid, p5_m_tvalid;
+ wire        p5_m_tready;
+ wire        p3_busy, p4_busy, p5_busy;
+ wire        p3_sample_valid, p4_sample_valid, p5_sample_valid;
 
- assign dma_mm2s_tready = mode ? p4_s_tready : p3_s_tready;
- assign dma_s2mm_tdata  = mode ? p4_m_tdata  : p3_m_tdata;
- assign dma_s2mm_tkeep  = mode ? p4_m_tkeep  : p3_m_tkeep;
- assign dma_s2mm_tlast  = mode ? p4_m_tlast  : p3_m_tlast;
- assign dma_s2mm_tvalid = mode ? p4_m_tvalid : p3_m_tvalid;
- assign replay_busy          = mode ? p4_busy          : p3_busy;
- assign replay_sample_valid  = mode ? p4_sample_valid  : p3_sample_valid;
+ assign dma_mm2s_tready = (mode == 2'd2) ? 1'b0        : (mode == 2'd1) ? p4_s_tready : p3_s_tready;
+ assign dma_s2mm_tdata  = (mode == 2'd2) ? p5_m_tdata   : (mode == 2'd1) ? p4_m_tdata  : p3_m_tdata;
+ assign dma_s2mm_tkeep  = (mode == 2'd2) ? p5_m_tkeep   : (mode == 2'd1) ? p4_m_tkeep  : p3_m_tkeep;
+ assign dma_s2mm_tlast  = (mode == 2'd2) ? p5_m_tlast   : (mode == 2'd1) ? p4_m_tlast  : p3_m_tlast;
+ assign dma_s2mm_tvalid = (mode == 2'd2) ? p5_m_tvalid  : (mode == 2'd1) ? p4_m_tvalid : p3_m_tvalid;
+ assign p5_m_tready = (mode == 2'd2) ? dma_s2mm_tready : 1'b0;
+ assign replay_busy         = (mode == 2'd2) ? p5_busy         : (mode == 2'd1) ? p4_busy         : p3_busy;
+ assign replay_sample_valid = (mode == 2'd2) ? p5_sample_valid : (mode == 2'd1) ? p4_sample_valid : p3_sample_valid;
 
  design_1 design_1_i (
    .M_AXIS_MM2S_tdata  (dma_mm2s_tdata),
@@ -118,6 +255,120 @@ module fpga_top (
    .pl_resetn          (pl_resetn)
  );
 
+ //-------------------------------------------------------------------------
+ // Phase 5 diagnostics: fault-pulse CDC into pl_clk, gain/mute CDC into
+ // audio_clk, and peak meters. See axi_control_regs.sv's header comment
+ // for the accepted CDC rigor tradeoff on this diagnostic-only surface
+ // (as opposed to the audio DATA path, which goes through audio_cdc_fifo's
+ // fully Gray-coded crossing).
+ //-------------------------------------------------------------------------
+ wire adc_fifo_overflow, adc_fifo_underflow, dac_fifo_overflow, dac_fifo_underflow;
+ wire [31:0] capture_drop_count;
+ wire record_enable;
+
+ wire signed [23:0] output_gain_q23;
+ wire output_mute;
+ wire [7:0] output_gain_ramp_step;
+ wire [23:0] limiter_threshold_q23;
+
+ logic signed [23:0] output_gain_q23_a1, output_gain_q23_a2;
+ logic output_mute_a1, output_mute_a2;
+ logic [7:0] output_gain_ramp_step_a1, output_gain_ramp_step_a2;
+ logic [23:0] limiter_threshold_q23_a1, limiter_threshold_q23_a2;
+ always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+   if (!audio_rst_n) begin
+     output_gain_q23_a1 <= '0; output_gain_q23_a2 <= '0;
+     output_mute_a1 <= 1'b1; output_mute_a2 <= 1'b1;
+     output_gain_ramp_step_a1 <= '0; output_gain_ramp_step_a2 <= '0;
+     limiter_threshold_q23_a1 <= '0; limiter_threshold_q23_a2 <= '0;
+   end else begin
+     output_gain_q23_a1 <= output_gain_q23; output_gain_q23_a2 <= output_gain_q23_a1;
+     output_mute_a1 <= output_mute; output_mute_a2 <= output_mute_a1;
+     output_gain_ramp_step_a1 <= output_gain_ramp_step; output_gain_ramp_step_a2 <= output_gain_ramp_step_a1;
+     limiter_threshold_q23_a1 <= limiter_threshold_q23; limiter_threshold_q23_a2 <= limiter_threshold_q23_a1;
+   end
+ end
+
+ wire signed [23:0] y_out_audio;
+ wire y_out_audio_valid;
+ wire saturated;
+
+ audio_output_stage #(.DW(24)) audio_output_stage_i (
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .y_in(y_out_audio), .y_in_valid(y_out_audio_valid),
+   .gain_q23(output_gain_q23_a2), .limiter_threshold_q23(limiter_threshold_q23_a2),
+   .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || adc_fifo_overflow || adc_fifo_underflow ||
+                                       dac_fifo_overflow || dac_fifo_underflow),
+   .gain_ramp_step(output_gain_ramp_step_a2),
+   .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23), .saturated(saturated)
+ );
+
+ // Saturation pulse: audio_clk domain, pl_clk faster -- same safe-direction
+ // 2-flop sync fxlms_live_stream.sv already uses for its own FIFO fault
+ // pulses.
+ logic saturation_pulse_sync1, saturation_pulse_sync2;
+ always_ff @(posedge pl_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     saturation_pulse_sync1 <= 1'b0;
+     saturation_pulse_sync2 <= 1'b0;
+   end else begin
+     saturation_pulse_sync1 <= saturated;
+     saturation_pulse_sync2 <= saturation_pulse_sync1;
+   end
+ end
+ wire saturation_pulse = saturation_pulse_sync2;
+
+ // adc_frame_pulse/dac_frame_pulse for AUDIO_STATUS's frame counters:
+ // adc_frame_valid/y_out_audio_valid are audio_clk domain, synced the
+ // same way.
+ logic adc_frame_pulse_sync1, adc_frame_pulse_sync2;
+ logic dac_frame_pulse_sync1, dac_frame_pulse_sync2;
+ always_ff @(posedge pl_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     adc_frame_pulse_sync1 <= 1'b0; adc_frame_pulse_sync2 <= 1'b0;
+     dac_frame_pulse_sync1 <= 1'b0; dac_frame_pulse_sync2 <= 1'b0;
+   end else begin
+     adc_frame_pulse_sync1 <= adc_frame_valid; adc_frame_pulse_sync2 <= adc_frame_pulse_sync1;
+     dac_frame_pulse_sync1 <= y_out_audio_valid; dac_frame_pulse_sync2 <= dac_frame_pulse_sync1;
+   end
+ end
+ wire adc_frame_pulse = adc_frame_pulse_sync2;
+ wire dac_frame_pulse = dac_frame_pulse_sync2;
+
+ wire [23:0] adc_peak_q23_audio, dac_peak_q23_audio;
+ peak_meter #(.DW(24)) adc_peak_i (
+   .clk(audio_clk), .rst_n(audio_active_rst_n),
+   .sample_in(adc_ref_q23), .sample_valid(adc_frame_valid), .peak_q23(adc_peak_q23_audio)
+ );
+ peak_meter #(.DW(24)) dac_peak_i (
+   .clk(audio_clk), .rst_n(audio_active_rst_n),
+   .sample_in(dac_left_q23), .sample_valid(y_out_audio_valid), .peak_q23(dac_peak_q23_audio)
+ );
+ logic [23:0] adc_peak_q23_sync1, adc_peak_q23_sync2;
+ logic [23:0] dac_peak_q23_sync1, dac_peak_q23_sync2;
+ always_ff @(posedge pl_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     adc_peak_q23_sync1 <= '0; adc_peak_q23_sync2 <= '0;
+     dac_peak_q23_sync1 <= '0; dac_peak_q23_sync2 <= '0;
+   end else begin
+     adc_peak_q23_sync1 <= adc_peak_q23_audio; adc_peak_q23_sync2 <= adc_peak_q23_sync1;
+     dac_peak_q23_sync1 <= dac_peak_q23_audio; dac_peak_q23_sync2 <= dac_peak_q23_sync1;
+   end
+ end
+ wire [23:0] adc_peak_q23 = adc_peak_q23_sync2;
+ wire [23:0] dac_peak_q23 = dac_peak_q23_sync2;
+
+ wire audio_clk_locked_pl;
+ logic audio_clk_locked_sync1, audio_clk_locked_sync2;
+ always_ff @(posedge pl_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     audio_clk_locked_sync1 <= 1'b0; audio_clk_locked_sync2 <= 1'b0;
+   end else begin
+     audio_clk_locked_sync1 <= audio_mmcm_locked; audio_clk_locked_sync2 <= audio_clk_locked_sync1;
+   end
+ end
+ assign audio_clk_locked_pl = audio_clk_locked_sync2;
+
  axi_control_regs phase2_control_regs_i (
    .s_axi_aclk    (pl_clk),
    .s_axi_aresetn (dma_base_resetn),
@@ -151,7 +402,16 @@ module fpga_top (
    .dplant_coef_load      (dplant_coef_load),
    .dplant_coef_load_addr (dplant_coef_load_addr),
    .dplant_coef_load_data (dplant_coef_load_data),
-   .mode           (mode)
+   .mode           (mode),
+   .audio_enable(audio_enable), .audio_clk_locked(audio_clk_locked_pl),
+   .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
+   .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+   .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
+   .output_gain_q23(output_gain_q23), .output_mute(output_mute),
+   .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
+   .record_enable(record_enable),
+   .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
+   .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
  );
 
  dma_reset_ctrl phase2_dma_reset_i (
@@ -164,32 +424,55 @@ module fpga_top (
 
  // Phase 3: open-loop replay. Only actually driven when mode==0; the
  // router above holds this wrapper's input tvalid low and its output
- // tready low whenever mode==1, so it idles harmlessly regardless of what
+ // tready low whenever mode!=0, so it idles harmlessly regardless of what
  // its own enable-gated s_tready/m_tvalid read as.
  fxlms_replay_stream phase3_replay_i (
-   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && !mode),
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && (mode == 2'd0)),
    .s_tdata(dma_mm2s_tdata), .s_tkeep(dma_mm2s_tkeep), .s_tlast(dma_mm2s_tlast),
-   .s_tvalid(dma_mm2s_tvalid && !mode), .s_tready(p3_s_tready),
+   .s_tvalid(dma_mm2s_tvalid && (mode == 2'd0)), .s_tready(p3_s_tready),
    .m_tdata(p3_m_tdata), .m_tkeep(p3_m_tkeep), .m_tlast(p3_m_tlast),
-   .m_tvalid(p3_m_tvalid), .m_tready(dma_s2mm_tready && !mode),
+   .m_tvalid(p3_m_tvalid), .m_tready(dma_s2mm_tready && (mode == 2'd0)),
    .busy(p3_busy), .sample_valid(p3_sample_valid),
-   .coef_load(coef_load), .coef_load_addr(coef_load_addr),
-   .coef_load_data(coef_load_data)
+   .core_sample_tick(p3_sample_tick), .core_start_anc(p3_start_anc),
+   .core_x_in(p3_x_in), .core_err_in(p3_err_in), .core_err_valid(p3_err_valid),
+   .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)
  );
 
  // Phase 4: digital closed loop. Mirror image of the Phase 3 gating above,
  // selected by mode==1.
  fxlms_closed_loop_stream phase4_closed_loop_i (
-   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && mode),
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && (mode == 2'd1)),
    .s_tdata(dma_mm2s_tdata), .s_tkeep(dma_mm2s_tkeep), .s_tlast(dma_mm2s_tlast),
-   .s_tvalid(dma_mm2s_tvalid && mode), .s_tready(p4_s_tready),
+   .s_tvalid(dma_mm2s_tvalid && (mode == 2'd1)), .s_tready(p4_s_tready),
    .m_tdata(p4_m_tdata), .m_tkeep(p4_m_tkeep), .m_tlast(p4_m_tlast),
-   .m_tvalid(p4_m_tvalid), .m_tready(dma_s2mm_tready && mode),
+   .m_tvalid(p4_m_tvalid), .m_tready(dma_s2mm_tready && (mode == 2'd1)),
    .busy(p4_busy), .sample_valid(p4_sample_valid),
-   .coef_load(coef_load), .coef_load_addr(coef_load_addr),
-   .coef_load_data(coef_load_data),
    .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
-   .dplant_coef_load_data(dplant_coef_load_data)
+   .dplant_coef_load_data(dplant_coef_load_data),
+   .core_sample_tick(p4_sample_tick), .core_start_anc(p4_start_anc),
+   .core_x_in(p4_x_in), .core_err_in(p4_err_in), .core_err_valid(p4_err_valid),
+   .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)
+ );
+
+ // Phase 5: live I2S closed loop, selected by mode==2. Not DMA-paced (see
+ // fxlms_live_stream.sv) -- enable simply follows mode selection, same as
+ // Phase 3/4, but the audio-domain side additionally requires
+ // audio_active_rst_n (AUDIO_ENABLE) to actually be producing ADC frames
+ // in the first place.
+ fxlms_live_stream #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) phase5_live_i (
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && (mode == 2'd2)),
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .adc_left_q23(adc_ref_q23), .adc_right_q23(adc_err_q23), .adc_frame_valid(adc_frame_valid),
+   .y_out_audio(y_out_audio), .y_out_audio_valid(y_out_audio_valid),
+   .m_tdata(p5_m_tdata), .m_tkeep(p5_m_tkeep), .m_tlast(p5_m_tlast),
+   .m_tvalid(p5_m_tvalid), .m_tready(p5_m_tready && record_enable),
+   .capture_drop_count(capture_drop_count),
+   .busy(p5_busy), .sample_valid(p5_sample_valid),
+   .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
+   .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+   .core_sample_tick(p5_sample_tick), .core_start_anc(p5_start_anc),
+   .core_x_in(p5_x_in), .core_err_in(p5_err_in), .core_err_valid(p5_err_valid),
+   .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)
  );
 
 

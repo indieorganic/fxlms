@@ -15,6 +15,12 @@
 // hold their registered outputs stable until the next sample overwrites
 // them, and neither side is asked to accept a new input before the
 // previous one has been fully consumed.
+//
+// Phase 5: this wrapper no longer owns a private anc_fxlms_24k_bram instance
+// -- the core is shared across all three coexisting modes by
+// fxlms_core_arbiter.sv (see its header comment for why that's safe). The
+// FIR (secondary_path_fir) stays local to this wrapper -- only the ANC core
+// itself is shared, since the digital-plant model is specific to Phase 4.
 module fxlms_closed_loop_stream #(
   parameter int DW = 24,
   parameter int PATH_LEN = 750,
@@ -28,71 +34,67 @@ module fxlms_closed_loop_stream #(
   output logic m_tlast, output logic m_tvalid, input logic m_tready,
   output logic busy, output logic sample_valid,
 
-  // FxLMS core coefficient load (shat).
-  input logic coef_load,
-  input logic [$clog2(PATH_LEN)-1:0] coef_load_addr,
-  input logic signed [DW-1:0] coef_load_data,
-
-  // Digital-plant (secondary-path model) coefficient load (s_test).
+  // Digital-plant (secondary-path model) coefficient load (s_test) --
+  // local to this wrapper's own FIR, not shared-core state.
   input logic dplant_coef_load,
   input logic [$clog2(S_LEN)-1:0] dplant_coef_load_addr,
-  input logic signed [DW-1:0] dplant_coef_load_data
+  input logic signed [DW-1:0] dplant_coef_load_data,
+
+  // Shared-core request side (to fxlms_core_arbiter.sv).
+  output logic core_sample_tick,
+  output logic core_start_anc,
+  output logic signed [DW-1:0] core_x_in,
+  output logic signed [DW-1:0] core_err_in,
+  output logic core_err_valid,
+  // Shared-core response side (broadcast from fxlms_core_arbiter.sv).
+  input logic core_idle,
+  input logic signed [DW-1:0] core_y_out,
+  input logic core_y_valid
 );
-  logic start_anc, sample_tick;
-  logic signed [DW-1:0] x_in, d_reg, y_out, err_in;
-  logic y_valid, err_valid;
+  logic signed [DW-1:0] d_reg;
   logic pending;
   logic [7:0] keep_q;
   logic last_q;
   logic valid_q;
   logic anc_started;
-  logic core_idle;
 
-  // A sample is not ready to emit until e[n] is valid (err_valid, from the
-  // digital plant) -- not just y_valid -- since the output frame carries
-  // both y[n] and e[n] together.
-  assign s_tready = !enable ? m_tready : (!pending && !valid_q && !start_anc && core_idle);
-  assign m_tdata = enable ? {{(64-2*DW){1'b0}}, err_in, y_out} : s_tdata;
+  // A sample is not ready to emit until e[n] is valid (core_err_valid, from
+  // the digital plant) -- not just core_y_valid -- since the output frame
+  // carries both y[n] and e[n] together.
+  assign s_tready = !enable ? m_tready : (!pending && !valid_q && !core_start_anc && core_idle);
+  assign m_tdata = enable ? {{(64-2*DW){1'b0}}, core_err_in, core_y_out} : s_tdata;
   assign m_tkeep = enable ? keep_q : s_tkeep;
   assign m_tlast = enable ? last_q : s_tlast;
   assign m_tvalid = enable ? valid_q : s_tvalid;
   assign busy = pending;
 
-  anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN)) core (
-    .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(1'b0),
-    .start_anc(start_anc), .load_shat(coef_load), .shat_load_addr(coef_load_addr),
-    .shat_load_data(coef_load_data), .id_done(), .anc_active(), .idle(core_idle),
-    .probe_in('0), .mic_in('0), .x_in(x_in), .err_in(err_in), .err_valid(err_valid),
-    .y_out(y_out), .y_valid(y_valid)
-  );
-
   secondary_path_fir #(.DW(DW), .S_LEN(S_LEN)) dplant (
     .clk(clk), .rst_n(rst_n),
     .coef_load(dplant_coef_load), .coef_load_addr(dplant_coef_load_addr),
     .coef_load_data(dplant_coef_load_data),
-    .y_in(y_out), .y_valid_in(y_valid), .d_in(d_reg),
-    .e_out(err_in), .e_valid_out(err_valid)
+    .y_in(core_y_out), .y_valid_in(core_y_valid), .d_in(d_reg),
+    .e_out(core_err_in), .e_valid_out(core_err_valid)
   );
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      start_anc <= 1'b0; sample_tick <= 1'b0; pending <= 1'b0;
+      core_start_anc <= 1'b0; core_sample_tick <= 1'b0; pending <= 1'b0;
       valid_q <= 1'b0; keep_q <= '0; last_q <= 1'b0;
       sample_valid <= 1'b0; anc_started <= 1'b0;
     end else begin
-      sample_tick <= 1'b0; sample_valid <= 1'b0;
+      core_sample_tick <= 1'b0; sample_valid <= 1'b0;
       if (enable && !anc_started && !pending && !valid_q) begin
-        start_anc <= 1'b1;
+        core_start_anc <= 1'b1;
         anc_started <= 1'b1;
-      end else if (start_anc)
-        start_anc <= 1'b0;
+      end else if (core_start_anc)
+        core_start_anc <= 1'b0;
       if (enable && s_tvalid && s_tready) begin
-        x_in  <= $signed(s_tdata[DW-1:0]);
+        core_x_in <= $signed(s_tdata[DW-1:0]);
         d_reg <= $signed(s_tdata[2*DW-1:DW]);
         keep_q <= s_tkeep; last_q <= s_tlast;
-        sample_tick <= 1'b1; pending <= 1'b1; sample_valid <= 1'b1;
+        core_sample_tick <= 1'b1; pending <= 1'b1; sample_valid <= 1'b1;
       end
-      if (pending && err_valid) begin
+      if (pending && core_err_valid) begin
         pending <= 1'b0; valid_q <= 1'b1;
       end
       if (valid_q && m_tready) valid_q <= 1'b0;

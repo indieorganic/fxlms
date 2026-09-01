@@ -62,15 +62,3 @@ set_property DRIVE 8 [get_ports {
     i2s_adc_lrclk
     i2s_adc_bclk
 }]
-
-# FxLMS coefficient adaptation is enabled only on the sample/update event;
-# the index and coefficient registers hold their values between events.  The
-# long multiply/accumulate path from the update index into w_ctrl therefore
-# has two PL-clock periods available.  Model that intentional micro-architectural
-# latency so implementation does not report a false single-cycle violation.
-set_multicycle_path 2 -setup \
-    -from [get_cells -hierarchical *phase3_replay_i/core/idx_reg*] \
-    -to   [get_cells -hierarchical *phase3_replay_i/core/w_ctrl_reg*]
-set_multicycle_path 1 -hold \
-    -from [get_cells -hierarchical *phase3_replay_i/core/idx_reg*] \
-    -to   [get_cells -hierarchical *phase3_replay_i/core/w_ctrl_reg*]
