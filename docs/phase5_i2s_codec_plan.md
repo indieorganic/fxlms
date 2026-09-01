@@ -89,21 +89,110 @@ infrastructure:
    DMA-based recording of the live stream, reusing the existing DMA/UIO
    plumbing rather than adding new infrastructure.
 
-## Clocking
+## Clocking, and a real-time budget problem this phase actually has to solve
 
-`pl_clk` (100 MHz, used for AXI-Lite, DMA, and the FxLMS core) is **not** an
-integer multiple of the required audio clocks (`docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md`
-section 6: 6.144 MHz MCLK / 1.536 MHz BCLK / 24 kHz LRCK for a 24.576 MHz
-source) — 100/6.144 ≈ 16.28, not an integer. A fully synchronous
+**`pl_clk` is 60 MHz today, not 100 MHz.** The Phase 4 plan and the
+two-shared-MAC as-built notes both estimated cycle budgets against a 100 MHz
+assumption (`PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ` in
+`fpga/audio_dma/audio_dma.srcs/sources_1/bd/design_1/design_1.bd` is
+actually configured to `60`, and it is the only PL reference clock enabled —
+`pl_clk` drives AXI-Lite, DMA, and the FxLMS core with nothing else in
+between). That assumption was silently wrong for the whole project so far;
+it happened not to matter for Phase 3/4 (see below) but it matters a great
+deal for Phase 5.
+
+### Why this didn't break Phase 3/4, and why it does break Phase 5
+
+Phase 3 and Phase 4 are **software/DMA-paced**, not hard-real-time: a sample
+is only "late" in the sense that the userspace tool waits a little longer
+for `dma_transfer()` to report `IDLE`. There is no external clock forcing a
+new sample to arrive every 4167 cycles, so the 100 MHz-based budget
+estimates in `docs/phase4_digital_closed_loop_plan.md` and
+`docs/two_shared_macs_fxlms_plan.md`, while numerically based on the wrong
+clock, never caused an actual failure — both phases passed on real
+hardware (`PHASE3_PASS`, `PHASE4_PASS`) regardless.
+
+Phase 5 is different: LRCK is a real, continuously-running external
+deadline. At the actual 60 MHz `pl_clk`, the budget for 24 kHz is:
+
+```text
+60,000,000 Hz / 24,000 Hz = 2,500 cycles/sample
+```
+
+The two-shared-MAC refactor's own measured ANC cost — **2627 cycles**,
+average, for `ANC_DOT` + `ANC_ERR_WAIT` + `ANC_ERR` + `ANC_UPDATE` alone (no
+digital-plant FIR needed in live mode, since `err_valid` is tied high the
+same way Phase 3 ties it) — already **exceeds** that 2500-cycle budget,
+before counting any of Phase 5's own added latency (CDC synchronizer
+delay, `audio_output_stage.sv`, I2S serialization). **The current core
+cannot sustain genuine 24 kHz live audio at the FPGA's actual clock
+configuration.** This is the single most load-bearing finding in this
+revision — it blocks Phase 5's exit criterion outright until resolved, and
+should be resolved before investing in the RTL below, not discovered during
+hardware bring-up.
+
+This does not retroactively invalidate anything already shipped: Phase 3/4
+correctness was never a function of clock frequency (`sim/run_x`'s
+bit-exactness is cycle-count-independent, and DMA pacing absorbs whatever
+the real cycle count is). It only means Phase 5 needs one of the following,
+decided explicitly rather than discovered by dropped samples on the bench:
+
+1. **Raise `pl_clk`** (recommended default). This is a PS0 IP
+   reconfiguration (`PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ`) plus a fresh
+   implementation run to confirm timing closure — not yet done, and not
+   something this plan can certify without an actual Vivado run. The
+   two-shared-MAC refactor's whole point was to ease the timing-critical
+   path (breaking nested combinational multiplies into registered MAC
+   stages), so there is real reason to expect more headroom than the
+   pre-refactor core had, but "expect" is not "confirmed." The bare
+   minimum to fit ANC alone with zero margin is `2627 × 24,000 ≈ 63.1 MHz`;
+   target something with real margin instead — 100 MHz (matching what the
+   Phase 4/two-shared-MAC docs already assumed, giving ~4167-cycle budget,
+   ~37% headroom over the 2627-cycle core cost for CDC/output-stage
+   overhead) is a reasonable target, subject to confirming it actually
+   closes timing post-refactor.
+2. **Lower the live sample rate.** At 60 MHz, 16 kHz gives a 3750-cycle
+   budget (comfortable) and 8 kHz gives 7500 (very comfortable) — both
+   already-supported rates in
+   `docs/fpga_fxlms_verification_platform_plan.md` section 8's clock table.
+   This trades audio bandwidth for zero PS/timing risk, at the cost of a
+   less impressive demo bandwidth and a different `PATH_LEN`/`CTRL_LEN`
+   tuning (the MATLAB reference and hardware-verified vectors are all at
+   24 kHz today, so this also reopens the "regenerate reference vectors"
+   question that Phase 3/4 avoided by design).
+3. **Accept a defined deadline-miss policy** (hold last output, or mute) —
+   the connection plan already requires a deadline monitor and timeout-mute
+   behavior for occasional lateness, but that is a fault-tolerance
+   mechanism for rare misses, not a substitute for meeting the deadline on
+   the large majority of samples; running structurally over budget every
+   sample would mean near-continuous muting, not real ANC. Not recommended
+   as the primary fix.
+
+This plan proceeds assuming option 1 (raise `pl_clk`) as the working
+default, since it is the only option that doesn't also force a
+data-vector/sample-rate change elsewhere in the project, but **this is an
+open decision that should be confirmed — with an actual post-refactor
+timing report — before RTL implementation starts**, the same way Phase 4's
+coexistence-vs-replacement question was flagged before being resolved at
+implementation time.
+
+### Audio master clock generation
+
+Independent of which `pl_clk` frequency Phase 5 lands on, it is not an
+integer multiple of the required audio clocks
+(`docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md` section 6: 6.144 MHz
+MCLK / 1.536 MHz BCLK / 24 kHz LRCK for a 24.576 MHz source) — neither
+60/6.144 ≈ 9.77 nor 100/6.144 ≈ 16.28 is an integer. A fully synchronous
 strobe-divider off `pl_clk` (the trick that keeps Phase 3/4 single-clock)
-cannot produce these ratios cleanly. The audio clock genuinely must come from
-a separate clock domain, confirming
+cannot produce these ratios cleanly regardless. The audio clock genuinely
+must come from a separate clock domain, confirming
 `docs/fpga_fxlms_verification_platform_plan.md` section 5.1's "keep audio
 clocks in separate clock domains and cross streams using asynchronous
 AXI-stream FIFOs" — real CDC is unavoidable here, unlike anywhere in Phase
 3/4.
 
-Recommended default: a Vivado Clocking Wizard (MMCM) driven by `pl_clk0`,
+Recommended default: a Vivado Clocking Wizard (MMCM) driven by `pl_clk0`
+(at whichever frequency it ends up configured to per the decision above),
 generating the 24.576 MHz audio source internally — self-contained, no
 dependency on the board's Si5338 programming or I2C sequencing, which is not
 otherwise resolved anywhere in this repo (`fpga_fxlms_verification_platform_plan.md`
@@ -341,35 +430,46 @@ layers this plan adds underneath it:
 
 ## Implementation order
 
-1. Remove the stale `idx_reg`/`w_ctrl_reg` multicycle exception from
-   `fpga_top.xdc` (independent cleanup, do this first).
-2. `audio_clk_gen.sv` (MMCM + dividers) — simulate ratios, then bring up
+1. Resolve the `pl_clk` real-time budget decision (see "Clocking, and a
+   real-time budget problem this phase actually has to solve" above)
+   **before writing any other Phase 5 RTL** — if raising `pl_clk` is the
+   chosen path, reconfigure the PS0 IP and run a real implementation pass
+   on the current (post-refactor) `rtl/` sources to get an actual timing
+   report, since nothing else in this plan is worth building against a
+   clock configuration that cannot sustain 24 kHz ANC in the first place.
+2. Remove the stale `idx_reg`/`w_ctrl_reg` multicycle exception from
+   `fpga_top.xdc` (independent cleanup, can be done alongside step 1's
+   implementation run).
+3. `audio_clk_gen.sv` (MMCM + dividers) — simulate ratios, then bring up
    on hardware in isolation (connection-plan section 12.2's clock-only
    test) before any other Phase 5 RTL exists. This is the highest-risk,
    foundational step, same role `err_valid`/`ANC_ERR_WAIT` played for
    Phase 4 — nothing downstream can be trusted until the clock domain is
    confirmed real.
-3. `i2s_tx.sv`, verified standalone, then hardware DAC-only bring-up
+4. `i2s_tx.sv`, verified standalone, then hardware DAC-only bring-up
    (section 12.3) — digital zero and mute first, then a low-amplitude
    tone, before any ADC or FxLMS involvement.
-4. `i2s_rx.sv`, verified standalone, then hardware ADC-only bring-up
+5. `i2s_rx.sv`, verified standalone, then hardware ADC-only bring-up
    (section 12.4).
-5. `audio_cdc_fifo.sv`, verified standalone against non-integer-ratio
+6. `audio_cdc_fifo.sv`, verified standalone against non-integer-ratio
    clocks; then full-duplex direct loopback (ADC→DAC through the CDC
    FIFOs only, no FxLMS) on hardware (section 12.5) to confirm the CDC
    path end-to-end before the core is involved at all.
-6. Resolve the core-sharing-vs-third-instance question (utilization check
+7. Resolve the core-sharing-vs-third-instance question (utilization check
    on the current Phase-4 bitstream first); build `fxlms_live_stream.sv`
    and `audio_output_stage.sv` accordingly; extend `axi_control_regs.sv`
    and `fpga_top.sv`'s router for `MODE=2`.
-7. FxLMS bypass monitoring on hardware (section 12.6): route real ADC
+8. FxLMS bypass monitoring on hardware (section 12.6): route real ADC
    frames into the core's inputs, DAC still muted, adaptation off,
    confirm one atomic transaction per LRCK frame and the processing
-   deadline holds at 24 kHz.
-8. `sw/phase5_live_test.c`, built incrementally alongside steps 2–7 above
-   (`clock-check` as soon as step 2 lands, `dac-test`/`adc-test` alongside
-   steps 3–4, etc.) rather than written all at once at the end — each
+   deadline holds at 24 kHz — this is also where step 1's `pl_clk`
+   decision gets its real-world confirmation, since this is the first
+   point real ADC frames are actually paced by LRCK against the core's
+   true processing time.
+9. `sw/phase5_live_test.c`, built incrementally alongside steps 3–8 above
+   (`clock-check` as soon as step 3 lands, `dac-test`/`adc-test` alongside
+   steps 4–5, etc.) rather than written all at once at the end — each
    subcommand is also that step's hardware bring-up test.
-9. Secondary-path identification on hardware (section 12.7), then live
-   ANC with full safety staging (section 12.8) — the actual Phase 5 exit
-   criterion.
+10. Secondary-path identification on hardware (section 12.7), then live
+    ANC with full safety staging (section 12.8) — the actual Phase 5 exit
+    criterion.
