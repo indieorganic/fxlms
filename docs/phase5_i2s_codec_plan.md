@@ -10,6 +10,8 @@ specification or a current verification pass report.
 For the 2026-09-11 implementation review and proposed deterministic noise,
 synthetic-path identification, and serial closed-loop tests, see
 [Phase 5 synthetic verification plan](phase5_synthetic_verification_plan.md).
+The implemented flow, register additions, and measured simulation results are
+in [Phase 5 synthetic verification](phase5_synthetic_verification.md).
 
 ## Objective
 

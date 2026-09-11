@@ -29,6 +29,7 @@ module fpga_top (
     input  logic i2s_adc_sdata
 );
 
+ wire record_enable, audio_clk_locked_pl, adc_frame_pulse;
  wire        pl_clk;
  wire        pl_resetn;
  wire        dma_base_resetn;
@@ -179,6 +180,11 @@ module fpga_top (
  wire signed [23:0] p3_err_in, p4_err_in, p5_err_in;
  wire p3_err_valid, p4_err_valid, p5_err_valid;
  wire core_idle;
+ wire p5_start_id, core_id_done, id_enable;
+ wire signed [23:0] p5_probe_in, p5_mic_in, shat_read_data;
+ wire [9:0] shat_read_addr;
+ wire [31:0] id_completed;
+
  wire signed [23:0] core_y_out;
  wire core_y_valid;
 
@@ -190,6 +196,8 @@ module fpga_top (
    .p3_x_in(p3_x_in), .p4_x_in(p4_x_in), .p5_x_in(p5_x_in),
    .p3_err_in(p3_err_in), .p4_err_in(p4_err_in), .p5_err_in(p5_err_in),
    .p3_err_valid(p3_err_valid), .p4_err_valid(p4_err_valid), .p5_err_valid(p5_err_valid),
+   .p5_start_id(p5_start_id), .p5_probe_in(p5_probe_in), .p5_mic_in(p5_mic_in),
+   .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .id_done(core_id_done),
    .idle(core_idle), .y_out(core_y_out), .y_valid(core_y_valid)
  );
 
@@ -214,7 +222,7 @@ module fpga_top (
  assign dma_s2mm_tdata  = (mode == 2'd2) ? p5_m_tdata   : (mode == 2'd1) ? p4_m_tdata  : p3_m_tdata;
  assign dma_s2mm_tkeep  = (mode == 2'd2) ? p5_m_tkeep   : (mode == 2'd1) ? p4_m_tkeep  : p3_m_tkeep;
  assign dma_s2mm_tlast  = (mode == 2'd2) ? p5_m_tlast   : (mode == 2'd1) ? p4_m_tlast  : p3_m_tlast;
- assign dma_s2mm_tvalid = (mode == 2'd2) ? p5_m_tvalid  : (mode == 2'd1) ? p4_m_tvalid : p3_m_tvalid;
+ assign dma_s2mm_tvalid = (mode == 2'd2) ? (p5_m_tvalid && record_enable) : (mode == 2'd1) ? p4_m_tvalid : p3_m_tvalid;
  assign p5_m_tready = (mode == 2'd2) ? dma_s2mm_tready : 1'b0;
  assign replay_busy         = (mode == 2'd2) ? p5_busy         : (mode == 2'd1) ? p4_busy         : p3_busy;
  assign replay_sample_valid = (mode == 2'd2) ? p5_sample_valid : (mode == 2'd1) ? p4_sample_valid : p3_sample_valid;
@@ -264,7 +272,22 @@ module fpga_top (
  //-------------------------------------------------------------------------
  wire adc_fifo_overflow, adc_fifo_underflow, dac_fifo_overflow, dac_fifo_underflow;
  wire [31:0] capture_drop_count;
- wire record_enable;
+
+ wire [31:0] watchdog_cycles;
+ wire heartbeat;
+ wire [3:0] live_faults;
+ wire live_enabled=replay_enable && mode==2;
+ logic fault_a1,fault_a2;
+ audio_fault_monitor live_fault_monitor_i(
+   .clk(pl_clk),.rst_n(dma_resetn),.enable(live_enabled),.clock_locked(audio_clk_locked_pl),
+   .frame_pulse(adc_frame_pulse),.sample_tick(p5_sample_tick),.core_idle(core_idle),
+   .fifo_fault(adc_fifo_overflow || adc_fifo_underflow || dac_fifo_overflow || dac_fifo_underflow),
+   .watchdog_cycles(watchdog_cycles),.heartbeat(heartbeat),.faults(live_faults));
+ always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+   if(!audio_rst_n) begin fault_a1<=1;fault_a2<=1;end
+   else begin fault_a1<=!live_enabled || (|live_faults);fault_a2<=fault_a1;end
+ end
+
 
  wire signed [23:0] output_gain_q23;
  wire output_mute;
@@ -297,8 +320,7 @@ module fpga_top (
    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
    .y_in(y_out_audio), .y_in_valid(y_out_audio_valid),
    .gain_q23(output_gain_q23_a2), .limiter_threshold_q23(limiter_threshold_q23_a2),
-   .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || adc_fifo_overflow || adc_fifo_underflow ||
-                                       dac_fifo_overflow || dac_fifo_underflow),
+   .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || fault_a2),
    .gain_ramp_step(output_gain_ramp_step_a2),
    .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23), .saturated(saturated)
  );
@@ -306,34 +328,39 @@ module fpga_top (
  // Saturation pulse: audio_clk domain, pl_clk faster -- same safe-direction
  // 2-flop sync fxlms_live_stream.sv already uses for its own FIFO fault
  // pulses.
- logic saturation_pulse_sync1, saturation_pulse_sync2;
+ logic saturation_pulse_sync1, saturation_pulse_sync2, saturation_pulse_previous;
  always_ff @(posedge pl_clk or negedge dma_resetn) begin
    if (!dma_resetn) begin
      saturation_pulse_sync1 <= 1'b0;
-     saturation_pulse_sync2 <= 1'b0;
+     saturation_pulse_sync2 <= 1'b0; saturation_pulse_previous <= 1'b0;
    end else begin
      saturation_pulse_sync1 <= saturated;
      saturation_pulse_sync2 <= saturation_pulse_sync1;
+     saturation_pulse_previous <= saturation_pulse_sync2;
    end
  end
- wire saturation_pulse = saturation_pulse_sync2;
+ wire saturation_pulse = saturation_pulse_sync2 && !saturation_pulse_previous;
 
  // adc_frame_pulse/dac_frame_pulse for AUDIO_STATUS's frame counters:
- // adc_frame_valid/y_out_audio_valid are audio_clk domain, synced the
- // same way.
+ // Synchronize then edge-detect: an audio-clock pulse spans several PL
+ // clocks. Count physical DAC frames, including muted frames.
  logic adc_frame_pulse_sync1, adc_frame_pulse_sync2;
  logic dac_frame_pulse_sync1, dac_frame_pulse_sync2;
+ logic adc_frame_previous, dac_frame_previous;
+ wire dac_frame_event = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos==0;
  always_ff @(posedge pl_clk or negedge dma_resetn) begin
    if (!dma_resetn) begin
      adc_frame_pulse_sync1 <= 1'b0; adc_frame_pulse_sync2 <= 1'b0;
      dac_frame_pulse_sync1 <= 1'b0; dac_frame_pulse_sync2 <= 1'b0;
+     adc_frame_previous <= 0; dac_frame_previous <= 0;
    end else begin
      adc_frame_pulse_sync1 <= adc_frame_valid; adc_frame_pulse_sync2 <= adc_frame_pulse_sync1;
-     dac_frame_pulse_sync1 <= y_out_audio_valid; dac_frame_pulse_sync2 <= dac_frame_pulse_sync1;
+     dac_frame_pulse_sync1 <= dac_frame_event; dac_frame_pulse_sync2 <= dac_frame_pulse_sync1;
+     adc_frame_previous <= adc_frame_pulse_sync2; dac_frame_previous <= dac_frame_pulse_sync2;
    end
  end
- wire adc_frame_pulse = adc_frame_pulse_sync2;
- wire dac_frame_pulse = dac_frame_pulse_sync2;
+ assign adc_frame_pulse = adc_frame_pulse_sync2 && !adc_frame_previous;
+ wire dac_frame_pulse = dac_frame_pulse_sync2 && !dac_frame_previous;
 
  wire [23:0] adc_peak_q23_audio, dac_peak_q23_audio;
  peak_meter #(.DW(24)) adc_peak_i (
@@ -358,7 +385,7 @@ module fpga_top (
  wire [23:0] adc_peak_q23 = adc_peak_q23_sync2;
  wire [23:0] dac_peak_q23 = dac_peak_q23_sync2;
 
- wire audio_clk_locked_pl;
+
  logic audio_clk_locked_sync1, audio_clk_locked_sync2;
  always_ff @(posedge pl_clk or negedge dma_resetn) begin
    if (!dma_resetn) begin
@@ -409,6 +436,9 @@ module fpga_top (
    .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
    .output_gain_q23(output_gain_q23), .output_mute(output_mute),
    .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
+   .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .live_faults(live_faults),
+   .id_enable(id_enable), .id_completed(id_completed),
+   .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
    .record_enable(record_enable),
    .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
    .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
@@ -470,6 +500,8 @@ module fpga_top (
    .busy(p5_busy), .sample_valid(p5_sample_valid),
    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+   .id_enable(id_enable), .core_id_done(core_id_done), .core_start_id(p5_start_id),
+   .core_probe_in(p5_probe_in), .core_mic_in(p5_mic_in), .id_completed(id_completed),
    .core_sample_tick(p5_sample_tick), .core_start_anc(p5_start_anc),
    .core_x_in(p5_x_in), .core_err_in(p5_err_in), .core_err_valid(p5_err_valid),
    .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)

@@ -80,3 +80,15 @@ xvlog.*
 
 ## checkpoint files
 *.dcp
+
+# Reproducible Phase 5 synthetic regression artifacts
+sim/phase5_results/
+matlab/phase5_vectors/
+
+# Xcelium/Verdi split-FSDB sidecars
+*.fsdb.*
+
+# Vivado-generated projects, IP products, and simulator databases
+fpga/audio_dma/audio_dma.gen/
+fpga/audio_dma/audio_dma.ip_user_files/
+fpga/phase_4/

@@ -30,16 +30,11 @@ module i2s_tx #(
     end else begin
       lrclk_d <= lrclk;
 
-      // Latch each half's value to transmit right as that half begins, so
-      // the whole half shifts out a stable value regardless of when the
-      // caller updates dac_left_q23/dac_right_q23 -- the same "don't
-      // require an input to hold stable mid-transaction" discipline used
-      // throughout this project (e.g. fxlms_replay_stream latching err_in
-      // once per sample instead of trusting it to stay put).
-      if (lrclk && !lrclk_d) begin
-        shift_right_latched <= dac_right_q23;
-      end else if (!lrclk && lrclk_d) begin
+      // Capture both channels at one stereo boundary. Updating the source
+      // during the left slot must not tear the right slot of this frame.
+      if (!lrclk && lrclk_d) begin
         shift_left_latched <= dac_left_q23;
+        shift_right_latched <= dac_right_q23;
       end
 
       if (bclk_fall_en) begin

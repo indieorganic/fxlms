@@ -61,7 +61,8 @@ module audio_output_stage #(
       if (y_in_valid) begin
         // Slew applied_gain toward the target by at most gain_ramp_step
         // per sample (per LRCLK period, not per audio_clk cycle).
-        if (applied_gain < gain_q23) begin
+        if (gain_ramp_step == 0) applied_gain <= gain_q23;
+        else if (applied_gain < gain_q23) begin
           if ((gain_q23 - applied_gain) > ramp_step_s)
             applied_gain <= applied_gain + gain_ramp_step;
           else
@@ -88,6 +89,8 @@ module audio_output_stage #(
 
         y_out_reg <= limited;
       end
+      // Do not resurrect a pre-mute command when a new session unmutes.
+      if (mute || force_mute) y_out_reg <= '0;
     end
   end
 

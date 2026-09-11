@@ -17,7 +17,9 @@ module anc_fxlms_24k_bram #(
   input  logic load_shat,
   input  logic [$clog2(PATH_LEN)-1:0] shat_load_addr,
   input  logic signed [DW-1:0] shat_load_data,
-  output logic id_done,
+  output logic id_done, // One-cycle pulse for each completed identification sample.
+  input logic [$clog2(PATH_LEN)-1:0] shat_read_addr,
+  output logic signed [DW-1:0] shat_read_data,
   output logic anc_active,
   output logic idle,
 
@@ -44,6 +46,10 @@ module anc_fxlms_24k_bram #(
   // ---------------------------
   logic signed [DW-1:0] u_hist   [0:PATH_LEN-1];
   logic signed [DW-1:0] shat     [0:PATH_LEN-1];
+  initial begin
+    if (DW != 24 || PATH_LEN < 2 || CTRL_LEN < PATH_LEN || CTRL_LEN % 2)
+      $fatal(1,"FxLMS requires Q1.23, PATH_LEN>=2, even CTRL_LEN>=PATH_LEN");
+  end
   logic signed [DW-1:0] x_hist   [0:CTRL_LEN-1];
   logic signed [DW-1:0] xf_hist  [0:CTRL_LEN-1];
   logic signed [DW-1:0] w_ctrl   [0:CTRL_LEN-1];
@@ -54,7 +60,7 @@ module anc_fxlms_24k_bram #(
   logic [$clog2(CTRL_LEN)-1:0] xf_wr_ptr;
   // FSM
   typedef enum logic [3:0] {
-    IDLE, DONE,ID_PWR,
+    IDLE, DONE,
     ID_DIV_WAIT,
     ID_DIV_LATCH,
     ID_DOT, ID_ERR, ID_UPDATE,
@@ -84,7 +90,8 @@ module anc_fxlms_24k_bram #(
   logic signed [63:0] norm_gain_q23;
   logic signed [63:0] y_term, xf_term;
 
-  logic signed [DW-1:0] zhat, eid;
+  logic signed [DW-1:0] zhat, eid, mic_latched;
+  assign shat_read_data = (shat_read_addr < PATH_LEN) ? shat[shat_read_addr] : '0;
   logic signed [DW-1:0] y_reg, xf_reg;
   logic signed [DW-1:0] e_reg;
 
@@ -223,8 +230,9 @@ module anc_fxlms_24k_bram #(
 
     end else begin
       y_valid <= 0;
+      id_done <= 0;
 
-      if (load_shat) begin
+      if (load_shat && idle && shat_load_addr < PATH_LEN) begin
         shat[shat_load_addr] <= shat_load_data;
       end
 
@@ -234,15 +242,22 @@ module anc_fxlms_24k_bram #(
       IDLE: begin
         if (start_id) begin
           anc_active <= 0;
+          u_wr_ptr <= 0;
+          for (i=0;i<PATH_LEN;i++) begin u_hist[i]<=0;shat[i]<=0;end
         end
         else if (start_anc) begin
           anc_active <= 1;
+          // Preserve learned shat; establish a fresh ANC history epoch.
+          x_wr_ptr<=0;xf_wr_ptr<=0;
+          for(i=0;i<CTRL_LEN;i++) begin x_hist[i]<=0;xf_hist[i]<=0;w_ctrl[i]<=0;end
         end
 
-        if (sample_tick) begin
+        if (sample_tick && !start_id && !start_anc) begin
           if (!anc_active) begin
             // ID mode
             u_hist[u_wr_ptr] <= probe_in;
+            mic_latched <= mic_in;
+            pwr_acc <= 64'd1;
             u_wr_ptr <= (u_wr_ptr + 1) % PATH_LEN;
 
             idx <= 0;
@@ -274,8 +289,13 @@ module anc_fxlms_24k_bram #(
           addr = mod_addr(u_wr_ptr, idx, PATH_LEN);
           mac0_a = shat[idx];
           mac0_b = u_hist[addr];
+          mac1_a = u_hist[idx];
+          mac1_b = u_hist[idx];
         end
-        if (idx >= 1) acc <= acc + (mac0_raw >>> 23);
+        if (idx >= 1) begin
+          acc <= acc + (mac0_raw >>> 23);
+          pwr_acc <= pwr_acc + (mac1_raw >>> PWR_SHIFT);
+        end
 
         if (idx == PATH_LEN) begin
           idx  <= 0;
@@ -283,41 +303,13 @@ module anc_fxlms_24k_bram #(
         end else idx++;
       end
 
+      // Power is accumulated on MAC1 alongside ID_DOT on MAC0.
+      // This preserves the integer sum and saves PATH_LEN+1 clocks.
       ID_ERR: begin
           zhat <= sat24(acc);
-          eid  <= sat24(mic_in - sat24(acc));
-          pwr_acc <= 64'd1; //EPSILON;
-          st   <= ID_PWR;
-          //norm_gain_q23 <= $signed(MU_ID_Q23);
-      end
-
-      // ID_PWR: MAC0 squares u_hist[idx] (plain index -- order doesn't
-      // matter for a sum of squares, matching the original) while
-      // idx<PATH_LEN, and accumulates tap idx-1's registered result while
-      // idx>=1. Same pipelined-loop shape as ID_DOT, reusing MAC0.
-      ID_PWR: begin
-          if (idx < PATH_LEN) begin
-            mac0_a = u_hist[idx];
-            mac0_b = u_hist[idx];
-          end
-          if (idx >= 1) pwr_next = pwr_acc + (mac0_raw >>> PWR_SHIFT);
-          else pwr_next = pwr_acc;
-          pwr_acc <= pwr_next;
-
-          if (idx == PATH_LEN) begin
-            if (pwr_next != 0) begin
-              div_start <= 1'b1;
-              st   <= ID_DIV_WAIT;
-            end
-            else begin
-              norm_gain_q23 <= '0;
-              upd_stage <= 2'd0;
-              st <= ID_UPDATE;
-            end
-            idx   <= '0;
-          end else begin
-            idx <= idx + 1'b1;
-          end
+          eid <= sat24($signed(mic_latched) - $signed(sat24(acc)));
+          div_start <= 1'b1;
+          st <= ID_DIV_WAIT;
       end
 
       ID_DIV_WAIT: begin
@@ -340,8 +332,9 @@ module anc_fxlms_24k_bram #(
       // one tap per 3 cycles. Stage 0 loads MAC0 with (eid, u_hist[addr]);
       // stage 1 loads the dedicated wide gain multiplier with
       // (norm_gain_q23, stage-0's registered result >>> 23) -- neither
-      // intermediate is saturated, exactly matching the original, which
-      // only saturates the final shat write; stage 2 writes shat[idx].
+      // intermediate is saturated. Unlike the legacy update, stage 2
+      // rounds the final increment to nearest (ties toward +infinity) before
+      // saturating the shat write. This avoids a systematic -0.5 LSB/tap bias.
       ID_UPDATE: begin
         case (upd_stage)
           2'd0: begin
@@ -356,7 +349,7 @@ module anc_fxlms_24k_bram #(
             upd_stage <= 2'd2;
           end
           2'd2: begin
-            shat[idx] <= satcoef($signed(shat[idx]) + (gain_mul_raw >>> 23));
+            shat[idx] <= satcoef($signed(shat[idx]) + ((gain_mul_raw + 64'sd4194304) >>> 23));
             if (idx == PATH_LEN-1) begin
               st <= DONE;
             end else begin
@@ -368,6 +361,7 @@ module anc_fxlms_24k_bram #(
       end
 
       DONE: begin
+          if (!anc_active) id_done <= 1'b1;
           st <= IDLE;
       end
 

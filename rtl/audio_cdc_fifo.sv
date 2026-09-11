@@ -43,6 +43,7 @@ module audio_cdc_fifo #(
   output logic rd_underflow
 );
   localparam int DEPTH = 1 << DEPTH_LOG2;
+  initial if(DEPTH_LOG2<2) $fatal(1,"audio_cdc_fifo requires DEPTH_LOG2>=2");
 
   logic [WIDTH-1:0] mem [0:DEPTH-1];
 
@@ -83,10 +84,10 @@ module audio_cdc_fifo #(
     end
   end
 
-  // Full when the next write pointer, Gray-coded, equals the synchronized
+  // Full when the current write pointer, Gray-coded, equals the synchronized
   // read pointer with its top two bits inverted -- the standard Gray-code
   // full test (distinguishes "caught up a full lap" from "empty").
-  assign wr_full = (bin2gray(wr_ptr_bin + 1'b1) ==
+  assign wr_full = (wr_ptr_gray ==
                      {~rd_ptr_gray_wr_sync2[DEPTH_LOG2:DEPTH_LOG2-1],
                       rd_ptr_gray_wr_sync2[DEPTH_LOG2-2:0]});
   assign wr_overflow = wr_en && wr_full;

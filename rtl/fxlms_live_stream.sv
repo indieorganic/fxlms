@@ -15,9 +15,8 @@
 // err_valid port comment).
 //
 // The optional recording tap (m_tdata/m_tvalid/m_tready) must never apply
-// backpressure to the live audio path: it is a single-entry "latest
-// sample" register, not a blocking queue -- an undrained previous sample
-// is simply overwritten and counted in capture_drop_count, per the plan's
+// backpressure to the live audio path: it is a single-entry
+// register: new samples are dropped and counted while a prior beat stalls, per the plan's
 // "recording must never apply backpressure to the live audio path."
 module fxlms_live_stream #(
   parameter int DW = 24,
@@ -64,144 +63,111 @@ module fxlms_live_stream #(
   output logic signed [DW-1:0] core_err_in,
   output logic core_err_valid,
   // Shared-core response side (broadcast from fxlms_core_arbiter.sv).
+  input logic id_enable,
+  input logic core_id_done,
+  output logic core_start_id,
+  output logic signed [DW-1:0] core_probe_in, core_mic_in,
+  output logic [31:0] id_completed,
   input  logic core_idle,
   input  logic signed [DW-1:0] core_y_out,
   input  logic core_y_valid
 );
-  // pl_clk-domain core request sequencing state, declared up front since
-  // the CDC FIFO instantiations below reference it in their port
-  // connections.
-  logic pending;
-  logic anc_started;
-  logic signed [DW-1:0] err_latched;
-  logic adc_cdc_rd_en;
-
-  // ADC frame (audio_clk) -> pl_clk.
-  logic adc_cdc_wr_full;
-  logic [2*DW-1:0] adc_cdc_rd_data;
-  logic adc_cdc_rd_valid, adc_cdc_rd_empty;
-
-  logic adc_cdc_wr_overflow_audio, adc_cdc_wr_overflow_sync1, adc_cdc_wr_overflow_sync2;
-
-  audio_cdc_fifo #(.WIDTH(2*DW), .DEPTH_LOG2(2)) adc_cdc (
-    .wr_clk(audio_clk), .wr_rst_n(audio_rst_n),
-    .wr_data({adc_left_q23, adc_right_q23}), .wr_en(adc_frame_valid), .wr_full(adc_cdc_wr_full),
-    .wr_overflow(adc_cdc_wr_overflow_audio),
-    .rd_clk(clk), .rd_rst_n(rst_n),
-    .rd_data(adc_cdc_rd_data), .rd_valid(adc_cdc_rd_valid),
-    .rd_en(adc_cdc_rd_en), .rd_empty(adc_cdc_rd_empty), .rd_underflow(adc_fifo_underflow)
-  );
-  // adc_cdc's wr_overflow pulses in the audio_clk domain; pl_clk is
-  // faster, so a plain 2-flop synchronizer reliably catches it (the
-  // unsafe CDC direction is a narrow pulse crossing INTO a slower or
-  // comparable-rate domain, not this one). rd_underflow above is already
-  // native to the pl_clk domain (adc_cdc's rd_clk is clk), no sync needed.
-  always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      adc_cdc_wr_overflow_sync1 <= 1'b0;
-      adc_cdc_wr_overflow_sync2 <= 1'b0;
-    end else begin
-      adc_cdc_wr_overflow_sync1 <= adc_cdc_wr_overflow_audio;
-      adc_cdc_wr_overflow_sync2 <= adc_cdc_wr_overflow_sync1;
-    end
+  // ID is an explicit session, selected while disabled/idle. Probe commands
+  // use the same output FIFO/stage/frame boundary as ANC commands.
+  logic pending, read_pending, started, session_id;
+  logic [31:0] prng;
+  logic signed [DW-1:0] err_latched, command;
+  logic command_valid;
+  logic [2*DW-1:0] adc_data;
+  logic adc_valid, adc_empty, adc_full, adc_overflow_a;
+  logic dac_empty, dac_full, dac_valid;
+  logic enable_a1, enable_a2;
+  logic adc_overflow_p1, adc_overflow_p2;
+  wire pop_adc = !pending && !read_pending && !adc_empty &&
+                 (!enable || (started && core_idle && !core_start_anc && !core_start_id));
+  function automatic [31:0] next_random(input [31:0] state);
+    reg [31:0] t;
+    begin t=state^(state<<13); t=t^(t>>17); next_random=t^(t<<5); end
+  endfunction
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin enable_a1<=0; enable_a2<=0; end
+    else begin enable_a1<=enable; enable_a2<=enable_a1; end
   end
-  assign adc_fifo_overflow = adc_cdc_wr_overflow_sync2;
-  // adc_frame_valid pulses once per LRCLK period (~1024 audio_clk cycles),
-  // far below this small FIFO's throughput -- wr_full is not expected to
-  // assert in normal operation; if it does (the pl_clk side has stalled
-  // for a full frame), the dropped frame is the same "audio isn't
-  // real-time anymore" condition the deadline/timeout monitoring this
-  // wrapper does not itself implement is meant to catch upstream.
-  assign adc_cdc_rd_en = enable && !pending && core_idle && !core_start_anc;
-
-  // y[n] (pl_clk) -> audio_clk.
-  logic dac_cdc_wr_full;
-  logic dac_cdc_rd_valid, dac_cdc_rd_empty;
-
-  logic dac_cdc_rd_underflow_audio, dac_cdc_rd_underflow_sync1, dac_cdc_rd_underflow_sync2;
-
-  audio_cdc_fifo #(.WIDTH(DW), .DEPTH_LOG2(2)) dac_cdc (
-    .wr_clk(clk), .wr_rst_n(rst_n),
-    .wr_data(core_y_out), .wr_en(pending && core_y_valid), .wr_full(dac_cdc_wr_full),
-    .wr_overflow(dac_fifo_overflow),
-    .rd_clk(audio_clk), .rd_rst_n(audio_rst_n),
-    .rd_data(y_out_audio), .rd_valid(dac_cdc_rd_valid),
-    .rd_en(1'b1), .rd_empty(dac_cdc_rd_empty), .rd_underflow(dac_cdc_rd_underflow_audio)
-  );
-  assign y_out_audio_valid = dac_cdc_rd_valid;
-  // dac_cdc.wr_overflow is already native to pl_clk (dac_cdc's wr_clk is
-  // clk); rd_underflow pulses in the audio_clk domain and needs the same
-  // safe-direction 2-flop sync as adc_cdc's wr_overflow above.
+  audio_cdc_fifo #(.WIDTH(2*DW),.DEPTH_LOG2(2)) adc_cdc (
+    .wr_clk(audio_clk),.wr_rst_n(audio_rst_n),.wr_data({adc_left_q23,adc_right_q23}),
+    .wr_en(adc_frame_valid && enable_a2),.wr_full(adc_full),.wr_overflow(adc_overflow_a),
+    .rd_clk(clk),.rd_rst_n(rst_n),.rd_data(adc_data),.rd_valid(adc_valid),
+    .rd_en(pop_adc),.rd_empty(adc_empty),.rd_underflow(adc_fifo_underflow));
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      dac_cdc_rd_underflow_sync1 <= 1'b0;
-      dac_cdc_rd_underflow_sync2 <= 1'b0;
-    end else begin
-      dac_cdc_rd_underflow_sync1 <= dac_cdc_rd_underflow_audio;
-      dac_cdc_rd_underflow_sync2 <= dac_cdc_rd_underflow_sync1;
-    end
+    if(!rst_n) begin adc_overflow_p1<=0; adc_overflow_p2<=0; end
+    else begin adc_overflow_p1<=adc_overflow_a; adc_overflow_p2<=adc_overflow_p1; end
   end
-  assign dac_fifo_underflow = dac_cdc_rd_underflow_sync2;
-
-  assign core_err_valid = 1'b1;
-  assign busy = pending;
-
+  assign adc_fifo_overflow=adc_overflow_p2;
+  audio_cdc_fifo #(.WIDTH(DW),.DEPTH_LOG2(2)) dac_cdc (
+    .wr_clk(clk),.wr_rst_n(rst_n),.wr_data(command),.wr_en(command_valid),
+    .wr_full(dac_full),.wr_overflow(dac_fifo_overflow),
+    .rd_clk(audio_clk),.rd_rst_n(audio_rst_n),.rd_data(y_out_audio),.rd_valid(dac_valid),
+    .rd_en(!dac_empty),.rd_empty(dac_empty),.rd_underflow());
+  assign y_out_audio_valid=dac_valid;
+  // Empty polling is legal. Deadline monitoring is separate from FIFO pops.
+  assign dac_fifo_underflow=1'b0;
+  assign core_err_valid=1'b1;
+  assign busy=pending || read_pending || !core_idle;
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      core_start_anc <= 1'b0;
-      core_sample_tick <= 1'b0;
-      pending <= 1'b0;
-      anc_started <= 1'b0;
-      sample_valid <= 1'b0;
-      err_latched <= '0;
+    if(!rst_n) begin
+      pending<=0; read_pending<=0; started<=0; session_id<=0;
+      core_sample_tick<=0; core_start_anc<=0; core_start_id<=0;
+      core_x_in<=0; core_err_in<=0; core_probe_in<=0; core_mic_in<=0;
+      command<=0; command_valid<=0; err_latched<=0; sample_valid<=0;
+      prng<=32'd7; id_completed<=0;
     end else begin
-      core_sample_tick <= 1'b0;
-      sample_valid <= 1'b0;
-
-      if (enable && !anc_started && !pending) begin
-        core_start_anc <= 1'b1;
-        anc_started <= 1'b1;
-      end else if (core_start_anc) begin
-        core_start_anc <= 1'b0;
+      core_sample_tick<=0; core_start_anc<=0; core_start_id<=0;
+      command_valid<=0; sample_valid<=0;
+      if(!enable && !busy) started<=0;
+      if(enable && !started && core_idle) begin
+        started<=1; session_id<=id_enable;
+        if(id_enable) begin core_start_id<=1; prng<=32'd7; id_completed<=0; end
+        else core_start_anc<=1;
       end
-
-      if (adc_cdc_rd_valid) begin
-        core_x_in   <= adc_cdc_rd_data[2*DW-1:DW];
-        core_err_in <= adc_cdc_rd_data[DW-1:0];
-        err_latched <= adc_cdc_rd_data[DW-1:0];
-        core_sample_tick <= 1'b1;
-        pending <= 1'b1;
-        sample_valid <= 1'b1;
+      if(pop_adc) read_pending<=1;
+      if(adc_valid) read_pending<=0;
+      if(adc_valid && enable) begin
+        pending<=1; core_sample_tick<=1; sample_valid<=1;
+        core_x_in<=adc_data[2*DW-1:DW]; core_err_in<=adc_data[DW-1:0];
+        core_mic_in<=adc_data[DW-1:0]; err_latched<=adc_data[DW-1:0];
+        if(session_id) begin
+          core_probe_in<=$signed(prng[31:8]) >>> 3;
+          command<=$signed(prng[31:8]) >>> 3; command_valid<=1;
+          prng<=next_random(prng);
+        end
       end
-
-      if (pending && core_y_valid) begin
-        pending <= 1'b0;
+      if(pending && !session_id && core_y_valid) begin
+        command<=core_y_out; command_valid<=1;
       end
+      if(pending && session_id && core_id_done) begin
+        pending<=0; id_completed<=id_completed+1;
+      end else if(pending && !session_id && core_idle && !core_sample_tick) pending<=0;
     end
   end
 
-  // Recording tap: single-entry, drop-on-overflow.
+  // Keep an offered AXI beat stable under backpressure; drop new results.
+  // One stereo sample per packet allows arbitrary short/final captures.
   logic [63:0] rec_reg;
   logic rec_valid_reg;
-
+  wire result_valid=pending && (session_id ? core_id_done : core_y_valid);
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      rec_reg <= '0;
-      rec_valid_reg <= 1'b0;
-      capture_drop_count <= '0;
-    end else begin
-      if (pending && core_y_valid) begin
-        if (rec_valid_reg && !m_tready) capture_drop_count <= capture_drop_count + 1'b1;
-        rec_reg <= {{(64-2*DW){1'b0}}, err_latched, core_y_out};
-        rec_valid_reg <= 1'b1;
-      end else if (rec_valid_reg && m_tready) begin
-        rec_valid_reg <= 1'b0;
+    if(!rst_n) begin rec_reg<=0; rec_valid_reg<=0; capture_drop_count<=0; end
+    else begin
+      if(rec_valid_reg && m_tready) rec_valid_reg<=0;
+      if(result_valid) begin
+        if(rec_valid_reg && !m_tready) capture_drop_count<=capture_drop_count+1;
+        else begin
+          rec_reg<={{(64-2*DW){1'b0}},err_latched,(session_id ? core_probe_in : core_y_out)};
+          rec_valid_reg<=1;
+        end
       end
     end
   end
-
-  assign m_tdata = rec_reg;
-  assign m_tvalid = rec_valid_reg;
-  assign m_tkeep = 8'hff;
-  assign m_tlast = 1'b0;
+  assign m_tdata=rec_reg; assign m_tvalid=rec_valid_reg;
+  assign m_tkeep=8'hff; assign m_tlast=1'b1;
 endmodule

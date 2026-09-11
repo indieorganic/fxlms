@@ -16,10 +16,20 @@ This requires the RTL's Phase 5 additions (`audio_mmcm`, `audio_clk_gen`,
 `axi_control_regs`, and `fpga_top`'s three-way stream router) — rebuild the
 bitstream from the current `rtl/` sources before testing on hardware.
 
-## Known gap
+## Synthetic verification and identification
 
-This RTL has **no raw tone-generator or test-pattern injection path** that
-bypasses the FxLMS core — every DAC sample comes from `fxlms_live_stream`,
+The reproducible Xcelium/MATLAB suite and new `identify -o shat_hex.txt`
+command are documented in
+[Phase 5 synthetic verification](../docs/phase5_synthetic_verification.md).
+This includes the ID/readback/watchdog registers and current capture packet
+format. Register-driven identification uses a generated probe, requires an
+external secondary path, and exports the learned coefficients.
+
+## Standalone DAC gap
+
+The live wrapper now supplies a generated probe in identification mode.
+There is still **no standalone tone generator independent of ADC cadence**.
+Every DAC sample comes from `fxlms_live_stream`,
 which only produces output once `MODE=2` is selected, the ADC is running,
 and the core is processing real samples. The connection plan's section
 12.3 "DAC test" (a controlled tone with no ADC/core involved) is therefore
@@ -98,7 +108,7 @@ sudo ./phase5_live_test live -k shat_final_q23_hex.txt -g 8000000 -l 8000000 -r 
 
 `-g` is the target `OUTPUT_GAIN` (signed Q1.23, max positive ~8388607).
 `-l` is the limiter threshold (unsigned Q1.23). `-r` is the gain-ramp step
-per sample (0–255, larger = faster ramp — see
+per sample (1–255, larger = faster ramp; 0 selects fixed gain — see
 `docs/phase5_i2s_codec_plan.md`'s register-map entry for `OUTPUT_CTRL`).
 Start with a conservative `-g`/`-l` and a small `-r`, per the connection
 plan's safety requirements (section 13): never skip the muted-start,

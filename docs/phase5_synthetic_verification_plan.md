@@ -2,10 +2,14 @@
 
 ## 1. Scope and review status
 
-This is a proposed verification method, based on the documentation and RTL
-reviewed on 2026-09-11. No new simulation or hardware pass is claimed here.
-The deliverable is a plan; the new generators, testbenches, control paths,
-and runners described below are not implemented by this document.
+The initial simulation flow is now implemented; see
+[implementation, commands, and acceptance scope](phase5_synthetic_verification.md).
+The review and proposed matrix below are preserved as the original plan.
+
+This was a proposed verification method, based on the documentation and RTL
+reviewed on 2026-09-11. No hardware pass is claimed by this plan.
+The implementation document distinguishes completed simulation gates from
+remaining hardware and extended-matrix tests.
 
 The objective is to verify the Phase 5 **serial I2S / CDC / shared-core /
 output-stage chain** against a known, self-generated plant, then identify

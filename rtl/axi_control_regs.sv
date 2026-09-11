@@ -106,7 +106,16 @@ module axi_control_regs #(
   input  logic                      saturation_pulse,
   input  logic [31:0]               capture_drop_count,
   input  logic [23:0]               adc_peak_q23,
-  input  logic [23:0]               dac_peak_q23
+  input  logic [23:0]               dac_peak_q23,
+  // 0x5c ID_ENABLE (configure while replay disabled), 0x60 ID completed
+  // samples, 0x64 shat read address, 0x68 signed Q23 read data (idle only).
+  output logic id_enable,
+  input logic [31:0] id_completed,
+  output logic [COEF_ADDR_WIDTH-1:0] shat_read_addr,
+  input logic signed [23:0] shat_read_data,
+  output logic [31:0] watchdog_cycles,
+  output logic heartbeat,
+  input logic [3:0] live_faults
 );
 
   logic [COEF_ADDR_WIDTH-1:0] coef_addr_q;
@@ -160,6 +169,7 @@ module axi_control_regs #(
       dplant_coef_load_addr <= '0;
       dplant_coef_load_data <= '0;
       mode <= 2'b00;
+      id_enable<=0; shat_read_addr<=0; watchdog_cycles<=0; heartbeat<=0;
 
       audio_enable      <= 1'b0;
       audio_ch_swap     <= 1'b0;
@@ -178,6 +188,7 @@ module axi_control_regs #(
       dac_fifo_overflow_sticky  <= 1'b0;
       dac_fifo_underflow_sticky <= 1'b0;
     end else begin
+      heartbeat <= 1'b0;
       coef_load <= 1'b0;
       dplant_coef_load <= 1'b0;
 
@@ -261,6 +272,10 @@ module axi_control_regs #(
           5'h11: adc_frame_count_q <= '0;
           5'h12: dac_frame_count_q <= '0;
           5'h13: saturation_count_q <= '0;
+          5'h17: if(write_strb[0] && !replay_enable && !replay_busy) id_enable<=write_data[0];
+          5'h19: shat_read_addr<=write_data[COEF_ADDR_WIDTH-1:0];
+          5'h1b: for(int b=0;b<4;b++) if(write_strb[b]) watchdog_cycles[b*8+:8]<=write_data[b*8+:8];
+          5'h1c: if(write_strb[0]) heartbeat<=1;
           default: ;
         endcase
       end else if (s_axi_bvalid && s_axi_bready) begin
@@ -298,6 +313,12 @@ module axi_control_regs #(
           5'h14: s_axi_rdata <= capture_drop_count;
           5'h15: s_axi_rdata <= {8'b0, adc_peak_q23};
           5'h16: s_axi_rdata <= {8'b0, dac_peak_q23};
+          5'h17: s_axi_rdata <= {31'd0,id_enable};
+          5'h18: s_axi_rdata <= id_completed;
+          5'h19: s_axi_rdata <= shat_read_addr;
+          5'h1a: s_axi_rdata <= {{8{shat_read_data[23]}},shat_read_data};
+          5'h1b: s_axi_rdata <= watchdog_cycles;
+          5'h1d: s_axi_rdata <= {28'd0,live_faults};
           default: s_axi_rdata <= 32'b0;
         endcase
         s_axi_rvalid <= 1'b1;

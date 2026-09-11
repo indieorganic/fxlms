@@ -54,6 +54,11 @@ module fxlms_core_arbiter #(
   input logic p3_err_valid, p4_err_valid, p5_err_valid,
 
   // Broadcast response side.
+  input logic p5_start_id,
+  input logic signed [DW-1:0] p5_probe_in, p5_mic_in,
+  input logic [$clog2(PATH_LEN)-1:0] shat_read_addr,
+  output logic signed [DW-1:0] shat_read_data,
+  output logic id_done,
   output logic idle,
   output logic signed [DW-1:0] y_out,
   output logic y_valid
@@ -81,10 +86,10 @@ module fxlms_core_arbiter #(
   end
 
   anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN)) core (
-    .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(1'b0),
+    .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(mode==2 ? p5_start_id : 1'b0),
     .start_anc(start_anc), .load_shat(load_shat), .shat_load_addr(shat_load_addr),
-    .shat_load_data(shat_load_data), .id_done(), .anc_active(), .idle(idle),
-    .probe_in('0), .mic_in('0), .x_in(x_in), .err_in(err_in), .err_valid(err_valid),
+    .shat_load_data(shat_load_data), .id_done(id_done), .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .anc_active(), .idle(idle),
+    .probe_in(p5_probe_in), .mic_in(p5_mic_in), .x_in(x_in), .err_in(err_in), .err_valid(err_valid),
     .y_out(y_out), .y_valid(y_valid)
   );
 endmodule

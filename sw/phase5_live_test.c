@@ -9,12 +9,8 @@
 // 12, not a vector-replay-and-compare tool. Every subcommand corresponds
 // directly to one step of that bring-up procedure.
 //
-// Known gap (see docs/phase5_i2s_codec_plan.md and
-// sw/README_phase5_live.md): this RTL has no raw tone-generator/test-
-// pattern injection path bypassing the FxLMS core, so there is no
-// isolated "DAC only, no ADC/core involved" test available at the
-// register level the way the connection plan's section 12.3 describes --
-// `monitor` (ADC_PEAK/DAC_PEAK) is the closest available substitute.
+// Identification uses a seeded RTL probe and exports the learned effective
+// path. See docs/phase5_synthetic_verification_plan.md for reproducible tests.
 //
 // Like phase3_replay_test.c, this program maps the FxLMS control
 // registers (and, for `record`, the AXI DMA + reserved DDR buffer) through
@@ -37,7 +33,7 @@
 #define DMA_MAP  0x10000u
 #define DMA_MAX_BTT 0x3fffu
 #define FRAME_BYTES 8u
-#define CHUNK_FRAMES 2000u
+#define CHUNK_FRAMES 1u /* live stream packets contain exactly one frame */
 
 #define CTRL_DMA_RESET          0x08u
 #define CTRL_REPLAY_ENABLE      0x0cu
@@ -58,6 +54,13 @@
 #define CTRL_ADC_PEAK           0x54u
 #define CTRL_DAC_PEAK           0x58u
 
+#define CTRL_ID_ENABLE 0x5cu
+#define CTRL_ID_COMPLETED 0x60u
+#define CTRL_SHAT_READ_ADDR 0x64u
+#define CTRL_SHAT_READ_DATA 0x68u
+#define CTRL_WATCHDOG_CYCLES 0x6cu
+#define CTRL_HEARTBEAT 0x70u
+#define CTRL_LIVE_FAULTS 0x74u
 #define MODE_LIVE 2u
 
 #define MM2S_CR 0x00u
@@ -84,6 +87,13 @@ static void sleep_ms(unsigned ms) { struct timespec t = {.tv_sec = ms / 1000, .t
 
 static int32_t sext24(uint32_t v) { v &= 0xffffffu; return (v & 0x800000u) ? (int32_t)(v | 0xff000000u) : (int32_t)v; }
 
+static void safe_stop(void) {
+    if (ctrl && ctrl != MAP_FAILED) {
+        ctrl_rw(CTRL_OUTPUT_CTRL,1);
+        ctrl_rw(CTRL_REPLAY_ENABLE,0);
+        ctrl_rw(CTRL_RECORD_ENABLE,0);
+    }
+}
 static volatile sig_atomic_t g_stop;
 static void on_sigint(int sig) { (void)sig; g_stop = 1; }
 
@@ -102,7 +112,7 @@ static int s2mm_drain(uint64_t dst, size_t len, unsigned timeout_ms) {
     while (now_ns() < deadline) {
         uint32_t b = dma_rr(S2MM_SR);
         if (b & ERR) { fprintf(stderr, "DMA error S2MM=%08x\n", b); return -1; }
-        if (b & IDLE) return 0;
+        if (b & IDLE) return dma_rr(S2MM_LEN) == len ? 0 : -1;
     }
     fprintf(stderr, "S2MM drain timeout S2MM=%08x\n", dma_rr(S2MM_SR));
     return -1;
@@ -180,8 +190,10 @@ static int cmd_clock_check(unsigned timeout_ms) {
 // muted, watch ADC_PEAK/DAC_PEAK and the fault-status bits update, without
 // committing to unmuted output.
 static int cmd_monitor(const char *shat_path, unsigned seconds) {
-    if (shat_path && load_shat(shat_path)) return 1;
+    ctrl_rw(CTRL_REPLAY_ENABLE, 0);
     pulse_dma_reset();
+    ctrl_rw(CTRL_ID_ENABLE, 0);
+    if (shat_path && load_shat(shat_path)) return 1;
     ctrl_rw(CTRL_AUDIO_ENABLE, 1);
     { uint64_t deadline = now_ns() + 2000000000ull;
       while (!(ctrl_rr(CTRL_AUDIO_STATUS) & 0x1u)) {
@@ -192,12 +204,15 @@ static int cmd_monitor(const char *shat_path, unsigned seconds) {
     ctrl_rw(CTRL_OUTPUT_GAIN, 0);
     ctrl_rw(CTRL_OUTPUT_CTRL, 0x00000101u); // mute=1, ramp_step=1
     ctrl_rw(CTRL_MODE, MODE_LIVE);
+    ctrl_rw(CTRL_WATCHDOG_CYCLES, 160000000u);
+    ctrl_rw(CTRL_HEARTBEAT, 1);
     ctrl_rw(CTRL_REPLAY_ENABLE, 1);
 
     signal(SIGINT, on_sigint);
     printf("Monitoring (DAC muted) -- Ctrl-C to stop early\n");
     uint64_t until = now_ns() + (uint64_t)seconds * 1000000000ull;
     while (!g_stop && now_ns() < until) {
+        ctrl_rw(CTRL_HEARTBEAT, 1);
         uint32_t status = ctrl_rr(CTRL_AUDIO_STATUS);
         printf("adc_peak=%6d dac_peak=%6d adc_frames=%u sat=%u drops=%u status=0x%02x\n",
                sext24(ctrl_rr(CTRL_ADC_PEAK)), sext24(ctrl_rr(CTRL_DAC_PEAK)),
@@ -217,8 +232,10 @@ static int cmd_monitor(const char *shat_path, unsigned seconds) {
 // 5 is not DMA-paced for input (see fxlms_live_stream.sv).
 static int cmd_record(const char *shat_path, const char *out_path, unsigned seconds,
                        const char *dma_uio, const char *buf_uio, const char *buf_sysfs) {
-    if (shat_path && load_shat(shat_path)) return 1;
+    ctrl_rw(CTRL_REPLAY_ENABLE, 0);
     pulse_dma_reset();
+    ctrl_rw(CTRL_ID_ENABLE, 0);
+    if (shat_path && load_shat(shat_path)) return 1;
     ctrl_rw(CTRL_AUDIO_ENABLE, 1);
     { uint64_t deadline = now_ns() + 2000000000ull;
       while (!(ctrl_rr(CTRL_AUDIO_STATUS) & 0x1u)) {
@@ -227,6 +244,8 @@ static int cmd_record(const char *shat_path, const char *out_path, unsigned seco
       }
     }
     ctrl_rw(CTRL_MODE, MODE_LIVE);
+    ctrl_rw(CTRL_WATCHDOG_CYCLES, 160000000u);
+    ctrl_rw(CTRL_HEARTBEAT, 1);
     ctrl_rw(CTRL_REPLAY_ENABLE, 1);
     ctrl_rw(CTRL_RECORD_ENABLE, 1);
 
@@ -255,15 +274,15 @@ static int cmd_record(const char *shat_path, const char *out_path, unsigned seco
     printf("Recording to %s for %u s (Ctrl-C to stop early)\n", out_path, seconds);
     uint64_t until = now_ns() + (uint64_t)seconds * 1000000000ull;
     while (!g_stop && now_ns() < until) {
+        ctrl_rw(CTRL_HEARTBEAT, 1);
         size_t bytes = CHUNK_FRAMES * FRAME_BYTES;
-        if (s2mm_drain(phys + half, bytes, 500)) break;
+        if (s2mm_drain(phys + half, bytes, 500)) { fclose(out); return 1; }
         for (size_t i = 0; i < CHUNK_FRAMES; i++) {
             uint64_t frame;
             memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES);
             int32_t y = sext24((uint32_t)frame);
             int32_t e = sext24((uint32_t)(frame >> 24));
-            fwrite(&e, sizeof e, 1, out);
-            fwrite(&y, sizeof y, 1, out);
+            if (fwrite(&e, sizeof e, 1, out)!=1 || fwrite(&y, sizeof y, 1, out)!=1) { fclose(out); return 1; }
         }
     }
     fclose(out);
@@ -279,8 +298,10 @@ static int cmd_record(const char *shat_path, const char *out_path, unsigned seco
 // there is no software-side ramping loop needed here.
 static int cmd_live(const char *shat_path, int32_t gain_q23, uint32_t limiter_threshold,
                      unsigned ramp_step, unsigned seconds) {
-    if (load_shat(shat_path)) return 1;
+    ctrl_rw(CTRL_REPLAY_ENABLE, 0);
     pulse_dma_reset();
+    ctrl_rw(CTRL_ID_ENABLE, 0);
+    if (load_shat(shat_path)) return 1;
     ctrl_rw(CTRL_AUDIO_ENABLE, 1);
     { uint64_t deadline = now_ns() + 2000000000ull;
       while (!(ctrl_rr(CTRL_AUDIO_STATUS) & 0x1u)) {
@@ -292,6 +313,8 @@ static int cmd_live(const char *shat_path, int32_t gain_q23, uint32_t limiter_th
     ctrl_rw(CTRL_OUTPUT_GAIN, 0);
     ctrl_rw(CTRL_OUTPUT_CTRL, 0x00000001u | ((ramp_step & 0xffu) << 8)); // start muted
     ctrl_rw(CTRL_MODE, MODE_LIVE);
+    ctrl_rw(CTRL_WATCHDOG_CYCLES, 160000000u);
+    ctrl_rw(CTRL_HEARTBEAT, 1);
     ctrl_rw(CTRL_REPLAY_ENABLE, 1);
 
     printf("Live ANC starting, muted. Unmuting and setting target gain to %d...\n", gain_q23);
@@ -301,10 +324,11 @@ static int cmd_live(const char *shat_path, int32_t gain_q23, uint32_t limiter_th
     signal(SIGINT, on_sigint);
     uint64_t until = now_ns() + (uint64_t)seconds * 1000000000ull;
     while (!g_stop && now_ns() < until) {
+        ctrl_rw(CTRL_HEARTBEAT, 1);
         uint32_t status = ctrl_rr(CTRL_AUDIO_STATUS);
-        if (status & 0x1eu) {
-            fprintf(stderr, "FIFO fault detected (status=0x%02x) -- muting and stopping\n", status);
-            break;
+        if ((status & 0x1eu) || ctrl_rr(CTRL_LIVE_FAULTS)) {
+            fprintf(stderr, "Audio fault (status=0x%02x faults=0x%x) -- muting and stopping\n", status, ctrl_rr(CTRL_LIVE_FAULTS));
+            return 1;
         }
         printf("adc_peak=%6d dac_peak=%6d sat=%u\n",
                sext24(ctrl_rr(CTRL_ADC_PEAK)), sext24(ctrl_rr(CTRL_DAC_PEAK)),
@@ -316,10 +340,55 @@ static int cmd_live(const char *shat_path, int32_t gain_q23, uint32_t limiter_th
     return 0;
 }
 
+// Identify the connected secondary path using the RTL xorshift32 probe.
+// The caller supplies an external synthetic plant or a measured physical path.
+static int cmd_identify(const char *out_path, unsigned seconds, int32_t gain,
+                        uint32_t limiter) {
+    int rc = 1;
+    FILE *out = fopen(out_path, "w");
+    if (!out) { perror(out_path); return 1; }
+    ctrl_rw(CTRL_OUTPUT_CTRL, 1);
+    ctrl_rw(CTRL_REPLAY_ENABLE, 0);
+    pulse_dma_reset();
+    ctrl_rw(CTRL_ID_ENABLE, 1);
+    ctrl_rw(CTRL_MODE, MODE_LIVE);
+    ctrl_rw(CTRL_OUTPUT_GAIN, (uint32_t)gain);
+    ctrl_rw(CTRL_LIMITER_THRESHOLD, limiter);
+    if (cmd_clock_check(2000)) goto stop;
+    ctrl_rw(CTRL_WATCHDOG_CYCLES, 160000000u);
+    ctrl_rw(CTRL_HEARTBEAT, 1);
+    ctrl_rw(CTRL_OUTPUT_CTRL, 0); // fixed gain (ramp_step=0)
+    ctrl_rw(CTRL_REPLAY_ENABLE, 1);
+    signal(SIGINT, on_sigint);
+    uint64_t until = now_ns() + (uint64_t)seconds * 1000000000ull;
+    while (!g_stop && now_ns() < until) {
+        ctrl_rw(CTRL_HEARTBEAT, 1);
+        if (ctrl_rr(CTRL_LIVE_FAULTS)) goto stop;
+        sleep_ms(100);
+    }
+    ctrl_rw(CTRL_REPLAY_ENABLE, 0);
+    until = now_ns() + 1000000000ull;
+    while (ctrl_rr(0x10) & 1u) if (now_ns() >= until) goto stop;
+    if (g_stop || !ctrl_rr(CTRL_ID_COMPLETED)) goto stop;
+    for (unsigned k=0;k<750;k++) {
+        ctrl_rw(CTRL_SHAT_READ_ADDR,k);
+        if (fprintf(out,"%06x\n",ctrl_rr(CTRL_SHAT_READ_DATA)&0xffffffu)<0) goto stop;
+    }
+    printf("Identification complete: %u samples, coefficients in %s\n",
+           ctrl_rr(CTRL_ID_COMPLETED),out_path);
+    rc=0;
+stop:
+    ctrl_rw(CTRL_OUTPUT_CTRL,1);
+    ctrl_rw(CTRL_REPLAY_ENABLE,0);
+    if (fclose(out)) rc=1;
+    return rc;
+}
+
 static void usage(const char *prog) {
     fprintf(stderr,
         "Usage: %s <subcommand> [options]\n"
         "Subcommands:\n"
+        "  identify -o shat_hex.txt [-n seconds] [-g gain] [-l limiter]\n"
         "  clock-check                          poll audio_clk_locked\n"
         "  monitor -k shat_hex.txt [-n seconds]  DAC muted, watch peaks/status\n"
         "  record  -k shat_hex.txt -o out.raw [-n seconds]\n"
@@ -339,7 +408,7 @@ int main(int argc, char **argv) {
     const char *buf_sysfs = "/sys/class/uio/uio1/maps/map0";
     unsigned seconds = 10, ramp_step = 4, timeout_ms = 2000;
     int32_t gain_q23 = 8388607; /* near-unity, see audio_output_stage.sv */
-    uint32_t limiter_q23 = 0xFFFFFFu;
+    uint32_t limiter_q23 = 0x7FFFFFu;
     int opt;
     optind = 2;
     while ((opt = getopt(argc, argv, "k:o:n:g:l:r:t:c:u:b:s:")) != -1) {
@@ -360,9 +429,13 @@ int main(int argc, char **argv) {
     }
 
     if (open_ctrl(ctrl_uio) < 0) return 1;
+    if (atexit(safe_stop)) return 1;
 
     if (strcmp(subcmd, "clock-check") == 0) {
         return cmd_clock_check(timeout_ms);
+    } else if (strcmp(subcmd, "identify") == 0) {
+        if (!out_path || gain_q23 <= 0 || gain_q23 > 8388607 || limiter_q23 > 8388607) return 2;
+        return cmd_identify(out_path, seconds, gain_q23, limiter_q23);
     } else if (strcmp(subcmd, "monitor") == 0) {
         if (!shat_path) { usage(argv[0]); return 2; }
         return cmd_monitor(shat_path, seconds);
