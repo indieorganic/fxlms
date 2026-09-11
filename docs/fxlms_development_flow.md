@@ -266,6 +266,12 @@ registers are:
 | `0x70` | Heartbeat |
 | `0x74` | Sticky live fault bits |
 
+For repeatable listening checks, `sw/phase5_synthetic_wav` streams manifest-listed
+`x[n]`/`d[n]` vectors through the FPGA digital closed-loop path and writes a
+`<pattern>_before.wav` disturbance file plus a `<pattern>_after.wav` residual
+file. Its invocation and manifest format are documented in
+`sw/README_phase5_synthetic_wav.md`.
+
 The physical setup follows the Pmod I2S2 connection document: 1.8 V FPGA
 FMC side, 3.3 V FL1010-V expansion side, JP1 in slave mode, synchronized
 24 kHz stereo I2S, and powered line-level microphone preamplifiers. Start
