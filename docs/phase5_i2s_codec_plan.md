@@ -2,8 +2,14 @@
 
 ## Status
 
-Not started. This is a design plan only — no RTL or software has been
-written against it yet.
+Historical design plan: Phase 5 RTL and software now exist, including the
+shared-core arbiter, live I2S chain, and `sw/phase5_live_test.c`. The sections
+below retain the original implementation proposal and are not an as-built
+specification or a current verification pass report.
+
+For the 2026-09-11 implementation review and proposed deterministic noise,
+synthetic-path identification, and serial closed-loop tests, see
+[Phase 5 synthetic verification plan](phase5_synthetic_verification_plan.md).
 
 ## Objective
 
