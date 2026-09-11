@@ -23,4 +23,20 @@ module audio_mmcm (
   output logic audio_clk,
   output logic locked
 );
+
+
+
+clk_wiz_0 clk_wiz_inst
+  (
+  // Clock out ports  
+    .clk_out1(audio_clk),
+  // Status and control signals               
+    .resetn(pl_resetn), 
+    .locked(locked),
+  // Clock in ports
+    .clk_in1(pl_clk)
+  );
+
+
+
 endmodule

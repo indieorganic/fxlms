@@ -21,8 +21,8 @@ set_property PACKAGE_PIN K18 [get_ports {LED[3]}]
 # DAC / stereo line-out: Pmod J1 pins 1..4 -> FL1010-V J3 pins 3..6
 set_property PACKAGE_PIN AA1 [get_ports i2s_dac_mclk]
 set_property PACKAGE_PIN AA2 [get_ports i2s_dac_lrclk]
-set_property PACKAGE_PIN Y1  [get_ports i2s_dac_bclk]
-set_property PACKAGE_PIN Y2  [get_ports i2s_dac_sdata]
+set_property PACKAGE_PIN Y1 [get_ports i2s_dac_bclk]
+set_property PACKAGE_PIN Y2 [get_ports i2s_dac_sdata]
 
 # ADC / stereo line-in: Pmod J1 pins 7..10 -> FL1010-V J3 pins 7..10
 set_property PACKAGE_PIN V7 [get_ports i2s_adc_mclk]
@@ -30,35 +30,32 @@ set_property PACKAGE_PIN V8 [get_ports i2s_adc_lrclk]
 set_property PACKAGE_PIN Y3 [get_ports i2s_adc_bclk]
 set_property PACKAGE_PIN Y4 [get_ports i2s_adc_sdata]
 
-set_property IOSTANDARD LVCMOS18 [get_ports {
-    i2s_dac_mclk
-    i2s_dac_lrclk
-    i2s_dac_bclk
-    i2s_dac_sdata
-    i2s_adc_mclk
-    i2s_adc_lrclk
-    i2s_adc_bclk
-    i2s_adc_sdata
-}]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_dac_mclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_dac_lrclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_dac_bclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_dac_sdata]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_adc_mclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_adc_lrclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_adc_bclk]
+set_property IOSTANDARD LVCMOS18 [get_ports i2s_adc_sdata]
 
 # Slow edges and modest drive strength reduce ringing across the FMC adapter
 # and short jumper wires.  These properties apply only to FPGA outputs.
-set_property SLEW SLOW [get_ports {
-    i2s_dac_mclk
-    i2s_dac_lrclk
-    i2s_dac_bclk
-    i2s_dac_sdata
-    i2s_adc_mclk
-    i2s_adc_lrclk
-    i2s_adc_bclk
-}]
+set_property SLEW SLOW [get_ports i2s_dac_mclk]
+set_property SLEW SLOW [get_ports i2s_dac_lrclk]
+set_property SLEW SLOW [get_ports i2s_dac_bclk]
+set_property SLEW SLOW [get_ports i2s_dac_sdata]
+set_property SLEW SLOW [get_ports i2s_adc_mclk]
+set_property SLEW SLOW [get_ports i2s_adc_lrclk]
+set_property SLEW SLOW [get_ports i2s_adc_bclk]
 
-set_property DRIVE 8 [get_ports {
-    i2s_dac_mclk
-    i2s_dac_lrclk
-    i2s_dac_bclk
-    i2s_dac_sdata
-    i2s_adc_mclk
-    i2s_adc_lrclk
-    i2s_adc_bclk
-}]
+set_property DRIVE 8 [get_ports i2s_dac_mclk]
+set_property DRIVE 8 [get_ports i2s_dac_lrclk]
+set_property DRIVE 8 [get_ports i2s_dac_bclk]
+set_property DRIVE 8 [get_ports i2s_dac_sdata]
+set_property DRIVE 8 [get_ports i2s_adc_mclk]
+set_property DRIVE 8 [get_ports i2s_adc_lrclk]
+set_property DRIVE 8 [get_ports i2s_adc_bclk]
+
+set_false_path -from [get_clocks clk_pl_0] -to [get_clocks -of_objects [get_pins audio_mmcm_i/clk_wiz_inst/inst/mmcme4_adv_inst/CLKOUT0]]
+set_false_path -from [get_clocks -of_objects [get_pins audio_mmcm_i/clk_wiz_inst/inst/mmcme4_adv_inst/CLKOUT0]] -to [get_clocks clk_pl_0]
