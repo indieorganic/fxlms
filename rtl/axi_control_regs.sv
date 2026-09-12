@@ -25,7 +25,8 @@
 //   0x2c AUDIO_STATUS read-only, sticky until written (any write clears
 //        all bits): bit 0 audio_clk_locked (live, not sticky), bit 1 ADC
 //        FIFO overflow, bit 2 ADC FIFO underflow, bit 3 DAC FIFO
-//        overflow, bit 4 DAC FIFO underflow
+//        overflow, bit 4 DAC FIFO underflow, bit 5 WAV playback FIFO
+//        overflow, bit 6 WAV playback FIFO underflow (MODE=3 only)
 //   0x30 AUDIO_CTRL read/write: bit 0 input channel swap, bit 1
 //        reference-channel sign invert, bit 2 error-channel sign invert
 //   0x34 OUTPUT_GAIN read/write: Q1.23 signed multiplier applied ahead of
@@ -95,6 +96,8 @@ module axi_control_regs #(
   input  logic                      adc_fifo_underflow,
   input  logic                      dac_fifo_overflow,
   input  logic                      dac_fifo_underflow,
+  input  logic                      playback_fifo_overflow,
+  input  logic                      playback_fifo_underflow,
   output logic                      audio_ch_swap,
   output logic                      audio_ref_invert,
   output logic                      audio_err_invert,
@@ -126,6 +129,7 @@ module axi_control_regs #(
   logic [31:0] adc_frame_count_q, dac_frame_count_q, saturation_count_q;
   logic adc_fifo_overflow_sticky, adc_fifo_underflow_sticky;
   logic dac_fifo_overflow_sticky, dac_fifo_underflow_sticky;
+  logic playback_fifo_overflow_sticky, playback_fifo_underflow_sticky;
 
   logic [AXI_ADDR_WIDTH-1:0] awaddr_q;
   logic [31:0]               wdata_q;
@@ -191,6 +195,8 @@ module axi_control_regs #(
       adc_fifo_underflow_sticky <= 1'b0;
       dac_fifo_overflow_sticky  <= 1'b0;
       dac_fifo_underflow_sticky <= 1'b0;
+      playback_fifo_overflow_sticky  <= 1'b0;
+      playback_fifo_underflow_sticky <= 1'b0;
     end else begin
       heartbeat <= 1'b0;
       coef_load <= 1'b0;
@@ -208,6 +214,8 @@ module axi_control_regs #(
       if (adc_fifo_underflow) adc_fifo_underflow_sticky <= 1'b1;
       if (dac_fifo_overflow)  dac_fifo_overflow_sticky  <= 1'b1;
       if (dac_fifo_underflow) dac_fifo_underflow_sticky <= 1'b1;
+      if (playback_fifo_overflow)  playback_fifo_overflow_sticky  <= 1'b1;
+      if (playback_fifo_underflow) playback_fifo_underflow_sticky <= 1'b1;
 
       if (aw_take) begin
         awaddr_q   <= s_axi_awaddr;
@@ -252,6 +260,8 @@ module axi_control_regs #(
             adc_fifo_underflow_sticky <= 1'b0;
             dac_fifo_overflow_sticky  <= 1'b0;
             dac_fifo_underflow_sticky <= 1'b0;
+            playback_fifo_overflow_sticky  <= 1'b0;
+            playback_fifo_underflow_sticky <= 1'b0;
           end
           5'h0C: if (write_strb[0]) begin
             audio_ch_swap    <= write_data[0];
@@ -305,7 +315,8 @@ module axi_control_regs #(
           5'h07: s_axi_rdata <= {{(32-COEF_ADDR_WIDTH){1'b0}}, dplant_coef_addr_q};
           5'h09: s_axi_rdata <= {30'b0, mode};
           5'h0A: s_axi_rdata <= {31'b0, audio_enable};
-          5'h0B: s_axi_rdata <= {27'b0, dac_fifo_underflow_sticky, dac_fifo_overflow_sticky,
+          5'h0B: s_axi_rdata <= {25'b0, playback_fifo_underflow_sticky, playback_fifo_overflow_sticky,
+                                  dac_fifo_underflow_sticky, dac_fifo_overflow_sticky,
                                   adc_fifo_underflow_sticky, adc_fifo_overflow_sticky, audio_clk_locked};
           5'h0C: s_axi_rdata <= {29'b0, audio_err_invert, audio_ref_invert, audio_ch_swap};
           5'h0D: s_axi_rdata <= {{8{output_gain_q23[23]}}, output_gain_q23};

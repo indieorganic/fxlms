@@ -242,6 +242,17 @@ module fpga_top (
    .fifo_overflow(playback_fifo_overflow), .fifo_underflow(playback_fifo_underflow)
  );
 
+ // playback_fifo_overflow is on the CDC FIFO's write side, clocked by
+ // pl_clk (same domain as axi_control_regs below), so it needs no further
+ // sync. playback_fifo_underflow is on the read side, clocked by
+ // audio_clk -- 2-flop synchronize it into pl_clk before latching it,
+ // mirroring fxlms_live_stream.sv's adc_overflow_p1/p2 pattern.
+ logic playback_underflow_p1, playback_underflow_p2;
+ always_ff @(posedge pl_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin playback_underflow_p1 <= 1'b0; playback_underflow_p2 <= 1'b0; end
+   else begin playback_underflow_p1 <= playback_fifo_underflow; playback_underflow_p2 <= playback_underflow_p1; end
+ end
+
  design_1 design_1_i (
    .M_AXIS_MM2S_tdata  (dma_mm2s_tdata),
    .M_AXIS_MM2S_tkeep  (dma_mm2s_tkeep),
@@ -448,6 +459,7 @@ module fpga_top (
    .audio_enable(audio_enable), .audio_clk_locked(audio_clk_locked_pl),
    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+   .playback_fifo_overflow(playback_fifo_overflow), .playback_fifo_underflow(playback_underflow_p2),
    .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
    .output_gain_q23(output_gain_q23), .output_mute(output_mute),
    .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),

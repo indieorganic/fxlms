@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Phase 5: the single anc_fxlms_24k_bram instance shared by all three
 // coexisting stream wrappers (Phase 3 replay, Phase 4 digital closed loop,
-// Phase 5 live I2S), selected by `mode` -- the "shared core via mux"
+// Phase 5 live I2S; mode==3, I2S WAV playback, needs no ANC processing and
+// is kept explicitly idle below), selected by `mode` -- the "shared core
+// via mux"
 // architecture from docs/phase5_i2s_codec_plan.md's "Core sharing" section,
 // as opposed to giving each wrapper its own core instance the way Phase 3/4
 // did.
@@ -46,7 +48,9 @@ module fxlms_core_arbiter #(
   input logic [$clog2(PATH_LEN)-1:0] shat_load_addr,
   input logic signed [DW-1:0] shat_load_data,
 
-  // Per-wrapper request side, mode 0/1/2 = Phase 3/4/5.
+  // Per-wrapper request side, mode 0/1/2 = Phase 3/4/5. mode 3 (I2S WAV
+  // playback) has no request bundle of its own -- it keeps the shared core
+  // idle, see the explicit case below.
   input logic p3_sample_tick, p4_sample_tick, p5_sample_tick,
   input logic p3_start_anc,   p4_start_anc,   p5_start_anc,
   input logic signed [DW-1:0] p3_x_in, p4_x_in, p5_x_in,
@@ -77,6 +81,11 @@ module fxlms_core_arbiter #(
       2'd2: begin
         sample_tick = p5_sample_tick; start_anc = p5_start_anc;
         x_in = p5_x_in; err_in = p5_err_in; err_valid = p5_err_valid;
+      end
+      2'd3: begin
+        // I2S WAV playback: no ANC request bundle, keep the shared core idle.
+        sample_tick = 1'b0; start_anc = 1'b0;
+        x_in = '0; err_in = '0; err_valid = 1'b0;
       end
       default: begin
         sample_tick = p3_sample_tick; start_anc = p3_start_anc;

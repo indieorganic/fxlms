@@ -85,8 +85,8 @@ static int write_wav(const char *path, const int32_t *samples, size_t n, unsigne
     int rc = ferror(f) ? -1 : 0; fclose(f); return rc;
 }
 
-static int dma_transfer(uint64_t src, uint64_t dst, size_t len, unsigned timeout_ms) {
-    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull; dw(MM2S_CR, RESET); dw(S2MM_CR, RESET); while ((dr(MM2S_CR) & RESET) || (dr(S2MM_CR) & RESET)) if (now_ns() >= end) return -1; dw(MM2S_SR, 0x7000u); dw(S2MM_SR, 0x7000u); dw(S2MM_CR, RUN); dw(S2MM_DA, (uint32_t)dst); dw(S2MM_LEN, (uint32_t)len); dw(MM2S_CR, RUN); dw(MM2S_SA, (uint32_t)src); dw(MM2S_LEN, (uint32_t)len); while (now_ns() < end) { uint32_t a = dr(MM2S_SR), b = dr(S2MM_SR); if ((a | b) & ERR) return -1; if ((a & IDLE) && (b & IDLE)) return 0; } return -1;
+static int mm2s_transfer(uint64_t src, size_t len, unsigned timeout_ms) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull; dw(MM2S_CR, RESET); while (dr(MM2S_CR) & RESET) if (now_ns() >= end) return -1; dw(MM2S_SR, 0x7000u); dw(MM2S_CR, RUN); dw(MM2S_SA, (uint32_t)src); dw(MM2S_LEN, (uint32_t)len); while (now_ns() < end) { uint32_t a = dr(MM2S_SR); if (a & ERR) return -1; if (a & IDLE) return dr(MM2S_LEN) == len ? 0 : -1; } return -1;
 }
 static int s2mm_transfer(uint64_t dst, size_t len, unsigned timeout_ms) {
     uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull; dw(S2MM_CR, RESET); while (dr(S2MM_CR) & RESET) if (now_ns() >= end) return -1; dw(S2MM_SR, 0x7000u); dw(S2MM_CR, RUN); dw(S2MM_DA, (uint32_t)dst); dw(S2MM_LEN, (uint32_t)len); while (now_ns() < end) { uint32_t s = dr(S2MM_SR); if (s & ERR) return -1; if (s & IDLE) return dr(S2MM_LEN) == len ? 0 : -1; } return -1;
@@ -102,8 +102,10 @@ static void reset_core(void) { cw(CTRL_DMA_RESET, 1); delay_ms(1); cw(CTRL_DMA_R
 static int wait_lock(unsigned timeout_ms) { uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull; while (now_ns() < end) { if (cr(0x2c) & 1u) return 0; delay_ms(10); } return -1; }
 
 static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
-    struct wav w; if (read_wav(in, &w)) return 1; int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys; if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1; size_t half = map_n / 2; reset_core(); cw(CTRL_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; } cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_PLAYBACK); cw(CTRL_REPLAY_ENABLE, 1);
-    unsigned char *src = mem; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = wav_sample(&w, base + i, 0), r = w.channels == 2 ? wav_sample(&w, base + i, 1) : l; uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 24) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (dma_transfer(phys, phys + half, n * FRAME_BYTES, timeout)) { fprintf(stderr, "playback DMA failed\n"); return 1; } }
+    struct wav w; if (read_wav(in, &w)) return 1; int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys; if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1; reset_core(); cw(CTRL_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; } cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_PLAYBACK); cw(CTRL_REPLAY_ENABLE, 1);
+    // MODE=3 playback is MM2S-only: the S2MM mux has no producer in this
+    // mode, so a two-way dma_transfer() would spin until S2MM times out.
+    unsigned char *src = mem; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = wav_sample(&w, base + i, 0), r = w.channels == 2 ? wav_sample(&w, base + i, 1) : l; uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 24) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (mm2s_transfer(phys, n * FRAME_BYTES, timeout)) { fprintf(stderr, "playback DMA failed\n"); return 1; } }
     delay_ms((unsigned)((w.frames * 1000ull) / 24000ull + 100)); cw(CTRL_REPLAY_ENABLE, 0); cw(CTRL_OUTPUT_CTRL, 1); free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); (void)bits_out; return 0;
 }
 
