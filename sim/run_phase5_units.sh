@@ -38,3 +38,6 @@ rg -q '^PHASE5_I2S_PASS' i2s.log
 xrun -64bit -sv -top tb_i2s_playback_stream "$root/tb/phase5/tb_i2s_playback_stream.sv" \
   "$root/rtl/i2s_playback_stream.sv" "$root/rtl/audio_cdc_fifo.sv" -l playback_stream.log
 rg -q '^PHASE5_PLAYBACK_STREAM_PASS' playback_stream.log
+xrun -64bit -sv -top tb_i2s_loopback "$root/tb/phase5/tb_i2s_loopback.sv" \
+  "$root/rtl/audio_clk_gen.sv" "$root/rtl/i2s_rx.sv" "$root/rtl/i2s_tx.sv" -l loopback.log
+rg -q '^PHASE5_LOOPBACK_MUX_PASS' loopback.log
