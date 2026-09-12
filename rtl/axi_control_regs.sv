@@ -18,7 +18,7 @@
 //        digital closed loop, 2 = Phase 5 live I2S (selects which
 //        wrapper's stream is connected to the shared DMA in fpga_top, and
 //        which wrapper's request bundle fxlms_core_arbiter routes to the
-//        one shared FxLMS core)
+//        one shared FxLMS core), 3 = WAV playback to I2S TX
 //   0x28 AUDIO_ENABLE read/write bit 0: enables audio_clk_gen/i2s_rx/tx,
 //        kept separate from MODE/REPLAY_ENABLE so the clock domain can be
 //        brought up and its lock confirmed before selecting MODE=2
@@ -47,6 +47,8 @@
 //        asserted (peak_meter.sv resets with the synchronized
 //        audio_enable, not on a separate clear pulse)
 //   0x58 DAC_PEAK read-only: same as ADC_PEAK, for the DAC output
+//   0x78 RECORD_SOURCE read/write bit 0: 0 = {e,y} tap, 1 = raw I2S RX
+//        {right,left} samples
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
   parameter int unsigned COEF_ADDR_WIDTH = 10,
@@ -101,6 +103,7 @@ module axi_control_regs #(
   output logic [7:0]                output_gain_ramp_step,
   output logic [23:0]               limiter_threshold_q23,
   output logic                      record_enable,
+  output logic                      record_source_raw,
   input  logic                      adc_frame_pulse,
   input  logic                      dac_frame_pulse,
   input  logic                      saturation_pulse,
@@ -180,6 +183,7 @@ module axi_control_regs #(
       output_gain_ramp_step <= 8'd1;
       limiter_threshold_q23 <= 24'hFFFFFF;
       record_enable     <= 1'b0;
+      record_source_raw <= 1'b0;
       adc_frame_count_q <= '0;
       dac_frame_count_q <= '0;
       saturation_count_q <= '0;
@@ -269,6 +273,7 @@ module axi_control_regs #(
                 limiter_threshold_q23[byte_index*8 +: 8] <= write_data[byte_index*8 +: 8];
           end
           5'h10: if (write_strb[0]) record_enable <= write_data[0];
+          5'h1e: if (write_strb[0]) record_source_raw <= write_data[0];
           5'h11: adc_frame_count_q <= '0;
           5'h12: dac_frame_count_q <= '0;
           5'h13: saturation_count_q <= '0;
@@ -307,6 +312,7 @@ module axi_control_regs #(
           5'h0E: s_axi_rdata <= {16'b0, output_gain_ramp_step, 7'b0, output_mute};
           5'h0F: s_axi_rdata <= {8'b0, limiter_threshold_q23};
           5'h10: s_axi_rdata <= {31'b0, record_enable};
+          5'h1e: s_axi_rdata <= {31'b0, record_source_raw};
           5'h11: s_axi_rdata <= adc_frame_count_q;
           5'h12: s_axi_rdata <= dac_frame_count_q;
           5'h13: s_axi_rdata <= saturation_count_q;

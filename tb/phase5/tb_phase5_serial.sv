@@ -40,7 +40,7 @@ module tb_phase5_serial;
     .busy(busy),.sample_valid(sample_valid),.adc_fifo_overflow(ao),.adc_fifo_underflow(au),
     .dac_fifo_overflow(dover),.dac_fifo_underflow(du),.core_sample_tick(tick),
     .core_start_anc(start_anc),.core_x_in(xin),.core_err_in(ein),.core_err_valid(err_valid),
-    .id_enable(id_enable),.core_id_done(id_done),.core_start_id(start_id),
+    .id_enable(id_enable),.record_source_raw(1'b0),.core_id_done(id_done),.core_start_id(start_id),
     .core_probe_in(probe),.core_mic_in(mic),.id_completed(completed),
     .core_idle(idle),.core_y_out(y),.core_y_valid(yvalid));
   fxlms_core_arbiter #(.PATH_LEN(L),.CTRL_LEN(C)) arb(

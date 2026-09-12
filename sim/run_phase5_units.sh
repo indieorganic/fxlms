@@ -19,7 +19,7 @@ xrun -64bit -sv -top tb_phase5_top "$root/tb/phase5/phase5_ps_clock_bfm.sv" \
   "$root/rtl/i2s_rx.sv" "$root/rtl/i2s_tx.sv" "$root/rtl/audio_cdc_fifo.sv" \
   "$root/rtl/audio_output_stage.sv" "$root/rtl/audio_fault_monitor.sv" "$root/rtl/peak_meter.sv" \
   "$root/rtl/axi_control_regs.sv" "$root/rtl/dma_reset_ctrl.sv" \
-  "$root/rtl/fxlms_live_stream.sv" "$root/rtl/fxlms_core_arbiter.sv" \
+  "$root/rtl/fxlms_live_stream.sv" "$root/rtl/i2s_playback_stream.sv" "$root/rtl/fxlms_core_arbiter.sv" \
   "$root/rtl/fxlms_replay_stream.sv" "$root/rtl/fxlms_closed_loop_stream.sv" \
   "$root/rtl/secondary_path_fir.sv" "$root/rtl/anc_fxlms_24k_bram.sv" \
   "$root/rtl/nlms_gain_div_q23.sv" "$root/rtl/udiv64_seq.sv" -l top.log

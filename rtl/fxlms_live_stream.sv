@@ -35,9 +35,9 @@ module fxlms_live_stream #(
   output logic signed [DW-1:0] y_out_audio,
   output logic y_out_audio_valid,
 
-  // Optional recording tap (pl_clk domain), same output frame layout as
-  // fxlms_replay_stream/fxlms_closed_loop_stream: y[n] in [23:0], e[n]
-  // (here, the error-mic sample used for this ANC update) in [47:24].
+  // Optional recording tap (pl_clk domain). In the default mode it carries
+  // y[n] in [23:0] and the error-mic sample in [47:24]. record_source_raw
+  // selects raw I2S RX left/right instead for WAV capture.
   output logic [63:0] m_tdata,
   output logic [7:0] m_tkeep,
   output logic m_tlast,
@@ -64,6 +64,7 @@ module fxlms_live_stream #(
   output logic core_err_valid,
   // Shared-core response side (broadcast from fxlms_core_arbiter.sv).
   input logic id_enable,
+  input logic record_source_raw,
   input logic core_id_done,
   output logic core_start_id,
   output logic signed [DW-1:0] core_probe_in, core_mic_in,
@@ -76,7 +77,7 @@ module fxlms_live_stream #(
   // use the same output FIFO/stage/frame boundary as ANC commands.
   logic pending, read_pending, started, session_id;
   logic [31:0] prng;
-  logic signed [DW-1:0] err_latched, command;
+  logic signed [DW-1:0] err_latched, ref_latched, command;
   logic command_valid;
   logic [2*DW-1:0] adc_data;
   logic adc_valid, adc_empty, adc_full, adc_overflow_a;
@@ -118,7 +119,7 @@ module fxlms_live_stream #(
       pending<=0; read_pending<=0; started<=0; session_id<=0;
       core_sample_tick<=0; core_start_anc<=0; core_start_id<=0;
       core_x_in<=0; core_err_in<=0; core_probe_in<=0; core_mic_in<=0;
-      command<=0; command_valid<=0; err_latched<=0; sample_valid<=0;
+      command<=0; command_valid<=0; err_latched<=0; ref_latched<=0; sample_valid<=0;
       prng<=32'd7; id_completed<=0;
     end else begin
       core_sample_tick<=0; core_start_anc<=0; core_start_id<=0;
@@ -135,6 +136,7 @@ module fxlms_live_stream #(
         pending<=1; core_sample_tick<=1; sample_valid<=1;
         core_x_in<=adc_data[2*DW-1:DW]; core_err_in<=adc_data[DW-1:0];
         core_mic_in<=adc_data[DW-1:0]; err_latched<=adc_data[DW-1:0];
+        ref_latched<=adc_data[2*DW-1:DW];
         if(session_id) begin
           core_probe_in<=$signed(prng[31:8]) >>> 3;
           command<=$signed(prng[31:8]) >>> 3; command_valid<=1;
@@ -162,7 +164,8 @@ module fxlms_live_stream #(
       if(result_valid) begin
         if(rec_valid_reg && !m_tready) capture_drop_count<=capture_drop_count+1;
         else begin
-          rec_reg<={{(64-2*DW){1'b0}},err_latched,(session_id ? core_probe_in : core_y_out)};
+          rec_reg <= record_source_raw ? {{(64-2*DW){1'b0}},err_latched,ref_latched} :
+                     {{(64-2*DW){1'b0}},err_latched,(session_id ? core_probe_in : core_y_out)};
           rec_valid_reg<=1;
         end
       end

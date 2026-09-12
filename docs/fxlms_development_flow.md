@@ -265,12 +265,18 @@ registers are:
 | `0x6c` | Watchdog interval in PL clocks |
 | `0x70` | Heartbeat |
 | `0x74` | Sticky live fault bits |
+| `0x78` | Raw I2S RX recording source select |
 
 For repeatable listening checks, `sw/phase5_synthetic_wav` streams manifest-listed
 `x[n]`/`d[n]` vectors through the FPGA digital closed-loop path and writes a
 `<pattern>_before.wav` disturbance file plus a `<pattern>_after.wav` residual
 file. Its invocation and manifest format are documented in
 `sw/README_phase5_synthetic_wav.md`.
+
+The target-side I2S file utility is `sw/i2s_wav_tool`: `play` sends a 24 kHz
+PCM WAV through the FPGA I2S TX serializer, while `record` captures an exact
+number of I2S RX frames into a mono WAV. See `sw/README_i2s_wav_tool.md` for
+the channel mapping and UIO options.
 
 The physical setup follows the Pmod I2S2 connection document: 1.8 V FPGA
 FMC side, 3.3 V FL1010-V expansion side, JP1 in slave mode, synchronized

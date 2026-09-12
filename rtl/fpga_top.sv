@@ -29,7 +29,7 @@ module fpga_top (
     input  logic i2s_adc_sdata
 );
 
- wire record_enable, audio_clk_locked_pl, adc_frame_pulse;
+ wire record_enable, record_source_raw, audio_clk_locked_pl, adc_frame_pulse;
  wire        pl_clk;
  wire        pl_resetn;
  wire        dma_base_resetn;
@@ -152,11 +152,16 @@ module fpga_top (
  );
 
  wire signed [23:0] dac_left_q23, dac_right_q23;
+ wire signed [23:0] playback_left_q23, playback_right_q23;
+ wire playback_sample_valid, playback_fifo_overflow, playback_fifo_underflow;
+
+ wire signed [23:0] dac_tx_left_q23 = (mode == 2'd3 && replay_enable && playback_sample_valid) ? playback_left_q23 : dac_left_q23;
+ wire signed [23:0] dac_tx_right_q23 = (mode == 2'd3 && replay_enable && playback_sample_valid) ? playback_right_q23 : dac_right_q23;
 
  i2s_tx #(.DW(24)) i2s_tx_i (
    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
    .lrclk(lrclk), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos),
-   .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23),
+   .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
    .sdata(i2s_dac_sdata)
  );
 
@@ -209,7 +214,7 @@ module fpga_top (
  // for the MM2S (DDR->PL) direction at all -- audio is paced by LRCLK,
  // not DMA -- so dma_mm2s_tready is simply held low in that mode; S2MM
  // (PL->DDR) instead carries fxlms_live_stream's optional recording tap.
- wire        p3_s_tready, p4_s_tready;
+ wire        p3_s_tready, p4_s_tready, p6_s_tready;
  wire [63:0] p3_m_tdata, p4_m_tdata, p5_m_tdata;
  wire [7:0]  p3_m_tkeep, p4_m_tkeep, p5_m_tkeep;
  wire        p3_m_tlast, p4_m_tlast, p5_m_tlast;
@@ -218,7 +223,7 @@ module fpga_top (
  wire        p3_busy, p4_busy, p5_busy;
  wire        p3_sample_valid, p4_sample_valid, p5_sample_valid;
 
- assign dma_mm2s_tready = (mode == 2'd2) ? 1'b0        : (mode == 2'd1) ? p4_s_tready : p3_s_tready;
+ assign dma_mm2s_tready = (mode == 2'd3) ? p6_s_tready : (mode == 2'd2) ? 1'b0 : (mode == 2'd1) ? p4_s_tready : p3_s_tready;
  assign dma_s2mm_tdata  = (mode == 2'd2) ? p5_m_tdata   : (mode == 2'd1) ? p4_m_tdata  : p3_m_tdata;
  assign dma_s2mm_tkeep  = (mode == 2'd2) ? p5_m_tkeep   : (mode == 2'd1) ? p4_m_tkeep  : p3_m_tkeep;
  assign dma_s2mm_tlast  = (mode == 2'd2) ? p5_m_tlast   : (mode == 2'd1) ? p4_m_tlast  : p3_m_tlast;
@@ -226,6 +231,16 @@ module fpga_top (
  assign p5_m_tready = (mode == 2'd2) ? dma_s2mm_tready : 1'b0;
  assign replay_busy         = (mode == 2'd2) ? p5_busy         : (mode == 2'd1) ? p4_busy         : p3_busy;
  assign replay_sample_valid = (mode == 2'd2) ? p5_sample_valid : (mode == 2'd1) ? p4_sample_valid : p3_sample_valid;
+
+ wire playback_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
+ i2s_playback_stream #(.DW(24)) phase5_playback_i (
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && (mode == 2'd3)),
+   .s_tdata(dma_mm2s_tdata), .s_tvalid(dma_mm2s_tvalid && (mode == 2'd3)),
+   .s_tready(p6_s_tready), .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .frame_tick(playback_frame_tick), .sample_left(playback_left_q23),
+   .sample_right(playback_right_q23), .sample_valid(playback_sample_valid),
+   .fifo_overflow(playback_fifo_overflow), .fifo_underflow(playback_fifo_underflow)
+ );
 
  design_1 design_1_i (
    .M_AXIS_MM2S_tdata  (dma_mm2s_tdata),
@@ -440,6 +455,7 @@ module fpga_top (
    .id_enable(id_enable), .id_completed(id_completed),
    .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
    .record_enable(record_enable),
+   .record_source_raw(record_source_raw),
    .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
    .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
  );
@@ -500,7 +516,7 @@ module fpga_top (
    .busy(p5_busy), .sample_valid(p5_sample_valid),
    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
-   .id_enable(id_enable), .core_id_done(core_id_done), .core_start_id(p5_start_id),
+   .id_enable(id_enable), .record_source_raw(record_source_raw), .core_id_done(core_id_done), .core_start_id(p5_start_id),
    .core_probe_in(p5_probe_in), .core_mic_in(p5_mic_in), .id_completed(id_completed),
    .core_sample_tick(p5_sample_tick), .core_start_anc(p5_start_anc),
    .core_x_in(p5_x_in), .core_err_in(p5_err_in), .core_err_valid(p5_err_valid),
