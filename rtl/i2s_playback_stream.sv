@@ -18,6 +18,13 @@ module i2s_playback_stream #(
   logic [2*DW-1:0] fifo_rd_data;
   logic [2*DW-1:0] fifo_wr_data;
   logic signed [DW-1:0] held_left, held_right;
+  // Tracks a fetch already issued but not yet landed (fifo_rd_valid pulses
+  // one cycle after fifo_rd_en). Without this, the startup read-ahead below
+  // re-triggers on the cycle between issuing the first fetch and
+  // sample_valid finally rising (sample_valid lags fifo_rd_valid by one
+  // cycle), popping a second entry before the first was ever observed and
+  // silently dropping the stream's first sample.
+  logic rd_pending;
 
   assign fifo_wr_data = {s_tdata[32+DW-1:32], s_tdata[DW-1:0]};
   assign s_tready = enable && !fifo_full;
@@ -31,18 +38,24 @@ module i2s_playback_stream #(
 
   // Read ahead at startup and once per stereo boundary. FIFO reads are
   // registered, so a fetched sample is used from the following frame.
-  assign fifo_rd_en = !fifo_empty && (!sample_valid || frame_tick);
+  assign fifo_rd_en = !fifo_empty && !rd_pending && (!sample_valid || frame_tick);
   // A started stream with no queued frame at a stereo boundary repeats the
   // last sample. Report that starvation even though the FIFO pop itself is
   // gated to avoid generating an invalid read.
   assign fifo_underflow = sample_valid && frame_tick && fifo_empty;
   always_ff @(posedge audio_clk or negedge audio_rst_n) begin
     if (!audio_rst_n) begin
-      held_left <= '0; held_right <= '0; sample_valid <= 1'b0;
-    end else if (fifo_rd_valid) begin
-      held_left <= fifo_rd_data[DW-1:0];
-      held_right <= fifo_rd_data[2*DW-1:DW];
-      sample_valid <= 1'b1;
+      held_left <= '0; held_right <= '0; sample_valid <= 1'b0; rd_pending <= 1'b0;
+    end else begin
+      if (fifo_rd_valid) begin
+        held_left <= fifo_rd_data[DW-1:0];
+        held_right <= fifo_rd_data[2*DW-1:DW];
+        sample_valid <= 1'b1;
+        rd_pending <= 1'b0;
+      end
+      // Ordered after the fifo_rd_valid block so a fetch issued the same
+      // cycle a previous one lands correctly leaves rd_pending set.
+      if (fifo_rd_en) rd_pending <= 1'b1;
     end
   end
   assign sample_left = held_left;

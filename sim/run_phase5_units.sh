@@ -35,3 +35,6 @@ rg -q '^PHASE5_COMPAT_PASS phase=4' compat.log
 xrun -64bit -sv -top tb_phase5_i2s "$root/tb/phase5/tb_phase5_i2s.sv" \
   "$root/rtl/audio_clk_gen.sv" "$root/rtl/i2s_rx.sv" "$root/rtl/i2s_tx.sv" -l i2s.log
 rg -q '^PHASE5_I2S_PASS' i2s.log
+xrun -64bit -sv -top tb_i2s_playback_stream "$root/tb/phase5/tb_i2s_playback_stream.sv" \
+  "$root/rtl/i2s_playback_stream.sv" "$root/rtl/audio_cdc_fifo.sv" -l playback_stream.log
+rg -q '^PHASE5_PLAYBACK_STREAM_PASS' playback_stream.log
