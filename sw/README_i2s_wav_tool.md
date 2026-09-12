@@ -36,9 +36,9 @@ word; 16-bit output is convenient for normal listening. Recording selects
 the raw RX tap, keeps the DAC muted, and writes the WAVs only after all
 requested frames have been received.
 
-The default UIO paths are `/dev/uio2` for control, `/dev/uio0` for AXI DMA,
-`/dev/uio1` for the reserved buffer, and
-`/sys/class/uio/uio1/maps/map0` for its physical address. Override them with
+The default UIO paths are `/dev/uio5` for control, `/dev/uio4` for AXI DMA,
+`/dev/uio6` for the reserved buffer, and
+`/sys/class/uio/uio6/maps/map0` for its physical address. Override them with
 `-c`, `-u`, `-b`, and `-s` when device-tree numbering differs. `-t` changes the
 per-DMA timeout in milliseconds.
 
@@ -46,3 +46,15 @@ The playback route is `MODE=3`. It accepts one 64-bit DMA beat per stereo
 frame, with left in bits `[23:0]` and right in bits `[47:24]`. The recorder uses
 `MODE=2` and the `RECORD_SOURCE` control at `0x78` to select the raw `{right,
 left}` RX frame instead of the legacy `{e,y}` ANC diagnostic tap.
+
+For a live cable or codec loopback check, duplicate either RX microphone
+channel to both TX channels without using DMA:
+
+```sh
+./i2s_wav_tool loopback -S ref -n 30
+./i2s_wav_tool loopback -S err -n 30
+```
+
+Loopback uses `MODE=3` with `LOOPBACK_CTRL` at `0x7c`; while enabled it blocks
+the WAV playback DMA consumer, selects the requested RX channel, and drives
+both I2S TX channels with that sample.

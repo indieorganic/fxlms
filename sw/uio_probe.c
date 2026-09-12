@@ -5,7 +5,7 @@
 
   int main(void)
   {
-      int fd = open("/dev/uio5", O_RDWR | O_SYNC);
+      int fd = open("/dev/uio6", O_RDWR | O_SYNC);
       if (fd < 0) { perror("open"); return 1; }
 
       unsigned char *p = mmap(NULL, 0x01000000,

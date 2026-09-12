@@ -35,8 +35,8 @@ cd /opt/fxlms/sw
   -o wav_out -r 24000 -B 16
 ```
 
-The UIO defaults match the existing Phase 4 utility (`/dev/uio2`, `/dev/uio0`,
-`/dev/uio1`, and `/sys/class/uio/uio1/maps/map0`); `-c`, `-u`, `-b`, and `-s`
+The UIO defaults match the existing Phase 4 utility (`/dev/uio5`, `/dev/uio4`,
+`/dev/uio6`, and `/sys/class/uio/uio6/maps/map0`); `-c`, `-u`, `-b`, and `-s`
 override them when the device-tree numbering differs. `-n` limits the number
 of frames and `-t` sets the per-DMA timeout in milliseconds.
 
@@ -60,7 +60,7 @@ direct before/after listening comparison.
   diagnostic, instead of clipping audibly like the 16-bit file.
 * **No check that a DMA chunk fits the reserved buffer.** The 2000-frame
   (16000-byte) chunk size is never validated against the mmap'd
-  `uio1`/`map0` half-buffer size read at runtime. This is safe today because
+  `uio6`/`map0` half-buffer size read at runtime. This is safe today because
   `system-user.dtsi` reserves 16 MiB for that region, but a future
   device-tree change that shrinks it would corrupt memory silently rather
   than fail with an error. (Inherited from `phase4_closed_loop_test.c`,

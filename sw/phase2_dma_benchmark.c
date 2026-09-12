@@ -68,7 +68,7 @@ static int dma_once(uint64_t src, uint64_t dst, size_t len, unsigned timeout_ms)
     return -1;
 }
 int main(int argc, char **argv) {
-    const char *dev = "/dev/uio4", *bufdev = "/dev/uio5", *sysfs = "/sys/class/uio/uio5/maps/map0";
+    const char *dev = "/dev/uio4", *bufdev = "/dev/uio6", *sysfs = "/sys/class/uio/uio6/maps/map0";
     size_t bytes = 1024 * 1024; unsigned loops = 100, timeout = 1000;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--uio") && i + 1 < argc) dev = argv[++i];

@@ -39,8 +39,8 @@ sudo ./phase4_closed_loop_test \
     -y ../matlab/matlab_out_bittrue_fixed_v2_24k/y_q23_int.txt \
     -e ../matlab/matlab_out_bittrue_fixed_v2_24k/e_q23_int.txt \
     -o y_hw_q23.txt -r e_hw_q23.txt \
-    -c /dev/uio2 -u /dev/uio0 -b /dev/uio1 \
-    -s /sys/class/uio/uio1/maps/map0
+    -c /dev/uio5 -u /dev/uio4 -b /dev/uio6 \
+    -s /sys/class/uio/uio6/maps/map0
 ```
 
 `-k` is the FxLMS core's `shat` coefficients (24-bit hex, one per line,

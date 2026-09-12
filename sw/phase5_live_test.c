@@ -395,17 +395,17 @@ static void usage(const char *prog) {
         "                                        drain the recording tap to a raw file\n"
         "  live    -k shat_hex.txt [-g gain_q23] [-l limiter_q23] [-r ramp_step] [-n seconds]\n"
         "                                        full live ANC\n"
-        "Common options: -c ctrl-uio (default /dev/uio2), -u dma-uio (default /dev/uio0),\n"
-        "                -b buffer-uio (default /dev/uio1), -s buffer-sysfs\n"
-        "                (default /sys/class/uio/uio1/maps/map0)\n", prog);
+        "Common options: -c ctrl-uio (default /dev/uio5), -u dma-uio (default /dev/uio4),\n"
+        "                -b buffer-uio (default /dev/uio6), -s buffer-sysfs\n"
+        "                (default /sys/class/uio/uio6/maps/map0)\n", prog);
 }
 
 int main(int argc, char **argv) {
     if (argc < 2) { usage(argv[0]); return 2; }
     const char *subcmd = argv[1];
     const char *shat_path = NULL, *out_path = NULL;
-    const char *ctrl_uio = "/dev/uio2", *dma_uio = "/dev/uio0", *buf_uio = "/dev/uio1";
-    const char *buf_sysfs = "/sys/class/uio/uio1/maps/map0";
+    const char *ctrl_uio = "/dev/uio5", *dma_uio = "/dev/uio4", *buf_uio = "/dev/uio6";
+    const char *buf_sysfs = "/sys/class/uio/uio6/maps/map0";
     unsigned seconds = 10, ramp_step = 4, timeout_ms = 2000;
     int32_t gain_q23 = 8388607; /* near-unity, see audio_output_stage.sv */
     uint32_t limiter_q23 = 0x7FFFFFu;

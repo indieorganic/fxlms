@@ -29,7 +29,7 @@ module fpga_top (
     input  logic i2s_adc_sdata
 );
 
- wire record_enable, record_source_raw, audio_clk_locked_pl, adc_frame_pulse;
+ wire record_enable, record_source_raw, loopback_enable, loopback_error_select, audio_clk_locked_pl, adc_frame_pulse;
  wire        pl_clk;
  wire        pl_resetn;
  wire        dma_base_resetn;
@@ -155,16 +155,6 @@ module fpga_top (
  wire signed [23:0] playback_left_q23, playback_right_q23;
  wire playback_sample_valid, playback_fifo_overflow, playback_fifo_underflow;
 
- wire signed [23:0] dac_tx_left_q23 = (mode == 2'd3 && replay_enable && playback_sample_valid) ? playback_left_q23 : dac_left_q23;
- wire signed [23:0] dac_tx_right_q23 = (mode == 2'd3 && replay_enable && playback_sample_valid) ? playback_right_q23 : dac_right_q23;
-
- i2s_tx #(.DW(24)) i2s_tx_i (
-   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
-   .lrclk(lrclk), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos),
-   .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
-   .sdata(i2s_dac_sdata)
- );
-
  // Channel swap / sign invert (AUDIO_CTRL), applied between i2s_rx and the
  // FxLMS live wrapper -- per-cable-wiring correction, not part of the
  // bit-exact FxLMS datapath itself.
@@ -173,6 +163,21 @@ module fpga_top (
  wire signed [23:0] adc_err_raw = audio_ch_swap ? adc_left_q23  : adc_right_q23;
  wire signed [23:0] adc_ref_q23 = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
  wire signed [23:0] adc_err_q23 = audio_err_invert ? -adc_err_raw : adc_err_raw;
+
+ wire loopback_active = replay_enable && (mode == 2'd3) && loopback_enable;
+ wire playback_active = replay_enable && (mode == 2'd3) && !loopback_enable;
+ wire signed [23:0] loopback_sample_q23 = loopback_error_select ? adc_err_q23 : adc_ref_q23;
+ wire signed [23:0] dac_tx_left_q23 = loopback_active ? loopback_sample_q23 :
+                                      ((playback_active && playback_sample_valid) ? playback_left_q23 : dac_left_q23);
+ wire signed [23:0] dac_tx_right_q23 = loopback_active ? loopback_sample_q23 :
+                                       ((playback_active && playback_sample_valid) ? playback_right_q23 : dac_right_q23);
+
+ i2s_tx #(.DW(24)) i2s_tx_i (
+   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+   .lrclk(lrclk), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos),
+   .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
+   .sdata(i2s_dac_sdata)
+ );
 
  //-------------------------------------------------------------------------
  // Shared FxLMS core (Phase 5: "shared core via mux" -- see
@@ -223,7 +228,7 @@ module fpga_top (
  wire        p3_busy, p4_busy, p5_busy;
  wire        p3_sample_valid, p4_sample_valid, p5_sample_valid;
 
- assign dma_mm2s_tready = (mode == 2'd3) ? p6_s_tready : (mode == 2'd2) ? 1'b0 : (mode == 2'd1) ? p4_s_tready : p3_s_tready;
+ assign dma_mm2s_tready = (mode == 2'd3) ? (loopback_enable ? 1'b0 : p6_s_tready) : (mode == 2'd2) ? 1'b0 : (mode == 2'd1) ? p4_s_tready : p3_s_tready;
  assign dma_s2mm_tdata  = (mode == 2'd2) ? p5_m_tdata   : (mode == 2'd1) ? p4_m_tdata  : p3_m_tdata;
  assign dma_s2mm_tkeep  = (mode == 2'd2) ? p5_m_tkeep   : (mode == 2'd1) ? p4_m_tkeep  : p3_m_tkeep;
  assign dma_s2mm_tlast  = (mode == 2'd2) ? p5_m_tlast   : (mode == 2'd1) ? p4_m_tlast  : p3_m_tlast;
@@ -234,8 +239,8 @@ module fpga_top (
 
  wire playback_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
  i2s_playback_stream #(.DW(24)) phase5_playback_i (
-   .clk(pl_clk), .rst_n(dma_resetn), .enable(replay_enable && (mode == 2'd3)),
-   .s_tdata(dma_mm2s_tdata), .s_tvalid(dma_mm2s_tvalid && (mode == 2'd3)),
+   .clk(pl_clk), .rst_n(dma_resetn), .enable(playback_active),
+   .s_tdata(dma_mm2s_tdata), .s_tvalid(dma_mm2s_tvalid && playback_active),
    .s_tready(p6_s_tready), .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
    .frame_tick(playback_frame_tick), .sample_left(playback_left_q23),
    .sample_right(playback_right_q23), .sample_valid(playback_sample_valid),
@@ -468,6 +473,7 @@ module fpga_top (
    .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
    .record_enable(record_enable),
    .record_source_raw(record_source_raw),
+   .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
    .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
    .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
  );

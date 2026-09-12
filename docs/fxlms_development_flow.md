@@ -266,6 +266,7 @@ registers are:
 | `0x70` | Heartbeat |
 | `0x74` | Sticky live fault bits |
 | `0x78` | Raw I2S RX recording source select |
+| `0x7c` | Live RX-to-TX loopback enable and channel select |
 
 For repeatable listening checks, `sw/phase5_synthetic_wav` streams manifest-listed
 `x[n]`/`d[n]` vectors through the FPGA digital closed-loop path and writes a

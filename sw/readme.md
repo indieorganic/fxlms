@@ -44,8 +44,8 @@ The current C test requires device-tree and kernel setup for:
   After boot, verify:
 
   ls -l /dev/uio* /dev/udmabuf*
-  cat /sys/class/uio/uio0/maps/map0/addr
-  cat /sys/class/uio/uio0/maps/map0/size
+  cat /sys/class/uio/uio4/maps/map0/addr
+  cat /sys/class/uio/uio4/maps/map0/size
 
   cat /sys/class/u-dma-buf/udmabuf0/phys_addr
   cat /sys/class/u-dma-buf/udmabuf0/size
@@ -61,7 +61,7 @@ The current C test requires device-tree and kernel setup for:
   make
 
   sudo ./phase2_dma_test \
-    --uio /dev/uio0 \
+    --uio /dev/uio4 \
     --udmabuf /dev/udmabuf0 \
     --sysfs /sys/class/u-dma-buf/udmabuf0 \
     --frames 257 \

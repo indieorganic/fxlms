@@ -67,7 +67,7 @@ static void write_wav_header(FILE *f, uint16_t ch, uint32_t rate, uint16_t bits,
 }
 
 int main(int argc, char **argv) {
-    const char *in_name = NULL, *out_name = "fxlms_output.wav", *uio = "/dev/uio4", *bufdev = "/dev/uio5", *sysfs = "/sys/class/uio/uio5/maps/map0";
+    const char *in_name = NULL, *out_name = "fxlms_output.wav", *uio = "/dev/uio4", *bufdev = "/dev/uio6", *sysfs = "/sys/class/uio/uio6/maps/map0";
     unsigned timeout = 1000; int opt;
     while ((opt = getopt(argc, argv, "i:o:u:b:s:t:")) != -1) { if (opt == 'i') in_name = optarg; else if (opt == 'o') out_name = optarg; else if (opt == 'u') uio = optarg; else if (opt == 'b') bufdev = optarg; else if (opt == 's') sysfs = optarg; else if (opt == 't') timeout = (unsigned)strtoul(optarg, NULL, 0); else { fprintf(stderr, "Usage: %s -i input.wav [-o output.wav] [-u dma-uio] [-b buffer-uio] [-s buffer-map] [-t timeout-ms]\n", argv[0]); return 2; } }
     if (!in_name) { fprintf(stderr, "input WAV is required (-i)\n"); return 2; }

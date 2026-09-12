@@ -40,10 +40,10 @@ done
 Check the two mappings:
 
 ```sh
-cat /sys/class/uio/uio0/maps/map0/addr
-cat /sys/class/uio/uio0/maps/map0/size
-cat /sys/class/uio/uio1/maps/map0/addr
-cat /sys/class/uio/uio1/maps/map0/size
+cat /sys/class/uio/uio4/maps/map0/addr
+cat /sys/class/uio/uio4/maps/map0/size
+cat /sys/class/uio/uio6/maps/map0/addr
+cat /sys/class/uio/uio6/maps/map0/size
 ```
 
 Build and run, substituting the discovered UIO indices if necessary:
@@ -52,9 +52,9 @@ Build and run, substituting the discovered UIO indices if necessary:
 cd sw
 make
 sudo ./phase2_dma_test \
-    --uio /dev/uio0 \
-    --buffer-uio /dev/uio1 \
-    --buffer-sysfs /sys/class/uio/uio1/maps/map0 \
+    --uio /dev/uio4 \
+    --buffer-uio /dev/uio6 \
+    --buffer-sysfs /sys/class/uio/uio6/maps/map0 \
     --frames 257 \
     --iterations 100
 ```

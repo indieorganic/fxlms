@@ -194,8 +194,8 @@ static void usage(const char *program)
     fprintf(stderr,
             "Usage: %s [--uio DEV] [--buffer-uio DEV] [--buffer-sysfs DIR]\n"
             "          [--frames N] [--iterations N] [--timeout-ms N]\n"
-            "Defaults: DMA /dev/uio0, buffer /dev/uio1,\n"
-            "          /sys/class/uio/uio1/maps/map0, 257 frames, 1 iteration\n",
+            "Defaults: DMA /dev/uio4, buffer /dev/uio6,\n"
+            "          /sys/class/uio/uio6/maps/map0, 257 frames, 1 iteration\n",
             program);
 }
 
@@ -215,9 +215,9 @@ static unsigned parse_unsigned(const char *text, const char *name)
 int main(int argc, char **argv)
 {
     struct options opt = {
-        .uio_dev = "/dev/uio0",
-        .buffer_uio_dev = "/dev/uio1",
-        .buffer_uio_sysfs = "/sys/class/uio/uio1/maps/map0",
+        .uio_dev = "/dev/uio4",
+        .buffer_uio_dev = "/dev/uio6",
+        .buffer_uio_sysfs = "/sys/class/uio/uio6/maps/map0",
         .frames = 257,
         .iterations = 1,
         .timeout_ms = 1000,

@@ -127,7 +127,7 @@ static int read_manifest(const char *path, struct pattern **out, size_t *n_out) 
 
 int main(int argc, char **argv) {
     const char *manifest = NULL, *shat_path = NULL, *plant_path = NULL, *out_dir = NULL;
-    const char *ctrl_uio = "/dev/uio2", *dma_uio = "/dev/uio0", *buf_uio = "/dev/uio1", *buf_sysfs = "/sys/class/uio/uio1/maps/map0";
+    const char *ctrl_uio = "/dev/uio5", *dma_uio = "/dev/uio4", *buf_uio = "/dev/uio6", *buf_sysfs = "/sys/class/uio/uio6/maps/map0";
     unsigned rate = 24000, bits = 16, timeout = 1000; long max_samples = -1; int opt;
     while ((opt = getopt(argc, argv, "m:k:p:o:r:B:n:t:c:u:b:s:")) != -1) { switch (opt) {
         case 'm': manifest = optarg; break; case 'k': shat_path = optarg; break; case 'p': plant_path = optarg; break; case 'o': out_dir = optarg; break;

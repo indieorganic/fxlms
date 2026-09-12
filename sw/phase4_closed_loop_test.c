@@ -133,8 +133,8 @@ static void usage(const char *prog) {
         "          [-y y_ref_q23_int.txt] [-e e_ref_q23_int.txt] [-o y_out.txt] [-r e_out.txt]\n"
         "          [-c ctrl-uio] [-u dma-uio] [-b buffer-uio] [-s buffer-sysfs]\n"
         "          [-n max-samples] [-t timeout-ms]\n"
-        "Defaults: -c /dev/uio2 -u /dev/uio0 -b /dev/uio1\n"
-        "          -s /sys/class/uio/uio1/maps/map0 -t 1000\n"
+        "Defaults: -c /dev/uio5 -u /dev/uio4 -b /dev/uio6\n"
+        "          -s /sys/class/uio/uio6/maps/map0 -t 1000\n"
         "-k is 24-bit hex, one coefficient per line (matching\n"
         "shat_final_q23_hex.txt); -p is decimal Q23 ints, one per line\n"
         "(matching s_true_q23_int.txt) -- MATLAB does not emit a hex form\n"
@@ -144,8 +144,8 @@ static void usage(const char *prog) {
 int main(int argc, char **argv) {
     const char *shat_path = NULL, *splant_path = NULL, *x_path = NULL, *d_path = NULL;
     const char *yref_path = NULL, *eref_path = NULL, *yout_path = NULL, *eout_path = NULL;
-    const char *ctrl_uio = "/dev/uio2", *dma_uio = "/dev/uio0", *buf_uio = "/dev/uio1";
-    const char *buf_sysfs = "/sys/class/uio/uio1/maps/map0";
+    const char *ctrl_uio = "/dev/uio5", *dma_uio = "/dev/uio4", *buf_uio = "/dev/uio6";
+    const char *buf_sysfs = "/sys/class/uio/uio6/maps/map0";
     unsigned timeout = 1000;
     long max_samples = -1;
     int opt;
