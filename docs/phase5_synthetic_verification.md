@@ -131,8 +131,8 @@ historical ID arithmetic; use the new generator for the new ID oracle.
   watchdog expiry drive a sticky fault monitor and output mute. Disable
   the live session to clear its fault state; restart only after fixing the cause.
 
-The existing capture packing is contiguous: y/probe in bits 23:0, error/mic
-in bits 47:24, and zeros in bits 63:48. The userspace raw-file format remains
+The existing capture packing uses two 32-bit slots: y/probe in bits 23:0,
+error/mic in bits 55:32, and zero flag bytes in bits 31:24 and 63:56. The userspace raw-file format remains
 native-endian signed 32-bit `{e,y}` pairs. Software uses one-frame S2MM
 transfers to match the packet format and validates returned byte count.
 This simple capture implementation may drop many frames under Linux load;

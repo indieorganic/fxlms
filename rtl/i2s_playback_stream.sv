@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
-// AXI-DMA to I2S playback bridge. Each AXI beat carries one stereo frame:
-// bits [23:0] are left and [47:24] are right. The frame FIFO crosses from
+// AXI-DMA to I2S playback bridge. Each AXI beat carries one stereo frame in
+// two 32-bit slots: bits [23:0] are left and bits [55:32] are right. The
+// frame FIFO crosses from
 // pl_clk to audio_clk; an empty FIFO holds the last sample safely.
 module i2s_playback_stream #(
   parameter int DW = 24
@@ -18,7 +19,7 @@ module i2s_playback_stream #(
   logic [2*DW-1:0] fifo_wr_data;
   logic signed [DW-1:0] held_left, held_right;
 
-  assign fifo_wr_data = {s_tdata[2*DW-1:DW], s_tdata[DW-1:0]};
+  assign fifo_wr_data = {s_tdata[32+DW-1:32], s_tdata[DW-1:0]};
   assign s_tready = enable && !fifo_full;
   audio_cdc_fifo #(.WIDTH(2*DW), .DEPTH_LOG2(4)) playback_fifo (
     .wr_clk(clk), .wr_rst_n(rst_n), .wr_data(fifo_wr_data),

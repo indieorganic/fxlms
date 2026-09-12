@@ -43,7 +43,8 @@ The default UIO paths are `/dev/uio5` for control, `/dev/uio4` for AXI DMA,
 per-DMA timeout in milliseconds.
 
 The playback route is `MODE=3`. It accepts one 64-bit DMA beat per stereo
-frame, with left in bits `[23:0]` and right in bits `[47:24]`. The recorder uses
+frame using two 32-bit slots, with left in bits `[23:0]` and right in bits
+`[55:32]` (the upper byte of each slot is zero). The recorder uses
 `MODE=2` and the `RECORD_SOURCE` control at `0x78` to select the raw `{right,
 left}` RX frame instead of the legacy `{e,y}` ANC diagnostic tap.
 
