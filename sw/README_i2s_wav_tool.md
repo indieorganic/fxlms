@@ -18,14 +18,23 @@ Play a file with:
 Capture a fixed number of frames from the I2S RX pins with:
 
 ```sh
-./i2s_wav_tool record -o microphone.wav -n 240000 -C 0 -B 16
+./i2s_wav_tool record -o microphone.wav -n 240000 -B 16
 ```
 
-`-n` is the exact number of stereo I2S frames. `-C 0` records the RX left /
-reference channel and `-C 1` records the RX right / error channel. `-B 24`
-preserves the full Q1.23 sample word; 16-bit output is convenient for normal
-listening. Recording selects the raw RX tap, keeps the DAC muted, and writes
-the WAV only after all requested frames have been received.
+Every captured frame already carries both microphone channels together
+(RX left/reference and RX right/error), so a single `record` pass always
+writes both out as separate mono WAV files, named by inserting a suffix
+before the output path's extension: `microphone_ref.wav` (RX
+left/reference) and `microphone_err.wav` (RX right/error). This is
+deliberate -- running `record` twice, once per channel, would not capture
+the two microphones simultaneously: each invocation resets the core and
+streams its own fresh window of frames, so the two files would come from
+different, non-overlapping stretches of audio (or, run concurrently,
+would race on the same UIO/DMA registers). `-n` is the exact number of
+stereo I2S frames for both files. `-B 24` preserves the full Q1.23 sample
+word; 16-bit output is convenient for normal listening. Recording selects
+the raw RX tap, keeps the DAC muted, and writes the WAVs only after all
+requested frames have been received.
 
 The default UIO paths are `/dev/uio2` for control, `/dev/uio0` for AXI DMA,
 `/dev/uio1` for the reserved buffer, and

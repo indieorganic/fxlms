@@ -275,8 +275,9 @@ file. Its invocation and manifest format are documented in
 
 The target-side I2S file utility is `sw/i2s_wav_tool`: `play` sends a 24 kHz
 PCM WAV through the FPGA I2S TX serializer, while `record` captures an exact
-number of I2S RX frames into a mono WAV. See `sw/README_i2s_wav_tool.md` for
-the channel mapping and UIO options.
+number of I2S RX frames into two mono WAVs (one per microphone channel) from
+a single capture pass. See `sw/README_i2s_wav_tool.md` for the channel
+mapping and UIO options.
 
 The physical setup follows the Pmod I2S2 connection document: 1.8 V FPGA
 FMC side, 3.3 V FL1010-V expansion side, JP1 in slave mode, synchronized

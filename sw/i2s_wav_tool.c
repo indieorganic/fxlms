@@ -2,7 +2,8 @@
 // Fixed-rate I2S WAV playback and capture for the Phase 5 FPGA design.
 //
 // play: 16/24-bit mono or stereo PCM WAV -> I2S TX (MODE=3).
-// record: fixed number of ADC frames from I2S RX -> mono PCM WAV (MODE=2).
+// record: fixed number of ADC frames from I2S RX -> two mono PCM WAVs, one
+// per microphone channel, from a single capture pass (MODE=2).
 
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
@@ -102,6 +103,14 @@ static int map_buffer(const char *ctrl_uio, const char *dma_uio, const char *buf
 static void reset_core(void) { cw(CTRL_DMA_RESET, 1); delay_ms(1); cw(CTRL_DMA_RESET, 0); delay_ms(1); }
 static int wait_lock(unsigned timeout_ms) { uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull; while (now_ns() < end) { if (cr(0x2c) & 1u) return 0; delay_ms(10); } return -1; }
 
+// Insert _suffix before the base path's extension (or append it if there is
+// none), e.g. "mic.wav" + "ref" -> "mic_ref.wav".
+static void suffixed_path(char *out, size_t out_sz, const char *base, const char *suffix) {
+    const char *slash = strrchr(base, '/'), *dot = strrchr(base, '.');
+    if (dot && (!slash || dot > slash)) snprintf(out, out_sz, "%.*s_%s%s", (int)(dot - base), base, suffix, dot);
+    else snprintf(out, out_sz, "%s_%s", base, suffix);
+}
+
 static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
     struct wav w; if (read_wav(in, &w)) return 1; int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys; if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1; reset_core(); cw(CTRL_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; } cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_PLAYBACK); cw(CTRL_REPLAY_ENABLE, 1);
     // MODE=3 playback is MM2S-only: the S2MM mux has no producer in this
@@ -110,21 +119,52 @@ static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, const c
     delay_ms((unsigned)((w.frames * 1000ull) / 24000ull + 100)); cw(CTRL_REPLAY_ENABLE, 0); cw(CTRL_OUTPUT_CTRL, 1); free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); (void)bits_out; return 0;
 }
 
-static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned channel, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
-    if (channel > 1 || (bits != 16 && bits != 24)) return 2;
+// Every captured frame already carries both microphone channels (RX
+// left/reference in the low 24 bits, RX right/error in the high 24 bits --
+// see fxlms_live_stream.sv's record_source_raw tap), so a single capture
+// pass always writes both out as separate mono WAV files. Two invocations
+// of `record` (one per channel) would each reset the core and stream their
+// own fresh window of frames, so the two files would not be time-aligned;
+// running them concurrently would race on the same UIO/DMA registers.
+static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
+    if (bits != 16 && bits != 24) return 2;
     int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
     if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
-    size_t half = map_n / 2; int32_t *samples = calloc(frames, sizeof *samples); if (!samples) return 1;
-    reset_core(); cw(CTRL_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; } cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_LIVE); cw(CTRL_RECORD_SOURCE, 1); cw(CTRL_WATCHDOG_CYCLES, 160000000u); cw(CTRL_HEARTBEAT, 1); cw(CTRL_RECORD_ENABLE, 1); cw(CTRL_REPLAY_ENABLE, 1);
-    unsigned char *dst = mem + half; size_t done = 0; while (done < frames) { size_t n = frames - done < RECORD_CHUNK_FRAMES ? frames - done : RECORD_CHUNK_FRAMES; cw(CTRL_HEARTBEAT, 1); if (s2mm_transfer(phys + half, n * FRAME_BYTES, timeout)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(samples); return 1; } for (size_t i = 0; i < n; i++) { uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES); samples[done + i] = sext24((uint32_t)(channel ? frame >> 24 : frame)); } done += n; }
-    cw(CTRL_RECORD_ENABLE, 0); cw(CTRL_REPLAY_ENABLE, 0); int rc = write_wav(out, samples, frames, bits); printf("Recorded %zu frames to %s\n", frames, out); free(samples); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); return rc;
+    size_t half = map_n / 2;
+    int32_t *ref_samples = calloc(frames, sizeof *ref_samples);
+    int32_t *err_samples = calloc(frames, sizeof *err_samples);
+    if (!ref_samples || !err_samples) { free(ref_samples); free(err_samples); return 1; }
+    reset_core(); cw(CTRL_AUDIO_ENABLE, 1);
+    if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); free(ref_samples); free(err_samples); return 1; }
+    cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_LIVE); cw(CTRL_RECORD_SOURCE, 1); cw(CTRL_WATCHDOG_CYCLES, 160000000u); cw(CTRL_HEARTBEAT, 1); cw(CTRL_RECORD_ENABLE, 1); cw(CTRL_REPLAY_ENABLE, 1);
+    unsigned char *dst = mem + half; size_t done = 0;
+    while (done < frames) {
+        size_t n = frames - done < RECORD_CHUNK_FRAMES ? frames - done : RECORD_CHUNK_FRAMES;
+        cw(CTRL_HEARTBEAT, 1);
+        if (s2mm_transfer(phys + half, n * FRAME_BYTES, timeout)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(ref_samples); free(err_samples); return 1; }
+        for (size_t i = 0; i < n; i++) {
+            uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES);
+            ref_samples[done + i] = sext24((uint32_t)frame);
+            err_samples[done + i] = sext24((uint32_t)(frame >> 24));
+        }
+        done += n;
+    }
+    cw(CTRL_RECORD_ENABLE, 0); cw(CTRL_REPLAY_ENABLE, 0);
+    char ref_path[600], err_path[600];
+    suffixed_path(ref_path, sizeof ref_path, out, "ref");
+    suffixed_path(err_path, sizeof err_path, out, "err");
+    int rc = write_wav(ref_path, ref_samples, frames, bits) || write_wav(err_path, err_samples, frames, bits);
+    if (!rc) printf("Recorded %zu frames to %s, %s\n", frames, ref_path, err_path);
+    free(ref_samples); free(err_samples);
+    munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd);
+    return rc;
 }
 
-static void usage(const char *p) { fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms]\n       %s record -o output.wav -n frames [-C 0|1] [-B 16|24]\n", p, p); fprintf(stderr, "WAV playback/recording is fixed at 24 kHz. C=0 records RX left/reference; C=1 records RX right/error.\n"); }
+static void usage(const char *p) { fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms]\n       %s record -o output.wav -n frames [-B 16|24]\n", p, p); fprintf(stderr, "WAV playback/recording is fixed at 24 kHz. record always writes two mono files from one capture: <output>_ref.wav (RX left/reference) and <output>_err.wav (RX right/error).\n"); }
 int main(int argc, char **argv) {
-    if (argc < 2) { usage(argv[0]); return 2; } const char *cmd = argv[1], *in = NULL, *out = NULL; const char *cu = "/dev/uio2", *du = "/dev/uio0", *bu = "/dev/uio1", *su = "/sys/class/uio/uio1/maps/map0"; unsigned timeout = 2000, bits = 16, channel = 0; long frames = -1; int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "i:o:n:C:B:t:c:u:b:s:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'C': channel = (unsigned)strtoul(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; default: usage(argv[0]); return 2; } }
+    if (argc < 2) { usage(argv[0]); return 2; } const char *cmd = argv[1], *in = NULL, *out = NULL; const char *cu = "/dev/uio2", *du = "/dev/uio0", *bu = "/dev/uio1", *su = "/sys/class/uio/uio1/maps/map0"; unsigned timeout = 2000, bits = 16; long frames = -1; int opt; optind = 2;
+    while ((opt = getopt(argc, argv, "i:o:n:B:t:c:u:b:s:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; default: usage(argv[0]); return 2; } }
     if (!strcmp(cmd, "play")) return in ? cmd_play(in, bits, timeout, cu, du, bu, su) : 2;
-    if (!strcmp(cmd, "record")) return out && frames > 0 ? cmd_record(out, (size_t)frames, bits, channel, timeout, cu, du, bu, su) : 2;
+    if (!strcmp(cmd, "record")) return out && frames > 0 ? cmd_record(out, (size_t)frames, bits, timeout, cu, du, bu, su) : 2;
     usage(argv[0]); return 2;
 }
