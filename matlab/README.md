@@ -97,6 +97,28 @@ stats = gen_fxlms_online_path_id_bittrue_fs_fixed(48000, 'out_48k', true);
 
 results = sweep_fxlms_online_path_id_bittrue_fs_fixed('sweep_out_fixed');
 
+## Phase 5 synthetic-vector review notes
 
+Review of `gen_phase5_synthetic_vectors.m`, `phase5_live_reference.m`, and
+`analyze_phase5_synthetic.m` (checked bit-for-bit against
+`rtl/anc_fxlms_24k_bram.sv`, `rtl/nlms_gain_div_q23.sv`, and
+`sim/run_phase5_synthetic.sh`): the core fixed-point arithmetic — dot-product
+saturation conventions, the gain-divide formula, ID-update rounding, and the
+3-sample/12-sample delay split — matches the RTL exactly. Two issues found:
+
+* **`measurement_noise` is generated but never used**
+  (`gen_phase5_synthetic_vectors.m:14,22`). It has its own dedicated RNG seed
+  and output file, clearly intended to perturb the synthetic `mic`
+  measurements to test NLMS identification under noisy readings, but the
+  per-sample loop never adds it into `mic(n)`. None of the six ID test cases
+  (`zero/gain/delay/echoes/ringing/tail`) actually exercise noisy-measurement
+  robustness; the file is dead weight and a real test scenario is silently
+  missing.
+* **`phase5_live_reference.m` hardcodes `C=1050`** (line 4) instead of
+  taking `CTRL_LEN` as a parameter. It matches today's only-ever-used value
+  (`gen_phase5_synthetic_vectors('...',ns,750,1050)` in
+  `sim/run_phase5_synthetic.sh:20`), but if `ctrl_len` is ever changed there,
+  this independent oracle would silently go out of sync with the RTL's
+  actual `CTRL_LEN` with no error raised.
 
 

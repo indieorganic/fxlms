@@ -11,7 +11,6 @@ if ~exist(outdir,'dir'), mkdir(outdir); end
 q = int64(2^23); rng(7,'twister');
 probe = int64(floor((2*rand(ns,1)-1)*double(q)/8));
 rng(19,'twister'); x = int64(floor((2*rand(ns,1)-1)*double(q)/8));
-rng(31,'twister'); measurement_noise = int64(floor((2*rand(ns,1)-1)*128));
 paths = zeros(path_len,6,'int64');
 paths(1,2)=q/2; paths(8,3)=q/2;
 paths([4 12 30],4)=[q/2;-q/4;q/8];
@@ -19,7 +18,6 @@ m=(0:path_len-9)'; h=exp(-m/40).*sin(2*pi*600*m/24000);
 paths(9:end,5)=int64(round(h/sum(abs(h))*0.75*double(q)));
 paths(path_len-8,6)=q/2;
 writevec(outdir,'probe',probe); writevec(outdir,'x',x);
-writevec(outdir,'measurement_noise',measurement_noise);
 t=(0:ns-1)'/24000;
 x_tone=int64(round(double(q)*(0.35*sin(2*pi*120*t)+0.25*sin(2*pi*240*t+0.2))));
 writevec(outdir,'x_tone',x_tone);
@@ -53,12 +51,12 @@ for c=1:6
     f=fopen(fullfile(outdir,[prefix '_gain_int.txt']),'w'); fprintf(f,'%d\n',gain); fclose(f);
 end
 s_eff=zeros(path_len,1,'int64'); s_eff(4:end)=paths(1:end-3,4);
-reference=phase5_live_reference(x_tone,s_eff,paths(:,4),3);
+reference=phase5_live_reference(x_tone,s_eff,paths(:,4),3,[],ctrl_len);
 save(fullfile(outdir,'tone_reference.mat'),'reference');
 fprintf('PHASE5_TONE_REFERENCE nr_db=%.3f\n',reference.nr_db);
 manifest=struct('sample_rate',24000,'pl_hz',80000000,'audio_hz',24576000, ...
     'samples',ns,'path_len',path_len,'ctrl_len',ctrl_len,'mu_id',838861, ...
-    'mu_anc',280,'prng','MATLAB twister','seeds',[7 19 31], ...
+    'mu_anc',280,'prng','MATLAB twister','seeds',[7 19], ...
     'probe_peak',0.125,'power_floor',1024,'gain_format','signed wide Q23','id_increment_rounding','nearest, ties toward positive infinity', ...
     'cases',{{'zero','gain','delay','echoes','ringing','tail'}});
 f=fopen(fullfile(outdir,'manifest.json'),'w');fprintf(f,'%s\n',jsonencode(manifest));fclose(f);

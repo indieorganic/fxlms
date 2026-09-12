@@ -1,8 +1,12 @@
-function summary=analyze_phase5_synthetic(outdir,scenarios)
+function summary=analyze_phase5_synthetic(outdir,scenarios,ctrl_len)
 % Cross-check the serial DUT capture with an independent causal MATLAB loop.
+% ctrl_len must match the RTL's CTRL_LEN (config.svh's P5_CTRL) for the run
+% being analyzed -- default 1050 matches sim/run_phase5_synthetic.sh's
+% gen_phase5_synthetic_vectors(...,750,1050) call.
 summary=struct; summary.hardware_status='NOT_RUN';
 summary.hardware_remaining={'MMCM/timing closure','codec/electrical tests','DMA VIP/DDR','30-minute endurance','acoustic demonstration'};
 if nargin<2,scenarios={'white','tone','known'};end
+if nargin<3,ctrl_len=1050;end
 s=zeros(750,1,'int64');s([4 12 30])=[4194304;-2097152;1048576];
 seff=[zeros(3,1,'int64');s(1:end-3)];
 for i=1:numel(scenarios)
@@ -10,7 +14,7 @@ for i=1:numel(scenarios)
     if ~exist(fullfile(d,'serial_anc.csv'),'file'),continue;end
     a=readmatrix(fullfile(d,'serial_anc.csv'));
     coeff=readmatrix(fullfile(d,'serial_shat.csv'));shat=int64(coeff(:,2));
-    r=phase5_live_reference(int64(a(:,2)),shat,s,3,int64(a(:,3)));
+    r=phase5_live_reference(int64(a(:,2)),shat,s,3,int64(a(:,3)),ctrl_len);
     save(fullfile(d,'reference.mat'),'r');
     mismatches_y=nnz(r.y~=int64(a(:,5))); mismatches_e=nnz(r.e~=int64(a(:,4)));
     first=find(r.e~=int64(a(:,4)) | r.y~=int64(a(:,5)),1);
@@ -37,7 +41,7 @@ end
 d=fullfile(outdir,'serial_tone');
 if exist(fullfile(d,'reid_anc.csv'),'file')
     a=readmatrix(fullfile(d,'reid_anc.csv'));c=readmatrix(fullfile(d,'reid_shat.csv'));
-    h=int64(c(:,2));r=phase5_live_reference(int64(a(:,2)),h,-s,3,int64(a(:,3)));
+    h=int64(c(:,2));r=phase5_live_reference(int64(a(:,2)),h,-s,3,int64(a(:,3)),ctrl_len);
     nmse=10*log10(sum(double(h+seff).^2)/sum(double(seff).^2));
     pass=all(r.y==int64(a(:,5))) && all(r.e==int64(a(:,4)));
     if size(a,1)>=48000,pass=pass && nmse<=-30 && r.nr_db>=10;end

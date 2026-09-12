@@ -1,7 +1,11 @@
-function result=phase5_live_reference(x, shat, s, delay, disturbance)
+function result=phase5_live_reference(x, shat, s, delay, disturbance, ctrl_len)
 % Independent causal sample model of the live wrapper (fixed settled gain).
 % ADC error n is available before command y[n]; S sees y[n-delay].
-L=numel(shat);C=1050;ns=numel(x);q=int64(8388607);
+% ctrl_len must match the RTL's CTRL_LEN (config.svh's P5_CTRL) for the
+% caller's run -- default 1050 matches sim/run_phase5_synthetic.sh's
+% gen_phase5_synthetic_vectors(...,750,1050) call.
+if nargin < 6, ctrl_len = 1050; end
+L=numel(shat);C=ctrl_len;ns=numel(x);q=int64(8388607);
 xh=zeros(C,1,'int64');fh=xh;w=xh;vh=zeros(L,1,'int64');
 y=zeros(ns,1,'int64');e=y;d=y;
 for n=1:ns
@@ -10,7 +14,7 @@ for n=1:ns
     vh=[v;vh(1:end-1)];
     z=dotq(s,vh);
     d(n)=mul(dotq(s,xh(13:12+numel(s))),int64(4194304));
-    if nargin>=5, d(n)=int64(disturbance(n)); end
+    if nargin>=5 && ~isempty(disturbance), d(n)=int64(disturbance(n)); end
     e(n)=sat(d(n)-z);
     y(n)=dotq(w,xh);
     fh=[dotq(shat,xh(1:L));fh(1:end-1)];
