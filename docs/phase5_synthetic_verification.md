@@ -116,7 +116,8 @@ historical ID arithmetic; use the new generator for the new ID oracle.
 - The shared arbiter carries live ID requests and stopped-state shat readback.
 - Live ID sends the generated probe through the same output FIFO/stage as ANC.
 - ADC pops reserve a pending transaction, and inactive input frames are
-  drained. Empty polling does not report a playback underflow.
+  drained. Playback FIFO starvation at a stereo-frame boundary reports a
+  sticky playback underflow while the serializer holds the last sample.
 - FIFO full detection allows all four advertised entries.
 - I2S TX captures both channels at a single stereo-frame boundary.
 - Frame/saturation counters edge-detect synchronized audio pulses instead
@@ -150,6 +151,8 @@ The existing 0x00–0x58 map is preserved.
 | 0x6c | WATCHDOG_CYCLES | PL clocks between heartbeats; zero disables watchdog; software uses 160,000,000 at 80 MHz |
 | 0x70 | HEARTBEAT | Write with byte 0 enabled to restart watchdog timer |
 | 0x74 | LIVE_FAULTS | Bits 0 clock loss, 1 FIFO fault, 2 frame/processing timeout, 3 watchdog; cleared by disabling live session |
+| 0x78 | RECORD_SOURCE | Bit 0 selects raw I2S RX `{right,left}` frames for the recorder instead of the legacy `{e,y}` tap |
+| 0x7c | LOOPBACK_CTRL | Bit 0 enables MODE=3 RX-to-TX loopback; bit 1 selects error/right (0 selects reference/left), duplicated to both TX channels |
 
 The frame timeout is 7,000 PL clocks; processing timeout is 3,333 clocks.
 The mute decision crosses into the audio domain through synchronizers.

@@ -283,8 +283,10 @@ Phase 4's; if not, shared-core is the fallback with no available alternative.
 
 `MODE` (`axi_control_regs.sv` offset `0x24`) widens from 1 bit to 2 bits:
 `0` = Phase 3 replay (unchanged), `1` = Phase 4 closed loop (unchanged), `2`
-= Phase 5 live I2S. Backward-compatible by construction — existing software
-writing `0`/`1` sees no change.
+= Phase 5 live I2S, and `3` = the Phase 5 I2S TX service. Backward-compatible
+by construction — existing software writing `0`/`1` sees no change. In mode 3,
+`LOOPBACK_CTRL` selects live RX-to-TX loopback; when it is clear, the MM2S
+playback FIFO accepts stereo frames from a WAV file.
 
 In live mode, **the audio clock's LRCK cadence is the sample clock**, not
 DMA `tvalid`/`tready` — a real architectural difference from Phase 3/4,
@@ -307,11 +309,11 @@ independent things gated by `MODE==2`, not one:
    requirements, applied to the one new failure mode Phase 5 introduces:
    software not keeping up with real-time audio.
 
-Playback (feeding a WAV file to the DAC via DMA `MM2S` instead of the live
-ADC) is listed in the platform plan's `fxlms_test replay`/general "playback"
-language but is not required for the Phase 5 exit criterion (a live
-acoustic ANC demonstration) — treat it as an explicit follow-up, not part of
-this plan's scope, to keep Phase 5 focused on the actual demo path.
+Mode 3 also provides the deterministic audio bring-up path: software can feed
+24 kHz PCM WAV frames through DMA `MM2S` to the I2S TX serializer, or select
+the RX reference/error channel and duplicate it to both TX channels without
+DMA. These paths are useful for codec wiring and latency checks; they do not
+replace the live ANC exit criterion.
 
 ## Control registers
 
@@ -321,7 +323,7 @@ Extend `axi_control_regs.sv` past the current highest offset (`0x24`,
 | Offset | Register |
 |---|---|
 | `0x28` | `AUDIO_ENABLE` — bit 0: enable `audio_clk_gen`/I2S RX/TX (kept separate from `REPLAY_ENABLE`/`MODE` so the clock can be brought up and confirmed locked *before* selecting `MODE=2`, matching the connection plan's staged bring-up) |
-| `0x2c` | `AUDIO_STATUS` — read-only: bit 0 `clk_locked`, bit 1 ADC FIFO overflow (sticky), bit 2 ADC FIFO underflow (sticky), bit 3 DAC FIFO overflow (sticky), bit 4 DAC FIFO underflow (sticky) |
+| `0x2c` | `AUDIO_STATUS` — read-only: bit 0 `clk_locked`, bits 1–4 ADC/DAC FIFO faults (sticky), bit 5 playback FIFO overflow (sticky), bit 6 playback FIFO underflow (sticky) |
 | `0x30` | `AUDIO_CTRL` — bit 0 input channel swap, bit 1 reference-channel sign invert, bit 2 error-channel sign invert (per connection-plan section 8's "software-controlled input-channel swap and sign inversion") |
 | `0x34` | `OUTPUT_GAIN` — Q1.23 signed multiplier applied ahead of the limiter |
 | `0x38` | `OUTPUT_CTRL` — bit 0 mute (registered, highest priority), bits `[15:8]` gain-ramp step-per-frame |
@@ -331,6 +333,8 @@ Extend `axi_control_regs.sv` past the current highest offset (`0x24`,
 | `0x4c` | `SATURATION_COUNT` — sticky-until-cleared limiter-clamp count |
 | `0x50` | `CAPTURE_DROP_COUNT` — see above |
 | `0x54` | `ADC_PEAK` / `0x58` `DAC_PEAK` — free-running peak-magnitude meters, clear-on-read or write-one-to-clear (pick one and document it, per the platform plan's "all status semantics must be documented as pulse, sticky, or live state" requirement) |
+| `0x78` | `RECORD_SOURCE` — bit 0 selects the raw I2S RX `{right,left}` recording frame instead of the legacy `{e,y}` diagnostic tap |
+| `0x7c` | `LOOPBACK_CTRL` — bit 0 enables mode-3 RX-to-TX loopback; bit 1 selects RX error/right (0 selects reference/left); selected mono data is duplicated to both TX channels |
 
 This is a real expansion of the register bank (roughly doubling its current
 size) but stays inside the same 64 KiB AXI-Lite window and the same
@@ -358,6 +362,9 @@ phase5_live_test adc-test             # report ADC_PEAK per channel over a windo
 phase5_live_test bypass-monitor       # MODE=2, DAC muted, adaptation observed via debug/coeff dump
 phase5_live_test record OUT.wav --seconds N           # RECORD_ENABLE=1, drain DMA S2MM to a WAV file
 phase5_live_test live --gain-ramp-ms 2000              # full live ANC, staged gain ramp, watchdog armed
+i2s_wav_tool play -i input.wav                       # MODE=3, DMA WAV playback to both I2S TX channels
+i2s_wav_tool loopback -S ref -n 30                   # MODE=3, RX reference duplicated to both I2S TX channels
+i2s_wav_tool loopback -S err -n 30                   # MODE=3, RX error duplicated to both I2S TX channels
 ```
 
 Every subcommand above corresponds directly to a step in the connection
@@ -367,6 +374,11 @@ S2MM-draining code already proven in `phase3_replay_test.c`/
 `phase4_closed_loop_test.c` (same chunked-transfer loop, same UIO buffer
 mapping), just without a paired MM2S feed and without a bit-exact reference
 comparison at the end — write frames straight to a WAV file instead.
+
+`i2s_wav_tool record` captures both RX channels in one pass and writes two
+time-aligned mono WAV files, `<base>_ref.wav` and `<base>_err.wav`. Its mode-3
+loopback command does not arm MM2S; it selects the requested RX channel and
+duplicates it to both TX channels.
 
 A software watchdog (the connection plan's section 13 requirement) belongs
 in this tool: `live` mode must write a periodic heartbeat register (or rely

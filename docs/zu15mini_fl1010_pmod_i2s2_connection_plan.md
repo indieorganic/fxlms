@@ -359,6 +359,18 @@ ADC right -> DAC right
 
 Verify continuous operation, channel mapping, FIFO stability, DMA capture, and absence of sample loss.
 
+For single-channel diagnostics, use the FPGA software loopback command:
+
+```sh
+./i2s_wav_tool loopback -S ref -n 30
+./i2s_wav_tool loopback -S err -n 30
+```
+
+Each command duplicates the selected RX reference/left or error/right sample
+to both DAC channels. It uses `MODE=3` and `LOOPBACK_CTRL` (`0x7c`) without
+consuming the WAV playback DMA stream. Keep the output muted until clock lock,
+channel selection, and input levels have been checked.
+
 ### 12.6 FxLMS bypass monitoring
 
 1. Route ADC left to the reference input.

@@ -258,6 +258,12 @@ Audit hardware watchdog/deadline enforcement: software polling alone does
 not establish the documented automatic mute guarantee. Add missing support
 before marking those fault tests passed.
 
+For the mode-3 live loopback service, exercise both `LOOPBACK_CTRL` channel
+selections. Confirm that the selected RX reference or error sample is
+duplicated identically on left and right TX slots, that MM2S playback is not
+consumed while loopback is enabled, and that disabling loopback returns the
+TX path to its muted idle state.
+
 ## 7. Oracles and acceptance gates
 
 Implement Q1.23 multiply/shift/saturation at the exact operation boundaries
