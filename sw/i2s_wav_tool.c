@@ -20,6 +20,7 @@
 #define DMA_MAP 0x10000u
 #define FRAME_BYTES 8u
 #define CHUNK_FRAMES 2000u
+#define RECORD_CHUNK_FRAMES 1u /* live tap asserts TLAST on every frame */
 #define CTRL_DMA_RESET 0x08u
 #define CTRL_REPLAY_ENABLE 0x0cu
 #define CTRL_MODE 0x24u
@@ -115,7 +116,7 @@ static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned ch
     if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     size_t half = map_n / 2; int32_t *samples = calloc(frames, sizeof *samples); if (!samples) return 1;
     reset_core(); cw(CTRL_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; } cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_LIVE); cw(CTRL_RECORD_SOURCE, 1); cw(CTRL_WATCHDOG_CYCLES, 160000000u); cw(CTRL_HEARTBEAT, 1); cw(CTRL_RECORD_ENABLE, 1); cw(CTRL_REPLAY_ENABLE, 1);
-    unsigned char *dst = mem + half; size_t done = 0; while (done < frames) { size_t n = frames - done < CHUNK_FRAMES ? frames - done : CHUNK_FRAMES; cw(CTRL_HEARTBEAT, 1); if (s2mm_transfer(phys + half, n * FRAME_BYTES, timeout)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(samples); return 1; } for (size_t i = 0; i < n; i++) { uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES); samples[done + i] = sext24((uint32_t)(channel ? frame >> 24 : frame)); } done += n; }
+    unsigned char *dst = mem + half; size_t done = 0; while (done < frames) { size_t n = frames - done < RECORD_CHUNK_FRAMES ? frames - done : RECORD_CHUNK_FRAMES; cw(CTRL_HEARTBEAT, 1); if (s2mm_transfer(phys + half, n * FRAME_BYTES, timeout)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(samples); return 1; } for (size_t i = 0; i < n; i++) { uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES); samples[done + i] = sext24((uint32_t)(channel ? frame >> 24 : frame)); } done += n; }
     cw(CTRL_RECORD_ENABLE, 0); cw(CTRL_REPLAY_ENABLE, 0); int rc = write_wav(out, samples, frames, bits); printf("Recorded %zu frames to %s\n", frames, out); free(samples); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); return rc;
 }
 

@@ -25,12 +25,16 @@ module i2s_playback_stream #(
     .wr_en(s_tvalid && s_tready), .wr_full(fifo_full),
     .wr_overflow(fifo_overflow), .rd_clk(audio_clk), .rd_rst_n(audio_rst_n),
     .rd_data(fifo_rd_data), .rd_valid(fifo_rd_valid), .rd_en(fifo_rd_en),
-    .rd_empty(fifo_empty), .rd_underflow(fifo_underflow)
+    .rd_empty(fifo_empty), .rd_underflow()
   );
 
   // Read ahead at startup and once per stereo boundary. FIFO reads are
   // registered, so a fetched sample is used from the following frame.
   assign fifo_rd_en = !fifo_empty && (!sample_valid || frame_tick);
+  // A started stream with no queued frame at a stereo boundary repeats the
+  // last sample. Report that starvation even though the FIFO pop itself is
+  // gated to avoid generating an invalid read.
+  assign fifo_underflow = sample_valid && frame_tick && fifo_empty;
   always_ff @(posedge audio_clk or negedge audio_rst_n) begin
     if (!audio_rst_n) begin
       held_left <= '0; held_right <= '0; sample_valid <= 1'b0;
