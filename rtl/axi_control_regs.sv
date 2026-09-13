@@ -52,9 +52,9 @@
 //        {right,left} samples
 //   0x7c LOOPBACK_CTRL read/write: bit 0 enables live RX-to-TX loopback in
 //        MODE=3, bit 1 selects error/right RX (0 selects reference/left)
-//   0x80 LOOPBACK_VOLUME read/write bits [3:0]: axis_volume_controller.sv's
-//        multiplier for the i2s2_axis_engine.sv loopback path (see
-//        fpga_top.sv), 0 = mute, 4'hF = unity gain (reset default)
+//   0x80 LOOPBACK_VOLUME read/write bits [3:0]: retained for register-map
+//        compatibility; the current direct RX-to-TX loopback bypasses volume
+//        scaling, so this field has no effect on the audio datapath.
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
   parameter int unsigned COEF_ADDR_WIDTH = 10,
@@ -174,7 +174,7 @@ module axi_control_regs #(
       s_axi_bvalid <= 1'b0;
       scratch      <= '0;
       dma_sw_reset <= 1'b0;
-      replay_enable <= 1'b0;
+      replay_enable <= 1'b1;
       coef_addr_q    <= '0;
       coef_load      <= 1'b0;
       coef_load_addr <= '0;
@@ -183,7 +183,7 @@ module axi_control_regs #(
       dplant_coef_load      <= 1'b0;
       dplant_coef_load_addr <= '0;
       dplant_coef_load_data <= '0;
-      mode <= 2'b00;
+      mode <= 2'b11;
       id_enable<=0; shat_read_addr<=0; watchdog_cycles<=0; heartbeat<=0;
 
       audio_enable      <= 1'b0;
@@ -196,7 +196,7 @@ module axi_control_regs #(
       limiter_threshold_q23 <= 24'hFFFFFF;
       record_enable     <= 1'b0;
       record_source_raw <= 1'b0;
-      loopback_enable   <= 1'b0;
+      loopback_enable   <= 1'b1;
       loopback_error_select <= 1'b0;
       loopback_volume   <= 4'hF;
       adc_frame_count_q <= '0;

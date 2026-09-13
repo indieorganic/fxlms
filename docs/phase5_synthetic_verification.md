@@ -19,8 +19,9 @@ Both commands use Cadence Xcelium/xrun, MATLAB, and Python with NumPy and
 Matplotlib for PNG plots. The default Xcelium
 setup is `$HOME/xc2403.env`; override it with `XCELIUM_ENV`. The smoke
 suite uses 1,024 identification and ANC samples. The full suite uses
-48,000 samples for each stage, with PATH_LEN=750, CTRL_LEN=1050,
-80 MHz PL clock, and an ideal 24.576 MHz audio source.
+48,000 samples for each stage, with PATH_LEN=750, CTRL_LEN=1050, an 80 MHz
+AXI/FxLMS clock, and the X6-derived audio model: approximately 24.57265 MHz
+RX and 49.14530 MHz TX (exact 2:1).
 
 The complete command runs:
 

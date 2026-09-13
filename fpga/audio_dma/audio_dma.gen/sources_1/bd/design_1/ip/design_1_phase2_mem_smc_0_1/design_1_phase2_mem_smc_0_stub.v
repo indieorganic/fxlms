@@ -1,11 +1,11 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
-// Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+// Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
-// Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-// Date        : Sat Sep 12 18:58:20 2026
+// Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+// Date        : Sun Sep 13 17:04:23 2026
 // Host        : prime running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode synth_stub -rename_top design_1_phase2_mem_smc_0 -prefix
-//               design_1_phase2_mem_smc_0_ design_1_phase2_mem_smc_0_stub.v
+// Command     : write_verilog -force -mode synth_stub
+//               /data/fxlms/fpga/audio_dma/audio_dma.gen/sources_1/bd/design_1/ip/design_1_phase2_mem_smc_0_1/design_1_phase2_mem_smc_0_stub.v
 // Design      : design_1_phase2_mem_smc_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu15eg-ffvb1156-2-i
@@ -14,8 +14,8 @@
 // This empty module with port declaration file causes synthesis tools to infer a black box for IP.
 // The synthesis directives are for Synopsys Synplify support to prevent IO buffer insertion.
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
-(* CHECK_LICENSE_TYPE = "design_1_phase2_mem_smc_0,bd_d380,{}" *) (* CORE_GENERATION_INFO = "design_1_phase2_mem_smc_0,bd_d380,{x_ipProduct=Vivado 2024.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=smartconnect,x_ipVersion=1.0,x_ipCoreRevision=25,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) 
-(* X_CORE_INFO = "bd_d380,Vivado 2024.2" *) 
+(* CHECK_LICENSE_TYPE = "design_1_phase2_mem_smc_0,bd_d380,{}" *) (* CORE_GENERATION_INFO = "design_1_phase2_mem_smc_0,bd_d380,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=smartconnect,x_ipVersion=1.0,x_ipCoreRevision=28,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) 
+(* X_CORE_INFO = "bd_d380,Vivado 2025.2" *) 
 module design_1_phase2_mem_smc_0(aclk, aresetn, S00_AXI_araddr, S00_AXI_arlen, 
   S00_AXI_arsize, S00_AXI_arburst, S00_AXI_arlock, S00_AXI_arcache, S00_AXI_arprot, 
   S00_AXI_arqos, S00_AXI_arvalid, S00_AXI_arready, S00_AXI_rdata, S00_AXI_rresp, 

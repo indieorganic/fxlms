@@ -48,11 +48,11 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_transaction_regulator:1.0
-// IP Revision: 11
+// IP Revision: 12
 
-(* X_CORE_INFO = "sc_transaction_regulator_v1_0_11_top,Vivado 2024.2" *)
-(* CHECK_LICENSE_TYPE = "bd_d380_s01tr_0,sc_transaction_regulator_v1_0_11_top,{}" *)
-(* CORE_GENERATION_INFO = "bd_d380_s01tr_0,sc_transaction_regulator_v1_0_11_top,{x_ipProduct=Vivado 2024.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=sc_transaction_regulator,x_ipVersion=1.0,x_ipCoreRevision=11,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynquplus,C_IS_CASCADED=0,C_ENABLE_PIPELINING=0x1,C_NUM_READ_THREADS=1,C_NUM_WRITE_THREADS=1,C_MEP_IDENTIFIER_WIDTH=2,C_MEP_IDENTIFIER=2,C_SEP_ROUTE_WIDTH=1,C_RDATA_WIDTH=64,C_WDATA_WIDTH=64,C_S_ID_WIDTH=0,C_M_ID_WIDTH=2,C_ADDR_WIDTH=32,C_SUPPORTS_READ_DEADLOCK\
+(* X_CORE_INFO = "sc_transaction_regulator_v1_0_12_top,Vivado 2025.2" *)
+(* CHECK_LICENSE_TYPE = "bd_d380_s01tr_0,sc_transaction_regulator_v1_0_12_top,{}" *)
+(* CORE_GENERATION_INFO = "bd_d380_s01tr_0,sc_transaction_regulator_v1_0_12_top,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=sc_transaction_regulator,x_ipVersion=1.0,x_ipCoreRevision=12,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynquplus,C_IS_CASCADED=0,C_ENABLE_PIPELINING=0x1,C_NUM_READ_THREADS=1,C_NUM_WRITE_THREADS=1,C_MEP_IDENTIFIER_WIDTH=2,C_MEP_IDENTIFIER=2,C_SEP_ROUTE_WIDTH=1,C_RDATA_WIDTH=64,C_WDATA_WIDTH=64,C_S_ID_WIDTH=0,C_M_ID_WIDTH=2,C_ADDR_WIDTH=32,C_SUPPORTS_READ_DEADLOCK\
 =0,C_SUPPORTS_WRITE_DEADLOCK=1,C_READ_ACCEPTANCE=32,C_WRITE_ACCEPTANCE=32,C_NUM_READ_OUTSTANDING=2,C_NUM_WRITE_OUTSTANDING=16,C_SINGLE_ISSUING=0}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module bd_d380_s01tr_0 (
@@ -207,7 +207,7 @@ input wire m_axi_bvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BREADY" *)
 output wire m_axi_bready;
 
-  sc_transaction_regulator_v1_0_11_top #(
+  sc_transaction_regulator_v1_0_12_top #(
     .C_FAMILY("zynquplus"),
     .C_IS_CASCADED(0),
     .C_ENABLE_PIPELINING(1'H1),

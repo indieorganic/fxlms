@@ -27,13 +27,10 @@ Reviewed context:
 - `design_verification_review.md`: numerical conventions and historical coverage gaps.
 - `fpga_phase2_verification.md`: DMA integration and regression expectations.
 
-The Phase 4/5 documents' “Not started” labels are historical: Phase 5 RTL
-and `sw/phase5_live_test.c` now exist, with a shared core. Their older
-register maps, frame layouts, and commands must not be treated as current
-implementation specifications. `sw/README_phase5_live.md` reports prior RTL
-verification, but the reviewed tree does not provide a dedicated Phase 5
-runner/testbench to reproduce those claims. Preserve those claims as
-historical evidence until their tests and logs are recoverable.
+The older Phase 4/5 proposal text and register maps are historical. The
+current implementation specifications are the as-built sections in the Phase
+4/5 documents and the checked-in RTL/software; the test results below provide
+the reproducible simulation evidence.
 
 ## 2. Findings that determine the test order
 

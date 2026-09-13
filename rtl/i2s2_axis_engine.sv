@@ -7,11 +7,20 @@
 // itself, i.e. 512fs), LRCK (axis_clk/512) and SCLK (axis_clk/8, i.e.
 // 64fs -- 32 SCLK cycles per channel slot), all in phase with each other
 // by construction, matching Pmod I2S2's slave-mode requirements. Data is
-// 24-bit, left-aligned, shifted one SCLK right of the LRCK boundary. This
-// module only supports 44.1kHz, and expects axis_clk to be
-// approximately 22.591MHz (512 * 44.1kHz).
+// 24-bit, left-aligned, shifted one SCLK right of the LRCK boundary.
+//
+// The counter is purely relative to axis_clk -- nothing in this module
+// is hardcoded to any specific sample rate, despite the original
+// Digilent design's own header comment claiming "only supports 44.1kHz"
+// (true only in the sense that its reference project's own clk_wiz
+// happened to target 22.591MHz for that board). Feed it 512*fs and it
+// produces a correct fs-rate I2S output for any fs; this project uses it
+// at ~22.59MHz for LOOPBACK_CTRL's 44.1kHz, verified in
+// tb_i2s2_loopback_engine.sv, and the kr260_dma project separately
+// verified the same module at ~24.575848MHz/48kHz in
+// tb/tb_i2s2_axis_engine_48khz.sv.
 module i2s2_axis_engine (
-    input  wire        axis_clk, // require: approx 22.591MHz
+    input  wire        axis_clk, // drives MCLK/LRCK(/512)/SCLK(/8) directly; see header comment above
     input  wire        axis_resetn,
 
     input  wire [31:0] tx_axis_s_data,

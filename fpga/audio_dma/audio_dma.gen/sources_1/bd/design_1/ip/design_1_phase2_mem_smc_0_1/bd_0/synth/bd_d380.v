@@ -1,5 +1,5 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
-//Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+//Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Command: generate_target bd_d380.bd
 //Design : bd_d380
@@ -915,8 +915,7 @@ module clk_map_imp_11WKSS0
   assign S01_ACLK = swbd_aclk;
   assign S01_ARESETN[0] = swbd_aresetn;
   assign swbd_aclk = aclk;
-  bd_d380_one_0 one
-       (.dout(one_dout));
+  assign one_dout = 1'h1;
   bd_d380_psr_aclk_0 psr_aclk
        (.aux_reset_in(aresetn),
         .dcm_locked(1'b1),

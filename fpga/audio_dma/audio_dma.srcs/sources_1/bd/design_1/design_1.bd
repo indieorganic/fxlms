@@ -1,13 +1,13 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x61470083018A88DC",
+      "boundary_crc": "0x614700831BDD9C71",
       "device": "xczu15eg-ffvb1156-2-i",
       "gen_directory": "../../../../audio_dma.gen/sources_1/bd/design_1",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2024.2",
+      "tool_version": "2025.2",
       "validated": "true"
     },
     "design_tree": {
@@ -260,7 +260,7 @@
             "value_src": "default_prop"
           },
           "NUM_READ_OUTSTANDING": {
-            "value": "2",
+            "value": "8",
             "value_src": "user_prop"
           },
           "NUM_READ_THREADS": {
@@ -268,7 +268,7 @@
             "value_src": "user_prop"
           },
           "NUM_WRITE_OUTSTANDING": {
-            "value": "2",
+            "value": "8",
             "value_src": "user_prop"
           },
           "NUM_WRITE_THREADS": {
@@ -482,10 +482,11 @@
     "components": {
       "zynq_ultra_ps_e_0": {
         "vlnv": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
-        "ip_revision": "5",
+        "ip_revision": "8",
         "xci_name": "design_1_zynq_ultra_ps_e_0_0",
         "xci_path": "ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0.xci",
         "inst_hier_path": "zynq_ultra_ps_e_0",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "CAN0_BOARD_INTERFACE": {
             "value": "custom"
@@ -1607,12 +1608,6 @@
           },
           "PSU__CRF_APB__DBG_FPD_CTRL__SRCSEL": {
             "value": "IOPLL"
-          },
-          "PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ": {
-            "value": "250"
-          },
-          "PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ": {
-            "value": "250"
           },
           "PSU__CRF_APB__DBG_TRACE_CTRL__SRCSEL": {
             "value": "IOPLL"
@@ -2903,12 +2898,12 @@
           },
           "PSU__PROTECTION__FPD_SEGMENTS": {
             "value": [
-              "SA:0xFD1A0000 ;SIZE:1280;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD000000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU",
-              "Firmware         |         SA:0xFD010000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD020000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure",
-              ";WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD030000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD040000",
-              ";SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD050000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware       ",
-              " |         SA:0xFD610000 ;SIZE:512;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD5D0000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure",
-              ";WrAllowed:Read/Write;subsystemId:PMU Firmware"
+              "SA:0xFD1A0000 ;SIZE:1280;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD000000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure",
+              ";WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD010000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD020000",
+              ";SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD030000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware     ",
+              "    |          SA:0xFD040000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD050000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure",
+              ";WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD610000 ;SIZE:512;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD5D0000",
+              ";SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware"
             ]
           },
           "PSU__PROTECTION__LPD_SEGMENTS": {
@@ -3423,6 +3418,12 @@
         },
         "interface_ports": {
           "M_AXI_HPM0_FPD": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "mode": "Master",
             "address_space_ref": "Data",
@@ -3442,7 +3443,7 @@
           "address_spaces": {
             "Data": {
               "range": "1T",
-              "width": "40",
+              "width": "64",
               "local_memory_map": {
                 "name": "Data",
                 "description": "Address Space Segments",
@@ -3511,17 +3512,19 @@
       },
       "phase1_rst": {
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "ip_revision": "16",
+        "ip_revision": "17",
         "xci_name": "design_1_phase1_rst_3",
         "xci_path": "ip/design_1_phase1_rst_3/design_1_phase1_rst_3.xci",
-        "inst_hier_path": "phase1_rst"
+        "inst_hier_path": "phase1_rst",
+        "has_run_ip_tcl": "true"
       },
       "phase2_axi_dma": {
         "vlnv": "xilinx.com:ip:axi_dma:7.1",
-        "ip_revision": "34",
+        "ip_revision": "37",
         "xci_name": "design_1_phase2_axi_dma_0",
         "xci_path": "ip/design_1_phase2_axi_dma_0_1/design_1_phase2_axi_dma_0.xci",
         "inst_hier_path": "phase2_axi_dma",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "c_include_mm2s": {
             "value": "1"
@@ -3553,6 +3556,12 @@
         },
         "interface_ports": {
           "M_AXI_MM2S": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "mode": "Master",
             "address_space_ref": "Data_MM2S",
@@ -3563,6 +3572,12 @@
             }
           },
           "M_AXI_S2MM": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "mode": "Master",
             "address_space_ref": "Data_S2MM",
@@ -3588,10 +3603,11 @@
       },
       "phase2_mem_smc": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
-        "ip_revision": "25",
+        "ip_revision": "28",
         "xci_name": "design_1_phase2_mem_smc_0",
         "xci_path": "ip/design_1_phase2_mem_smc_0_1/design_1_phase2_mem_smc_0.xci",
         "inst_hier_path": "phase2_mem_smc",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "NUM_MI": {
             "value": "1"
@@ -3615,7 +3631,17 @@
             },
             "bridges": [
               "M00_AXI"
-            ]
+            ],
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           },
           "S01_AXI": {
             "mode": "Slave",
@@ -3631,7 +3657,17 @@
             },
             "bridges": [
               "M00_AXI"
-            ]
+            ],
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           },
           "M00_AXI": {
             "mode": "Master",
@@ -3662,16 +3698,23 @@
               "WUSER_BITS_PER_BYTE": {
                 "value": "0"
               }
+            },
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
             }
           }
         }
       },
       "phase1_axi_smc": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
-        "ip_revision": "25",
+        "ip_revision": "28",
         "xci_name": "design_1_phase1_axi_smc_4",
         "xci_path": "ip/design_1_phase1_axi_smc_4/design_1_phase1_axi_smc_4.xci",
         "inst_hier_path": "phase1_axi_smc",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "NUM_MI": {
             "value": "2"
@@ -3687,16 +3730,26 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               }
             },
             "bridges": [
               "M00_AXI",
               "M01_AXI"
-            ]
+            ],
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI:M01_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           },
           "M00_AXI": {
             "mode": "Master",
@@ -3704,13 +3757,13 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               },
               "NUM_READ_THREADS": {
                 "value": "1"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               },
               "NUM_WRITE_THREADS": {
                 "value": "1"
@@ -3720,6 +3773,12 @@
               },
               "WUSER_BITS_PER_BYTE": {
                 "value": "0"
+              }
+            },
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
               }
             }
           },
@@ -3729,13 +3788,13 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               },
               "NUM_READ_THREADS": {
                 "value": "1"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "8"
               },
               "NUM_WRITE_THREADS": {
                 "value": "1"
@@ -3746,16 +3805,23 @@
               "WUSER_BITS_PER_BYTE": {
                 "value": "0"
               }
+            },
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
             }
           }
         }
       },
       "phase2_irq_concat": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "ip_revision": "6",
+        "ip_revision": "7",
         "xci_name": "design_1_phase2_irq_concat_3",
         "xci_path": "ip/design_1_phase2_irq_concat_3/design_1_phase2_irq_concat_3.xci",
         "inst_hier_path": "phase2_irq_concat",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "NUM_PORTS": {
             "value": "2"
@@ -3823,8 +3889,8 @@
       "phase1_rst_interconnect_aresetn": {
         "ports": [
           "phase1_rst/interconnect_aresetn",
-          "phase2_mem_smc/aresetn",
-          "phase1_axi_smc/aresetn"
+          "phase1_axi_smc/aresetn",
+          "phase2_mem_smc/aresetn"
         ]
       },
       "phase1_rst_peripheral_aresetn": {
@@ -3854,22 +3920,22 @@
       "zynq_ultra_ps_e_0_pl_clk0": {
         "ports": [
           "zynq_ultra_ps_e_0/pl_clk0",
-          "phase1_rst/slowest_sync_clk",
-          "zynq_ultra_ps_e_0/maxihpm0_fpd_aclk",
-          "zynq_ultra_ps_e_0/saxihp0_fpd_aclk",
           "pl_clk",
+          "phase1_axi_smc/aclk",
+          "phase1_rst/slowest_sync_clk",
           "phase2_axi_dma/s_axi_lite_aclk",
           "phase2_axi_dma/m_axi_mm2s_aclk",
           "phase2_axi_dma/m_axi_s2mm_aclk",
           "phase2_mem_smc/aclk",
-          "phase1_axi_smc/aclk"
+          "zynq_ultra_ps_e_0/maxihpm0_fpd_aclk",
+          "zynq_ultra_ps_e_0/saxihp0_fpd_aclk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {
         "ports": [
           "zynq_ultra_ps_e_0/pl_resetn0",
-          "phase1_rst/ext_reset_in",
-          "pl_resetn"
+          "pl_resetn",
+          "phase1_rst/ext_reset_in"
         ]
       }
     },

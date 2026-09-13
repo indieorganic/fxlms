@@ -8,6 +8,9 @@ module tb_phase5_top;
   initial begin
     #1us;
     dut.design_1_i.write_reg('h24,2);
+    // Reset defaults select automatic loopback; disable replay before
+    // arming the protected ID control for this live-mode test.
+    dut.design_1_i.write_reg('h0c,0);
     dut.design_1_i.write_reg('h5c,1);
     dut.design_1_i.write_reg('h28,1);
     dut.design_1_i.write_reg('h34,8388607);

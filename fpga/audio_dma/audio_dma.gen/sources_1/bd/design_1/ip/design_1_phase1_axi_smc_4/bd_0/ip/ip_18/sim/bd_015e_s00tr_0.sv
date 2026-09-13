@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_transaction_regulator:1.0
-// IP Revision: 11
+// IP Revision: 12
 
 `timescale 1ns/1ps
 
@@ -325,7 +325,7 @@ input wire m_axi_rvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RREADY" *)
 output wire m_axi_rready;
 
-  sc_transaction_regulator_v1_0_11_top #(
+  sc_transaction_regulator_v1_0_12_top #(
     .C_FAMILY("zynquplus"),
     .C_IS_CASCADED(0),
     .C_ENABLE_PIPELINING(1'H1),
@@ -343,8 +343,8 @@ output wire m_axi_rready;
     .C_SUPPORTS_WRITE_DEADLOCK(0),
     .C_READ_ACCEPTANCE(32),
     .C_WRITE_ACCEPTANCE(32),
-    .C_NUM_READ_OUTSTANDING(2),
-    .C_NUM_WRITE_OUTSTANDING(2),
+    .C_NUM_READ_OUTSTANDING(8),
+    .C_NUM_WRITE_OUTSTANDING(8),
     .C_SINGLE_ISSUING(1)
   ) inst (
     .mep_identifier(1'H1),

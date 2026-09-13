@@ -113,15 +113,15 @@ module design_1
 endmodule
 
 // Behavioral stand-ins for Clocking Wizard; do not validate the MMCM.
-// Dual-output Clocking Wizard stand-in. The current clk_wiz_0 IP generates
-// 24.73684MHz on clk_out1 and 49.47368MHz on clk_out2. audio_clk_gen.sv
-// divides both by 1024, giving approximately 24.1571kHz RX and 48.3141kHz
-// TX LRCLK with an exact 2:1 ratio. The outputs remain free-running so the
-// CDC path is still exercised in simulation.
+// Dual-output Clocking Wizard stand-in. The X6 100MHz input configuration
+// generates approximately 24.57265MHz on clk_out1 and 49.14530MHz on
+// clk_out2. audio_clk_gen.sv divides both by 1024, giving approximately
+// 23.9967kHz RX and 47.9935kHz TX LRCLK with an exact 2:1 ratio. The outputs
+// remain free-running so the CDC path is still exercised in simulation.
 module clk_wiz_0(input clk_in1,resetn,output logic clk_out1=0,output logic clk_out2=0,output wire locked);
   assign locked=resetn;
-  always #20.213675676 clk_out1=~clk_out1; // 24.73684MHz
-  always #10.106837838 clk_out2=~clk_out2; // 49.47368MHz
+  always #20.347826087 clk_out1=~clk_out1; // 24.57265MHz
+  always #10.173913043 clk_out2=~clk_out2; // 49.14530MHz
 endmodule
 
 // LOOPBACK_CTRL's axis_clk source (fed from pl_clk, 80MHz -- not a

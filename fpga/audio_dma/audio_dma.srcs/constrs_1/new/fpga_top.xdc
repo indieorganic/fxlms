@@ -4,6 +4,14 @@ set_property IOSTANDARD LVCMOS18 [get_ports {LED[1]}]
 set_property IOSTANDARD LVCMOS18 [get_ports {LED[0]}]
 set_property IOSTANDARD LVCMOS18 [get_ports RESET_BTN_n]
 
+# ZU15MINI X6: external 100 MHz differential PL oscillator (schematic
+# PL_CLK_P/N, package pins AL8/AL7).  This clock feeds only audio_mmcm;
+# design_1's PS-generated pl_clk remains the AXI/control clock.
+set_property PACKAGE_PIN AL8 [get_ports PL_CLK_P]
+set_property PACKAGE_PIN AL7 [get_ports PL_CLK_N]
+set_property IOSTANDARD LVDS [get_ports {PL_CLK_P PL_CLK_N}]
+create_clock -name x6_pl_clk_100m -period 10.000 [get_ports PL_CLK_P]
+
 set_property PACKAGE_PIN F18 [get_ports {LED[0]}]
 set_property PACKAGE_PIN G19 [get_ports RESET_BTN_n]
 set_property PACKAGE_PIN G18 [get_ports {LED[1]}]
@@ -58,7 +66,7 @@ set_property DRIVE 8 [get_ports i2s_adc_lrclk]
 set_property DRIVE 8 [get_ports i2s_adc_bclk]
 
 # pl_clk, the two audio clocks (both from clk_wiz_0: CLKOUT0 = RX
-# ~24.7368MHz, CLKOUT1 = TX ~49.4737MHz, an exact 2:1 ratio since both
+# ~24.57265MHz, CLKOUT1 = TX ~49.14530MHz, an exact 2:1 ratio since both
 # come from the same MMCM's VCO -- see audio_mmcm.sv's header comment),
 # and axis_clk (clk_wiz_loopback, ~22.59MHz, LOOPBACK_CTRL's standalone
 # 44.1kHz engine -- see i2s2_axis_engine.sv) are all genuinely independent

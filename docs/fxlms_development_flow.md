@@ -127,10 +127,13 @@ The active implementation is organized as follows:
 | `fpga_top.sv` | PS/PL integration, mode router, I2S pins, diagnostics, and safety mute |
 
 The core enforces legal parameters at elaboration: Q1.23 data, even controller
-length, and `CTRL_LEN >= PATH_LEN`. The current live path runs at an 80 MHz PL
-clock and uses a 24.576 MHz audio source for 24 kHz LRCK, 1.536 MHz BCLK, and
-6.144 MHz MCLK. The MMCM/Clocking Wizard still requires implementation timing
-and frequency validation in Vivado.
+length, and `CTRL_LEN >= PATH_LEN`. The current live path runs from the 80 MHz
+AXI/FxLMS `pl_clk` and uses the X6 100 MHz differential oscillator for an audio
+MMCM. Its RX clock is ~24.57265 MHz (LRCK ~23.9967 kHz) and its TX clock is
+~49.14530 MHz (LRCK ~47.9935 kHz), with an exact 2:1 relationship. MODE=3 WAV
+playback uses this normal RX/TX path; MODE=3 direct loopback uses the separate
+~22.59 MHz standalone engine (~44.1 kHz LRCK). MMCM timing and frequency still
+require Vivado and board validation.
 
 The live output path has a single safety mute point. Clock loss, FIFO fault,
 missing audio frames, processing timeout, or watchdog expiry reaches that
@@ -189,6 +192,10 @@ bits 63:56  channel 1 flags/zero
 Verify DDR-to-PL-to-DDR loopback, short final buffers, reset recovery, and
 AXI-stream backpressure. The live recording path remains non-blocking and
 counts dropped capture frames.
+
+MODE=3 direct RX-to-TX loopback is a separate diagnostic stream: it uses
+32-bit AXI words with a 24-bit sample payload, bypasses DMA playback, and
+duplicates the selected microphone channel to both DAC channels.
 
 ### Phase 3: deterministic replay
 
@@ -281,8 +288,9 @@ a single capture pass. See `sw/README_i2s_wav_tool.md` for the channel
 mapping and UIO options.
 
 The physical setup follows the Pmod I2S2 connection document: 1.8 V FPGA
-FMC side, 3.3 V FL1010-V expansion side, JP1 in slave mode, synchronized
-24 kHz stereo I2S, and powered line-level microphone preamplifiers. Start
+FMC side, 3.3 V FL1010-V expansion side, JP1 in slave mode, X6-referenced
+approximately 24 kHz RX/48 kHz TX live I2S (or the separate ~44.1 kHz direct
+loopback engine), and powered line-level microphone preamplifiers. Start
 with DAC zero and mute asserted. Verify clock frequencies and pin framing,
 then DAC/ADC channel mapping, direct loopback, muted FxLMS monitoring, path
 identification, and only then controlled acoustic ANC.

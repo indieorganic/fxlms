@@ -1,0 +1,2 @@
+#e1(13Sep2026:16:20:28): source ./xcelium.d/env.d/env.history.13Sep2026_16_20_28
+s1(13Sep2026:16:20:28):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l tb_48khz.log 

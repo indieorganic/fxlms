@@ -48,11 +48,11 @@
 
 
 // IP VLNV: xilinx.com:ip:smartconnect:1.0
-// IP Revision: 25
+// IP Revision: 28
 
-(* X_CORE_INFO = "bd_d380,Vivado 2024.2" *)
+(* X_CORE_INFO = "bd_d380,Vivado 2025.2" *)
 (* CHECK_LICENSE_TYPE = "design_1_phase2_mem_smc_0,bd_d380,{}" *)
-(* CORE_GENERATION_INFO = "design_1_phase2_mem_smc_0,bd_d380,{x_ipProduct=Vivado 2024.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=smartconnect,x_ipVersion=1.0,x_ipCoreRevision=25,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
+(* CORE_GENERATION_INFO = "design_1_phase2_mem_smc_0,bd_d380,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=smartconnect,x_ipVersion=1.0,x_ipCoreRevision=28,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_phase2_mem_smc_0 (
   aclk,

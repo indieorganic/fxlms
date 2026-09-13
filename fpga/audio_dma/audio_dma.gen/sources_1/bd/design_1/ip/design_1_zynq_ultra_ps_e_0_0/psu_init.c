@@ -623,6 +623,9 @@ unsigned long psu_pll_init_data(void)
 /*##################################################################### */
 
     /*
+    * DPLL FRAC CFG
+    */
+    /*
     * ASSERT RESET
     */
     /*
@@ -700,9 +703,6 @@ unsigned long psu_pll_init_data(void)
 		0x00003F00U, 0x00000300U);
 /*##################################################################### */
 
-    /*
-    * DPLL FRAC CFG
-    */
     /*
     * VIDEO_PLL INIT
     */
@@ -20222,7 +20222,6 @@ static u32 mask_read(u32 add, u32 mask)
 	return val;
 }
 
-//Kishore -- ILL calibration code begins
 //ILL calibration code begins
 #define SERDES_L0_TM_PLL_DIG_33 		0XFD402084
 #define SERDES_L1_TM_PLL_DIG_33 		0XFD406084
@@ -20473,11 +20472,13 @@ static u32 mask_read(u32 add, u32 mask)
 
 static int serdes_rst_seq (u32 pllsel, u32 lane3_protocol, u32 lane3_rate, u32 lane2_protocol, u32 lane2_rate, u32 lane1_protocol, u32 lane1_rate, u32 lane0_protocol, u32 lane0_rate)
 {
-   Xil_Out32(SERDES_UPHY_SPARE0, 0x00000000); 
+	Xil_Out32(SERDES_UPHY_SPARE0, 0x00000000); 
+   //hsrx reset
    Xil_Out32(SERDES_L0_TM_ANA_BYP_4, 0x00000040); 
    Xil_Out32(SERDES_L1_TM_ANA_BYP_4, 0x00000040); 
    Xil_Out32(SERDES_L2_TM_ANA_BYP_4, 0x00000040); 
    Xil_Out32(SERDES_L3_TM_ANA_BYP_4, 0x00000040); 
+   //7 - enable for force tx clk reset; 6 - value of tx clock reset
    Xil_Out32(SERDES_L0_TM_PLL_DIG_33, 0x00000080); 
    Xil_Out32(SERDES_L1_TM_PLL_DIG_33, 0x00000080); 
    Xil_Out32(SERDES_L2_TM_PLL_DIG_33, 0x00000080); 
@@ -20487,6 +20488,7 @@ static int serdes_rst_seq (u32 pllsel, u32 lane3_protocol, u32 lane3_rate, u32 l
    if (lane0_rate == 1) Xil_Out32(SERDES_UPHY_SPARE0, 0x0000000E);
    Xil_Out32(SERDES_UPHY_SPARE0, 0x00000006); 
    if (lane0_rate == 1) {
+      //2: force serializer reset enable; 3: serializer reset
       Xil_Out32(SERDES_L0_TX_ANA_TM_3, 0x00000004);
       Xil_Out32(SERDES_L1_TX_ANA_TM_3, 0x00000004);
       Xil_Out32(SERDES_L2_TX_ANA_TM_3, 0x00000004);
@@ -20720,18 +20722,23 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
 	u64 tempbistresult;
 	u32 currbistresult[4];
 	u32 prevbistresult[4];
+        u32 prev2bistresult[4];
         u32 itercount = 0; 
         u32 ill12_val[4], ill1_val[4];
         u32 loop=0;
         u32 iterresult[8]; 
         u32 meancount[4];
         u32 bistpasscount[4];
+        u32 bistpasscountfinal[4];
+        u32 bistpasscounttotal[4];
+        u32 bistpassholes[4];
         u32 meancountalt[4];
         u32 meancountalt_bistpasscount[4];
         u32 lane0_active;
         u32 lane1_active;
         u32 lane2_active;
         u32 lane3_active;
+        u32 retval;
 	
         lane0_active = (lane0_protocol == 1);
         lane1_active = (lane1_protocol == 1);
@@ -20745,7 +20752,11 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
           meancountalt_bistpasscount[loop]=0;
           meancount[loop] = 0;
           prevbistresult[loop] = 0;
+          prev2bistresult[loop] = 0;
           bistpasscount[loop] = 0;
+          bistpasscountfinal[loop] = 0;
+          bistpasscounttotal[loop] = 0;
+          bistpassholes[loop] = 0;
         }
         itercount = 0;
         if (lane0_active) serdes_bist_static_settings(0);
@@ -20837,8 +20848,15 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
 
           for (loop=0; loop<=3; loop++)
           {
+             if ((currbistresult[loop] == 1) && (prevbistresult[loop] == 0) && (prev2bistresult[loop] == 1)) 
+             {
+                if (bistpasscount[loop]>0) bistpassholes[loop] = bistpassholes[loop]+1;
+             }
              if ((currbistresult[loop]==1) && (prevbistresult[loop]==1)) 
+             {
                 bistpasscount[loop] = bistpasscount[loop]+1; 
+                bistpasscounttotal[loop] = bistpasscounttotal[loop]+1; 
+             }
              if ((bistpasscount[loop]<4) && (currbistresult[loop]==0) && (itercount>2)) 
              {
                 if (meancountalt_bistpasscount[loop] < bistpasscount[loop])
@@ -20849,7 +20867,12 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
                 bistpasscount[loop] = 0;
              }
              if ((meancount[loop]==0) && (bistpasscount[loop]>=4) && ((currbistresult[loop]==0)||(itercount == 63)) && (prevbistresult[loop]==1)) 
+             {
                 meancount[loop] = (itercount-1)-((bistpasscount[loop]+1)/2);
+                bistpasscountfinal[loop] = bistpasscount[loop]+1; 
+             }
+
+             prev2bistresult[loop] = prevbistresult[loop];
              prevbistresult[loop] = currbistresult[loop];
           }
         }while(++itercount<64);
@@ -20870,10 +20893,17 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
             ill1_val[loop] = ((0x04 + meancount[loop]*8) % 0x100);
             ill12_val[loop] = ((0x04 + meancount[loop]*8) >= 0x100) ? 0x10 : 0x00;
 #ifdef XFSBL_DEBUG
-			Xil_Out32(0xFFFE0000+loop*4,iterresult[loop]);
-            Xil_Out32(0xFFFE0010+loop*4,iterresult[loop+4]);
-            Xil_Out32(0xFFFE0020+loop*4,bistpasscount[loop]);
-            Xil_Out32(0xFFFE0030+loop*4,meancount[loop]);
+            if (Xil_In32(0xFFFF0090)==0xABCD) {
+               Xil_Out32(0xFFFF0000+loop*4,iterresult[loop]);
+               Xil_Out32(0xFFFF0010+loop*4,iterresult[loop+4]);
+               Xil_Out32(0xFFFF0020+loop*4,bistpasscount[loop]);
+               Xil_Out32(0xFFFF0030+loop*4,meancount[loop]);
+            } else {
+               Xil_Out32(0xFFFF00B0+loop*4,iterresult[loop]);
+               Xil_Out32(0xFFFF00C0+loop*4,iterresult[loop+4]);
+               Xil_Out32(0xFFFF00D0+loop*4,bistpasscount[loop]);
+               Xil_Out32(0xFFFF00E0+loop*4,meancount[loop]);
+            }
 #endif
           }
           if (gen2_calib == 1) 
@@ -20881,14 +20911,41 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
             ill1_val[loop] = ((0x104 + meancount[loop]*8) % 0x100);
             ill12_val[loop] = ((0x104 + meancount[loop]*8) >= 0x200) ? 0x02 : 0x01;
 #ifdef XFSBL_DEBUG
-			Xil_Out32(0xFFFE0040+loop*4,iterresult[loop]);
-            Xil_Out32(0xFFFE0050+loop*4,iterresult[loop+4]);
-            Xil_Out32(0xFFFE0060+loop*4,bistpasscount[loop]);
-            Xil_Out32(0xFFFE0070+loop*4,meancount[loop]);
+            if (Xil_In32(0xFFFF0090)==0xABCD) {
+               Xil_Out32(0xFFFF0040+loop*4,iterresult[loop]);
+               Xil_Out32(0xFFFF0050+loop*4,iterresult[loop+4]);
+               Xil_Out32(0xFFFF0060+loop*4,bistpasscount[loop]);
+               Xil_Out32(0xFFFF0070+loop*4,meancount[loop]);
+            } else {
+               Xil_Out32(0xFFFF00F0+loop*4,iterresult[loop]);
+               Xil_Out32(0xFFFF0100+loop*4,iterresult[loop+4]);
+               Xil_Out32(0xFFFF0110+loop*4,bistpasscount[loop]);
+               Xil_Out32(0xFFFF0120+loop*4,meancount[loop]);
+            }
 #endif
           }
         }
+		
+	retval = 0;
         if (gen2_calib != 1) 
+        {
+          retval = ((bistpasscount[3]<8)<<3) | ((bistpasscount[2]<8)<<2) | ((bistpasscount[1]<8)<<1) | (bistpasscount[0]<8);
+#ifdef XFSBL_DEBUG
+            if (Xil_In32(0xFFFF0090)==0xABCD) { Xil_Out32(0xFFFF0080,retval);}
+#endif
+        }
+        if (gen2_calib == 1) 
+        {
+          retval = (((bistpassholes[3]>2)|(bistpasscounttotal[3]<18)|(bistpasscounttotal[3]>37)|((bistpasscountfinal[3]+1)<bistpasscounttotal[3]))<<3) | 
+                   (((bistpassholes[2]>2)|(bistpasscounttotal[2]<18)|(bistpasscounttotal[2]>37)|((bistpasscountfinal[2]+1)<bistpasscounttotal[2]))<<2) | 
+                   (((bistpassholes[1]>2)|(bistpasscounttotal[1]<18)|(bistpasscounttotal[1]>37)|((bistpasscountfinal[1]+1)<bistpasscounttotal[1]))<<1) | 
+                   (((bistpassholes[0]>2)|(bistpasscounttotal[0]<18)|(bistpasscounttotal[0]>37)|((bistpasscountfinal[0]+1)<bistpasscounttotal[0])));
+#ifdef XFSBL_DEBUG
+            if (Xil_In32(0xFFFF0090)==0xABCD) { Xil_Out32(0xFFFF0084,retval);}
+#endif
+        }
+		
+		        if (gen2_calib != 1) 
         {
            if (lane0_active == 1) Xil_Out32(SERDES_L0_TM_E_ILL1,ill1_val[0]);
            if (lane0_active == 1) PSU_Mask_Write(SERDES_L0_TM_ILL12, 0x000000F0U, ill12_val[0]);
@@ -21042,7 +21099,7 @@ static int serdes_illcalib_pcie_gen1 (u32 pllsel, u32 lane3_protocol, u32 lane3_
            PSU_Mask_Write(SERDES_TX_PROT_BUS_WIDTH, 0x000000C0U, 0x00000040U); 
            PSU_Mask_Write(SERDES_LPBK_CTRL1, 0x00000070U, 0x00000000U); 
         }
-        return 1;
+        return retval;
 }
 
 static int serdes_illcalib (u32 lane3_protocol, u32 lane3_rate, u32 lane2_protocol, u32 lane2_rate, u32 lane1_protocol, u32 lane1_rate, u32 lane0_protocol, u32 lane0_rate)
@@ -21053,223 +21110,136 @@ static int serdes_illcalib (u32 lane3_protocol, u32 lane3_rate, u32 lane2_protoc
 //sata_gen1 = 1; sata_gen2 = 2; sata_gen3 = 3;
 //usb = 0; sgmii = 0; DP = 0;
 { 
-  unsigned int rdata=0;
-  unsigned int sata_gen2=1;
-  unsigned int temp_ill12=0;
-  unsigned int temp_PLL_REF_SEL_OFFSET;
-  unsigned int temp_TM_IQ_ILL1;
-  unsigned int temp_TM_E_ILL1;
-  unsigned int temp_tx_dig_tm_61;
-  unsigned int temp_tm_dig_6;
-  unsigned int temp_pll_fbdiv_frac_3_msb_offset;
+  unsigned int lockrange_gen1_bad[4];
+  unsigned int lockrange_gen2_bad[4];
+  unsigned int boot_temp_gt_25;
+  unsigned int loop=0;
+  u32 retval;
+
  
-  if ((lane0_protocol == 2)||(lane0_protocol == 1)) 
+ if (lane0_protocol == 1)
   {
     Xil_Out32(SERDES_L0_TM_IQ_ILL7, 0xF3);
     Xil_Out32(SERDES_L0_TM_E_ILL7, 0xF3);
     Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF3);
     Xil_Out32(SERDES_L0_TM_E_ILL8,0xF3);
   }
-  if ((lane1_protocol == 2)||(lane1_protocol == 1)) 
+  if (lane1_protocol == 1)
   {
     Xil_Out32(SERDES_L1_TM_IQ_ILL7, 0xF3);
     Xil_Out32(SERDES_L1_TM_E_ILL7, 0xF3);
     Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF3);
     Xil_Out32(SERDES_L1_TM_E_ILL8,0xF3);
   }
-  if ((lane2_protocol == 2)||(lane2_protocol == 1)) 
+  if (lane2_protocol == 1)
   {
     Xil_Out32(SERDES_L2_TM_IQ_ILL7, 0xF3);
     Xil_Out32(SERDES_L2_TM_E_ILL7, 0xF3);
     Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF3);
     Xil_Out32(SERDES_L2_TM_E_ILL8,0xF3);
   }
-  if ((lane3_protocol == 2)||(lane3_protocol == 1)) 
+  if (lane3_protocol == 1)
   {
     Xil_Out32(SERDES_L3_TM_IQ_ILL7, 0xF3);
     Xil_Out32(SERDES_L3_TM_E_ILL7, 0xF3);
     Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF3);
     Xil_Out32(SERDES_L3_TM_E_ILL8,0xF3);
   }
+    
   
-  if (sata_gen2 == 1) 
-  {
-    if (lane0_protocol == 2)
-    {
-      temp_pll_fbdiv_frac_3_msb_offset=Xil_In32(SERDES_L0_PLL_FBDIV_FRAC_3_MSB);
-      Xil_Out32(SERDES_L0_PLL_FBDIV_FRAC_3_MSB,0x0);
-      temp_PLL_REF_SEL_OFFSET = Xil_In32(SERDES_PLL_REF_SEL0_OFFSET);
-      PSU_Mask_Write(SERDES_PLL_REF_SEL0_OFFSET, 0x0000001FU, 0x0000000DU);
-      temp_TM_IQ_ILL1 = Xil_In32(SERDES_L0_TM_IQ_ILL1);
-      temp_TM_E_ILL1 = Xil_In32(SERDES_L0_TM_E_ILL1);
-      Xil_Out32(SERDES_L0_TM_IQ_ILL1,0x78);
-      temp_tx_dig_tm_61 = Xil_In32(SERDES_L0_TX_DIG_TM_61);
-      temp_tm_dig_6 = Xil_In32(SERDES_L0_TM_DIG_6);
-      PSU_Mask_Write(SERDES_L0_TX_DIG_TM_61, 0x0000000BU, 0x00000000U);
-      PSU_Mask_Write(SERDES_L0_TM_DIG_6, 0x0000000FU, 0x00000000U);
-      temp_ill12 = Xil_In32(SERDES_L0_TM_ILL12) & 0xF0;
-  
-      serdes_illcalib_pcie_gen1 (0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-  
-      Xil_Out32(SERDES_L0_PLL_FBDIV_FRAC_3_MSB,temp_pll_fbdiv_frac_3_msb_offset);
-      Xil_Out32(SERDES_PLL_REF_SEL0_OFFSET, temp_PLL_REF_SEL_OFFSET);
-      Xil_Out32(SERDES_L0_TM_IQ_ILL1,temp_TM_IQ_ILL1);
-      Xil_Out32(SERDES_L0_TX_DIG_TM_61, temp_tx_dig_tm_61);
-      Xil_Out32(SERDES_L0_TM_DIG_6, temp_tm_dig_6);
-      Xil_Out32(SERDES_L0_TM_E_ILL2, Xil_In32(SERDES_L0_TM_E_ILL1));
-      temp_ill12 = temp_ill12 | (Xil_In32(SERDES_L0_TM_ILL12)>>4 & 0xF);
-      Xil_Out32(SERDES_L0_TM_ILL12, temp_ill12);
-      Xil_Out32(SERDES_L0_TM_E_ILL1, temp_TM_E_ILL1);
-    }
-    if (lane1_protocol == 2)
-    {
-      temp_pll_fbdiv_frac_3_msb_offset=Xil_In32(SERDES_L1_PLL_FBDIV_FRAC_3_MSB);
-      Xil_Out32(SERDES_L1_PLL_FBDIV_FRAC_3_MSB,0x0);
-      temp_PLL_REF_SEL_OFFSET = Xil_In32(SERDES_PLL_REF_SEL1_OFFSET);
-      PSU_Mask_Write(SERDES_PLL_REF_SEL1_OFFSET, 0x0000001FU, 0x0000000DU);
-      temp_TM_IQ_ILL1 = Xil_In32(SERDES_L1_TM_IQ_ILL1);
-      temp_TM_E_ILL1 = Xil_In32(SERDES_L1_TM_E_ILL1);
-      Xil_Out32(SERDES_L1_TM_IQ_ILL1,0x78);
-      temp_tx_dig_tm_61 = Xil_In32(SERDES_L1_TX_DIG_TM_61);
-      temp_tm_dig_6 = Xil_In32(SERDES_L1_TM_DIG_6);
-      PSU_Mask_Write(SERDES_L1_TX_DIG_TM_61, 0x0000000BU, 0x00000000U);
-      PSU_Mask_Write(SERDES_L1_TM_DIG_6, 0x0000000FU, 0x00000000U);
-      temp_ill12 = Xil_In32(SERDES_L1_TM_ILL12) & 0xF0;
-  
-      serdes_illcalib_pcie_gen1 (1, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-  
-      Xil_Out32(SERDES_L1_PLL_FBDIV_FRAC_3_MSB,temp_pll_fbdiv_frac_3_msb_offset);
-      Xil_Out32(SERDES_PLL_REF_SEL1_OFFSET, temp_PLL_REF_SEL_OFFSET);
-      Xil_Out32(SERDES_L1_TM_IQ_ILL1,temp_TM_IQ_ILL1);
-      Xil_Out32(SERDES_L1_TX_DIG_TM_61, temp_tx_dig_tm_61);
-      Xil_Out32(SERDES_L1_TM_DIG_6, temp_tm_dig_6);
-      Xil_Out32(SERDES_L1_TM_E_ILL2, Xil_In32(SERDES_L1_TM_E_ILL1));
-      temp_ill12 = temp_ill12 | (Xil_In32(SERDES_L1_TM_ILL12)>>4 & 0xF);
-      Xil_Out32(SERDES_L1_TM_ILL12, temp_ill12);
-      Xil_Out32(SERDES_L1_TM_E_ILL1, temp_TM_E_ILL1);
-    }
-    if (lane2_protocol == 2)
-    {
-      temp_pll_fbdiv_frac_3_msb_offset=Xil_In32(SERDES_L2_PLL_FBDIV_FRAC_3_MSB);
-      Xil_Out32(SERDES_L2_PLL_FBDIV_FRAC_3_MSB,0x0);
-      temp_PLL_REF_SEL_OFFSET = Xil_In32(SERDES_PLL_REF_SEL2_OFFSET);
-      PSU_Mask_Write(SERDES_PLL_REF_SEL2_OFFSET, 0x0000001FU, 0x0000000DU);
-      temp_TM_IQ_ILL1 = Xil_In32(SERDES_L2_TM_IQ_ILL1);
-      temp_TM_E_ILL1 = Xil_In32(SERDES_L2_TM_E_ILL1);
-      Xil_Out32(SERDES_L2_TM_IQ_ILL1,0x78);
-      temp_tx_dig_tm_61 = Xil_In32(SERDES_L2_TX_DIG_TM_61);
-      temp_tm_dig_6 = Xil_In32(SERDES_L2_TM_DIG_6);
-      PSU_Mask_Write(SERDES_L2_TX_DIG_TM_61, 0x0000000BU, 0x00000000U);
-      PSU_Mask_Write(SERDES_L2_TM_DIG_6, 0x0000000FU, 0x00000000U);
-      temp_ill12 = Xil_In32(SERDES_L2_TM_ILL12) & 0xF0;
-  
-      serdes_illcalib_pcie_gen1 (2, 0, 0, 1, 0, 0, 0, 0, 0, 0);
-  
-      Xil_Out32(SERDES_L2_PLL_FBDIV_FRAC_3_MSB,temp_pll_fbdiv_frac_3_msb_offset);
-      Xil_Out32(SERDES_PLL_REF_SEL2_OFFSET, temp_PLL_REF_SEL_OFFSET);
-      Xil_Out32(SERDES_L2_TM_IQ_ILL1,temp_TM_IQ_ILL1);
-      Xil_Out32(SERDES_L2_TX_DIG_TM_61, temp_tx_dig_tm_61);
-      Xil_Out32(SERDES_L2_TM_DIG_6, temp_tm_dig_6);
-      Xil_Out32(SERDES_L2_TM_E_ILL2, Xil_In32(SERDES_L2_TM_E_ILL1));
-      temp_ill12 = temp_ill12 | (Xil_In32(SERDES_L2_TM_ILL12)>>4 & 0xF);
-      Xil_Out32(SERDES_L2_TM_ILL12, temp_ill12);
-      Xil_Out32(SERDES_L2_TM_E_ILL1, temp_TM_E_ILL1);
-    }
-    if (lane3_protocol == 2)
-    {
-      temp_pll_fbdiv_frac_3_msb_offset=Xil_In32(SERDES_L3_PLL_FBDIV_FRAC_3_MSB);
-      Xil_Out32(SERDES_L3_PLL_FBDIV_FRAC_3_MSB,0x0);
-      temp_PLL_REF_SEL_OFFSET = Xil_In32(SERDES_PLL_REF_SEL3_OFFSET);
-      PSU_Mask_Write(SERDES_PLL_REF_SEL3_OFFSET, 0x0000001FU, 0x0000000DU);
-      temp_TM_IQ_ILL1 = Xil_In32(SERDES_L3_TM_IQ_ILL1);
-      temp_TM_E_ILL1 = Xil_In32(SERDES_L3_TM_E_ILL1);
-      Xil_Out32(SERDES_L3_TM_IQ_ILL1,0x78);
-      temp_tx_dig_tm_61 = Xil_In32(SERDES_L3_TX_DIG_TM_61);
-      temp_tm_dig_6 = Xil_In32(SERDES_L3_TM_DIG_6);
-      PSU_Mask_Write(SERDES_L3_TX_DIG_TM_61, 0x0000000BU, 0x00000000U);
-      PSU_Mask_Write(SERDES_L3_TM_DIG_6, 0x0000000FU, 0x00000000U);
-      temp_ill12 = Xil_In32(SERDES_L3_TM_ILL12) & 0xF0;
-  
-      serdes_illcalib_pcie_gen1 (3, 1, 0, 0, 0, 0, 0, 0, 0, 0);
-  
-      Xil_Out32(SERDES_L3_PLL_FBDIV_FRAC_3_MSB,temp_pll_fbdiv_frac_3_msb_offset);
-      Xil_Out32(SERDES_PLL_REF_SEL3_OFFSET, temp_PLL_REF_SEL_OFFSET);
-      Xil_Out32(SERDES_L3_TM_IQ_ILL1,temp_TM_IQ_ILL1);
-      Xil_Out32(SERDES_L3_TX_DIG_TM_61, temp_tx_dig_tm_61);
-      Xil_Out32(SERDES_L3_TM_DIG_6, temp_tm_dig_6);
-      Xil_Out32(SERDES_L3_TM_E_ILL2, Xil_In32(SERDES_L3_TM_E_ILL1));
-      temp_ill12 = temp_ill12 | (Xil_In32(SERDES_L3_TM_ILL12)>>4 & 0xF);
-      Xil_Out32(SERDES_L3_TM_ILL12, temp_ill12);
-      Xil_Out32(SERDES_L3_TM_E_ILL1, temp_TM_E_ILL1);
-    }
-    rdata  = Xil_In32(SERDES_UPHY_SPARE0);
-    rdata  = (rdata & 0xDF);
-    Xil_Out32(SERDES_UPHY_SPARE0,rdata);
-  }
-  
-  if ((lane0_protocol == 2)&&(lane0_rate == 3)) 
-  {
-    PSU_Mask_Write(SERDES_L0_TM_ILL11, 0x000000F0U, 0x00000020U);
-    PSU_Mask_Write(SERDES_L0_TM_E_ILL3, 0x000000FFU, 0x00000094U);
-  }
-  if ((lane1_protocol == 2)&&(lane1_rate == 3)) 
-  {
-    PSU_Mask_Write(SERDES_L1_TM_ILL11, 0x000000F0U, 0x00000020U);
-    PSU_Mask_Write(SERDES_L1_TM_E_ILL3, 0x000000FFU, 0x00000094U);
-  }
-  if ((lane2_protocol == 2)&&(lane2_rate == 3)) 
-  {
-    PSU_Mask_Write(SERDES_L2_TM_ILL11, 0x000000F0U, 0x00000020U);
-    PSU_Mask_Write(SERDES_L2_TM_E_ILL3, 0x000000FFU, 0x00000094U);
-  }
-  if ((lane3_protocol == 2)&&(lane3_rate == 3)) 
-  {
-    PSU_Mask_Write(SERDES_L3_TM_ILL11, 0x000000F0U, 0x00000020U);
-    PSU_Mask_Write(SERDES_L3_TM_E_ILL3, 0x000000FFU, 0x00000094U);
-  }
 
+#ifdef XFSBL_DEBUG
+  Xil_Out32(0xFFFF0090,0xABCD);
+#endif
   //PCIe settings
   //If lane-0 is PCIe, we need to run pcie dynamic search on all active pcie lanes 
   //and reset sequence on all active lanes
   if (lane0_protocol == 1)
   {
-   if (lane0_rate == 0) 
-   {
-     serdes_illcalib_pcie_gen1 (0, lane3_protocol, lane3_rate, lane2_protocol, lane2_rate, lane1_protocol, lane1_rate, lane0_protocol, 0, 0);
-   }
-   else 
-   {
-     serdes_illcalib_pcie_gen1 (0, lane3_protocol, lane3_rate, lane2_protocol, lane2_rate, lane1_protocol, lane1_rate, lane0_protocol, 0, 0);
-     serdes_illcalib_pcie_gen1 (0, lane3_protocol, lane3_rate, lane2_protocol, lane2_rate, lane1_protocol, lane1_rate, lane0_protocol, lane0_rate, 1);
-   }
+     //Gen2 with Loopgain 0xF2 -- worstcase startup issue
+     if (lane0_protocol == 1) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF2);
+     if (lane1_protocol == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF2);
+     if (lane2_protocol == 1) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF2);
+     if (lane3_protocol == 1) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF2);
+     retval = serdes_illcalib_pcie_gen1 (0, lane3_protocol, 1, lane2_protocol, 1, lane1_protocol, 1, lane0_protocol, 1, 1);
+     if (lane0_protocol == 1) lockrange_gen2_bad[0] = (retval&0x1);
+     if (lane1_protocol == 1) lockrange_gen2_bad[1] = (retval&0x2)>>1;
+     if (lane2_protocol == 1) lockrange_gen2_bad[2] = (retval&0x4)>>2;
+     if (lane3_protocol == 1) lockrange_gen2_bad[3] = (retval&0x8)>>3;
+#ifdef XFSBL_DEBUG
+     Xil_Out32(0xFFFF008C,retval);
+#endif
+
+     //Gen1 with Loopgain 0xF7 -- worstcase Lockrange issue
+     if (lane0_protocol == 1) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF7);
+     if (lane1_protocol == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF7);
+     if (lane2_protocol == 1) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF7);
+     if (lane3_protocol == 1) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF7);
+     retval = serdes_illcalib_pcie_gen1 (0, lane3_protocol, 0, lane2_protocol, 0, lane1_protocol, 0, lane0_protocol, 0, 0);
+     if (lane0_protocol == 1) lockrange_gen1_bad[0] = (retval&0x1);
+     if (lane1_protocol == 1) lockrange_gen1_bad[1] = (retval&0x2)>>1;
+     if (lane2_protocol == 1) lockrange_gen1_bad[2] = (retval&0x4)>>2;
+     if (lane3_protocol == 1) lockrange_gen1_bad[3] = (retval&0x8)>>3;
+#ifdef XFSBL_DEBUG
+     Xil_Out32(0xFFFF0088,retval);
+#endif
+
+     boot_temp_gt_25 = (Xil_In32(0xFFA50800) > 0x981c);  
+#ifdef XFSBL_DEBUG
+     Xil_Out32(0xFFFF0090,boot_temp_gt_25);
+#endif
+
+     for (loop=0; loop<4; loop++) 
+     {
+       if ((lockrange_gen2_bad[loop] == 1)) 
+       {
+         if (loop == 0) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF7); //Use high loopgain to avoid startup issue
+         if (loop == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF7); //Use high loopgain to avoid startup issue
+         if (loop == 2) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF7); //Use high loopgain to avoid startup issue
+         if (loop == 3) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF7); //Use high loopgain to avoid startup issue
+       }
+       else if ((lockrange_gen1_bad[loop] == 1)) 
+       {
+         if (loop == 0) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 2) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 3) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+       }
+       else if ((boot_temp_gt_25 == 0))
+       {
+         if (loop == 0) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 2) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+         if (loop == 3) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF3); //Use high loopgain to avoid startup issue
+       }
+       else 
+       {
+         if (loop == 0) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0x16); //Use high loopgain to avoid startup issue
+         if (loop == 1) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0x16); //Use high loopgain to avoid startup issue
+         if (loop == 2) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0x16); //Use high loopgain to avoid startup issue
+         if (loop == 3) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0x16); //Use high loopgain to avoid startup issue
+       }
+     }
+#ifdef XFSBL_DEBUG
+     Xil_Out32(0xFFFF00A0, Xil_In32(SERDES_L0_TM_IQ_ILL8));
+     Xil_Out32(0xFFFF00A4, Xil_In32(SERDES_L1_TM_IQ_ILL8));
+     Xil_Out32(0xFFFF00A8, Xil_In32(SERDES_L2_TM_IQ_ILL8));
+     Xil_Out32(0xFFFF00AC, Xil_In32(SERDES_L3_TM_IQ_ILL8));
+#endif
+     serdes_illcalib_pcie_gen1 (0, lane3_protocol, 0, lane2_protocol, 0, lane1_protocol, 0, lane0_protocol, 0, 0);
+     if (lane0_rate == 1) 
+     {
+       serdes_illcalib_pcie_gen1 (0, lane3_protocol, lane3_rate, lane2_protocol, lane2_rate, lane1_protocol, lane1_rate, lane0_protocol, lane0_rate, 1); 
+     }
+     if (Xil_In32(0xFFFF0088) != 0xDEADBEEF)
+	Xil_Out32(0XFD40D978, Xil_In32(0xFFFF0010));
   }
 
-  //USB3 settings
-  if (lane0_protocol == 3) Xil_Out32(SERDES_L0_TM_IQ_ILL8,0xF3);
-  if (lane0_protocol == 3) Xil_Out32(SERDES_L0_TM_E_ILL8,0xF3);
-  if (lane0_protocol == 3) Xil_Out32(SERDES_L0_TM_ILL12,0x20);
-  if (lane0_protocol == 3) Xil_Out32(SERDES_L0_TM_E_ILL1,0x37);
-
-  if (lane1_protocol == 3) Xil_Out32(SERDES_L1_TM_IQ_ILL8,0xF3);
-  if (lane1_protocol == 3) Xil_Out32(SERDES_L1_TM_E_ILL8,0xF3);
-  if (lane1_protocol == 3) Xil_Out32(SERDES_L1_TM_ILL12,0x20);
-  if (lane1_protocol == 3) Xil_Out32(SERDES_L1_TM_E_ILL1,0x37);
-
-  if (lane2_protocol == 3) Xil_Out32(SERDES_L2_TM_IQ_ILL8,0xF3);
-  if (lane2_protocol == 3) Xil_Out32(SERDES_L2_TM_E_ILL8,0xF3);
-  if (lane2_protocol == 3) Xil_Out32(SERDES_L2_TM_ILL12,0x20);
-  if (lane2_protocol == 3) Xil_Out32(SERDES_L2_TM_E_ILL1,0x37);
-
-  if (lane3_protocol == 3) Xil_Out32(SERDES_L3_TM_IQ_ILL8,0xF3);
-  if (lane3_protocol == 3) Xil_Out32(SERDES_L3_TM_E_ILL8,0xF3);
-  if (lane3_protocol == 3) Xil_Out32(SERDES_L3_TM_ILL12,0x20);
-  if (lane3_protocol == 3) Xil_Out32(SERDES_L3_TM_E_ILL1,0x37);
 
   return 1;
 }
 
-
-//Kishore -- ILL calibration code ends
+//ILL calibration code ends
 
 /*Following SERDES programming sequences that a user need to follow to work
  * around the known limitation with SERDES. These sequences should done

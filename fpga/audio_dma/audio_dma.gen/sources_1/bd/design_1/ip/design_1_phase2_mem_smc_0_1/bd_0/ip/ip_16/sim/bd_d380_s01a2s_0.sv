@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_axi2sc:1.0
-// IP Revision: 10
+// IP Revision: 11
 
 `timescale 1ns/1ps
 
@@ -176,7 +176,7 @@ output wire s_axi_bvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI BREADY" *)
 input wire s_axi_bready;
 
-  sc_axi2sc_v1_0_10_top #(
+  sc_axi2sc_v1_0_11_top #(
     .C_AXI_ADDR_WIDTH(32),
     .C_AXI_ID_WIDTH(2),
     .C_AXI_RDATA_WIDTH(64),

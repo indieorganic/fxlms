@@ -49,13 +49,17 @@ module tb_phase5_regs;
   endtask
   initial begin
     repeat(4) @(negedge clk);rst=1;
-    read_reg('h5c,0);write_reg('h5c,1,0);read_reg('h5c,1);
-    write_reg('hc,1,1);write_reg('h5c,0,0);read_reg('h5c,1); // active mode protected
+    // Reset enters the standalone loopback mode: replay_enable=1,
+    // mode=3, and LOOPBACK_CTRL.enable=1. ID_ENABLE remains protected
+    // until replay is explicitly disabled.
+    read_reg('h24,3);read_reg('hc,1);read_reg('h7c,1);
+    read_reg('h5c,0);write_reg('h5c,1,0);read_reg('h5c,0);
+    write_reg('hc,0,1);write_reg('h5c,1,0);read_reg('h5c,1);
     write_reg('hc,0,0);write_reg('h5c,0,1);read_reg('h5c,0);
     write_reg('h64,749,0);if(readaddr!=749)$fatal(1,"read address");
     read_reg('h68,-7);read_reg('h60,123);
     write_reg('h6c,123456,1);read_reg('h6c,123456);read_reg('h74,10);
-    read_reg('h7c,0);write_reg('h7c,3,0);read_reg('h7c,3);write_reg('h7c,0,0);read_reg('h7c,0);
+    read_reg('h7c,1);write_reg('h7c,3,0);read_reg('h7c,3);write_reg('h7c,0,0);read_reg('h7c,0);
     read_reg('h80,'hF);write_reg('h80,5,0);read_reg('h80,5);write_reg('h80,'hF,0);read_reg('h80,'hF);
     $display("PHASE5_REGS_PASS");$finish;
   end

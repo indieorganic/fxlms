@@ -7,6 +7,8 @@ module fpga_top (
     //------------------------------------------------------------------
 
     input  logic        RESET_BTN_n,     // Active-LOW push-button reset
+    input  logic        PL_CLK_P,       // X6 100 MHz differential PL clock
+    input  logic        PL_CLK_N,
 
 
     //------------------------------------------------------------------
@@ -32,6 +34,7 @@ module fpga_top (
  wire record_enable, record_source_raw, loopback_enable, loopback_error_select, audio_clk_locked_pl, adc_frame_pulse;
  wire        pl_clk;
  wire        pl_resetn;
+ wire        audio_ref_clk;
  wire        dma_base_resetn;
  wire        dma_sw_reset;
  wire        replay_enable;
@@ -83,8 +86,21 @@ module fpga_top (
  wire audio_clk_tx;
  wire audio_mmcm_locked;
 
+ // X6 is the board's 100 MHz differential PL oscillator (PL_CLK_P/N).
+ // Buffer it locally and use it only for the audio MMCM; AXI/PS logic keeps
+ // using the existing design_1 pl_clk domain.
+`ifdef SYNTHESIS
+ IBUFDS #(.DIFF_TERM("FALSE"), .IBUF_LOW_PWR("TRUE")) audio_ref_ibufds_i (
+   .I(PL_CLK_P), .IB(PL_CLK_N), .O(audio_ref_clk)
+ );
+`else
+ // Xcelium does not link the Vivado UNISIM primitive library in this flow;
+ // the BFM drives the positive leg with the same 100 MHz waveform.
+ assign audio_ref_clk = PL_CLK_P;
+`endif
+
  audio_mmcm audio_mmcm_i (
-   .pl_clk(pl_clk), .pl_resetn(pl_resetn),
+   .audio_ref_clk(audio_ref_clk), .pl_resetn(pl_resetn),
    .audio_clk_rx(audio_clk),
    .audio_clk_tx(audio_clk_tx),
    .locked(audio_mmcm_locked)
@@ -207,7 +223,7 @@ module fpga_top (
  // loopback_active (MODE=3 with LOOPBACK_CTRL enabled) no longer flows
  // through this RX-domain mux/the audio_dac_cdc_upsample CDC below --
  // it is instead handled entirely by the standalone 44.1kHz
- // i2s2_axis_engine/axis_volume_controller path further down, which
+ // i2s2_axis_engine path further down, which
  // takes over the physical I2S pins directly (see the pin mux after
  // i2s_tx_i). loopback_active is kept here only to drive that pin mux.
  wire loopback_active = replay_enable && (mode == 2'd3) && loopback_enable;
@@ -243,11 +259,10 @@ module fpga_top (
 
  //-------------------------------------------------------------------------
  // LOOPBACK_CTRL (MODE=3, loopback_enable): standalone 44.1kHz I2S engine
- // with volume control, ported from Digilent's Pmod-I2S2 Arty-A7-100
+ // ported from Digilent's Pmod-I2S2 Arty-A7-100
  // reference design (Pmod-I2S2/arty-a7-100/proj/proj/.../hdl/{axis_i2s2,
- // axis_volume_controller}.v) rather than routed through the RX/TX
- // dual-domain path above -- see i2s2_axis_engine.sv/
- // axis_volume_controller.sv's header comments. Free-runs independently
+ // axis_i2s2}.v) rather than routed through the RX/TX dual-domain path
+ // above -- see i2s2_axis_engine.sv's header comments. Free-runs independently
  // of MODE/AUDIO_ENABLE (like the reference design, which has no such
  // gating); MODE/LOOPBACK_CTRL only select whether its output actually
  // reaches the physical pins, via the mux below.
@@ -316,22 +331,14 @@ module fpga_top (
    .rx_mclk(loop_rx_mclk), .rx_lrck(loop_rx_lrck), .rx_sclk(loop_rx_sclk), .rx_sdin(i2s_adc_sdata)
  );
 
- wire [3:0] loopback_volume;
-
- axis_volume_controller #(.VOL_WIDTH(4), .DATA_WIDTH(24)) axis_volume_controller_i (
-   .clk(axis_clk),
-   .volume(loopback_volume),
-
-   .s_axis_data(loop_rx_axis_data),
-   .s_axis_valid(loop_rx_axis_valid),
-   .s_axis_ready(loop_rx_axis_ready),
-   .s_axis_last(loop_rx_axis_last),
-
-   .m_axis_data(loop_tx_axis_data),
-   .m_axis_valid(loop_tx_axis_valid),
-   .m_axis_ready(loop_tx_axis_ready),
-   .m_axis_last(loop_tx_axis_last)
- );
+ // The loopback stream is intentionally a direct wire path: preserve both
+ // 24-bit words and their TLAST markers exactly, with no volume scaling.
+ // The engine places valid samples in bits [23:0] of its 32-bit AXIS words;
+ // these 24-bit connections therefore retain the complete sample unchanged.
+ assign loop_tx_axis_data  = loop_rx_axis_data;
+ assign loop_tx_axis_valid = loop_rx_axis_valid;
+ assign loop_tx_axis_last  = loop_rx_axis_last;
+ assign loop_rx_axis_ready = loop_tx_axis_ready;
 
  // Physical pin mux: LOOPBACK_CTRL takes over both I2S pin sets with the
  // engine above; otherwise the RX/TX dual-domain path drives them as
@@ -649,7 +656,6 @@ module fpga_top (
    .record_enable(record_enable),
    .record_source_raw(record_source_raw),
    .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
-   .loopback_volume(loopback_volume),
    .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
    .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
  );

@@ -1,12 +1,13 @@
 `timescale 1ns/1ps
-// Phase 5: I2S clock/framing generator. Takes a 24.576MHz audio_clk
-// (produced by audio_mmcm.sv from pl_clk -- a separate module, since the
+// Phase 5: I2S clock/framing generator. Takes an audio_clk from audio_mmcm.sv
+// (the RX clock is ~24.57265MHz and the TX clock is ~49.14530MHz, both
+// produced from the X6 100MHz differential oscillator -- a separate module, since the
 // MMCM primitive itself is a synthesis-only black box not meaningfully
 // simulatable in this project's Xcelium-based flow, matching how
 // fpga_top.sv already treats the Vivado-generated `design_1` block as a
 // stub for elaboration-only checking) and derives everything else from one
 // free-running 10-bit counter: MCLK (audio_clk/4), BCLK (audio_clk/16),
-// LRCLK (audio_clk/1024 -- 24kHz for a 24.576MHz audio_clk, matching
+// LRCLK (audio_clk/1024 -- approximately 24kHz RX and 48kHz TX, matching
 // docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md section 6), plus the
 // framing helpers i2s_rx.sv/i2s_tx.sv consume so neither has to
 // reconstruct bit-position tracking independently -- one authoritative

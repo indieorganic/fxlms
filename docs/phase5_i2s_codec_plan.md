@@ -2,10 +2,39 @@
 
 ## Status
 
-Historical design plan: Phase 5 RTL and software now exist, including the
-shared-core arbiter, live I2S chain, and `sw/phase5_live_test.c`. The sections
-below retain the original implementation proposal and are not an as-built
-specification or a current verification pass report.
+Implemented. This document keeps the design rationale, but the as-built
+behavior below is the current specification. Phase 5 simulation and synthetic
+serial verification results are recorded in
+[phase5_synthetic_verification.md](phase5_synthetic_verification.md).
+
+### As-built Phase 5 behavior
+
+- The live ANC path uses the X6 100 MHz differential oscillator on
+  `PL_CLK_P/N` for the audio MMCM. Integer settings `M=115`, `D=13`,
+  `O={52,26}` produce approximately 24.57265 MHz RX (23.9967 kHz LRCK) and
+  49.14530 MHz TX (47.9935 kHz LRCK). TX is an exact 2x clock domain and
+  `audio_dac_cdc_upsample.sv` holds each RX sample for two TX frames.
+- `MODE=2` is live ANC. The ADC reference/error pair crosses into `pl_clk`
+  through an asynchronous FIFO, the shared FxLMS core runs in `pl_clk`, and
+  the output crosses back through a second FIFO and the gain/limiter/mute
+  stage. Recording is an optional one-entry tap and may drop frames without
+  applying backpressure to audio.
+- `MODE=3` is the I2S service mode. With `LOOPBACK_CTRL.enable=0`,
+  `i2s_playback_stream.sv` consumes 64-bit stereo WAV frames through DMA and
+  drives the normal RX/TX audio clock path. With `LOOPBACK_CTRL.enable=1`,
+  the standalone `i2s2_axis_engine.sv` drives both physical I2S directions
+  at approximately 44.1 kHz from its 80 MHz-derived 22.59 MHz clock and
+  directly duplicates the selected RX channel to both TX channels. This
+  loopback bypasses the volume/gain stage and the live ANC core.
+- After reset, `MODE=3`, `REPLAY_ENABLE=1`, and `LOOPBACK_CTRL.enable=1`.
+  Software should explicitly disable replay, select the desired mode, and
+  enable the audio clock before live or playback operation.
+- The control register map through `0x80`, including ID, watchdog, raw-record
+  source, and loopback controls, is implemented in `axi_control_regs.sv`.
+- `sw/phase5_live_test.c` provides `clock-check`, `monitor`, `record`,
+  `identify`, and `live`. `sw/i2s_wav_tool.c` provides `play`, `record`, and
+  `loopback`; its record command writes synchronized `_ref.wav` and
+  `_err.wav` mono files from one capture.
 
 For the 2026-09-11 implementation review and proposed deterministic noise,
 synthetic-path identification, and serial closed-loop tests, see
@@ -108,9 +137,10 @@ tree already reflects the fix:
 `80`/`80.000000`, and the regenerated block-design outputs and `BOOT.BIN`
 are already updated in the working tree alongside it (uncommitted as of
 this revision — worth committing together once this doc is reviewed, since
-they're one logical change). `pl_clk` remains the only PL reference clock
-enabled and still drives AXI-Lite, DMA, and the FxLMS core with nothing else
-in between.
+they're one logical change). `pl_clk` remains the AXI/control reference clock
+and still drives AXI-Lite, DMA, and the FxLMS core with nothing else in
+between. The audio clock is a separate domain sourced by the board's X6 100 MHz
+differential oscillator (`PL_CLK_P/N`).
 
 ### Why this mattered enough to change
 
@@ -164,38 +194,24 @@ written to protect.
 
 ### Audio master clock generation
 
-`pl_clk` at 80 MHz is still not an integer multiple of the required audio
-clocks (`docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md` section 6:
-6.144 MHz MCLK / 1.536 MHz BCLK / 24 kHz LRCK for a 24.576 MHz source) —
-80/6.144 ≈ 13.02 is no more an integer than 60/6.144 ≈ 9.77 was. A fully
-synchronous strobe-divider off `pl_clk` (the trick that keeps Phase 3/4
-single-clock) still cannot produce these ratios cleanly. The audio clock
-genuinely must come from a separate clock domain, confirming
-`docs/fpga_fxlms_verification_platform_plan.md` section 5.1's "keep audio
-clocks in separate clock domains and cross streams using asynchronous
-AXI-stream FIFOs" — real CDC is unavoidable here, unlike anywhere in Phase
-3/4.
+The audio clock is sourced from the ZU15MINI X6 100 MHz differential
+oscillator on `PL_CLK_P/N`, so it remains in a separate clock domain. This
+preserves the CDC boundary required by
+`docs/fpga_fxlms_verification_platform_plan.md` section 5.1.
 
-Recommended default: a Vivado Clocking Wizard (MMCM) driven by `pl_clk0`
-(now 80 MHz), generating the 24.576 MHz audio source internally —
-self-contained, no
-dependency on the board's Si5338 programming or I2C sequencing, which is not
-otherwise resolved anywhere in this repo (`fpga_fxlms_verification_platform_plan.md`
-only mentions the Si5338 as an XDC signal, never configures it). The
-connection plan itself lists this as its second-choice option and flags
-"after confirming the generated frequency error" — do that confirmation
-(MMCM `CLKOUT` frequency-synthesis report, or a simulation-time counter
-comparing generated LRCK edges against a golden 24 kHz reference over a long
-window) as part of implementation, not as a precondition to this plan.
-Fall back to the Si5338 or an external oscillator only if the MMCM's
-frequency error proves unacceptable for the codecs' tolerance (CS5343/CS4344
-datasheets specify this; not yet checked).
+The implemented default is a Vivado Clocking Wizard (MMCM) driven directly by
+X6. Its integer settings are `M=115`, `D=13`, and `O={52,26}`, producing
+approximately 24.57265 MHz for the RX audio clock and 49.14530 MHz for the TX
+clock. These outputs have an exact 2:1 relationship and yield approximately
+23.9967 kHz and 47.9935 kHz LRCK, respectively. The XDC constrains
+`PL_CLK_P/N` as a 100 MHz LVDS input (`AL8/AL7`). This avoids dependency on
+Si5338 programming or I2C sequencing.
 
-`audio_clk_gen.sv` divides the MMCM's 24.576 MHz output down to MCLK (÷4),
-BCLK (÷16), and LRCK (÷1024), and produces a `clk_locked` status bit (MMCM
-`LOCKED` output, synchronized into `pl_clk`) exposed in a new status
-register — the connection plan's bring-up procedure starts with a
-clock-only test, and software needs a way to confirm lock before trusting
+Each `audio_clk_gen.sv` instance divides its MMCM output down to MCLK (÷4),
+BCLK (÷16), and LRCK (÷1024). The RX instance runs from approximately
+24.57265 MHz and the TX instance from approximately 49.14530 MHz. The MMCM
+`LOCKED` output is exposed as a status bit (synchronized into `pl_clk`) so the
+connection plan's bring-up procedure can confirm lock before trusting
 anything downstream.
 
 ## New RTL modules
@@ -267,17 +283,10 @@ transaction at a time, and `MODE` never changes mid-transaction (same
 assumption Phase 4's router already relies on for `coef_load`, which is
 already broadcast to both cores today).
 
-This is the same category of coexistence-vs-resource-cost decision Phase 4
-flagged and resolved via explicit user confirmation before implementation —
-worth deciding the same way here rather than defaulting silently, since it
-changes the shape of `fpga_top.sv`'s router (a mux-into-one-core rewire vs.
-a third parallel instance) and is a meaningfully bigger resource swing this
-time (three ~750-tap cores is a lot of DSP/BRAM on a part this plan has not
-yet run a utilization report against). Recommend evaluating current
-post-Phase-4 utilization first (`report_utilization` on the existing
-two-core bitstream) before deciding — if headroom is ample, a third instance
-keeps the router simple and the modules independently testable exactly like
-Phase 4's; if not, shared-core is the fallback with no available alternative.
+The implemented design selected the shared-core alternative. The mutually
+exclusive `MODE` value muxes requests into one core and broadcasts responses;
+inactive wrappers are gated, and the Phase 4 digital-plant FIR remains local
+to its wrapper. This avoids three copies of the 750/1050-tap core.
 
 ## Stream router changes
 
@@ -310,10 +319,17 @@ independent things gated by `MODE==2`, not one:
    software not keeping up with real-time audio.
 
 Mode 3 also provides the deterministic audio bring-up path: software can feed
-24 kHz PCM WAV frames through DMA `MM2S` to the I2S TX serializer, or select
+24 kHz PCM WAV frames through DMA `MM2S` to the normal I2S TX serializer, or select
 the RX reference/error channel and duplicate it to both TX channels without
-DMA. These paths are useful for codec wiring and latency checks; they do not
+DMA. WAV playback uses the normal approximately 24/48 kHz RX/TX clock pair;
+direct loopback uses the separate approximately 44.1 kHz standalone engine.
+These paths are useful for codec wiring and latency checks; they do not
 replace the live ANC exit criterion.
+
+After reset, the control defaults are `MODE=3`, `replay_enable=1`, and
+`LOOPBACK_CTRL.enable=1`, so direct RX-to-TX loopback is selected as soon as
+the standalone clock is locked. Software should disable `replay_enable`
+before changing mode, then explicitly select playback or live ANC.
 
 ## Control registers
 
@@ -332,7 +348,7 @@ Extend `axi_control_regs.sv` past the current highest offset (`0x24`,
 | `0x44` | `ADC_FRAME_COUNT` / `0x48` `DAC_FRAME_COUNT` — free-running, for the connection plan's "ADC and DAC frame counts" diagnostic |
 | `0x4c` | `SATURATION_COUNT` — sticky-until-cleared limiter-clamp count |
 | `0x50` | `CAPTURE_DROP_COUNT` — see above |
-| `0x54` | `ADC_PEAK` / `0x58` `DAC_PEAK` — free-running peak-magnitude meters, clear-on-read or write-one-to-clear (pick one and document it, per the platform plan's "all status semantics must be documented as pulse, sticky, or live state" requirement) |
+| `0x54` | `ADC_PEAK` / `0x58` `DAC_PEAK` — peak-magnitude meters; reset when synchronized `AUDIO_ENABLE` is asserted and otherwise retain the running peak |
 | `0x78` | `RECORD_SOURCE` — bit 0 selects the raw I2S RX `{right,left}` recording frame instead of the legacy `{e,y}` diagnostic tap |
 | `0x7c` | `LOOPBACK_CTRL` — bit 0 enables mode-3 RX-to-TX loopback; bit 1 selects RX error/right (0 selects reference/left); selected mono data is duplicated to both TX channels |
 
@@ -356,15 +372,15 @@ input-vector file to replay and no bit-exact reference to compare against
 tool, not a vector-replay-and-compare tool:
 
 ```text
-phase5_live_test clock-check          # AUDIO_ENABLE=1, poll AUDIO_STATUS.clk_locked, report
-phase5_live_test dac-test --freq 1000 --gain -40dB   # bypass FxLMS, tone out, mute-first
-phase5_live_test adc-test             # report ADC_PEAK per channel over a window
-phase5_live_test bypass-monitor       # MODE=2, DAC muted, adaptation observed via debug/coeff dump
-phase5_live_test record OUT.wav --seconds N           # RECORD_ENABLE=1, drain DMA S2MM to a WAV file
-phase5_live_test live --gain-ramp-ms 2000              # full live ANC, staged gain ramp, watchdog armed
-i2s_wav_tool play -i input.wav                       # MODE=3, DMA WAV playback to both I2S TX channels
-i2s_wav_tool loopback -S ref -n 30                   # MODE=3, RX reference duplicated to both I2S TX channels
-i2s_wav_tool loopback -S err -n 30                   # MODE=3, RX error duplicated to both I2S TX channels
+phase5_live_test clock-check                         # poll audio_clk_locked
+phase5_live_test monitor -k shat_hex.txt -n 10       # MODE=2, DAC muted
+phase5_live_test record -k shat_hex.txt -o out.raw -n 10 # live y/e tap
+phase5_live_test identify -o shat_hex.txt -n 2       # generated probe; external path required
+phase5_live_test live -k shat_hex.txt -g 8000000 -l 8000000 -r 4 -n 60
+i2s_wav_tool play -i input.wav                       # MODE=3, 24 kHz WAV playback
+i2s_wav_tool record -o mic.wav -n 240000 -B 16      # writes mic_ref.wav/mic_err.wav
+i2s_wav_tool loopback -S ref -n 30                  # standalone approximately 44.1 kHz
+i2s_wav_tool loopback -S err -n 30
 ```
 
 Every subcommand above corresponds directly to a step in the connection
@@ -380,13 +396,10 @@ time-aligned mono WAV files, `<base>_ref.wav` and `<base>_err.wav`. Its mode-3
 loopback command does not arm MM2S; it selects the requested RX channel and
 duplicates it to both TX channels.
 
-A software watchdog (the connection plan's section 13 requirement) belongs
-in this tool: `live` mode must write a periodic heartbeat register (or rely
-on a hardware timeout counting `pl_clk` cycles since the last register
-write, whichever proves simpler once `AUDIO_STATUS`'s exact semantics are
-implemented) and the RTL must force `force_mute` if the heartbeat lapses —
-process crash, `Ctrl-C`, or a hung DMA must not leave the amplifier driving
-an unattended, unmuted output.
+`live` writes the `HEARTBEAT` register periodically. The RTL watchdog counts
+80 MHz `pl_clk` cycles and asserts the live fault/mute path when the configured
+deadline expires; `LIVE_FAULTS` reports watchdog, clock, FIFO, and processing
+faults. The tool also mutes and disables replay on exit or error.
 
 ## Verification
 
@@ -427,6 +440,10 @@ layers this plan adds underneath it:
 
 ## Implementation order
 
+The following is the historical implementation order. The RTL and software
+steps are now complete; remaining items are hardware timing, electrical
+bring-up, and acoustic validation.
+
 1. Confirm `pl_clk`'s 80 MHz timing closure with an actual Vivado timing
    summary report (see "Clocking, and the real-time budget" above — none is
    currently checked into the repo) before treating the ≈21% ANC-cost
@@ -452,10 +469,9 @@ layers this plan adds underneath it:
    clocks; then full-duplex direct loopback (ADC→DAC through the CDC
    FIFOs only, no FxLMS) on hardware (section 12.5) to confirm the CDC
    path end-to-end before the core is involved at all.
-7. Resolve the core-sharing-vs-third-instance question (utilization check
-   on the current Phase-4 bitstream first); build `fxlms_live_stream.sv`
-   and `audio_output_stage.sv` accordingly; extend `axi_control_regs.sv`
-   and `fpga_top.sv`'s router for `MODE=2`.
+7. Build `fxlms_live_stream.sv` and `audio_output_stage.sv`; extend
+   `axi_control_regs.sv` and `fpga_top.sv`'s router for `MODE=2`. The
+   implemented result uses one shared core and asynchronous RX/TX FIFOs.
 8. FxLMS bypass monitoring on hardware (section 12.6): route real ADC
    frames into the core's inputs, DAC still muted, adaptation off,
    confirm one atomic transaction per LRCK frame and the processing
@@ -463,10 +479,9 @@ layers this plan adds underneath it:
    choice gets its real-world confirmation, since this is the first
    point real ADC frames are actually paced by LRCK against the core's
    true processing time.
-9. `sw/phase5_live_test.c`, built incrementally alongside steps 3–8 above
-   (`clock-check` as soon as step 3 lands, `dac-test`/`adc-test` alongside
-   steps 4–5, etc.) rather than written all at once at the end — each
-   subcommand is also that step's hardware bring-up test.
+9. `sw/phase5_live_test.c`, built incrementally alongside steps 3–8 above;
+   the implemented commands are `clock-check`, `monitor`, `record`,
+   `identify`, and `live`.
 10. Secondary-path identification on hardware (section 12.7), then live
     ANC with full safety staging (section 12.8) — the actual Phase 5 exit
     criterion.

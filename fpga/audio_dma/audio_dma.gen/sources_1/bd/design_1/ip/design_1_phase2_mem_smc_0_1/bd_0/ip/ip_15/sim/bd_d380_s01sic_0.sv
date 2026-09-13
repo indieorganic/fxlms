@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_si_converter:1.0
-// IP Revision: 14
+// IP Revision: 16
 
 `timescale 1ns/1ps
 
@@ -202,7 +202,7 @@ input wire m_axi_bvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BREADY" *)
 output wire m_axi_bready;
 
-  sc_si_converter_v1_0_14_top #(
+  sc_si_converter_v1_0_16_top #(
     .C_AXILITE_CONV(0),
     .C_LIMIT_WRITE_LENGTH(0),
     .C_LIMIT_READ_LENGTH(0),
@@ -233,6 +233,7 @@ output wire m_axi_bready;
     .C_SINGLE_ISSUING(0),
     .C_NUM_READ_OUTSTANDING(2),
     .C_NUM_WRITE_OUTSTANDING(16),
+    .C_SPLIT_WRAP_NARROW(1),
     .C_READ_ACCEPTANCE(32),
     .C_WRITE_ACCEPTANCE(32)
   ) inst (

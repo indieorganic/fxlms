@@ -2,8 +2,33 @@
 
 ## Status
 
-Not started. This is a design plan only — no RTL or software has been
-written against it yet.
+Implemented and verified. This document retains the design rationale, while
+the following as-built summary is the current interface and behavior.
+
+### As-built Phase 4 behavior
+
+- `rtl/fxlms_closed_loop_stream.sv` accepts one 64-bit AXI-stream frame with
+  `x[n]` in bits `[23:0]` and `d[n]` in bits `[47:24]`; it returns `y[n]` in
+  `[23:0]` and `e[n]` in `[47:24]`, with `TLAST` and `TKEEP` preserved.
+- `rtl/secondary_path_fir.sv` computes the registered 750-tap digital plant
+  and waits through the core's `ANC_ERR_WAIT` handshake before producing
+  `e[n] = sat24(d[n] - sat24(S_test*y_history))`.
+- Phase 3 replay, Phase 4 closed loop, and Phase 5 live processing share one
+  `anc_fxlms_24k_bram` through `rtl/fxlms_core_arbiter.sv`; the selected path
+  is controlled by `MODE=0`, `1`, or `2` respectively. `MODE=3` keeps the
+  FxLMS core idle for WAV playback or direct I2S loopback.
+- Coefficients are loaded through `DPLANT_COEF_ADDR` (`0x1c`) and
+  `DPLANT_COEF_DATA` (`0x20`); `MODE` is at `0x24`. The existing `shat`
+  window remains at `0x14/0x18`.
+- `sw/phase4_closed_loop_test.c` loads both coefficient sets, pulses
+  `DMA_RESET`, streams `x/d` through AXI DMA, and compares captured `y/e`
+  against the MATLAB vectors. No new UIO region is required.
+- The current reset defaults are `MODE=3` and `REPLAY_ENABLE=1`; software
+  must select `MODE=1` and reload coefficients before a Phase 4 run.
+
+The Phase 4 Xcelium regression passes with zero MATLAB mismatches through the
+shared-core arbiter. FPGA timing closure and board DMA execution remain
+separate hardware gates.
 
 ## Objective
 
@@ -173,7 +198,7 @@ wrappers), and add a 2:1 mux on the DMA-facing AXI-stream signals, selected
 by the new `MODE` register, replacing the direct `fxlms_replay_stream`
 connection in `fpga_top.sv` today.
 
-### Coexistence vs. replacement, and its resource cost
+### Coexistence vs. replacement, and its resource cost (historical)
 
 Running two core instances (Phase 3's and Phase 4's) simultaneously in one
 bitstream roughly doubles the ANC-core resource footprint (BRAM for the five
@@ -184,12 +209,9 @@ entirely, one core, one mode, no mux — is cheaper and simpler, at the cost
 of needing to swap `MODE`/rebuild to get back to Phase 3's exact regression
 path.
 
-Given the platform plan's own stated intent (one router, multiple
-coexisting modes, all the way through live I2S in Phase 5) and that
-resource pressure has not been a problem so far (Phase 3 fit comfortably),
-**coexistence is the recommended default** — but this is a real, size- and
-schedule-visible tradeoff and worth confirming before implementation
-starts, not something to decide silently mid-build.
+The implemented design chose the shared-core alternative. The three wrappers
+are mutually exclusive under `MODE`, so one core is sufficient; the Phase 4
+digital-plant FIR remains local to `fxlms_closed_loop_stream`.
 
 ## Timing / cycle budget
 
@@ -220,7 +242,14 @@ capture `y[n]`/`e[n]`, and pulse `DMA_RESET` first (the existing fix from
 `e713743` applies identically here — a second run without a reboot needs
 the same reset).
 
-## Verification
+## Verification plan and current evidence
+
+The implemented Xcelium suite exercises the standalone FIR, Phase 3/4
+shared-core compatibility, AXI-stream packet boundaries and stalls, and the
+integrated Phase 4 path. The full synthetic suite reports zero `y/e` integer
+mismatches against the MATLAB vectors. The remaining checks are Vivado timing,
+vendor AXI-DMA/VIP behavior, and board execution; simulation does not claim
+those gates.
 
 The MATLAB reference for this is not new: `tb_anc_fxlms_24k_merged.sv`'s
 ANC-phase loop *already computes exactly this closed loop* today, entirely

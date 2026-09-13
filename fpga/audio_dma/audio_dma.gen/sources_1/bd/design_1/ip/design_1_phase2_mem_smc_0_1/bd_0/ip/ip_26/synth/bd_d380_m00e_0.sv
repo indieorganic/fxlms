@@ -48,11 +48,11 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_exit:1.0
-// IP Revision: 16
+// IP Revision: 18
 
-(* X_CORE_INFO = "sc_exit_v1_0_16_top,Vivado 2024.2" *)
-(* CHECK_LICENSE_TYPE = "bd_d380_m00e_0,sc_exit_v1_0_16_top,{}" *)
-(* CORE_GENERATION_INFO = "bd_d380_m00e_0,sc_exit_v1_0_16_top,{x_ipProduct=Vivado 2024.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=sc_exit,x_ipVersion=1.0,x_ipCoreRevision=16,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynquplus,C_ENABLE_PIPELINING=0x1,C_IS_CASCADED=0,C_SSC_ROUTE_WIDTH=2,C_MEP_IDENTIFIER_WIDTH=2,C_SSC_ROUTE_ARRAY=0b00100100,C_RDATA_WIDTH=128,C_WDATA_WIDTH=128,C_M_RUSER_BITS_PER_BYTE=0,C_M_WUSER_BITS_PER_BYTE=0,C_MAX_RUSER_BITS_PER_BYTE=0,C_MAX_WUSER_BITS_PER_BYTE=0,C_M_ARUSER_WIDTH=0,C_M_AWUSE\
+(* X_CORE_INFO = "sc_exit_v1_0_18_top,Vivado 2025.2" *)
+(* CHECK_LICENSE_TYPE = "bd_d380_m00e_0,sc_exit_v1_0_18_top,{}" *)
+(* CORE_GENERATION_INFO = "bd_d380_m00e_0,sc_exit_v1_0_18_top,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=sc_exit,x_ipVersion=1.0,x_ipCoreRevision=18,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynquplus,C_ENABLE_PIPELINING=0x1,C_IS_CASCADED=0,C_SSC_ROUTE_WIDTH=2,C_MEP_IDENTIFIER_WIDTH=2,C_SSC_ROUTE_ARRAY=0b00100100,C_RDATA_WIDTH=128,C_WDATA_WIDTH=128,C_M_RUSER_BITS_PER_BYTE=0,C_M_WUSER_BITS_PER_BYTE=0,C_MAX_RUSER_BITS_PER_BYTE=0,C_MAX_WUSER_BITS_PER_BYTE=0,C_M_ARUSER_WIDTH=0,C_M_AWUSE\
 R_WIDTH=0,C_M_RUSER_WIDTH=0,C_M_WUSER_WIDTH=0,C_M_BUSER_WIDTH=0,C_S_ID_WIDTH=2,C_M_ID_WIDTH=0,C_ADDR_WIDTH=49,C_M_PROTOCOL=0,C_HAS_LOCK=0,C_NUM_MSC=1,C_SINGLE_ISSUING=0,C_M_LIMIT_READ_LENGTH=8,C_M_LIMIT_WRITE_LENGTH=8,C_NUM_READ_OUTSTANDING=16,C_NUM_WRITE_OUTSTANDING=16,C_READ_ACCEPTANCE=32,C_WRITE_ACCEPTANCE=32,C_NUM_WRITE_THREADS=1,C_NUM_READ_THREADS=1}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module bd_d380_m00e_0 (
@@ -288,7 +288,7 @@ input wire m_axi_rvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RREADY" *)
 output wire m_axi_rready;
 
-  sc_exit_v1_0_16_top #(
+  sc_exit_v1_0_18_top #(
     .C_FAMILY("zynquplus"),
     .C_ENABLE_PIPELINING(1'H1),
     .C_IS_CASCADED(0),

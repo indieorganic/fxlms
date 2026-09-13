@@ -330,12 +330,12 @@
         <spirit:parameter>
           <spirit:name>NUM_WRITE_OUTSTANDING</spirit:name>
           <spirit:displayName>NUM WRITE OUTSTANDING</spirit:displayName>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_WRITE_OUTSTANDING">2</spirit:value>
+          <spirit:value spirit:format="long" spirit:id="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_WRITE_OUTSTANDING">8</spirit:value>
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>NUM_READ_OUTSTANDING</spirit:name>
           <spirit:displayName>NUM READ OUTSTANDING</spirit:displayName>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_READ_OUTSTANDING">2</spirit:value>
+          <spirit:value spirit:format="long" spirit:id="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_READ_OUTSTANDING">8</spirit:value>
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>DATA_WIDTH</spirit:name>
@@ -9898,14 +9898,6 @@
         </spirit:portMap>
         <spirit:portMap>
           <spirit:logicalPort>
-            <spirit:name>SPEED_MODE</spirit:name>
-          </spirit:logicalPort>
-          <spirit:physicalPort>
-            <spirit:name>emio_enet0_speed_mode</spirit:name>
-          </spirit:physicalPort>
-        </spirit:portMap>
-        <spirit:portMap>
-          <spirit:logicalPort>
             <spirit:name>CRS</spirit:name>
           </spirit:logicalPort>
           <spirit:physicalPort>
@@ -10341,14 +10333,6 @@
           </spirit:logicalPort>
           <spirit:physicalPort>
             <spirit:name>emio_enet1_gmii_rx_clk</spirit:name>
-          </spirit:physicalPort>
-        </spirit:portMap>
-        <spirit:portMap>
-          <spirit:logicalPort>
-            <spirit:name>SPEED_MODE</spirit:name>
-          </spirit:logicalPort>
-          <spirit:physicalPort>
-            <spirit:name>emio_enet1_speed_mode</spirit:name>
           </spirit:physicalPort>
         </spirit:portMap>
         <spirit:portMap>
@@ -10792,14 +10776,6 @@
         </spirit:portMap>
         <spirit:portMap>
           <spirit:logicalPort>
-            <spirit:name>SPEED_MODE</spirit:name>
-          </spirit:logicalPort>
-          <spirit:physicalPort>
-            <spirit:name>emio_enet2_speed_mode</spirit:name>
-          </spirit:physicalPort>
-        </spirit:portMap>
-        <spirit:portMap>
-          <spirit:logicalPort>
             <spirit:name>CRS</spirit:name>
           </spirit:logicalPort>
           <spirit:physicalPort>
@@ -11235,14 +11211,6 @@
           </spirit:logicalPort>
           <spirit:physicalPort>
             <spirit:name>emio_enet3_gmii_rx_clk</spirit:name>
-          </spirit:physicalPort>
-        </spirit:portMap>
-        <spirit:portMap>
-          <spirit:logicalPort>
-            <spirit:name>SPEED_MODE</spirit:name>
-          </spirit:logicalPort>
-          <spirit:physicalPort>
-            <spirit:name>emio_enet3_speed_mode</spirit:name>
           </spirit:physicalPort>
         </spirit:portMap>
         <spirit:portMap>
@@ -14587,7 +14555,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>CLK_DOMAIN</spirit:name>
-          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PL_CLK1.CLK_DOMAIN">design_1_zynq_ultra_ps_e_0_0_pl_clk1</spirit:value>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PL_CLK1.CLK_DOMAIN"/>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -19785,6 +19753,92 @@
       </spirit:vendorExtensions>
     </spirit:busInterface>
     <spirit:busInterface>
+      <spirit:name>PS_PL_IRQ_USB2_0_OTG</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt_rtl" spirit:version="1.0"/>
+      <spirit:master/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>INTERRUPT</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>ps_pl_irq_usb2_0_otg</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+      <spirit:parameters>
+        <spirit:parameter>
+          <spirit:name>SENSITIVITY</spirit:name>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PS_PL_IRQ_USB2_0_OTG.SENSITIVITY">LEVEL_HIGH</spirit:value>
+          <spirit:vendorExtensions>
+            <xilinx:parameterInfo>
+              <xilinx:parameterUsage>none</xilinx:parameterUsage>
+            </xilinx:parameterInfo>
+          </spirit:vendorExtensions>
+        </spirit:parameter>
+        <spirit:parameter>
+          <spirit:name>PortWidth</spirit:name>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PS_PL_IRQ_USB2_0_OTG.PortWidth">1</spirit:value>
+          <spirit:vendorExtensions>
+            <xilinx:parameterInfo>
+              <xilinx:parameterUsage>none</xilinx:parameterUsage>
+            </xilinx:parameterInfo>
+          </spirit:vendorExtensions>
+        </spirit:parameter>
+      </spirit:parameters>
+      <spirit:vendorExtensions>
+        <xilinx:busInterfaceInfo>
+          <xilinx:enablement>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_USB2_0_OTG" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT0)) = 1)">false</xilinx:isEnabled>
+          </xilinx:enablement>
+        </xilinx:busInterfaceInfo>
+      </spirit:vendorExtensions>
+    </spirit:busInterface>
+    <spirit:busInterface>
+      <spirit:name>PS_PL_IRQ_USB2_1_OTG</spirit:name>
+      <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt" spirit:version="1.0"/>
+      <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt_rtl" spirit:version="1.0"/>
+      <spirit:master/>
+      <spirit:portMaps>
+        <spirit:portMap>
+          <spirit:logicalPort>
+            <spirit:name>INTERRUPT</spirit:name>
+          </spirit:logicalPort>
+          <spirit:physicalPort>
+            <spirit:name>ps_pl_irq_usb2_1_otg</spirit:name>
+          </spirit:physicalPort>
+        </spirit:portMap>
+      </spirit:portMaps>
+      <spirit:parameters>
+        <spirit:parameter>
+          <spirit:name>SENSITIVITY</spirit:name>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PS_PL_IRQ_USB2_1_OTG.SENSITIVITY">LEVEL_HIGH</spirit:value>
+          <spirit:vendorExtensions>
+            <xilinx:parameterInfo>
+              <xilinx:parameterUsage>none</xilinx:parameterUsage>
+            </xilinx:parameterInfo>
+          </spirit:vendorExtensions>
+        </spirit:parameter>
+        <spirit:parameter>
+          <spirit:name>PortWidth</spirit:name>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.PS_PL_IRQ_USB2_1_OTG.PortWidth">1</spirit:value>
+          <spirit:vendorExtensions>
+            <xilinx:parameterInfo>
+              <xilinx:parameterUsage>none</xilinx:parameterUsage>
+            </xilinx:parameterInfo>
+          </spirit:vendorExtensions>
+        </spirit:parameter>
+      </spirit:parameters>
+      <spirit:vendorExtensions>
+        <xilinx:busInterfaceInfo>
+          <xilinx:enablement>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_USB2_1_OTG" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT1)) = 1)">false</xilinx:isEnabled>
+          </xilinx:enablement>
+        </xilinx:busInterfaceInfo>
+      </spirit:vendorExtensions>
+    </spirit:busInterface>
+    <spirit:busInterface>
       <spirit:name>PS_PL_IRQ_ADMA_CHAN</spirit:name>
       <spirit:busType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt" spirit:version="1.0"/>
       <spirit:abstractionType spirit:vendor="xilinx.com" spirit:library="signal" spirit:name="interrupt_rtl" spirit:version="1.0"/>
@@ -21456,7 +21510,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL0" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_0__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_0__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_0__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_0__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL0">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21499,7 +21553,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL1" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_1__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_1__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_1__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_1__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL1">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21542,7 +21596,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL2" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_2__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_2__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_2__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_2__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL2">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21585,7 +21639,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL7" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_7__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_7__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_7__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_7__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL7">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21628,7 +21682,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL8" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_8__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_8__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_8__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_8__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL8">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21671,7 +21725,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL9" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_9__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_9__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_9__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_9__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL9">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -21714,7 +21768,7 @@
       <spirit:vendorExtensions>
         <xilinx:busInterfaceInfo>
           <xilinx:enablement>
-            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL10" xilinx:dependency="((spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_10__MASTER))=&quot;S_AXI_HP1_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_10__MASTER))=&quot;S_AXI_HP2_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_10__MASTER))=&quot;S_AXI_HP3_FPD&quot;) || (spirit:decode(id(PARAM_VALUE.PSU__GEN_IPI_10__MASTER))=&quot;S_AXI_LPD&quot;))">false</xilinx:isEnabled>
+            <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="BUSIF_ENABLEMENT.PS_PL_IRQ_IPI_CHANNEL10">true</xilinx:isEnabled>
           </xilinx:enablement>
         </xilinx:busInterfaceInfo>
       </spirit:vendorExtensions>
@@ -25615,6 +25669,36 @@
         </spirit:vendorExtensions>
       </spirit:addressBlock>
       <spirit:addressBlock>
+        <spirit:name>HP0_PCIE_HIGH1</spirit:name>
+        <spirit:displayName>HP0 PCIE HIGH1</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x000600000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x0200000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP2.HP0_PCIE_HIGH1" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP0_PCIE_HIGH2</spirit:name>
+        <spirit:displayName>HP0 PCIE HIGH2</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x008000000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x4000000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP2.HP0_PCIE_HIGH2" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
         <spirit:name>HP0_CORESIGHT</spirit:name>
         <spirit:displayName>HP0 CORESIGHT</spirit:displayName>
         <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x00f8000000</spirit:baseAddress>
@@ -26490,6 +26574,36 @@
           <xilinx:addressBlockInfo>
             <xilinx:enablement>
               <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP3.HP1_PCIE_LOW" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP1_PCIE_HIGH1</spirit:name>
+        <spirit:displayName>HP1 PCIE HIGH1</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x000600000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x0200000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP3.HP1_PCIE_HIGH1" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP1_PCIE_HIGH2</spirit:name>
+        <spirit:displayName>HP1 PCIE HIGH2</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x008000000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x4000000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP3.HP1_PCIE_HIGH2" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:addressBlockInfo>
         </spirit:vendorExtensions>
@@ -27375,6 +27489,36 @@
         </spirit:vendorExtensions>
       </spirit:addressBlock>
       <spirit:addressBlock>
+        <spirit:name>HP2_PCIE_HIGH1</spirit:name>
+        <spirit:displayName>HP2 PCIE HIGH1</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x000600000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x0200000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP4.HP2_PCIE_HIGH1" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP2_PCIE_HIGH2</spirit:name>
+        <spirit:displayName>HP2 PCIE HIGH2</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x008000000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x4000000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP4.HP2_PCIE_HIGH2" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
         <spirit:name>HP2_CORESIGHT</spirit:name>
         <spirit:displayName>HP2 CORESIGHT</spirit:displayName>
         <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x00f8000000</spirit:baseAddress>
@@ -28250,6 +28394,36 @@
           <xilinx:addressBlockInfo>
             <xilinx:enablement>
               <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP5.HP3_PCIE_LOW" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP3_PCIE_HIGH1</spirit:name>
+        <spirit:displayName>HP3 PCIE HIGH1</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x000600000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x0200000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP5.HP3_PCIE_HIGH1" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:addressBlockInfo>
+        </spirit:vendorExtensions>
+      </spirit:addressBlock>
+      <spirit:addressBlock>
+        <spirit:name>HP3_PCIE_HIGH2</spirit:name>
+        <spirit:displayName>HP3 PCIE HIGH2</spirit:displayName>
+        <spirit:baseAddress spirit:format="bitString" spirit:bitStringLength="40">0x008000000000</spirit:baseAddress>
+        <spirit:range spirit:format="bitString" spirit:bitStringLength="40">0x4000000000</spirit:range>
+        <spirit:width spirit:format="long">40</spirit:width>
+        <spirit:usage>memory</spirit:usage>
+        <spirit:vendorExtensions>
+          <xilinx:addressBlockInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="ADDRBLOCK_ENABLEMENT.SAXIGP5.HP3_PCIE_HIGH2" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__PCIE__PERIPHERAL__ENABLE)) = 1) ">false</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:addressBlockInfo>
         </spirit:vendorExtensions>
@@ -31734,7 +31908,7 @@
         <spirit:name>xilinx_anylanguagebehavioralsimulation</spirit:name>
         <spirit:displayName>Simulation</spirit:displayName>
         <spirit:envIdentifier>:vivado.xilinx.com:simulation</spirit:envIdentifier>
-        <spirit:modelName>zynq_ultra_ps_e_v3_5_5_zynq_ultra_ps_e_vip</spirit:modelName>
+        <spirit:modelName>zynq_ultra_ps_e_v3_5_8_zynq_ultra_ps_e_vip</spirit:modelName>
         <spirit:fileSetRef>
           <spirit:localName>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_axi_infrastructure_1_1__ref_view_fileset</spirit:localName>
         </spirit:fileSetRef>
@@ -31747,11 +31921,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sat Sep 12 10:50:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:13 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:ad4f35bc</spirit:value>
+            <spirit:value>9:93e90f58</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31766,11 +31940,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:56:39 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:13 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:ad4f35bc</spirit:value>
+            <spirit:value>9:93e90f58</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31778,18 +31952,18 @@
         <spirit:name>xilinx_anylanguagesynthesis</spirit:name>
         <spirit:displayName>Synthesis</spirit:displayName>
         <spirit:envIdentifier>:vivado.xilinx.com:synthesis</spirit:envIdentifier>
-        <spirit:modelName>zynq_ultra_ps_e_v3_5_5_zynq_ultra_ps_e</spirit:modelName>
+        <spirit:modelName>zynq_ultra_ps_e_v3_5_8_zynq_ultra_ps_e</spirit:modelName>
         <spirit:fileSetRef>
           <spirit:localName>xilinx_anylanguagesynthesis_view_fileset</spirit:localName>
         </spirit:fileSetRef>
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:56:38 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:12 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31800,7 +31974,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31814,11 +31988,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:59:47 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:53 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31829,7 +32003,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31840,7 +32014,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -31856,11 +32030,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:56:38 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:13 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:a9bb8eb6</spirit:value>
+            <spirit:value>9:468606d0</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>sim_type</spirit:name>
@@ -31880,11 +32054,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:56:39 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:13 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:a9bb8eb6</spirit:value>
+            <spirit:value>9:468606d0</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>sim_type</spirit:name>
@@ -31904,11 +32078,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Sep 13 04:56:38 UTC 2026</spirit:value>
+            <spirit:value>Sun Sep 13 09:03:13 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:7802e1bc</spirit:value>
+            <spirit:value>9:a2569f57</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -55426,6 +55600,46 @@
         </spirit:vendorExtensions>
       </spirit:port>
       <spirit:port>
+        <spirit:name>ps_pl_irq_usb2_0_otg</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+        <spirit:vendorExtensions>
+          <xilinx:portInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.ps_pl_irq_usb2_0_otg" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT0))=1)">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:portInfo>
+        </spirit:vendorExtensions>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>ps_pl_irq_usb2_1_otg</spirit:name>
+        <spirit:wire>
+          <spirit:direction>out</spirit:direction>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>std_logic</spirit:typeName>
+              <spirit:viewNameRef>xilinx_anylanguagesynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_anylanguagebehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+        <spirit:vendorExtensions>
+          <xilinx:portInfo>
+            <xilinx:enablement>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.ps_pl_irq_usb2_1_otg" xilinx:dependency="(spirit:decode(id(PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT1))=1)">false</xilinx:isEnabled>
+            </xilinx:enablement>
+          </xilinx:portInfo>
+        </spirit:vendorExtensions>
+      </spirit:port>
+      <spirit:port>
         <spirit:name>ps_pl_irq_adma_chan</spirit:name>
         <spirit:wire>
           <spirit:direction>out</spirit:direction>
@@ -67647,6 +67861,23 @@
       <spirit:enumeration>DPLL</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
+      <spirit:name>choice_list_922276a2</spirit:name>
+      <spirit:enumeration>&lt;Select></spirit:enumeration>
+      <spirit:enumeration>MIO 18</spirit:enumeration>
+      <spirit:enumeration>MIO 19</spirit:enumeration>
+      <spirit:enumeration>MIO 20</spirit:enumeration>
+      <spirit:enumeration>MIO 21</spirit:enumeration>
+      <spirit:enumeration>MIO 22</spirit:enumeration>
+      <spirit:enumeration>MIO 23</spirit:enumeration>
+      <spirit:enumeration>MIO 24</spirit:enumeration>
+      <spirit:enumeration>MIO 25</spirit:enumeration>
+      <spirit:enumeration>MIO 26</spirit:enumeration>
+      <spirit:enumeration>MIO 31</spirit:enumeration>
+      <spirit:enumeration>MIO 32</spirit:enumeration>
+      <spirit:enumeration>MIO 33</spirit:enumeration>
+      <spirit:enumeration>EMIO</spirit:enumeration>
+    </spirit:choice>
+    <spirit:choice>
       <spirit:name>choice_list_930834d4</spirit:name>
       <spirit:enumeration>&lt;Select></spirit:enumeration>
       <spirit:enumeration>MIO 13 .. 25</spirit:enumeration>
@@ -68379,22 +68610,6 @@
       <spirit:enumeration>PSS_REF_CLK</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
-      <spirit:name>choice_list_f33c9b0c</spirit:name>
-      <spirit:enumeration>&lt;Select></spirit:enumeration>
-      <spirit:enumeration>MIO 18</spirit:enumeration>
-      <spirit:enumeration>MIO 19</spirit:enumeration>
-      <spirit:enumeration>MIO 20</spirit:enumeration>
-      <spirit:enumeration>MIO 21</spirit:enumeration>
-      <spirit:enumeration>MIO 22</spirit:enumeration>
-      <spirit:enumeration>MIO 23</spirit:enumeration>
-      <spirit:enumeration>MIO 24</spirit:enumeration>
-      <spirit:enumeration>MIO 25</spirit:enumeration>
-      <spirit:enumeration>MIO 26</spirit:enumeration>
-      <spirit:enumeration>MIO 31</spirit:enumeration>
-      <spirit:enumeration>MIO 32</spirit:enumeration>
-      <spirit:enumeration>MIO 33</spirit:enumeration>
-    </spirit:choice>
-    <spirit:choice>
       <spirit:name>choice_list_f34ad768</spirit:name>
       <spirit:enumeration>&lt;Select></spirit:enumeration>
       <spirit:enumeration>INTA</spirit:enumeration>
@@ -68515,14 +68730,14 @@
     <spirit:fileSet>
       <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_axi_vip_1_1__ref_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/8c45/hdl/axi_vip_v1_1_vl_rfs.sv</spirit:name>
+        <spirit:name>../../ipshared/b16a/hdl/axi_vip_v1_1_vl_rfs.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-        <spirit:logicalName>axi_vip_v1_1_19</spirit:logicalName>
+        <spirit:logicalName>axi_vip_v1_1_22</spirit:logicalName>
       </spirit:file>
       <spirit:vendorExtensions>
         <xilinx:subCoreRef>
-          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="axi_vip" xilinx:version="1.1" xilinx:isGenerated="true" xilinx:checksum="f02da404">
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="axi_vip" xilinx:version="1.1" xilinx:isGenerated="true" xilinx:checksum="74ed1a2c">
             <xilinx:mode xilinx:name="copy_mode"/>
           </xilinx:componentRef>
         </xilinx:subCoreRef>
@@ -68531,70 +68746,70 @@
     <spirit:fileSet>
       <spirit:name>xilinx_anylanguagebehavioralsimulation_xilinx_com_ip_zynq_ultra_ps_e_vip_1_0__ref_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_local_params.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_local_params.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_vl_rfs.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_vl_rfs.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_reg_params.sv</spirit:name>
-        <spirit:fileType>systemVerilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-        <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_reg_init.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_reg_params.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_apis.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_reg_init.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_unused_ports.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_apis.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_axi_gp.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_unused_ports.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_axi_acp.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_axi_gp.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/6f8f/hdl/zynq_ultra_ps_e_vip_v1_0_19_axi_ace.sv</spirit:name>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_axi_acp.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
-        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_19</spirit:logicalName>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/a0fe/hdl/zynq_ultra_ps_e_vip_v1_0_22_axi_ace.sv</spirit:name>
+        <spirit:fileType>systemVerilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+        <spirit:isIncludeFile>true</spirit:isIncludeFile>
+        <spirit:logicalName>zynq_ultra_ps_e_vip_v1_0_22</spirit:logicalName>
       </spirit:file>
       <spirit:vendorExtensions>
         <xilinx:subCoreRef>
-          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="zynq_ultra_ps_e_vip" xilinx:version="1.0" xilinx:isGenerated="true" xilinx:checksum="acb3a907">
+          <xilinx:componentRef xilinx:vendor="xilinx.com" xilinx:library="ip" xilinx:name="zynq_ultra_ps_e_vip" xilinx:version="1.0" xilinx:isGenerated="true" xilinx:checksum="41fbf565">
             <xilinx:mode xilinx:name="copy_mode"/>
           </xilinx:componentRef>
         </xilinx:subCoreRef>
@@ -68611,7 +68826,7 @@
     <spirit:fileSet>
       <spirit:name>xilinx_anylanguagesynthesis_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>hdl/zynq_ultra_ps_e_v3_5_5.v</spirit:name>
+        <spirit:name>hdl/zynq_ultra_ps_e_v3_5_8.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -68657,6 +68872,11 @@
       <spirit:file>
         <spirit:name>psu_init.tcl</spirit:name>
         <spirit:fileType>tclSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_hw_handoff</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>psu_init.html</spirit:name>
+        <spirit:userFileType>html</spirit:userFileType>
         <spirit:userFileType>USED_IN_hw_handoff</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
@@ -68711,17 +68931,20 @@
         <spirit:fileType>systemCSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
+        <spirit:logicalName>zynq_ultra_ps_e_v3_5_8</spirit:logicalName>
         <spirit:description>BtoNB converter</spirit:description>
       </spirit:file>
       <spirit:file>
         <spirit:name>sim_tlm/xilinx_zynqmp_vitis.h</spirit:name>
         <spirit:fileType>systemCSource</spirit:fileType>
         <spirit:isIncludeFile>true</spirit:isIncludeFile>
+        <spirit:logicalName>zynq_ultra_ps_e_v3_5_8</spirit:logicalName>
         <spirit:description>QEMU wrapper header file</spirit:description>
       </spirit:file>
       <spirit:file>
         <spirit:name>sim_tlm/xilinx_zynqmp_vitis.cpp</spirit:name>
         <spirit:fileType>systemCSource</spirit:fileType>
+        <spirit:logicalName>zynq_ultra_ps_e_v3_5_8</spirit:logicalName>
         <spirit:description>QEMU wrapper src file</spirit:description>
       </spirit:file>
     </spirit:fileSet>
@@ -70860,9 +71083,9 @@ ht:NA;1|CSU:NA;1|APU:NA;1</spirit:value>
     <spirit:parameter>
       <spirit:name>PSU__PROTECTION__FPD_SEGMENTS</spirit:name>
       <spirit:displayName>PSU__PROTECTION__FPD_SEGMENTS</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__PROTECTION__FPD_SEGMENTS">SA:0xFD1A0000 ;SIZE:1280;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD000000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD010000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD020000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD030000 ;SIZE:64;UNIT:KB ;RegionTZ:Secur
-e ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD040000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD050000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD610000 ;SIZE:512;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware         |         SA:0xFD5D0000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmwar
-e</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__PROTECTION__FPD_SEGMENTS">SA:0xFD1A0000 ;SIZE:1280;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD000000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD010000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD020000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD030000 ;SIZE:64;UNIT:KB ;Region
+TZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD040000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD050000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD610000 ;SIZE:512;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsystemId:PMU Firmware          |          SA:0xFD5D0000 ;SIZE:64;UNIT:KB ;RegionTZ:Secure ;WrAllowed:Read/Write;subsyst
+emId:PMU Firmware</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>PSU__PROTECTION__DEBUG</spirit:name>
@@ -71479,7 +71702,7 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
     <spirit:parameter>
       <spirit:name>PSU__CSU__PERIPHERAL__IO</spirit:name>
       <spirit:displayName>CSU IO</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CSU__PERIPHERAL__IO" spirit:choiceRef="choice_list_f33c9b0c">&lt;Select></spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CSU__PERIPHERAL__IO" spirit:choiceRef="choice_list_922276a2">&lt;Select></spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -73449,6 +73672,13 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
       <spirit:name>PSU__USB1__RESET__IO</spirit:name>
       <spirit:displayName>USB1 IO</spirit:displayName>
       <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__USB1__RESET__IO" spirit:choiceRef="choice_list_aff9de2b">&lt;Select></spirit:value>
+      <spirit:vendorExtensions>
+        <xilinx:parameterInfo>
+          <xilinx:enablement>
+            <xilinx:isEnabled xilinx:id="PARAM_ENABLEMENT.PSU__USB1__RESET__IO">false</xilinx:isEnabled>
+          </xilinx:enablement>
+        </xilinx:parameterInfo>
+      </spirit:vendorExtensions>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>PSU__USB3_0__PERIPHERAL__ENABLE</spirit:name>
@@ -78239,7 +78469,7 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
     <spirit:parameter>
       <spirit:name>PSU__CRL_APB__PL1_REF_CTRL__DIVISOR0</spirit:name>
       <spirit:displayName>PL1 DIV0</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRL_APB__PL1_REF_CTRL__DIVISOR0" spirit:choiceRef="choice_list_efecb9ff">12</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRL_APB__PL1_REF_CTRL__DIVISOR0" spirit:choiceRef="choice_list_efecb9ff">4</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -79696,7 +79926,7 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
     <spirit:parameter>
       <spirit:name>PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ</spirit:name>
       <spirit:displayName>ACT DBG_TRACE</spirit:displayName>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ" spirit:minimum="-2" spirit:maximum="-1">250</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ" spirit:minimum="-2" spirit:maximum="-1">125</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>PSU__CRF_APB__DBG_FPD_CTRL__ACT_FREQMHZ</spirit:name>
@@ -80006,7 +80236,7 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
     <spirit:parameter>
       <spirit:name>PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ</spirit:name>
       <spirit:displayName>DBG_TRACE</spirit:displayName>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ" spirit:minimum="0.000000" spirit:maximum="250.000000">250</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ" spirit:minimum="0.000000" spirit:maximum="125.000000">125</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>PSU__CRF_APB__DBG_FPD_CTRL__FREQMHZ</spirit:name>
@@ -81392,6 +81622,16 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__IRQ_P2F_USB3_OTG__INT1" spirit:choiceRef="choice_list_8af5a703">0</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
+      <spirit:name>PSU__IRQ_P2F_USB2_OTG__INT0</spirit:name>
+      <spirit:displayName>USB2_0 OTG interrupt</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT0" spirit:choiceRef="choice_list_8af5a703">0</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
+      <spirit:name>PSU__IRQ_P2F_USB2_OTG__INT1</spirit:name>
+      <spirit:displayName>USB2_1 OTG interrupt</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__IRQ_P2F_USB2_OTG__INT1" spirit:choiceRef="choice_list_8af5a703">0</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
       <spirit:name>PSU__IRQ_P2F_USB3_PMU_WAKEUP__INT</spirit:name>
       <spirit:displayName>PMU WAKE Interrupt</spirit:displayName>
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.PSU__IRQ_P2F_USB3_PMU_WAKEUP__INT" spirit:choiceRef="choice_list_8af5a703">0</spirit:value>
@@ -82265,7 +82505,7 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
         <xilinx:systemCLibrary>remote_port_sc_v4</xilinx:systemCLibrary>
         <xilinx:systemCLibrary>xtlm</xilinx:systemCLibrary>
       </xilinx:systemCLibraries>
-      <xilinx:coreRevision>5</xilinx:coreRevision>
+      <xilinx:coreRevision>8</xilinx:coreRevision>
       <xilinx:requiresVIP>true</xilinx:requiresVIP>
       <xilinx:configElementInfos>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.ADDR_WIDTH" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
@@ -82286,9 +82526,9 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.HAS_WSTRB" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.ID_WIDTH" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.MAX_BURST_LENGTH" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_READ_OUTSTANDING" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_READ_OUTSTANDING" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_READ_THREADS" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_WRITE_OUTSTANDING" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_WRITE_OUTSTANDING" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.NUM_WRITE_THREADS" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M_AXI_HPM0_FPD.PROTOCOL" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
@@ -82312,13 +82552,6 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK0.FREQ_HZ" xilinx:valueSource="user" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK0.FREQ_TOLERANCE_HZ" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK0.PHASE" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.ASSOCIATED_BUSIF" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.ASSOCIATED_PORT" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.ASSOCIATED_RESET" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.CLK_DOMAIN" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.FREQ_HZ" xilinx:valueSource="user" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.FREQ_TOLERANCE_HZ" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_CLK1.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_PS_IRQ0.PortWidth" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_PS_IRQ0.SENSITIVITY" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.PL_RESETN0.POLARITY" xilinx:valuePermission="bd"/>
@@ -82731,8 +82964,6 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_FPD_CTRL__ACT_FREQMHZ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_FPD_CTRL__FREQMHZ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_FPD_CTRL__SRCSEL" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_TRACE_CTRL__SRCSEL" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_TSTMP_CTRL__ACT_FREQMHZ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.PSU__CRF_APB__DBG_TSTMP_CTRL__FREQMHZ" xilinx:valueSource="user"/>
@@ -83351,15 +83582,15 @@ a_out[0]#sdio1_data_out[1]#sdio1_data_out[2]#sdio1_data_out[3]#sdio1_cmd_out#sdi
       </xilinx:configElementInfos>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
-      <xilinx:xilinxVersion>2024.2</xilinx:xilinxVersion>
-      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="1e1fb80c"/>
+      <xilinx:xilinxVersion>2025.2</xilinx:xilinxVersion>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="e327c291"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="79156fd5"/>
-      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="d1294215"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="7ccdcdd8"/>
-      <xilinx:checksum xilinx:scope="ports" xilinx:value="9b320194"/>
+      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="6564db1a"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="c3064c98"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="4dc8701d"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="08e4b7cd"/>
       <xilinx:checksum xilinx:scope="cpus" xilinx:value="715e4c76"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="867bb9f7"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="1c237f55"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

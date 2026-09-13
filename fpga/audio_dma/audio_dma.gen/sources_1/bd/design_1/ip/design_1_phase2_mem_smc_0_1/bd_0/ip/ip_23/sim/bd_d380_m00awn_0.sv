@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:ip:sc_node:1.0
-// IP Revision: 17
+// IP Revision: 19
 
 `timescale 1ns/1ps
 
@@ -120,7 +120,7 @@ input wire m_axis_arb_tready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M_AXIS_ARB TDATA" *)
 output wire [15 : 0] m_axis_arb_tdata;
 
-  sc_node_v1_0_17_top #(
+  sc_node_v1_0_19_top #(
     .C_FAMILY("zynquplus"),
     .C_FIFO_IP(0),
     .C_DISABLE_IP(0),

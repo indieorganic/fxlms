@@ -10,7 +10,8 @@ The resulting system provides:
 - Left ADC channel as the FxLMS reference microphone.
 - Right ADC channel as the FxLMS error microphone.
 - One mono FxLMS anti-noise output duplicated to both Pmod DAC channels.
-- A 24 kHz, signed 24-bit I2S audio path synchronized to the FPGA.
+- Signed 24-bit live I2S with approximately 24 kHz RX and 48 kHz TX clocks,
+  plus a separate approximately 44.1 kHz diagnostic loopback engine.
 - File capture and playback through the planned userspace DMA platform.
 
 The proposal is based on:
@@ -36,7 +37,11 @@ Before connecting the Pmod:
 
 Do not use the FL1010-V `J15` 5 V I/O setting. Do not connect the Pmod VCC pins to FL1010-V J3 pin 2, which is a 5 V supply.
 
-The proposed audio clocks are below 10 MHz. This is within the FL1010-V manual's documented 60 Mbps limit for translation from a 1.8 V FMC side to a 3.3 V expansion side. Keep jumper wires short and provide adjacent ground returns where practical.
+The live audio clocks are below 4 MHz for BCLK and the direct-loopback clock
+is approximately 22.59 MHz MCLK. These are within the FL1010-V manual's
+documented 60 Mbps limit for translation from a 1.8 V FMC side to a 3.3 V
+expansion side. Keep jumper wires short and provide adjacent ground returns
+where practical.
 
 ## 3. Physical signal assignment
 
@@ -159,30 +164,37 @@ Separate FPGA pins are retained for the ADC and DAC clock inputs. This avoids sp
 
 ## 6. Audio clock plan
 
-For the existing 24 kHz FxLMS configuration:
+The live ANC path uses separate RX and TX audio clock domains:
 
-| Clock | Frequency | Ratio |
-|---|---:|---:|
-| LRCK | 24 kHz | `Fs` |
-| BCLK/SCLK | 1.536 MHz | `64 × Fs` |
-| MCLK | 6.144 MHz | `256 × Fs` |
+| Domain | Source | MCLK | BCLK/SCLK | LRCK |
+|---|---|---:|---:|---:|
+| Domain | Source | MCLK | BCLK/SCLK | LRCK |
+| RX/live ANC | X6 MMCM CLKOUT0, ~24.57265 MHz | ~6.14316 MHz | ~1.53579 MHz | ~23.9967 kHz |
+| TX/live ANC and WAV playback | X6 MMCM CLKOUT1, ~49.14530 MHz | ~12.28633 MHz | ~3.07158 MHz | ~47.9935 kHz |
+| Direct MODE=3 loopback | 80 MHz `pl_clk` MMCM, ~22.58998 MHz | ~22.58998 MHz | ~2.82375 MHz | ~44.1211 kHz |
 
 Each stereo frame contains two 32-bit slots. Each slot carries a signed 24-bit sample left-aligned in the slot, followed by eight zero bits.
 
-Generate MCLK, BCLK, and LRCK from one audio clock source. Preferred clock-source order is:
+The RX and TX live clocks come from one X6 MMCM configuration with an exact
+2:1 ratio. The standalone MODE=3 loopback engine has its own 512× LRCK clock
+and is intentionally independent of the live path. The current source choice
+is:
 
-1. Configure a suitable onboard programmable clock source for 24.576 or 12.288 MHz and divide it synchronously.
-2. Use a Vivado Clocking Wizard driven by `pl_clk0`, after confirming the generated frequency error.
-3. Use an external audio-family oscillator through a documented board or FL1010-V clock input.
+1. Use the ZU15MINI X6 100 MHz differential oscillator (`PL_CLK_P/N`) as the
+   Vivado Clocking Wizard input. The current MMCM uses integer settings
+   `M=115`, `D=13`, `O={52,26}` for approximately 24.57265/49.14530 MHz RX/TX
+   clocks (exact 2:1), with the corresponding LRCK rates documented in the
+   Phase 5 plan.
+2. Use an external audio-family oscillator through a documented board or FL1010-V clock input if the codec frequency tolerance requires it.
 
 The clock ratios must be exact even if the absolute sample frequency has a small error. ADC and DAC must not use unrelated clock dividers.
 
-For a 24.576 MHz source:
+For the live RX clock, the implemented divider relationships are:
 
 ```text
-MCLK  = source / 4    = 6.144 MHz
-BCLK  = source / 16   = 1.536 MHz
-LRCK  = source / 1024 = 24 kHz
+MCLK  = source / 4
+BCLK  = source / 16
+LRCK  = source / 1024
 ```
 
 ## 7. I2S framing
@@ -296,6 +308,14 @@ The processing and FIFO latency is part of the physical secondary path. Online s
 
 ## 11. Control and diagnostics
 
+The implemented compact register bank is authoritative for these functions;
+see `rtl/axi_control_regs.sv` and the Phase 5 plan for offsets. The current
+design provides audio enable/lock, channel swap and sign inversion, output
+gain/mute/ramp/limiter, frame and saturation counters, peak meters, FIFO and
+watchdog fault status, live recording, WAV playback, and selected-channel
+loopback. It does not provide independent per-channel output mute or a
+standalone DAC tone generator.
+
 Add registers for:
 
 - Audio enable and soft reset.
@@ -329,7 +349,7 @@ Clock loss, FIFO underflow, FxLMS timeout, reset, or software watchdog expiry mu
 1. Keep DAC data at zero.
 2. Generate the three clocks.
 3. Measure all ADC and DAC clock pins at the Pmod connector.
-4. Confirm 6.144 MHz MCLK, 1.536 MHz BCLK, and 24 kHz LRCK.
+4. Confirm approximately 6.143 MHz MCLK, 1.536 MHz BCLK, and 23.997 kHz RX LRCK; confirm approximately 12.286 MHz MCLK, 3.072 MHz BCLK, and 47.994 kHz TX LRCK.
 5. Confirm that LRCK transitions occur at 32-bit slot boundaries.
 
 ### 12.3 DAC test
@@ -350,14 +370,16 @@ Clock loss, FIFO underflow, FxLMS timeout, reset, or software watchdog expiry mu
 
 ### 12.5 Full-duplex loopback
 
-First use direct stereo loopback:
+The implemented direct loopback is a mono diagnostic path. Select either RX
+reference/left or error/right and duplicate that sample to both DAC channels:
 
 ```text
-ADC left  -> DAC left
-ADC right -> DAC right
+ADC selected channel -> DAC left and DAC right
 ```
 
-Verify continuous operation, channel mapping, FIFO stability, DMA capture, and absence of sample loss.
+Verify continuous operation, selected-channel mapping, the approximately
+44.1 kHz standalone clock, and the absence of sample loss. Full live ANC uses
+the separate dual-domain RX/TX path described above.
 
 For single-channel diagnostics, use the FPGA software loopback command:
 

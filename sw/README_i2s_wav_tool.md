@@ -4,10 +4,12 @@
 FPGA image. It uses the reserved DDR window and AXI DMA UIO devices already
 used by the other Phase 5 utilities.
 
-The hardware clock is fixed at 24 kHz, so input WAV files must be PCM RIFF/WAVE
-at 24 kHz and 16 or 24 bits. Mono playback is duplicated to left and right;
-stereo playback preserves both channels. Samples cross into the audio clock
-domain through a small FIFO and are serialized by the FPGA I2S TX block.
+The WAV interface accepts PCM RIFF/WAVE files at 24 kHz and 16 or 24 bits.
+The RX/live domain is approximately 24 kHz; the TX serializer runs at twice
+that rate and repeats each playback sample for two TX frames. Mono playback is
+duplicated to left and right; stereo playback preserves both channels.
+Samples cross into the audio clock domain through a small FIFO and are
+serialized by the FPGA I2S TX block.
 
 Play a file with:
 
@@ -54,12 +56,10 @@ channel to both TX channels without using DMA:
 ```sh
 ./i2s_wav_tool loopback -S ref -n 30
 ./i2s_wav_tool loopback -S err -n 30
-./i2s_wav_tool loopback -S ref -n 30 -v 8
 ```
 
 Loopback uses `MODE=3` with `LOOPBACK_CTRL` at `0x7c`; while enabled it blocks
 the WAV playback DMA consumer, selects the requested RX channel, and drives
-both I2S TX channels with that sample. The optional `-v` argument writes the
-4-bit `LOOPBACK_VOLUME` register at `0x80`: `0` mutes the loopback, `15` is
-unity gain, and values between them attenuate the signed 24-bit sample by
-`volume/15`. The default is `15`.
+both I2S TX channels with that sample. Loopback bypasses the volume-control
+block, so the transmitted 24-bit samples are identical to the selected RX
+samples.

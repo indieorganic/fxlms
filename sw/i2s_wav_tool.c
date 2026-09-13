@@ -30,7 +30,6 @@
 #define CTRL_RECORD_ENABLE 0x40u
 #define CTRL_RECORD_SOURCE 0x78u
 #define CTRL_LOOPBACK_CTRL 0x7cu
-#define CTRL_LOOPBACK_VOLUME 0x80u
 #define CTRL_WATCHDOG_CYCLES 0x6cu
 #define CTRL_HEARTBEAT 0x70u
 #define MM2S_CR 0x00u
@@ -162,28 +161,26 @@ static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned ti
     return rc;
 }
 
-static int cmd_loopback(unsigned seconds, unsigned error_channel, unsigned volume, const char *cu, const char *du, const char *bu, const char *su) {
+static int cmd_loopback(unsigned seconds, unsigned error_channel, const char *cu, const char *du, const char *bu, const char *su) {
     int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
     if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     reset_core(); cw(CTRL_AUDIO_ENABLE, 1);
     if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
     cw(CTRL_OUTPUT_CTRL, 1); cw(CTRL_MODE, MODE_PLAYBACK);
-    cw(CTRL_LOOPBACK_VOLUME, volume & 0xfu);
     cw(CTRL_LOOPBACK_CTRL, 1u | ((error_channel & 1u) << 1));
     cw(CTRL_REPLAY_ENABLE, 1);
-    printf("Loopbacking RX %s channel to both I2S TX channels at volume %u/15 for %u s\n", error_channel ? "error/right" : "reference/left", volume, seconds);
+    printf("Loopbacking RX %s channel to both I2S TX channels for %u s\n", error_channel ? "error/right" : "reference/left", seconds);
     delay_ms(seconds * 1000u);
     cw(CTRL_REPLAY_ENABLE, 0); cw(CTRL_LOOPBACK_CTRL, 0);
     munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); return 0;
 }
 
-static void usage(const char *p) { fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms]\n       %s record -o output.wav -n frames [-B 16|24]\n       %s loopback [-S ref|err] [-n seconds] [-v 0..15]\n", p, p, p); fprintf(stderr, "WAV playback/recording is fixed at 24 kHz. record always writes two mono files from one capture: <output>_ref.wav (RX left/reference) and <output>_err.wav (RX right/error). loopback duplicates one RX channel to both TX channels; -v sets loopback volume (0=mute, 15=unity).\n"); }
+static void usage(const char *p) { fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms]\n       %s record -o output.wav -n frames [-B 16|24]\n       %s loopback [-S ref|err] [-n seconds]\n", p, p, p); fprintf(stderr, "WAV playback/recording is fixed at 24 kHz. record always writes two mono files from one capture: <output>_ref.wav (RX left/reference) and <output>_err.wav (RX right/error). loopback duplicates one RX channel to both TX channels.\n"); }
 int main(int argc, char **argv) {
-    if (argc < 2) { usage(argv[0]); return 2; } const char *cmd = argv[1], *in = NULL, *out = NULL, *source = "ref"; const char *cu = "/dev/uio5", *du = "/dev/uio4", *bu = "/dev/uio6", *su = "/sys/class/uio/uio6/maps/map0"; unsigned timeout = 2000, bits = 16, volume = 15; long frames = -1; int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "i:o:n:B:S:t:v:c:u:b:s:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 'S': source = optarg; break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'v': { char *end = NULL; unsigned long parsed = strtoul(optarg, &end, 0); if (*optarg == '\0' || *end != '\0' || parsed > 15) { fprintf(stderr, "loopback volume must be an integer in the range 0..15\n"); return 2; } volume = (unsigned)parsed; break; } case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; default: usage(argv[0]); return 2; } }
-    if (volume > 15) { fprintf(stderr, "loopback volume must be in the range 0..15\n"); return 2; }
+    if (argc < 2) { usage(argv[0]); return 2; } const char *cmd = argv[1], *in = NULL, *out = NULL, *source = "ref"; const char *cu = "/dev/uio5", *du = "/dev/uio4", *bu = "/dev/uio6", *su = "/sys/class/uio/uio6/maps/map0"; unsigned timeout = 2000, bits = 16; long frames = -1; int opt; optind = 2;
+    while ((opt = getopt(argc, argv, "i:o:n:B:S:t:c:u:b:s:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 'S': source = optarg; break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; default: usage(argv[0]); return 2; } }
     if (!strcmp(cmd, "play")) return in ? cmd_play(in, bits, timeout, cu, du, bu, su) : 2;
     if (!strcmp(cmd, "record")) return out && frames > 0 ? cmd_record(out, (size_t)frames, bits, timeout, cu, du, bu, su) : 2;
-    if (!strcmp(cmd, "loopback")) return frames >= 0 && (!strcmp(source, "ref") || !strcmp(source, "err")) ? cmd_loopback((unsigned)frames, !strcmp(source, "err"), volume, cu, du, bu, su) : 2;
+    if (!strcmp(cmd, "loopback")) return frames >= 0 && (!strcmp(source, "ref") || !strcmp(source, "err")) ? cmd_loopback((unsigned)frames, !strcmp(source, "err"), cu, du, bu, su) : 2;
     usage(argv[0]); return 2;
 }

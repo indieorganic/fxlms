@@ -1,20 +1,16 @@
 `timescale 1ns/1ps
-// Verifies the ported LOOPBACK_CTRL chain (i2s2_axis_engine.sv ->
-// axis_volume_controller.sv -> back into i2s2_axis_engine.sv, exactly as
-// wired in fpga_top.sv) end-to-end: drives the physical RX serial input
+// Verifies the LOOPBACK_CTRL chain (i2s2_axis_engine.sv direct RX-to-TX
+// stream wiring, exactly as wired in fpga_top.sv) end-to-end: drives the
+// physical RX serial input
 // with known stereo values using the DUT's own count/lrck reference
 // (so this can't drift out of sync, matching tb_i2s_loopback.sv's
 // approach), and independently decodes the physical TX serial output.
-// At full volume (4'hF) the ported volume multiplier is exactly unity
-// (15*2^24/15 == 2^24, no rounding), so decoded output must equal the
-// driven input bit-exactly once the AXI-Stream pipeline has settled; at
-// zero volume, output must be exactly zero.
+// The loopback bypasses volume scaling, so decoded output must equal the
+// driven input bit-exactly once the AXI-Stream pipeline has settled.
 module tb_i2s2_loopback_engine;
   bit axis_clk = 0; always #22.133705650 axis_clk = ~axis_clk; // ~22.589981MHz, matches clk_wiz_loopback
 
   logic axis_resetn = 0;
-  logic [3:0] volume = 4'hF;
-
   wire [23:0] rx_axis_data, tx_axis_data;
   wire rx_axis_valid, rx_axis_ready, rx_axis_last;
   wire tx_axis_valid, tx_axis_ready, tx_axis_last;
@@ -32,13 +28,10 @@ module tb_i2s2_loopback_engine;
     .rx_mclk(rx_mclk), .rx_lrck(rx_lrck), .rx_sclk(rx_sclk), .rx_sdin(rx_sdin)
   );
 
-  axis_volume_controller #(.VOL_WIDTH(4), .DATA_WIDTH(24)) vc (
-    .clk(axis_clk), .volume(volume),
-    .s_axis_data(rx_axis_data), .s_axis_valid(rx_axis_valid),
-    .s_axis_ready(rx_axis_ready), .s_axis_last(rx_axis_last),
-    .m_axis_data(tx_axis_data), .m_axis_valid(tx_axis_valid),
-    .m_axis_ready(tx_axis_ready), .m_axis_last(tx_axis_last)
-  );
+  assign tx_axis_data  = rx_axis_data;
+  assign tx_axis_valid = rx_axis_valid;
+  assign tx_axis_last  = rx_axis_last;
+  assign rx_axis_ready = tx_axis_ready;
 
   // Drive rx_sdin using the DUT's own count/lrck reference, one bit per
   // slot (count[7:3]), MSB-first, matching i2s2_axis_engine.sv's own
@@ -78,16 +71,9 @@ module tb_i2s2_loopback_engine;
     repeat (10) @(negedge axis_clk);
     axis_resetn = 1;
 
-    // Full volume: exact unity multiplier (15*2^24/15 == 2^24), so
-    // decoded output must equal the driven input bit-exactly.
-    volume = 4'hF;
     settle_and_check(24'h7fffff, 24'h000001, 24'h7fffff, 24'h000001, "unity/max-positive");
     settle_and_check(24'h800000, 24'hffffff, 24'h800000, 24'hffffff, "unity/max-negative");
     settle_and_check(24'h555555, 24'haaaaaa, 24'h555555, 24'haaaaaa, "unity/alt-pattern");
-
-    // Zero volume: multiplier is exactly zero, output must be muted.
-    volume = 4'h0;
-    settle_and_check(24'h7fffff, 24'h7fffff, 24'h000000, 24'h000000, "mute");
 
     $display("PHASE5_I2S2_LOOPBACK_ENGINE_PASS");
     $finish;

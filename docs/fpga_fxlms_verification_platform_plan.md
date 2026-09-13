@@ -14,6 +14,24 @@ This document defines an FPGA and PetaLinux verification platform for the FxLMS 
 
 The first goal is reproducible, bit-accurate verification. Live audio is a later integration stage because it introduces codec, clock, transducer, and acoustic-path variables.
 
+## 1.1 Current implementation status
+
+Phases 4 and 5 are implemented in the checked-in RTL. This document remains
+the platform-level plan; the current interfaces and behavior are specified by
+the Phase 4 and Phase 5 documents and source files.
+
+- Phase 3 replay, Phase 4 digital closed loop, and Phase 5 live ANC share one
+  FxLMS core selected by `MODE=0/1/2` through `fxlms_core_arbiter.sv`.
+- `MODE=3` is the I2S service mode: normal 24 kHz WAV playback uses
+  `i2s_playback_stream.sv`; `LOOPBACK_CTRL` selects a separate approximately
+  44.1 kHz `i2s2_axis_engine.sv` direct RX-to-TX diagnostic path.
+- The AXI/control `pl_clk` is 80 MHz. The live audio MMCM is driven by the
+  ZU15MINI X6 100 MHz differential oscillator (`PL_CLK_P/N`) and produces
+  approximately 24.57265 MHz RX and 49.14530 MHz TX clocks.
+- Phase 4 and Phase 5 simulation/synthetic regressions pass; board timing,
+  vendor DMA behavior, codec electrical checks, and acoustic ANC remain
+  hardware gates.
+
 ## 2. Existing Vivado project
 
 The base project is located at `fpga/audio_dma` and targets:
@@ -122,7 +140,9 @@ Online identification must include the codec, reconstruction filter, amplifier, 
 
 Enable:
 
-- `pl_clk0` at 100 MHz for AXI control and the FxLMS core.
+- `pl_clk0` at 80 MHz for AXI control, DMA, and the FxLMS core.
+- The live audio MMCM input is the separate X6 100 MHz differential
+  `PL_CLK_P/N` clock.
 - One fabric reset output.
 - `M_AXI_HPM0_FPD` for PS access to PL control registers.
 - `S_AXI_HP0_FPD` or `S_AXI_HPC0_FPD` for DMA access to DDR.
@@ -174,6 +194,11 @@ Userspace converts WAV PCM formats to and from Q1.23. Hardware therefore has one
 
 DMA buffers should contain only complete 64-bit frames. End-of-file handling must accept a short final DMA buffer without adding an unintended adaptive-filter sample.
 
+The MODE=3 direct loopback diagnostic is an exception to the normal 64-bit
+DMA frame path: its standalone `i2s2_axis_engine` carries one 24-bit sample
+per 32-bit AXI word and does not consume MM2S. It selects one RX channel and
+duplicates it to both TX channels.
+
 ## 7. FxLMS platform wrapper
 
 The current core must not connect directly to an unconstrained audio stream. Add a wrapper with:
@@ -200,25 +225,43 @@ The initial build should require even `PATH_LEN` and `CTRL_LEN`, matching the co
 
 ## 8. Performance and clocking
 
-At a 100 MHz core clock, the available clocks per sample are approximately:
+The implemented AXI/FxLMS core clock is 80 MHz, so the available clocks per
+sample are approximately:
 
 | Sample rate | Clocks per sample |
 |---:|---:|
 | 8 kHz | 12,500 |
 | 16 kHz | 6,250 |
-| 24 kHz | 4,167 |
+| 24 kHz | 3,333 |
 | 48 kHz | 2,083 |
 
-For the default 24 kHz configuration, the existing sequential architecture requires approximately:
+For the default 24 kHz configuration, the existing sequential architecture
+requires approximately 2,627 clocks/sample for ANC; Phase 4 adds the
+750-tap digital-plant wait, and Phase 5's live path is paced by the RX audio
+frame while the core runs in this same 80 MHz domain. The synthetic suite
+measures the live ID transaction at about 3,070–3,071 clocks, within the
+3,333-clock nominal frame budget in simulation.
+
+The historical estimates were:
 
 - Identification: 750 dot-product clocks, 750 power clocks, 64 divider clocks, and 750 update clocks.
 - ANC: 525 dot-product clocks and approximately 525 update clocks.
 
-The default core therefore fits at 24 kHz and 100 MHz. A hardware deadline monitor must nevertheless detect late samples. Any future 48 kHz configuration must be checked using its larger 1500/2100 tap counts; the existing sequential identification architecture will not meet a 48 kHz deadline without additional parallelism or a higher clock.
+The hardware deadline monitor still detects late samples. Any future 48 kHz
+FxLMS configuration must be checked using its larger 1500/2100 tap counts;
+the current sequential identification architecture is not a supported 48 kHz
+ANC configuration.
 
 For 8/16/24/48 kHz audio, use a 12.288 MHz or 24.576 MHz audio master clock. If 44.1 kHz-family rates are later required, add 11.2896 MHz or 22.5792 MHz support. Confirm whether the board codec or FPGA is the I2S clock master.
 
 ## 9. Control register map
+
+The compact implemented map is in `rtl/axi_control_regs.sv` and is the
+authoritative interface. It uses the existing UIO control region; there is no
+separate Phase 4/5 register window. The Phase 4/5 documents list the complete
+implemented offsets through `0x80`, including coefficient windows, audio
+status, recording, ID, watchdog, and loopback controls. The larger map below
+is a future platform expansion and is not implemented as written.
 
 Reserve one 64 KiB AXI-Lite region, with a proposed base address of `0xA000_0000` subject to Vivado address assignment.
 
@@ -301,6 +344,12 @@ The application will:
 - Optionally compare output with MATLAB reference vectors.
 
 ## 11. I2S subsystem
+
+As built, the Phase 5 live/playback path is fixed to the X6-derived
+approximately 24 kHz RX and 48 kHz TX domains. The MODE=3 direct loopback
+diagnostic is a separate approximately 44.1 kHz engine. The generic multi-rate
+list below remains a future extension; it is not a claim that the current
+bitstream supports all listed rates.
 
 Initially support:
 
