@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-// Date        : Tue Sep  1 14:54:33 2026
+// Date        : Sat Sep 12 18:58:20 2026
 // Host        : prime running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode synth_stub
-//               /data/fxlms/fpga/audio_dma/audio_dma.gen/sources_1/bd/design_1/ip/design_1_phase2_mem_smc_0_1/design_1_phase2_mem_smc_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top design_1_phase2_mem_smc_0 -prefix
+//               design_1_phase2_mem_smc_0_ design_1_phase2_mem_smc_0_stub.v
 // Design      : design_1_phase2_mem_smc_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu15eg-ffvb1156-2-i

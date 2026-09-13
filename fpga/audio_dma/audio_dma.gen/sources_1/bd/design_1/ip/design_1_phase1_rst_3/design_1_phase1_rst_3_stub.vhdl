@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
--- Date        : Tue Sep  1 14:54:04 2026
+-- Date        : Sat Sep 12 18:57:52 2026
 -- Host        : prime running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode synth_stub
---               /data/fxlms/fpga/audio_dma/audio_dma.gen/sources_1/bd/design_1/ip/design_1_phase1_rst_3/design_1_phase1_rst_3_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_phase1_rst_3 -prefix
+--               design_1_phase1_rst_3_ design_1_phase1_rst_3_stub.vhdl
 -- Design      : design_1_phase1_rst_3
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xczu15eg-ffvb1156-2-i

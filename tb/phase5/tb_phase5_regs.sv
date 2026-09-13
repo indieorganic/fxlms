@@ -11,6 +11,7 @@ module tb_phase5_regs;
   wire [31:0] rdata;
   wire replay_enable,id_enable,heartbeat;
   wire loopback_enable,loopback_error_select;
+  wire [3:0] loopback_volume;
   wire [31:0] watchdog;
   wire [9:0] readaddr;
   axi_control_regs dut(
@@ -27,7 +28,8 @@ module tb_phase5_regs;
     .adc_frame_pulse(1'b0),.dac_frame_pulse(1'b0),.saturation_pulse(1'b0),.capture_drop_count(32'd0),
     .adc_peak_q23(24'd0),.dac_peak_q23(24'd0),.id_enable(id_enable),.id_completed(32'd123),
     .shat_read_addr(readaddr),.shat_read_data(-24'sd7),.watchdog_cycles(watchdog),.heartbeat(heartbeat),.live_faults(4'b1010),
-    .loopback_enable(loopback_enable),.loopback_error_select(loopback_error_select));
+    .loopback_enable(loopback_enable),.loopback_error_select(loopback_error_select),
+    .loopback_volume(loopback_volume));
   task automatic write_reg(input int addr,value,input bit data_first);
     @(negedge clk);awaddr=addr;wdata=value;
     if(data_first) begin
@@ -54,6 +56,7 @@ module tb_phase5_regs;
     read_reg('h68,-7);read_reg('h60,123);
     write_reg('h6c,123456,1);read_reg('h6c,123456);read_reg('h74,10);
     read_reg('h7c,0);write_reg('h7c,3,0);read_reg('h7c,3);write_reg('h7c,0,0);read_reg('h7c,0);
+    read_reg('h80,'hF);write_reg('h80,5,0);read_reg('h80,5);write_reg('h80,'hF,0);read_reg('h80,'hF);
     $display("PHASE5_REGS_PASS");$finish;
   end
   initial begin #1ms;$fatal(1,"register timeout");end

@@ -54,8 +54,12 @@ channel to both TX channels without using DMA:
 ```sh
 ./i2s_wav_tool loopback -S ref -n 30
 ./i2s_wav_tool loopback -S err -n 30
+./i2s_wav_tool loopback -S ref -n 30 -v 8
 ```
 
 Loopback uses `MODE=3` with `LOOPBACK_CTRL` at `0x7c`; while enabled it blocks
 the WAV playback DMA consumer, selects the requested RX channel, and drives
-both I2S TX channels with that sample.
+both I2S TX channels with that sample. The optional `-v` argument writes the
+4-bit `LOOPBACK_VOLUME` register at `0x80`: `0` mutes the loopback, `15` is
+unity gain, and values between them attenuate the signed 24-bit sample by
+`volume/15`. The default is `15`.

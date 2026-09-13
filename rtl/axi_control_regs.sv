@@ -52,6 +52,9 @@
 //        {right,left} samples
 //   0x7c LOOPBACK_CTRL read/write: bit 0 enables live RX-to-TX loopback in
 //        MODE=3, bit 1 selects error/right RX (0 selects reference/left)
+//   0x80 LOOPBACK_VOLUME read/write bits [3:0]: axis_volume_controller.sv's
+//        multiplier for the i2s2_axis_engine.sv loopback path (see
+//        fpga_top.sv), 0 = mute, 4'hF = unity gain (reset default)
 module axi_control_regs #(
   parameter int unsigned AXI_ADDR_WIDTH = 40,
   parameter int unsigned COEF_ADDR_WIDTH = 10,
@@ -111,6 +114,7 @@ module axi_control_regs #(
   output logic                      record_source_raw,
   output logic                      loopback_enable,
   output logic                      loopback_error_select,
+  output logic [3:0]                loopback_volume,
   input  logic                      adc_frame_pulse,
   input  logic                      dac_frame_pulse,
   input  logic                      saturation_pulse,
@@ -194,6 +198,7 @@ module axi_control_regs #(
       record_source_raw <= 1'b0;
       loopback_enable   <= 1'b0;
       loopback_error_select <= 1'b0;
+      loopback_volume   <= 4'hF;
       adc_frame_count_q <= '0;
       dac_frame_count_q <= '0;
       saturation_count_q <= '0;
@@ -237,7 +242,7 @@ module axi_control_regs #(
         aw_pending   <= 1'b0;
         w_pending    <= 1'b0;
         s_axi_bvalid <= 1'b1;
-        case (write_addr[6:2])
+        case (write_addr[7:2])
           5'h00: begin
             for (int byte_index = 0; byte_index < 4; byte_index++)
               if (write_strb[byte_index])
@@ -294,6 +299,7 @@ module axi_control_regs #(
             loopback_enable <= write_data[0];
             loopback_error_select <= write_data[1];
           end
+          6'h20: if (write_strb[0]) loopback_volume <= write_data[3:0];
           5'h11: adc_frame_count_q <= '0;
           5'h12: dac_frame_count_q <= '0;
           5'h13: saturation_count_q <= '0;
@@ -315,7 +321,7 @@ module axi_control_regs #(
       s_axi_rvalid <= 1'b0;
     end else begin
       if (s_axi_arvalid && s_axi_arready) begin
-        case (s_axi_araddr[6:2])
+        case (s_axi_araddr[7:2])
           5'h00: s_axi_rdata <= scratch;
           5'h01: s_axi_rdata <= VERSION_VALUE;
           5'h02: s_axi_rdata <= {31'b0, dma_sw_reset};
@@ -335,6 +341,7 @@ module axi_control_regs #(
           5'h10: s_axi_rdata <= {31'b0, record_enable};
           5'h1e: s_axi_rdata <= {31'b0, record_source_raw};
           5'h1f: s_axi_rdata <= {30'b0, loopback_error_select, loopback_enable};
+          6'h20: s_axi_rdata <= {28'b0, loopback_volume};
           5'h11: s_axi_rdata <= adc_frame_count_q;
           5'h12: s_axi_rdata <= dac_frame_count_q;
           5'h13: s_axi_rdata <= saturation_count_q;

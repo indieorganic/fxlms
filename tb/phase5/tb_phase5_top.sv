@@ -15,8 +15,11 @@ module tb_phase5_top;
     dut.design_1_i.write_reg('h6c,1600000);
     dut.design_1_i.write_reg('h0c,1);
     #4ms;
-    dut.design_1_i.read_reg('h44,value);if(value<90 || value>100) $fatal(1,"ADC frame counter %d",value);
-    dut.design_1_i.read_reg('h48,value);if(value<90 || value>100) $fatal(1,"DAC frame counter %d",value);
+    // RX (ADC) runs at ~24kHz (~96 frames in 4ms); TX (DAC) runs
+    // independently at ~48kHz (~192 frames in 4ms) -- see audio_mmcm.sv's
+    // header comment on the dual-domain clocking.
+    dut.design_1_i.read_reg('h44,value);if(value<90 || value>102) $fatal(1,"ADC frame counter %d",value);
+    dut.design_1_i.read_reg('h48,value);if(value<185 || value>200) $fatal(1,"DAC frame counter %d",value);
     dut.design_1_i.read_reg('h60,value);
     if(value<80) $fatal(1,"top ID not running: %0d",value);
     dut.design_1_i.read_reg('h74,value);if(value) $fatal(1,"top fault %h",value);

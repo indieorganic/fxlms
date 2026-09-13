@@ -112,8 +112,25 @@ module design_1
   endtask
 endmodule
 
-// Behavioral stand-in for Clocking Wizard; does not validate the MMCM.
-module clk_wiz_0(input clk_in1,resetn,output logic clk_out1=0,output wire locked);
+// Behavioral stand-ins for Clocking Wizard; do not validate the MMCM.
+// Dual-output Clocking Wizard stand-in. The current clk_wiz_0 IP generates
+// 24.73684MHz on clk_out1 and 49.47368MHz on clk_out2. audio_clk_gen.sv
+// divides both by 1024, giving approximately 24.1571kHz RX and 48.3141kHz
+// TX LRCLK with an exact 2:1 ratio. The outputs remain free-running so the
+// CDC path is still exercised in simulation.
+module clk_wiz_0(input clk_in1,resetn,output logic clk_out1=0,output logic clk_out2=0,output wire locked);
   assign locked=resetn;
-  always #20.345052083 clk_out1=~clk_out1;
+  always #20.213675676 clk_out1=~clk_out1; // 24.73684MHz
+  always #10.106837838 clk_out2=~clk_out2; // 49.47368MHz
+endmodule
+
+// LOOPBACK_CTRL's axis_clk source (fed from pl_clk, 80MHz -- not a
+// second PS clock; see fpga_top.sv's clk_wiz_loopback_inst comment for
+// why): DIVCLK=7, CLKFBOUT_MULT_F=95.125, CLKOUT0_DIVIDE_F=48.125 ->
+// ~22.589981MHz, matching 512*44.1kHz (22.5792MHz) to about the same
+// accuracy as the Digilent reference design's own ~22.591MHz (see
+// i2s2_axis_engine.sv).
+module clk_wiz_loopback(input clk_in1,resetn,output logic axis_clk=0,output wire locked);
+  assign locked=resetn;
+  always #22.133705650 axis_clk=~axis_clk; // 22.589981MHz
 endmodule

@@ -80,11 +80,14 @@ module fpga_top (
  // Phase 5: audio clock domain
  //-------------------------------------------------------------------------
  wire audio_clk;
+ wire audio_clk_tx;
  wire audio_mmcm_locked;
 
  audio_mmcm audio_mmcm_i (
    .pl_clk(pl_clk), .pl_resetn(pl_resetn),
-   .audio_clk(audio_clk), .locked(audio_mmcm_locked)
+   .audio_clk_rx(audio_clk),
+   .audio_clk_tx(audio_clk_tx),
+   .locked(audio_mmcm_locked)
  );
 
  // Reset synchronizer: asynchronous assert (from dma_resetn, any domain),
@@ -126,20 +129,57 @@ module fpga_top (
  // section 12.2's clock-only test) before ever selecting MODE=2.
  wire audio_active_rst_n = audio_rst_n && audio_enable_sync2;
 
+ // TX domain reset synchronizer, mirroring the RX one above but chained
+ // off audio_clk_tx -- audio_clk and audio_clk_tx are genuinely
+ // asynchronous to each other (independent MMCMs), so each domain needs
+ // its own synchronizer fed from the same async source (dma_resetn),
+ // never the other domain's already-synchronized output.
+ logic audio_rst_n_tx_sync1, audio_rst_n_tx_sync2;
+ always_ff @(posedge audio_clk_tx or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     audio_rst_n_tx_sync1 <= 1'b0;
+     audio_rst_n_tx_sync2 <= 1'b0;
+   end else begin
+     audio_rst_n_tx_sync1 <= 1'b1;
+     audio_rst_n_tx_sync2 <= audio_rst_n_tx_sync1;
+   end
+ end
+ wire audio_rst_n_tx = audio_rst_n_tx_sync2;
+
+ // audio_enable synchronized into audio_clk_tx -- a second, independent
+ // 2-flop sync from the same pl_clk-domain source used for the RX sync
+ // above (fanning one slowly-changing signal out to two synchronizers is
+ // safe; reusing the RX domain's already-synchronized copy would not be).
+ logic audio_enable_tx_sync1, audio_enable_tx_sync2;
+ always_ff @(posedge audio_clk_tx or negedge audio_rst_n_tx) begin
+   if (!audio_rst_n_tx) begin
+     audio_enable_tx_sync1 <= 1'b0;
+     audio_enable_tx_sync2 <= 1'b0;
+   end else begin
+     audio_enable_tx_sync1 <= audio_enable;
+     audio_enable_tx_sync2 <= audio_enable_tx_sync1;
+   end
+ end
+ wire audio_active_rst_n_tx = audio_rst_n_tx && audio_enable_tx_sync2;
+
  wire mclk, bclk, lrclk, bclk_rise_en, bclk_fall_en;
  wire [4:0] bit_pos;
 
- audio_clk_gen audio_clk_gen_i (
+ audio_clk_gen audio_clk_gen_rx (
    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
    .mclk(mclk), .bclk(bclk), .lrclk(lrclk),
    .bclk_rise_en(bclk_rise_en), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos)
  );
 
- // Same logical clocks duplicated to both ADC and DAC physical pin sets
- // (docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md section 5).
- assign i2s_dac_mclk = mclk;  assign i2s_adc_mclk = mclk;
- assign i2s_dac_lrclk = lrclk; assign i2s_adc_lrclk = lrclk;
- assign i2s_dac_bclk = bclk;  assign i2s_adc_bclk = bclk;
+ wire mclk_tx, bclk_tx, lrclk_tx, bclk_rise_en_tx, bclk_fall_en_tx;
+ wire [4:0] bit_pos_tx;
+
+ audio_clk_gen audio_clk_gen_tx (
+   .audio_clk(audio_clk_tx), .audio_rst_n(audio_active_rst_n_tx),
+   .mclk(mclk_tx), .bclk(bclk_tx), .lrclk(lrclk_tx),
+   .bclk_rise_en(bclk_rise_en_tx), .bclk_fall_en(bclk_fall_en_tx), .bit_pos(bit_pos_tx)
+ );
+
 
  wire signed [23:0] adc_left_q23, adc_right_q23;
  wire adc_frame_valid;
@@ -164,20 +204,149 @@ module fpga_top (
  wire signed [23:0] adc_ref_q23 = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
  wire signed [23:0] adc_err_q23 = audio_err_invert ? -adc_err_raw : adc_err_raw;
 
+ // loopback_active (MODE=3 with LOOPBACK_CTRL enabled) no longer flows
+ // through this RX-domain mux/the audio_dac_cdc_upsample CDC below --
+ // it is instead handled entirely by the standalone 44.1kHz
+ // i2s2_axis_engine/axis_volume_controller path further down, which
+ // takes over the physical I2S pins directly (see the pin mux after
+ // i2s_tx_i). loopback_active is kept here only to drive that pin mux.
  wire loopback_active = replay_enable && (mode == 2'd3) && loopback_enable;
  wire playback_active = replay_enable && (mode == 2'd3) && !loopback_enable;
- wire signed [23:0] loopback_sample_q23 = loopback_error_select ? adc_err_q23 : adc_ref_q23;
- wire signed [23:0] dac_tx_left_q23 = loopback_active ? loopback_sample_q23 :
-                                      ((playback_active && playback_sample_valid) ? playback_left_q23 : dac_left_q23);
- wire signed [23:0] dac_tx_right_q23 = loopback_active ? loopback_sample_q23 :
-                                       ((playback_active && playback_sample_valid) ? playback_right_q23 : dac_right_q23);
+ wire signed [23:0] dac_rx_left_q23 = (playback_active && playback_sample_valid) ? playback_left_q23 : dac_left_q23;
+ wire signed [23:0] dac_rx_right_q23 = (playback_active && playback_sample_valid) ? playback_right_q23 : dac_right_q23;
 
- i2s_tx #(.DW(24)) i2s_tx_i (
-   .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
-   .lrclk(lrclk), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos),
-   .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
-   .sdata(i2s_dac_sdata)
+ // RX frame boundary: pushes the current dac_rx_left/right_q23 pair into
+ // the CDC once per RX (~24kHz) frame.
+ wire audio_rx_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
+ // TX frame boundary: pops (or holds, if none queued) once per TX
+ // (~48kHz) frame -- exactly 2x the RX push rate, so each RX sample is
+ // naturally held across two TX frames (see audio_dac_cdc_upsample.sv).
+ wire dac_tx_frame_tick = audio_active_rst_n_tx && bclk_fall_en_tx && !lrclk_tx && bit_pos_tx == 0;
+
+ wire signed [23:0] dac_tx_left_q23, dac_tx_right_q23;
+ wire dac_cdc_overflow, dac_cdc_underflow;
+ audio_dac_cdc_upsample #(.DW(24)) dac_cdc_upsample_i (
+   .wr_clk(audio_clk), .wr_rst_n(audio_active_rst_n),
+   .wr_left(dac_rx_left_q23), .wr_right(dac_rx_right_q23), .wr_valid(audio_rx_frame_tick),
+   .rd_clk(audio_clk_tx), .rd_rst_n(audio_active_rst_n_tx), .frame_tick(dac_tx_frame_tick),
+   .rd_left(dac_tx_left_q23), .rd_right(dac_tx_right_q23),
+   .fifo_overflow(dac_cdc_overflow), .fifo_underflow(dac_cdc_underflow)
  );
+
+ wire i2s_tx_sdata;
+ i2s_tx #(.DW(24)) i2s_tx_i (
+   .audio_clk(audio_clk_tx), .audio_rst_n(audio_active_rst_n_tx),
+   .lrclk(lrclk_tx), .bclk_fall_en(bclk_fall_en_tx), .bit_pos(bit_pos_tx),
+   .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
+   .sdata(i2s_tx_sdata)
+ );
+
+ //-------------------------------------------------------------------------
+ // LOOPBACK_CTRL (MODE=3, loopback_enable): standalone 44.1kHz I2S engine
+ // with volume control, ported from Digilent's Pmod-I2S2 Arty-A7-100
+ // reference design (Pmod-I2S2/arty-a7-100/proj/proj/.../hdl/{axis_i2s2,
+ // axis_volume_controller}.v) rather than routed through the RX/TX
+ // dual-domain path above -- see i2s2_axis_engine.sv/
+ // axis_volume_controller.sv's header comments. Free-runs independently
+ // of MODE/AUDIO_ENABLE (like the reference design, which has no such
+ // gating); MODE/LOOPBACK_CTRL only select whether its output actually
+ // reaches the physical pins, via the mux below.
+ //-------------------------------------------------------------------------
+ wire axis_clk;
+ wire clk_wiz_loopback_locked;
+
+ // Fed from the existing pl_clk (80MHz, already active and locked at
+ // boot) rather than a second PS fabric clock: enabling an additional PS
+ // clock output (e.g. PL1) is a PS-level configuration applied by the
+ // boot firmware (FSBL/PMU firmware in BOOT.BIN) from the hardware
+ // description, not something a new PL bitstream alone can turn on --
+ // an earlier version of this design tried exactly that (a new pl_clk1)
+ // and it never actually toggled on hardware since BOOT.BIN's FSBL
+ // predated the change, leaving axis_clk permanently dead (no locked
+ // MMCM, engine held in reset, no I2S activity at all on the physical
+ // pins in loopback mode). D=7/M=95.125/O=48.125 from 80MHz gives
+ // ~22.589981MHz, matching 512*44.1kHz (22.5792MHz) to about the same
+ // accuracy as the Digilent reference design's own ~22.591MHz off a
+ // 100MHz input.
+ clk_wiz_loopback clk_wiz_loopback_inst (
+   .axis_clk(axis_clk),
+   .resetn(pl_resetn),
+   .locked(clk_wiz_loopback_locked),
+   .clk_in1(pl_clk)
+ );
+
+ logic axis_rst_n_sync1, axis_rst_n_sync2;
+ always_ff @(posedge axis_clk or negedge dma_resetn) begin
+   if (!dma_resetn) begin
+     axis_rst_n_sync1 <= 1'b0;
+     axis_rst_n_sync2 <= 1'b0;
+   end else begin
+     axis_rst_n_sync1 <= 1'b1;
+     axis_rst_n_sync2 <= axis_rst_n_sync1;
+   end
+ end
+ wire axis_resetn = axis_rst_n_sync2 && clk_wiz_loopback_locked;
+
+ // 24-bit wires connected to i2s2_axis_engine_i's 32-bit AXIS ports below,
+ // exactly as the reference design's own top.v does (the engine's upper 8
+ // bits are always zero -- see i2s2_axis_engine.sv -- so this is a plain
+ // implicit truncation/zero-extension at the port boundary, not a real
+ // mismatch).
+ wire [23:0] loop_rx_axis_data, loop_tx_axis_data;
+ wire loop_rx_axis_valid, loop_rx_axis_ready, loop_rx_axis_last;
+ wire loop_tx_axis_valid, loop_tx_axis_ready, loop_tx_axis_last;
+ wire loop_tx_mclk, loop_tx_lrck, loop_tx_sclk, loop_tx_sdout;
+ wire loop_rx_mclk, loop_rx_lrck, loop_rx_sclk;
+
+ i2s2_axis_engine i2s2_axis_engine_i (
+   .axis_clk(axis_clk),
+   .axis_resetn(axis_resetn),
+
+   .tx_axis_s_data(loop_tx_axis_data),
+   .tx_axis_s_valid(loop_tx_axis_valid),
+   .tx_axis_s_ready(loop_tx_axis_ready),
+   .tx_axis_s_last(loop_tx_axis_last),
+
+   .rx_axis_m_data(loop_rx_axis_data),
+   .rx_axis_m_valid(loop_rx_axis_valid),
+   .rx_axis_m_ready(loop_rx_axis_ready),
+   .rx_axis_m_last(loop_rx_axis_last),
+
+   .tx_mclk(loop_tx_mclk), .tx_lrck(loop_tx_lrck), .tx_sclk(loop_tx_sclk), .tx_sdout(loop_tx_sdout),
+   .rx_mclk(loop_rx_mclk), .rx_lrck(loop_rx_lrck), .rx_sclk(loop_rx_sclk), .rx_sdin(i2s_adc_sdata)
+ );
+
+ wire [3:0] loopback_volume;
+
+ axis_volume_controller #(.VOL_WIDTH(4), .DATA_WIDTH(24)) axis_volume_controller_i (
+   .clk(axis_clk),
+   .volume(loopback_volume),
+
+   .s_axis_data(loop_rx_axis_data),
+   .s_axis_valid(loop_rx_axis_valid),
+   .s_axis_ready(loop_rx_axis_ready),
+   .s_axis_last(loop_rx_axis_last),
+
+   .m_axis_data(loop_tx_axis_data),
+   .m_axis_valid(loop_tx_axis_valid),
+   .m_axis_ready(loop_tx_axis_ready),
+   .m_axis_last(loop_tx_axis_last)
+ );
+
+ // Physical pin mux: LOOPBACK_CTRL takes over both I2S pin sets with the
+ // engine above; otherwise the RX/TX dual-domain path drives them as
+ // before (docs/zu15mini_fl1010_pmod_i2s2_connection_plan.md section 5).
+ // A plain combinational select switching between two live, physically
+ // distinct clock sources can glitch for one edge at the instant MODE
+ // changes -- acceptable for an infrequent control-plane transition, not
+ // for the steady-state clocks themselves.
+ assign i2s_dac_mclk  = loopback_active ? loop_tx_mclk  : mclk_tx;
+ assign i2s_dac_lrclk = loopback_active ? loop_tx_lrck  : lrclk_tx;
+ assign i2s_dac_bclk  = loopback_active ? loop_tx_sclk  : bclk_tx;
+ assign i2s_dac_sdata = loopback_active ? loop_tx_sdout : i2s_tx_sdata;
+ assign i2s_adc_mclk  = loopback_active ? loop_rx_mclk  : mclk;
+ assign i2s_adc_lrclk = loopback_active ? loop_rx_lrck  : lrclk;
+ assign i2s_adc_bclk  = loopback_active ? loop_rx_sclk  : bclk;
 
  //-------------------------------------------------------------------------
  // Shared FxLMS core (Phase 5: "shared core via mux" -- see
@@ -237,7 +406,7 @@ module fpga_top (
  assign replay_busy         = (mode == 2'd2) ? p5_busy         : (mode == 2'd1) ? p4_busy         : p3_busy;
  assign replay_sample_valid = (mode == 2'd2) ? p5_sample_valid : (mode == 2'd1) ? p4_sample_valid : p3_sample_valid;
 
- wire playback_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
+ wire playback_frame_tick = audio_rx_frame_tick;
  i2s_playback_stream #(.DW(24)) phase5_playback_i (
    .clk(pl_clk), .rst_n(dma_resetn), .enable(playback_active),
    .s_tdata(dma_mm2s_tdata), .s_tvalid(dma_mm2s_tvalid && playback_active),
@@ -312,6 +481,12 @@ module fpga_top (
  audio_fault_monitor live_fault_monitor_i(
    .clk(pl_clk),.rst_n(dma_resetn),.enable(live_enabled),.clock_locked(audio_clk_locked_pl),
    .frame_pulse(adc_frame_pulse),.sample_tick(p5_sample_tick),.core_idle(core_idle),
+   // dac_cdc_overflow/underflow (the RX->TX upsample CDC below) are
+   // deliberately NOT included here: like playback_fifo_underflow, a
+   // startup-only transient underflow is expected while the FIFO first
+   // fills (see audio_dac_cdc_upsample.sv), and this monitor's fault latch
+   // is sticky with no startup grace period, unlike axi_control_regs.sv's
+   // ordinary (non-sticky-into-a-hard-fault) overflow/underflow reporting.
    .fifo_fault(adc_fifo_overflow || adc_fifo_underflow || dac_fifo_overflow || dac_fifo_underflow),
    .watchdog_cycles(watchdog_cycles),.heartbeat(heartbeat),.faults(live_faults));
  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
@@ -378,7 +553,7 @@ module fpga_top (
  logic adc_frame_pulse_sync1, adc_frame_pulse_sync2;
  logic dac_frame_pulse_sync1, dac_frame_pulse_sync2;
  logic adc_frame_previous, dac_frame_previous;
- wire dac_frame_event = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos==0;
+ wire dac_frame_event = dac_tx_frame_tick;
  always_ff @(posedge pl_clk or negedge dma_resetn) begin
    if (!dma_resetn) begin
      adc_frame_pulse_sync1 <= 1'b0; adc_frame_pulse_sync2 <= 1'b0;
@@ -474,6 +649,7 @@ module fpga_top (
    .record_enable(record_enable),
    .record_source_raw(record_source_raw),
    .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
+   .loopback_volume(loopback_volume),
    .adc_frame_pulse(adc_frame_pulse), .dac_frame_pulse(dac_frame_pulse), .saturation_pulse(saturation_pulse),
    .capture_drop_count(capture_drop_count), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23)
  );

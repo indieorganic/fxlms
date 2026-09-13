@@ -57,5 +57,27 @@ set_property DRIVE 8 [get_ports i2s_adc_mclk]
 set_property DRIVE 8 [get_ports i2s_adc_lrclk]
 set_property DRIVE 8 [get_ports i2s_adc_bclk]
 
-set_false_path -from [get_clocks clk_pl_0] -to [get_clocks -of_objects [get_pins audio_mmcm_i/clk_wiz_inst/inst/mmcme4_adv_inst/CLKOUT0]]
-set_false_path -from [get_clocks -of_objects [get_pins audio_mmcm_i/clk_wiz_inst/inst/mmcme4_adv_inst/CLKOUT0]] -to [get_clocks clk_pl_0]
+# pl_clk, the two audio clocks (both from clk_wiz_0: CLKOUT0 = RX
+# ~24.7368MHz, CLKOUT1 = TX ~49.4737MHz, an exact 2:1 ratio since both
+# come from the same MMCM's VCO -- see audio_mmcm.sv's header comment),
+# and axis_clk (clk_wiz_loopback, ~22.59MHz, LOOPBACK_CTRL's standalone
+# 44.1kHz engine -- see i2s2_axis_engine.sv) are all genuinely independent
+# domains from pl_clk's and each other's perspective -- every signal
+# crossing between them goes through a hand-built synchronizer (2-flop
+# for control bits -- e.g. LOOPBACK_VOLUME into axis_clk via
+# axis_volume_controller.sv's own vol_sync_r chain -- or
+# audio_cdc_fifo.sv's Gray-coded async FIFO for data; see
+# fpga_top.sv/audio_dac_cdc_upsample.sv), not timing closure. Without
+# this, Vivado's default STA times inter-clock paths as if synchronous
+# (see "This design has multiple clocks..." warning), which produced
+# spurious large setup/hold violations each time an additional
+# independent clock was added. CLKOUT0 and CLKOUT1 are deliberately left
+# OUT of this exception and in the same group as each other: being
+# phase-coherent siblings of one MMCM with a fixed integer divide ratio,
+# Vivado can (and should) time that relationship normally rather than
+# needing a hand-verified exception, which audio_dac_cdc_upsample.sv's
+# 2x-hold logic already assumes is exact.
+set_clock_groups -asynchronous \
+  -group [get_clocks clk_pl_0] \
+  -group [get_clocks -of_objects [get_pins {audio_mmcm_i/clk_wiz_0_inst/inst/mmcme4_adv_inst/CLKOUT0 audio_mmcm_i/clk_wiz_0_inst/inst/mmcme4_adv_inst/CLKOUT1}]] \
+  -group [get_clocks -of_objects [get_pins clk_wiz_loopback_inst/inst/mmcme4_adv_inst/CLKOUT0]]
