@@ -123,6 +123,11 @@ module anc_fxlms_24k_bram #(
   logic [PAW-1:0] u_wr_ptr;
   logic [CAW-1:0] x_wr_ptr;
   logic [CAW-1:0] xf_wr_ptr;
+  // Address xf_reg was written to, captured the same cycle as xf_reg
+  // itself (see the ANC_DOT idx==PATH_LEN+1 write below) so the deferred
+  // xf_hist BRAM write one cycle later uses the correct (pre-increment)
+  // address instead of racing xf_wr_ptr's own subsequent update.
+  logic [CAW-1:0] xf_write_addr;
   // Walking-clear index for CLR_ALL/CLR_ID/CLR_ANC: one address per cycle,
   // not a single-cycle full-array reset -- required for real BRAM
   // inference (a block RAM has no per-word async reset at all). CTRL_LEN
@@ -360,11 +365,24 @@ module anc_fxlms_24k_bram #(
         xa_addr = mod_addr(x_wr_ptr, anc_dot_tap, CTRL_LEN);
         wa_addr = (idx < CTRL_LEN) ? idx[CAW-1:0] : (CTRL_LEN - 1);
         sa_addr = (idx < PATH_LEN) ? idx[PAW-1:0] : (PATH_LEN - 1);
-        // xf_hist write: the final accumulated value, once tap PATH_LEN-1's
-        // xf_term has been folded in (idx == PATH_LEN+1, see the pipeline
-        // note in the main FSM below).
-        if (idx == PATH_LEN + 1) begin
-          fa_we = 1'b1; fa_addr = xf_wr_ptr; fa_din = sat24(acc_xf + xf_term);
+        // xf_hist write: this always_comb process is a SEPARATE block from
+        // the main sequential FSM below, and re-evaluates the instant any
+        // of its inputs (idx, acc_xf, xf_term, xf_wr_ptr -- all updated via
+        // NBA in that same sequential block) changes. Recomputing
+        // sat24(acc_xf+xf_term) here at idx==PATH_LEN+1 therefore reads
+        // idx/acc_xf/xf_term's NEW (just-updated) values one full cycle
+        // earlier than the sequential block's OWN "xf_reg<=sat24(acc_xf+
+        // xf_term)" (whose blocking-read semantics inside that always_ff
+        // use idx's OLD/pre-edge value for the same idx==PATH_LEN+1 check)
+        // -- silently dropping the final tap's contribution from what
+        // actually lands in the xf_hist BRAM, even though xf_reg itself
+        // ends up correct. Only becomes numerically visible once xf
+        // magnitudes are large enough to cross a saturating-rounding
+        // boundary (first observed ~sample 810 of the Phase 4 vectors).
+        // Fixed by using xf_reg/xf_write_addr directly -- both settled,
+        // correct registers by the time this fires one cycle later.
+        if (idx == PATH_LEN + 2) begin
+          fa_we = 1'b1; fa_addr = xf_write_addr; fa_din = xf_reg;
         end
       end
       ANC_UPDATE: begin
@@ -394,6 +412,7 @@ module anc_fxlms_24k_bram #(
       u_wr_ptr <= 0;
       x_wr_ptr <= 0;
       xf_wr_ptr <= 0;
+      xf_write_addr <= 0;
 	      y_valid <= 0;
 	      id_done <= 0;
 	      anc_active <= 0;
@@ -556,6 +575,7 @@ module anc_fxlms_24k_bram #(
 
         if (idx == PATH_LEN + 1) begin
           xf_reg <= sat24(acc_xf + xf_term);
+          xf_write_addr <= xf_wr_ptr;
           xf_wr_ptr <= (xf_wr_ptr + 1) % CTRL_LEN;
         end
 

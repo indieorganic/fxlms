@@ -1,0 +1,1871 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 17:41:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source build_axil.tcl
+# set_param board.repoPaths [list /data/xgspon/ns3/kria-vitis-platforms/kr260/platforms/vivado/board_files]
+# open_project /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/data/fxlms/kr260_dma/fpga/ip_repo/kr260_axil_regs'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# if {[llength [get_files -quiet kr260_axil.xdc]] == 0} {
+#   add_files -fileset constrs_1 -norecurse /data/fxlms/kr260_dma/fpga/kr260_axil.xdc
+# }
+# set_property STEPS.WRITE_BITSTREAM.ARGS.BIN_FILE true [get_runs impl_1]
+# reset_run synth_1
+INFO: [Project 1-1161] Replacing file /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.srcs/utils_1/imports/synth_1/kr260_axil_top.dcp with file /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/kr260_axil_top.dcp
+# launch_runs synth_1 -jobs 12
+[Mon Sep 14 17:41:21 2026] Launched synth_1...
+Run output will be captured here: /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/runme.log
+# wait_on_run synth_1
+[Mon Sep 14 17:41:21 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log kr260_axil_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr260_axil_top.tcl
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 17:41:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source kr260_axil_top.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/data/fxlms/kr260_dma/fpga/ip_repo/kr260_axil_regs'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5578] Found utility IPs instantiated in block design /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.srcs/sources_1/bd/kria_axil_kit/kria_axil_kit.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994. 
+Command: read_checkpoint -auto_incremental -incremental /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.srcs/utils_1/imports/synth_1/kr260_axil_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.srcs/utils_1/imports/synth_1/kr260_axil_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top kr260_axil_top -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 2611007
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2887.898 ; gain = 121.688 ; free physical = 6055 ; free virtual = 92046
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-11065] parameter 'SAMPLE_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:221]
+WARNING: [Synth 8-11065] parameter 'FRAC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:222]
+WARNING: [Synth 8-11065] parameter 'DATA_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:248]
+WARNING: [Synth 8-11065] parameter 'COEF_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:249]
+WARNING: [Synth 8-11065] parameter 'ACC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:250]
+WARNING: [Synth 8-11065] parameter 'MU_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:251]
+INFO: [Synth 8-11241] undeclared symbol 'core_idle', assumed default net type 'wire' [/data/fxlms/kr260_dma/fpga/rtl/kr260_axil_top.sv:112]
+WARNING: [Synth 8-8895] 'core_idle' is already implicitly declared on line 112 [/data/fxlms/kr260_dma/fpga/rtl/kr260_axil_top.sv:232]
+INFO: [Synth 8-6157] synthesizing module 'kr260_axil_top' [/data/fxlms/kr260_dma/fpga/rtl/kr260_axil_top.sv:21]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:398]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_1X7RWSY' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:648]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awuser' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' is unconnected for instance 'auto_cc' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:870]
+WARNING: [Synth 8-7071] port 'm_axi_aruser' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' is unconnected for instance 'auto_cc' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:870]
+WARNING: [Synth 8-7023] instance 'auto_cc' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' has 86 connections declared, but only 84 given [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:870]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awprot' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:955]
+WARNING: [Synth 8-7071] port 'm_axi_arprot' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:955]
+WARNING: [Synth 8-7023] instance 'auto_pc' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' has 60 connections declared, but only 58 given [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:955]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_1X7RWSY' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:648]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:398]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_kr260_axil_regs_0_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_kr260_axil_regs_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_kr260_axil_regs_0_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_kr260_axil_regs_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_proc_sys_reset_lpd_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_proc_sys_reset_lpd_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_proc_sys_reset_lpd_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_proc_sys_reset_lpd_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:341]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:341]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:341]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:341]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_lpd' of module 'kria_axil_kit_proc_sys_reset_lpd_0' has 10 connections declared, but only 6 given [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:341]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_xlslice_0_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_xlslice_0_0/synth/kria_axil_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlslice_v1_0_4_xlslice' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'xlslice_v1_0_4_xlslice' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_xlslice_0_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_xlslice_0_0/synth/kria_axil_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_zynq_ultra_ps_e_0_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_zynq_ultra_ps_e_0_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/kria_axil_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'emio_enet0_enet_tsu_timer_cnt' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:351]
+WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:351]
+WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' has 46 connections declared, but only 44 given [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:351]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'dma_reset_ctrl' [/data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'dma_reset_ctrl' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'clk_wiz_audio' [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'clk_wiz_audio' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/.Xil/Vivado-2610943-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'audio_clk_gen' [/data/fxlms/kr260_dma/fpga/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6155] done synthesizing module 'audio_clk_gen' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6157] synthesizing module 'i2s_rx' [/data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv:13]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_rx' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_core_arbiter' [/data/fxlms/kr260_dma/fpga/rtl/fxlms_core_arbiter.sv:34]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'anc_fxlms_24k_bram' [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:1]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'nlms_gain_div_q23' [/data/fxlms/kr260_dma/fpga/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'udiv64_seq' [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'udiv64_seq' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'nlms_gain_div_q23' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-155] case statement is not full and has no default [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:429]
+INFO: [Synth 8-6155] done synthesizing module 'anc_fxlms_24k_bram' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_core_arbiter' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/fxlms_core_arbiter.sv:34]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_closed_loop_stream' [/data/fxlms/kr260_dma/fpga/rtl/fxlms_closed_loop_stream.sv:24]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+	Parameter S_LEN bound to: 32'sb00000000000000000000001011101110 
+INFO: [Synth 8-6157] synthesizing module 'secondary_path_fir' [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:31]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter S_LEN bound to: 32'sb00000000000000000000001011101110 
+INFO: [Synth 8-6155] done synthesizing module 'secondary_path_fir' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:31]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_closed_loop_stream' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/fxlms_closed_loop_stream.sv:24]
+INFO: [Synth 8-6157] synthesizing module 'axil_phase4_bridge' [/data/fxlms/kr260_dma/fpga/rtl/axil_phase4_bridge.sv:14]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'axil_phase4_bridge' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/axil_phase4_bridge.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_live_stream' [/data/fxlms/kr260_dma/fpga/rtl/fxlms_live_stream.sv:21]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo' [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000110000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo__parameterized0' [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000011000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo__parameterized0' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_live_stream' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/fxlms_live_stream.sv:21]
+INFO: [Synth 8-6157] synthesizing module 'audio_fault_monitor' [/data/fxlms/kr260_dma/fpga/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'audio_fault_monitor' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'audio_output_stage' [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:15]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_output_stage' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:15]
+INFO: [Synth 8-6157] synthesizing module 'peak_meter' [/data/fxlms/kr260_dma/fpga/rtl/peak_meter.sv:8]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'peak_meter' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/peak_meter.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'audio_dac_cdc_upsample' [/data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv:12]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_dac_cdc_upsample' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'i2s_tx' [/data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv:6]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_tx' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr260_axil_top' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/kr260_axil_top.sv:21]
+WARNING: [Synth 8-6014] Unused sequential element rem_shifted_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:41]
+WARNING: [Synth 8-6014] Unused sequential element rem_sub_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:42]
+WARNING: [Synth 8-6014] Unused sequential element zhat_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:497]
+WARNING: [Synth 8-6014] Unused sequential element y_term_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:571]
+WARNING: [Synth 8-6014] Unused sequential element xf_term_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:572]
+WARNING: [Synth 8-6014] Unused sequential element y_reg_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:583]
+WARNING: [Synth 8-7137] Register mic_latched_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:450]
+WARNING: [Synth 8-7137] Register pwr_acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:285]
+WARNING: [Synth 8-7137] Register idx_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:454]
+WARNING: [Synth 8-7137] Register acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:455]
+WARNING: [Synth 8-7137] Register acc_y_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:462]
+WARNING: [Synth 8-7137] Register acc_xf_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:463]
+WARNING: [Synth 8-7137] Register mac0_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:481]
+WARNING: [Synth 8-7137] Register mac0_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:481]
+WARNING: [Synth 8-7137] Register mac1_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:482]
+WARNING: [Synth 8-7137] Register mac1_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:482]
+WARNING: [Synth 8-7137] Register eid_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:498]
+WARNING: [Synth 8-7137] Register norm_gain_q23_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:511]
+WARNING: [Synth 8-7137] Register gain_mul_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:541]
+WARNING: [Synth 8-7137] Register gain_mul_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:542]
+WARNING: [Synth 8-7137] Register xf_reg_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:577]
+WARNING: [Synth 8-7137] Register y_out_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:584]
+WARNING: [Synth 8-7137] Register e_reg_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:610]
+WARNING: [Synth 8-7137] Register mac0_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:484]
+WARNING: [Synth 8-7137] Register mac1_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:485]
+WARNING: [Synth 8-7137] Register gain_mul_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:706]
+WARNING: [Synth 8-6014] Unused sequential element term_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:173]
+WARNING: [Synth 8-7137] Register d_reg_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:158]
+WARNING: [Synth 8-7137] Register idx_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:159]
+WARNING: [Synth 8-7137] Register acc_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:160]
+WARNING: [Synth 8-7137] Register e_out_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:177]
+WARNING: [Synth 8-7137] Register mac_raw_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv:173]
+WARNING: [Synth 8-7137] Register core_x_in_reg in module fxlms_closed_loop_stream has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/fxlms_closed_loop_stream.sv:92]
+WARNING: [Synth 8-7137] Register d_reg_reg in module fxlms_closed_loop_stream has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/fxlms_closed_loop_stream.sv:75]
+WARNING: [Synth 8-7137] Register mem_reg in module audio_cdc_fifo has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "mem_reg" dissolved into registers
+WARNING: [Synth 8-7137] Register mem_reg in module audio_cdc_fifo__parameterized0 has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "mem_reg" dissolved into registers
+WARNING: [Synth 8-6014] Unused sequential element gain_mul_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:77]
+WARNING: [Synth 8-6014] Unused sequential element gained_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:78]
+WARNING: [Synth 8-6014] Unused sequential element limited_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:81]
+WARNING: [Synth 8-7129] Port m_tdata[63] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[62] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[61] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[60] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[59] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[58] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[57] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[56] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[55] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[54] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[53] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[52] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[51] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[50] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[49] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[48] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[1] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[0] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2987.867 ; gain = 221.656 ; free physical = 5928 ; free virtual = 91922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2987.867 ; gain = 221.656 ; free physical = 5928 ; free virtual = 91922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2987.867 ; gain = 221.656 ; free physical = 5928 ; free virtual = 91922
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2987.867 ; gain = 0.000 ; free physical = 5928 ; free virtual = 91921
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_pc'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_pc'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_in_context.xdc] for cell 'bd_i/proc_sys_reset_lpd'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_in_context.xdc] for cell 'bd_i/proc_sys_reset_lpd'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0_in_context.xdc] for cell 'bd_i/kr260_axil_regs_0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0_in_context.xdc] for cell 'bd_i/kr260_axil_regs_0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc]
+WARNING: [Vivado 12-508] No pins matched 'bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]'. [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc:67]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/kr260_axil_top_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/kr260_axil_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/kr260_axil_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3104.730 ; gain = 0.000 ; free physical = 5955 ; free virtual = 91948
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3104.730 ; gain = 0.000 ; free physical = 5954 ; free virtual = 91947
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3104.730 ; gain = 338.520 ; free physical = 5966 ; free virtual = 91960
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3112.734 ; gain = 346.523 ; free physical = 5966 ; free virtual = 91960
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property IO_BUFFER_TYPE = NONE for clk_25m. (constraint file  /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 4).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for clk_25m. (constraint file  /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 5).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/zynq_ultra_ps_e_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/xlslice_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd/s00_couplers/auto_cc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd/s00_couplers/auto_pc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/proc_sys_reset_lpd. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/kr260_axil_regs_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for clk_wiz_audio_inst. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3112.734 ; gain = 346.523 ; free physical = 5965 ; free virtual = 91958
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'fst_reg' in module 'secondary_path_fir'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axil_phase4_bridge'
+INFO: [Synth 8-3971] The signal "anc_fxlms_24k_bram:/w_ctrl_reg" was recognized as a true dual port RAM template.
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                     CLR |                              001 |                               00
+                    IDLE |                              010 |                               01
+                     DOT |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fst_reg' using encoding 'one-hot' in module 'secondary_path_fir'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                                0 |                               00
+                 PRESENT |                                1 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axil_phase4_bridge'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3112.734 ; gain = 346.523 ; free physical = 5953 ; free virtual = 91948
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   65 Bit       Adders := 1     
+	   2 Input   64 Bit       Adders := 7     
+	   3 Input   32 Bit       Adders := 6     
+	   2 Input   32 Bit       Adders := 1     
+	   3 Input   25 Bit       Adders := 4     
+	   2 Input   25 Bit       Adders := 2     
+	   3 Input   24 Bit       Adders := 1     
+	   2 Input   24 Bit       Adders := 6     
+	   2 Input   14 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 3     
+	   2 Input   12 Bit       Adders := 3     
+	   2 Input   11 Bit       Adders := 8     
+	   2 Input   10 Bit       Adders := 6     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 6     
++---XORs : 
+	   2 Input     32 Bit         XORs := 3     
+	   2 Input      3 Bit         XORs := 6     
++---Registers : 
+	               65 Bit    Registers := 1     
+	               64 Bit    Registers := 19    
+	               48 Bit    Registers := 10    
+	               32 Bit    Registers := 4     
+	               24 Bit    Registers := 52    
+	               18 Bit    Registers := 1     
+	               13 Bit    Registers := 1     
+	               11 Bit    Registers := 5     
+	               10 Bit    Registers := 5     
+	                8 Bit    Registers := 3     
+	                7 Bit    Registers := 2     
+	                4 Bit    Registers := 3     
+	                3 Bit    Registers := 24    
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 66    
++---Multipliers : 
+	              64x64  Multipliers := 1     
++---RAMs : 
+	              24K Bit	(1050 X 24 bit)          RAMs := 3     
+	              17K Bit	(750 X 24 bit)          RAMs := 2     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 9     
+	  15 Input   64 Bit        Muxes := 8     
+	   4 Input   64 Bit        Muxes := 4     
+	   3 Input   64 Bit        Muxes := 1     
+	   4 Input   48 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 6     
+	   2 Input   24 Bit        Muxes := 59    
+	   4 Input   24 Bit        Muxes := 9     
+	   9 Input   24 Bit        Muxes := 5     
+	   3 Input   24 Bit        Muxes := 2     
+	   2 Input   13 Bit        Muxes := 7     
+	   4 Input   13 Bit        Muxes := 2     
+	   2 Input   12 Bit        Muxes := 2     
+	  15 Input   11 Bit        Muxes := 3     
+	   2 Input   11 Bit        Muxes := 9     
+	   9 Input   11 Bit        Muxes := 5     
+	   3 Input   11 Bit        Muxes := 1     
+	  15 Input   10 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 14    
+	   9 Input   10 Bit        Muxes := 3     
+	   3 Input   10 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	  15 Input    2 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 73    
+	  15 Input    1 Bit        Muxes := 21    
+	   4 Input    1 Bit        Muxes := 9     
+	   9 Input    1 Bit        Muxes := 5     
+	   3 Input    1 Bit        Muxes := 11    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP mac1_raw0, operation Mode is: A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP mac1_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP dplant/mac_raw0, operation Mode is: A2*B2.
+DSP Report: register dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: register dplant/ya_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: Generating DSP dplant/mac_raw0, operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register dplant/sa_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: register dplant/ya_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: Generating DSP x0, operation Mode is: A*B.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: Generating DSP x0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: operator x0 is absorbed into DSP x0.
+WARNING: [Synth 8-7129] Port Din[1] in module kria_axil_kit_xlslice_0_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[0] in module kria_axil_kit_xlslice_0_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+INFO: [Synth 8-3971] The signal "core_arb_i/core/w_ctrl_reg" was recognized as a true dual port RAM template.
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "phase4_i/dplant/y_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "phase4_i/dplant/s_coef_reg",trying to implement using LUTRAM
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3134.055 ; gain = 367.844 ; free physical = 5934 ; free virtual = 91940
+---------------------------------------------------------------------------------
+ Sort Area is  gain_mul_raw0_0 : 0 0 : 3101 12442 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_0 : 0 1 : 3120 12442 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_0 : 0 2 : 3101 12442 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_0 : 0 3 : 3120 12442 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_4 : 0 0 : 3101 11605 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_4 : 0 1 : 3101 11605 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_4 : 0 2 : 2302 11605 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_4 : 0 3 : 3101 11605 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_6 : 0 0 : 3101 10787 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_6 : 0 1 : 2283 10787 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_6 : 0 2 : 2302 10787 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_6 : 0 3 : 3101 10787 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_8 : 0 0 : 2283 8935 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_8 : 0 1 : 2302 8935 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_8 : 0 2 : 2283 8935 : Used 1 time 0
+ Sort Area is  gain_mul_raw0_8 : 0 3 : 2067 8935 : Used 1 time 0
+ Sort Area is  dplant/mac_raw0_f : 0 0 : 3342 4405 : Used 1 time 0
+ Sort Area is  dplant/mac_raw0_f : 0 1 : 1063 4405 : Used 1 time 0
+ Sort Area is  mac0_raw0_b : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is  mac0_raw0_b : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is  mac1_raw0_e : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is  mac1_raw0_e : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is  x0_12 : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is  x0_12 : 0 1 : 1032 4332 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name     | RTL Object  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|core_arb_i/core | u_hist_reg  | 750 x 24(WRITE_FIRST)  | W | R | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
+|core_arb_i/core | x_hist_reg  | 1 K x 24(WRITE_FIRST)  | W | R |                        |   |   | Port A           | 1      | 1      | 1,1             | 
+|core_arb_i/core | xf_hist_reg | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 1,1             | 
+|core_arb_i/core | w_ctrl_reg  | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  | W | R | Port A and B     | 1      | 1      | 1,1             | 
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|Module Name     | RTL Object        | Inference | Size (Depth x Width) | Primitives                                                               | 
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|core_arb_i/core | shat_reg          | Implied   | 1 K x 24             | RAM16X1D x 24 RAM32X1D x 24 RAM64X1D x 24 RAM128X1D x 24 RAM256X1D x 48  | 
+|phase4_i        | dplant/y_hist_reg | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|phase4_i        | dplant/s_coef_reg | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|anc_fxlms_24k_bram | A*B              | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 13     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir | (PCIN>>17)+A2*B2 | 24     | 7      | -      | -      | 31     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3757.270 ; gain = 991.059 ; free physical = 5412 ; free virtual = 91418
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/x_hist_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/xf_hist_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/w_ctrl_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-3971] The signal "core_arb_i/core/w_ctrl_reg" was recognized as a true dual port RAM template.
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3794.316 ; gain = 1028.105 ; free physical = 5373 ; free virtual = 91380
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name     | RTL Object  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|core_arb_i/core | u_hist_reg  | 750 x 24(WRITE_FIRST)  | W | R | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
+|core_arb_i/core | x_hist_reg  | 1 K x 24(WRITE_FIRST)  | W | R |                        |   |   | Port A           | 1      | 1      | 1,1             | 
+|core_arb_i/core | xf_hist_reg | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 1,1             | 
+|core_arb_i/core | w_ctrl_reg  | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  | W | R | Port A and B     | 1      | 1      | 1,1             | 
++----------------+-------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|Module Name     | RTL Object        | Inference | Size (Depth x Width) | Primitives                                                               | 
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|core_arb_i/core | shat_reg          | Implied   | 1 K x 24             | RAM16X1D x 24 RAM32X1D x 24 RAM64X1D x 24 RAM128X1D x 24 RAM256X1D x 48  | 
+|phase4_i        | dplant/y_hist_reg | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|phase4_i        | dplant/s_coef_reg | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
++----------------+-------------------+-----------+----------------------+--------------------------------------------------------------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/u_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/u_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/x_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/x_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3829.340 ; gain = 1063.129 ; free physical = 5351 ; free virtual = 91358
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|audio_output_stage | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage | PCIN>>17+A*B      | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN>>17+A*B      | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN>>17+A*B      | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | PCIN>>17+A*B      | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17+A*B)'   | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_fxlms_24k_bram | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram | (PCIN>>17+A*B)'   | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|secondary_path_fir | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 31     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++-------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+-------------------------------------------------+----------+
+|      |BlackBox name                                    |Instances |
++------+-------------------------------------------------+----------+
+|1     |kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0 |         1|
+|2     |kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0 |         1|
+|3     |kria_axil_kit_kr260_axil_regs_0_0                |         1|
+|4     |kria_axil_kit_proc_sys_reset_lpd_0               |         1|
+|5     |kria_axil_kit_zynq_ultra_ps_e_0_0                |         1|
+|6     |clk_wiz_audio                                    |         1|
++------+-------------------------------------------------+----------+
+
+Report Cell Usage: 
++------+-----------------------------------------------+------+
+|      |Cell                                           |Count |
++------+-----------------------------------------------+------+
+|1     |clk_wiz_audio                                  |     1|
+|2     |kria_axil_kit_axi_interconnect_lpd_imp_auto_cc |     1|
+|3     |kria_axil_kit_axi_interconnect_lpd_imp_auto_pc |     1|
+|4     |kria_axil_kit_kr260_axil_regs_0                |     1|
+|5     |kria_axil_kit_proc_sys_reset_lpd               |     1|
+|6     |kria_axil_kit_zynq_ultra_ps_e_0                |     1|
+|7     |CARRY8                                         |   236|
+|8     |DSP_ALU                                        |    18|
+|9     |DSP_A_B_DATA                                   |    18|
+|11    |DSP_C_DATA                                     |    18|
+|12    |DSP_MULTIPLIER                                 |    18|
+|13    |DSP_M_DATA                                     |    18|
+|14    |DSP_OUTPUT                                     |    18|
+|16    |DSP_PREADD                                     |    18|
+|17    |DSP_PREADD_DATA                                |    18|
+|18    |LUT1                                           |   298|
+|19    |LUT2                                           |  1189|
+|20    |LUT3                                           |   728|
+|21    |LUT4                                           |   586|
+|22    |LUT5                                           |   717|
+|23    |LUT6                                           |  1020|
+|24    |MUXF7                                          |    11|
+|25    |RAM128X1D                                      |    24|
+|26    |RAM128X1S                                      |    48|
+|27    |RAM16X1D                                       |    24|
+|28    |RAM16X1S                                       |    48|
+|29    |RAM256X1D                                      |    48|
+|30    |RAM32X1D                                       |    24|
+|31    |RAM32X1S                                       |    48|
+|32    |RAM512X1S                                      |    48|
+|33    |RAM64X1D                                       |    24|
+|34    |RAM64X1S                                       |    48|
+|35    |RAMB18E2                                       |     3|
+|37    |RAMB36E2                                       |     4|
+|40    |FDCE                                           |  1433|
+|41    |FDPE                                           |    14|
+|42    |FDRE                                           |  1206|
+|43    |FDSE                                           |    93|
+|44    |IBUF                                           |     1|
+|45    |OBUF                                           |     8|
++------+-----------------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 11 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3937.152 ; gain = 1054.078 ; free physical = 5259 ; free virtual = 91265
+Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3937.152 ; gain = 1170.941 ; free physical = 5259 ; free virtual = 91265
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3937.152 ; gain = 0.000 ; free physical = 5417 ; free virtual = 91423
+INFO: [Netlist 29-17] Analyzing 650 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3937.152 ; gain = 0.000 ; free physical = 5420 ; free virtual = 91427
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 403 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 18 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 24 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 48 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM16X1S => RAM32X1S (RAMS32): 48 instances
+  RAM256X1D => RAM256X1D (MUXF7(x4), MUXF8(x2), RAMD64E(x8)): 48 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM32X1S => RAM32X1S (RAMS32): 48 instances
+  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 48 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 24 instances
+  RAM64X1S => RAM64X1S (RAMS64E): 48 instances
+
+Synth Design complete | Checksum: cd9e2974
+INFO: [Common 17-83] Releasing license: Synthesis
+110 Infos, 95 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:34 ; elapsed = 00:00:33 . Memory (MB): peak = 3937.152 ; gain = 2179.816 ; free physical = 5420 ; free virtual = 91427
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2652.361; main = 2652.361; forked = 199.062
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4859.781; main = 3919.352; forked = 1548.648
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3943.359 ; gain = 0.000 ; free physical = 5420 ; free virtual = 91429
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/synth_1/kr260_axil_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file kr260_axil_top_utilization_synth.rpt -pb kr260_axil_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 17:42:02 2026...
+[Mon Sep 14 17:42:06 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:00:43 ; elapsed = 00:00:45 . Memory (MB): peak = 1925.348 ; gain = 0.000 ; free physical = 8020 ; free virtual = 94015
+# if {[get_property PROGRESS [get_runs synth_1]] != "100%"} {
+#   puts "SYNTH_FAILED"
+#   close_project
+#   exit 1
+# }
+# puts "SYNTH_OK"
+SYNTH_OK
+# reset_run impl_1
+# launch_runs impl_1 -to_step write_bitstream -jobs 12
+[Mon Sep 14 17:42:07 2026] Launched impl_1...
+Run output will be captured here: /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/runme.log
+# wait_on_run impl_1
+[Mon Sep 14 17:42:07 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log kr260_axil_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source kr260_axil_top.tcl -notrace
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 17:42:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source kr260_axil_top.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/data/fxlms/kr260_dma/fpga/ip_repo/kr260_axil_regs'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+Command: link_design -top kr260_axil_top -part xck26-sfvc784-2LV-c
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.dcp' for cell 'clk_wiz_audio_inst'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0.dcp' for cell 'bd_i/kr260_axil_regs_0'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0.dcp' for cell 'bd_i/proc_sys_reset_lpd'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0.dcp' for cell 'bd_i/zynq_ultra_ps_e_0'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0.dcp' for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0.dcp' for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2735.160 ; gain = 0.000 ; free physical = 6464 ; free virtual = 92459
+INFO: [Netlist 29-17] Analyzing 848 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0.xdc] for cell 'bd_i/zynq_ultra_ps_e_0/inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0.xdc] for cell 'bd_i/zynq_ultra_ps_e_0/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_board.xdc] for cell 'bd_i/proc_sys_reset_lpd/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_board.xdc] for cell 'bd_i/proc_sys_reset_lpd/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0.xdc] for cell 'bd_i/proc_sys_reset_lpd/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0.xdc] for cell 'bd_i/proc_sys_reset_lpd/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio_board.xdc] for cell 'clk_wiz_audio_inst/inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio_board.xdc] for cell 'clk_wiz_audio_inst/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc] for cell 'clk_wiz_audio_inst/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc:54]
+get_clocks: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3572.199 ; gain = 781.012 ; free physical = 5868 ; free virtual = 91865
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc] for cell 'clk_wiz_audio_inst/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil.xdc]
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst'
+WARNING: [Vivado_Tcl 4-2057] Waiver ID 'LUTAR-1' object list specifies likely unusable hierarchical instance 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi'. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:30]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:35]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:39]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:42]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:45]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:56]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:60]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:63]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc:70]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_clocks.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst'
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gcx.clkx/rd_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_GRAY: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gcx.clkx/wr_pntr_cdc_inst 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_gray.tcl:16]
+WARNING: [XPM_CDC_SINGLE: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.cdc_wr_rst_busy_ic_3.xpm_cdc_single_inst3 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl:5]
+WARNING: [XPM_CDC_SINGLE: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.cdc_wr_rst_busy_ic_1.xpm_cdc_single_inst1 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl:5]
+WARNING: [XPM_CDC_SINGLE: TCL-1000] The source and destination clocks are the same. 
+     Instance: bd_i/axi_interconnect_lpd/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.cdc_wr_rst_busy_ic_2.xpm_cdc_single_inst2 
+  This will add unnecessary latency to the design. Please check the design for the following: 
+ 1) Manually instantiated XPM_CDC modules: AMD recommends that you remove these modules. 
+ 2) AMD IP that contains XPM_CDC modules: Verify the connections to the IP to determine whether you can safely ignore this message.
+ [/data/tools/Xilinx/Vivado/2024.2/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl:5]
+INFO: [Project 1-1714] 33 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 16 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3572.199 ; gain = 0.000 ; free physical = 5868 ; free virtual = 91865
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 429 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 18 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 2 instances
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 24 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 48 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM16X1S => RAM32X1S (RAMS32): 48 instances
+  RAM256X1D => RAM256X1D (MUXF7(x4), MUXF8(x2), RAMD64E(x8)): 48 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 22 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM32X1S => RAM32X1S (RAMS32): 48 instances
+  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 48 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 24 instances
+  RAM64X1S => RAM64X1S (RAMS64E): 48 instances
+
+20 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 3572.199 ; gain = 1814.016 ; free physical = 5868 ; free virtual = 91865
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.44 . Memory (MB): peak = 3636.051 ; gain = 63.852 ; free physical = 5800 ; free virtual = 91797
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.95 ; elapsed = 00:00:00.26 . Memory (MB): peak = 3636.051 ; gain = 0.000 ; free physical = 5789 ; free virtual = 91786
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+Phase 1 Initialization | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.45 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.46 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+Phase 2 Timer Update And Timing Data Collection | Checksum: 2aa97595c
+
+Time (s): cpu = 00:00:00.46 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91518
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 1 inverters resulting in an inversion of 1 pins
+INFO: [Opt 31-138] Pushed 9 inverter(s) to 1707 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 29b164b4c
+
+Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.28 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91517
+Retarget | Checksum: 29b164b4c
+INFO: [Opt 31-389] Phase Retarget created 35 cells and removed 334 cells
+INFO: [Opt 31-1021] In phase Retarget, 31 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 28dba0143
+
+Time (s): cpu = 00:00:00.74 ; elapsed = 00:00:00.31 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91517
+Constant propagation | Checksum: 28dba0143
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 19 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 31 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91517
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91517
+Phase 5 Sweep | Checksum: 246105184
+
+Time (s): cpu = 00:00:00.92 ; elapsed = 00:00:00.5 . Memory (MB): peak = 3880.004 ; gain = 0.000 ; free physical = 5520 ; free virtual = 91517
+Sweep | Checksum: 246105184
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 598 cells
+INFO: [Opt 31-1021] In phase Sweep, 151 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+Phase 6 BUFG optimization | Checksum: 246105184
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.59 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+BUFG optimization | Checksum: 246105184
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 246105184
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.6 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+Shift Register Optimization | Checksum: 246105184
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 221fedda2
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.62 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+Post Processing Netlist | Checksum: 221fedda2
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 46 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.74 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3912.020 ; gain = 0.000 ; free physical = 5512 ; free virtual = 91509
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.75 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+Phase 9 Finalization | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.75 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              35  |             334  |                                             31  |
+|  Constant propagation         |               0  |              19  |                                             31  |
+|  Sweep                        |               0  |             598  |                                            151  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             46  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.75 . Memory (MB): peak = 3912.020 ; gain = 32.016 ; free physical = 5512 ; free virtual = 91509
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 7 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 0 newly gated: 0 Total Ports: 14
+Ending PowerOpt Patch Enables Task | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 4294.723 ; gain = 0.000 ; free physical = 5238 ; free virtual = 91236
+Ending Power Optimization Task | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 4294.723 ; gain = 382.703 ; free physical = 5238 ; free virtual = 91235
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4294.723 ; gain = 0.000 ; free physical = 5238 ; free virtual = 91235
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4294.723 ; gain = 0.000 ; free physical = 5238 ; free virtual = 91235
+Ending Netlist Obfuscation Task | Checksum: 2576e70ee
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4294.723 ; gain = 0.000 ; free physical = 5238 ; free virtual = 91235
+INFO: [Common 17-83] Releasing license: Implementation
+52 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+INFO: [Vivado 12-24828] Executing command : report_drc -file kr260_axil_top_drc_opted.rpt -pb kr260_axil_top_drc_opted.pb -rpx kr260_axil_top_drc_opted.rpx
+Command: report_drc -file kr260_axil_top_drc_opted.rpt -pb kr260_axil_top_drc_opted.pb -rpx kr260_axil_top_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 4769.781 ; gain = 475.059 ; free physical = 4608 ; free virtual = 90605
+generate_parallel_reports: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 4769.781 ; gain = 475.059 ; free physical = 4608 ; free virtual = 90605
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4608 ; free virtual = 90605
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4608 ; free virtual = 90605
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4608 ; free virtual = 90606
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.04 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4607 ; free virtual = 90608
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4607 ; free virtual = 90608
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4604 ; free virtual = 90608
+Write Physdb Complete: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4604 ; free virtual = 90608
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4578 ; free virtual = 90580
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1b81928da
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4578 ; free virtual = 90580
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4578 ; free virtual = 90580
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 1b412b949
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.44 . Memory (MB): peak = 4769.781 ; gain = 0.000 ; free physical = 4561 ; free virtual = 90563
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1c8c03f03
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:02 . Memory (MB): peak = 4801.797 ; gain = 32.016 ; free physical = 4531 ; free virtual = 90533
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1c8c03f03
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:02 . Memory (MB): peak = 4801.797 ; gain = 32.016 ; free physical = 4531 ; free virtual = 90533
+Phase 1 Placer Initialization | Checksum: 1c8c03f03
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:02 . Memory (MB): peak = 4801.797 ; gain = 32.016 ; free physical = 4531 ; free virtual = 90533
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+
+Phase 2.1.1 Partition Driven Placement
+
+Phase 2.1.1.1 PBP: Partition Driven Placement
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 2034187ba
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:03 . Memory (MB): peak = 4801.797 ; gain = 32.016 ; free physical = 4601 ; free virtual = 90604
+
+Phase 2.1.1.2 PBP: Clock Region Placement
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 2034187ba
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:04 . Memory (MB): peak = 4801.797 ; gain = 32.016 ; free physical = 4601 ; free virtual = 90604
+
+Phase 2.1.1.3 PBP: Compute Congestion
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 2034187ba
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5033.781 ; gain = 264.000 ; free physical = 4347 ; free virtual = 90350
+
+Phase 2.1.1.4 PBP: UpdateTiming
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 269e9360d
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90325
+
+Phase 2.1.1.5 PBP: Add part constraints
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 269e9360d
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90325
+Phase 2.1.1 Partition Driven Placement | Checksum: 269e9360d
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90325
+Phase 2.1 Floorplanning | Checksum: 1b8b85ada
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90325
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1b8b85ada
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90325
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 1b8b85ada
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:06 . Memory (MB): peak = 5065.797 ; gain = 296.016 ; free physical = 4322 ; free virtual = 90326
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 24eea2972
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:12 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4352 ; free virtual = 90358
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 1f3c587a7
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:13 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4352 ; free virtual = 90358
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 261 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 113 nets or LUTs. Breaked 0 LUT, combined 113 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-1030] Pass 1. Identified 10 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 2 nets.  Re-placed 6 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 0 new cell, deleted 0 existing cell and moved 6 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5109.797 ; gain = 0.000 ; free physical = 4352 ; free virtual = 90358
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5109.797 ; gain = 0.000 ; free physical = 4352 ; free virtual = 90358
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            113  |                   113  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |            0  |              0  |                     2  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            113  |                   115  |           0  |           5  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 1ef72e467
+
+Time (s): cpu = 00:00:43 ; elapsed = 00:00:13 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4350 ; free virtual = 90356
+Phase 2.5 Global Place Phase2 | Checksum: 27ed80eda
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:15 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4339 ; free virtual = 90345
+Phase 2 Global Placement | Checksum: 27ed80eda
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:15 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4339 ; free virtual = 90345
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 2955c6d89
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:17 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4337 ; free virtual = 90342
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 2c7cc414f
+
+Time (s): cpu = 00:00:58 ; elapsed = 00:00:18 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4333 ; free virtual = 90339
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 2e97cb294
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4346 ; free virtual = 90352
+
+Phase 3.3.2 Slice Area Swap
+
+Phase 3.3.2.1 Slice Area Swap Initial
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 2582419cf
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4335 ; free virtual = 90340
+Phase 3.3.2 Slice Area Swap | Checksum: 2582419cf
+
+Time (s): cpu = 00:01:06 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4321 ; free virtual = 90327
+Phase 3.3 Small Shape DP | Checksum: 1f3c458b2
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4327 ; free virtual = 90332
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 1e134b61d
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4327 ; free virtual = 90332
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 26a115e1a
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4327 ; free virtual = 90332
+Phase 3 Detail Placement | Checksum: 26a115e1a
+
+Time (s): cpu = 00:01:07 ; elapsed = 00:00:20 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4327 ; free virtual = 90332
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 2bfb7a96e
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=1.859 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 24e475fad
+
+Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5109.797 ; gain = 0.000 ; free physical = 4321 ; free virtual = 90327
+INFO: [Place 46-35] Processed net dma_reset_ctrl_i/release_sync[3], inserted BUFG to drive 1225 loads.
+INFO: [Place 46-56] BUFG insertion identified 1 candidate nets. Inserted BUFG: 1, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1fa63588a
+
+Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.25 . Memory (MB): peak = 5109.797 ; gain = 0.000 ; free physical = 4321 ; free virtual = 90327
+Phase 4.1.1.1 BUFG Insertion | Checksum: 29910f593
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:24 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4320 ; free virtual = 90327
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=1.859. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 2de19c04c
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:24 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4320 ; free virtual = 90327
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:24 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4320 ; free virtual = 90327
+Phase 4.1 Post Commit Optimization | Checksum: 2de19c04c
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:24 . Memory (MB): peak = 5109.797 ; gain = 340.016 ; free physical = 4320 ; free virtual = 90327
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4281 ; free virtual = 90287
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 249ea5545
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                1x1|
+|___________|___________________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 249ea5545
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+Phase 4.3 Placer Reporting | Checksum: 249ea5545
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4281 ; free virtual = 90287
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 245ff2fa4
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+Ending Placer Task | Checksum: 148ff7175
+
+Time (s): cpu = 00:01:29 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+92 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:01:33 ; elapsed = 00:00:28 . Memory (MB): peak = 5128.781 ; gain = 359.000 ; free physical = 4281 ; free virtual = 90287
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file kr260_axil_top_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.15 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4226 ; free virtual = 90232
+INFO: [Vivado 12-24828] Executing command : report_utilization -file kr260_axil_top_utilization_placed.rpt -pb kr260_axil_top_utilization_placed.pb
+INFO: [Vivado 12-24828] Executing command : report_io -file kr260_axil_top_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.29 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4213 ; free virtual = 90219
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4211 ; free virtual = 90219
+Wrote PlaceDB: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.28 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4212 ; free virtual = 90232
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4212 ; free virtual = 90232
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4212 ; free virtual = 90232
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4208 ; free virtual = 90229
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4208 ; free virtual = 90232
+Write Physdb Complete: Time (s): cpu = 00:00:00.74 ; elapsed = 00:00:00.34 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4208 ; free virtual = 90233
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.61 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90212
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 1.864 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+103 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90212
+Wrote PlaceDB: Time (s): cpu = 00:00:00.67 ; elapsed = 00:00:00.27 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90225
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90225
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90225
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90227
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90230
+Write Physdb Complete: Time (s): cpu = 00:00:00.72 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4200 ; free virtual = 90230
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 2ea9b905 ConstDB: 0 ShapeSum: e86d9d2b RouteDB: 31e81b45
+Nodegraph reading from file.  Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.37 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4190 ; free virtual = 90207
+Post Restoration Checksum: NetGraph: 49b2d050 | NumContArr: 989494f9 | Constraints: cad8dbf3 | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 26fc93bd9
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4207 ; free virtual = 90224
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 26fc93bd9
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4207 ; free virtual = 90224
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 26fc93bd9
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4207 ; free virtual = 90224
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 1edd4d6c4
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4207 ; free virtual = 90224
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 2321ebd17
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:03 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4209 ; free virtual = 90226
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=2.092  | TNS=0.000  | WHS=-0.060 | THS=-8.669 |
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 9844
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 8260
+  Number of Partially Routed Nets     = 1584
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 27400151e
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:04 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4208 ; free virtual = 90226
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 27400151e
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:04 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4208 ; free virtual = 90226
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 2300ca684
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:05 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4210 ; free virtual = 90227
+Phase 4 Initial Routing | Checksum: 1dc669a0d
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:05 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4210 ; free virtual = 90227
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 2106
+ Number of Nodes with overlaps = 132
+ Number of Nodes with overlaps = 11
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.726  | TNS=0.000  | WHS=-0.028 | THS=-0.045 |
+
+Phase 5.1 Global Iteration 0 | Checksum: 2692f404a
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4281 ; free virtual = 90296
+
+Phase 5.2 Additional Iteration for Hold
+Phase 5.2 Additional Iteration for Hold | Checksum: 1f67d2755
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4281 ; free virtual = 90296
+Phase 5 Rip-up And Reroute | Checksum: 1f67d2755
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4281 ; free virtual = 90296
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.726  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.726  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+Phase 6.1 Delay CleanUp | Checksum: 2e54debc6
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 2e54debc6
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+Phase 6 Delay and Skew Optimization | Checksum: 2e54debc6
+
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.726  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+Phase 7 Post Hold Fix | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.92334 %
+  Global Horizontal Routing Utilization  = 1.1144 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90301
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+
+Phase 11 Resolve XTalk
+Phase 11 Resolve XTalk | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+
+Phase 12 Post Process Routing
+Phase 12 Post Process Routing | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+
+Phase 13 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=1.726  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 13 Post Router Timing | Checksum: 3496b59f7
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+Total Elapsed time in route_design: 16.92 secs
+
+Phase 14 Post-Route Event Processing
+Phase 14 Post-Route Event Processing | Checksum: 1d041596f
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4285 ; free virtual = 90300
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 1d041596f
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4286 ; free virtual = 90302
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+116 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:35 ; elapsed = 00:00:17 . Memory (MB): peak = 5128.781 ; gain = 0.000 ; free physical = 4286 ; free virtual = 90302
+INFO: [Vivado 12-24828] Executing command : report_drc -file kr260_axil_top_drc_routed.rpt -pb kr260_axil_top_drc_routed.pb -rpx kr260_axil_top_drc_routed.rpx
+Command: report_drc -file kr260_axil_top_drc_routed.rpt -pb kr260_axil_top_drc_routed.pb -rpx kr260_axil_top_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_drc_routed.rpt.
+report_drc completed successfully
+INFO: [Vivado 12-24828] Executing command : report_methodology -file kr260_axil_top_methodology_drc_routed.rpt -pb kr260_axil_top_methodology_drc_routed.pb -rpx kr260_axil_top_methodology_drc_routed.rpx
+Command: report_methodology -file kr260_axil_top_methodology_drc_routed.rpt -pb kr260_axil_top_methodology_drc_routed.pb -rpx kr260_axil_top_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -file kr260_axil_top_timing_summary_routed.rpt -pb kr260_axil_top_timing_summary_routed.pb -rpx kr260_axil_top_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2LV, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file kr260_axil_top_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file kr260_axil_top_route_status.rpt -pb kr260_axil_top_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file kr260_axil_top_bus_skew_routed.rpt -pb kr260_axil_top_bus_skew_routed.pb -rpx kr260_axil_top_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2LV, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_power -file kr260_axil_top_power_routed.rpt -pb kr260_axil_top_power_summary_routed.pb -rpx kr260_axil_top_power_routed.rpx
+Command: report_power -file kr260_axil_top_power_routed.rpt -pb kr260_axil_top_power_summary_routed.pb -rpx kr260_axil_top_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+136 Infos, 26 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file kr260_axil_top_clock_utilization_routed.rpt
+generate_parallel_reports: Time (s): cpu = 00:00:28 ; elapsed = 00:00:10 . Memory (MB): peak = 5184.809 ; gain = 56.027 ; free physical = 4236 ; free virtual = 90259
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4236 ; free virtual = 90260
+Wrote PlaceDB: Time (s): cpu = 00:00:00.65 ; elapsed = 00:00:00.26 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4235 ; free virtual = 90272
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4235 ; free virtual = 90272
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.07 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4234 ; free virtual = 90272
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4234 ; free virtual = 90274
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4234 ; free virtual = 90277
+Write Physdb Complete: Time (s): cpu = 00:00:00.77 ; elapsed = 00:00:00.35 . Memory (MB): peak = 5184.809 ; gain = 0.000 ; free physical = 4234 ; free virtual = 90277
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top_routed.dcp' has been generated.
+
+WARNING::74 - Unsupported FPGA device name 'xck26-sfvc784-2LV-c'. Verify that the specified device is a valid customer supported device.
+-p xck26-sfvc784-2LV-c
+   ^
+
+Command: write_bitstream -force kr260_axil_top.bit -bin_file
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Bitstream compression saved 40147808 bits.
+Writing bitstream ./kr260_axil_top.bit...
+Writing bitstream ./kr260_axil_top.bin...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+148 Infos, 26 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:12 ; elapsed = 00:00:10 . Memory (MB): peak = 5240.836 ; gain = 0.000 ; free physical = 4151 ; free virtual = 90190
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 17:43:50 2026...
+[Mon Sep 14 17:43:50 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:03:39 ; elapsed = 00:01:43 . Memory (MB): peak = 1928.316 ; gain = 0.000 ; free physical = 7885 ; free virtual = 93924
+# if {[get_property PROGRESS [get_runs impl_1]] != "100%"} {
+#   puts "IMPL_FAILED"
+#   close_project
+#   exit 1
+# }
+# puts "IMPL_OK"
+IMPL_OK
+# open_run impl_1
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2780.113 ; gain = 0.000 ; free physical = 6922 ; free virtual = 92958
+INFO: [Netlist 29-17] Analyzing 840 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2780.113 ; gain = 0.000 ; free physical = 6657 ; free virtual = 92699
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3047.617 ; gain = 0.000 ; free physical = 6741 ; free virtual = 92778
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3047.617 ; gain = 0.000 ; free physical = 6733 ; free virtual = 92770
+Read PlaceDB: Time (s): cpu = 00:00:00.41 ; elapsed = 00:00:00.42 . Memory (MB): peak = 3050.289 ; gain = 2.672 ; free physical = 6723 ; free virtual = 92761
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3050.289 ; gain = 0.000 ; free physical = 6723 ; free virtual = 92761
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3492.414 ; gain = 442.125 ; free physical = 6331 ; free virtual = 92369
+Read Physdb Files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3492.414 ; gain = 444.797 ; free physical = 6331 ; free virtual = 92369
+Restored from archive | CPU: 4.670000 secs | Memory: 425.529396 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3492.414 ; gain = 444.797 ; free physical = 6331 ; free virtual = 92369
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3492.414 ; gain = 0.000 ; free physical = 6331 ; free virtual = 92369
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 421 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 18 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 2 instances
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 24 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 48 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM16X1S => RAM32X1S (RAMS32): 48 instances
+  RAM256X1D => RAM256X1D (MUXF7(x4), MUXF8(x2), RAMD64E(x8)): 48 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 14 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM32X1S => RAM32X1S (RAMS32): 48 instances
+  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 48 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 24 instances
+  RAM64X1S => RAM64X1S (RAMS64E): 48 instances
+
+open_run: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 3492.414 ; gain = 1564.098 ; free physical = 6331 ; free virtual = 92369
+# write_hw_platform -fixed -include_bit -force /data/fxlms/kr260_dma/fpga/kr260_axil_top.xsa
+INFO: [Project 1-1918] Creating Hardware Platform: /data/fxlms/kr260_dma/fpga/kr260_axil_top.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: /data/fxlms/kr260_dma/fpga/kr260_axil_top.xsa
+INFO: [Hsi 55-2053] elapsed time for repository (/data/tools/Xilinx/Vivado/2024.2/data/embeddedsw) loading 0 seconds
+# close_project
+# puts "BUILD_AXIL_DONE"
+BUILD_AXIL_DONE
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 17:44:07 2026...

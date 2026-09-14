@@ -16,6 +16,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
+#include <math.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -44,6 +45,13 @@
 #define CW_RECORD_SOURCE_RAW   0x38u
 #define CW_STATUS_CLEAR_COMMIT 0x3Cu
 #define CW_LOOPBACK_CTRL       0x64u
+#define CW_MODE                0x68u
+#define CW_DPLANT_COEF_ADDR    0x6Cu
+#define CW_DPLANT_COEF_DATA    0x70u
+#define CW_DPLANT_COEF_COMMIT  0x74u
+#define CW_P4_X_IN             0x78u
+#define CW_P4_D_IN             0x7Cu
+#define CW_P4_SAMPLE_COMMIT    0x80u
 
 #define SW_VERSION            0x40u
 #define SW_AUDIO_STATUS       0x44u
@@ -54,6 +62,10 @@
 #define SW_SHAT_READ_DATA     0x58u
 #define SW_CAPTURE_DROP_COUNT 0x5Cu
 #define SW_SCRATCH_ECHO       0x60u
+#define SW_P4_Y_OUT           0x84u
+#define SW_P4_E_OUT           0x88u
+#define SW_P4_RESULT_COUNT    0x8Cu
+#define SW_CORE_IDLE          0x90u
 
 #define VERSION_EXPECT 0x46584C31u /* "FXL1" */
 
@@ -141,6 +153,112 @@ static void load_shat(const int32_t *coefs, size_t count) {
 static int32_t read_shat(unsigned addr) {
     reg_w(CW_SHAT_READ_ADDR, addr);
     return sext24(reg_r(SW_SHAT_READ_DATA));
+}
+
+// Plain decimal signed integers, one per line (MATLAB's *_q23_int.txt
+// reference vectors -- x/d/s_true/y/e), as opposed to read_hex24_lines'
+// hex format (shat_final_q23_hex.txt).
+static int read_int_lines(const char *path, int32_t **out, size_t *count) {
+    FILE *f = fopen(path, "r"); if (!f) { perror(path); return -1; }
+    size_t cap = 1024, n = 0; int32_t *buf = malloc(cap * sizeof *buf);
+    char line[64];
+    while (fgets(line, sizeof line, f)) {
+        char *end; long v = strtol(line, &end, 10);
+        if (end == line) continue;
+        if (n == cap) { cap *= 2; buf = realloc(buf, cap * sizeof *buf); }
+        buf[n++] = (int32_t)v;
+    }
+    fclose(f); *out = buf; *count = n; return 0;
+}
+
+static void load_dplant(const int32_t *coefs, size_t count) {
+    reg_w(CW_DPLANT_COEF_ADDR, 0);
+    for (size_t i = 0; i < count; i++) {
+        reg_w(CW_DPLANT_COEF_DATA, (uint32_t)coefs[i] & 0xFFFFFFu);
+        reg_w(CW_DPLANT_COEF_COMMIT, next_doorbell());
+    }
+}
+
+static int wait_core_idle(unsigned timeout_ms) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull;
+    while (now_ns() < end) {
+        if (reg_r(SW_CORE_IDLE) & 1u) return 0;
+    }
+    return -1;
+}
+
+// zu15mini's Phase 4 digital closed-loop regression, ported onto this
+// project's register-driven (no-DMA) delivery mechanism -- see
+// docs/kr260_axil_live_anc_port.md and axil_phase4_bridge.sv. Submits
+// x[n]/d[n] one sample at a time via P4_X_IN/P4_D_IN/P4_SAMPLE_COMMIT,
+// polls P4_RESULT_COUNT for completion (same idiom as id_completed), and
+// compares y[n]/e[n] against MATLAB reference vectors for exact integer
+// equality -- PASS requires zero mismatches on both, matching zu15mini's
+// own phase4_closed_loop_test.c pass criterion exactly.
+static int cmd_phase4(const char *shat_path, const char *splant_path,
+                       const char *x_path, const char *d_path,
+                       const char *y_ref_path, const char *e_ref_path) {
+    int32_t *shat, *splant, *x, *d, *y_ref, *e_ref;
+    size_t n_shat, n_splant, n_x, n_d, n_y_ref, n_e_ref;
+    if (read_hex24_lines(shat_path, &shat, &n_shat)) return 1;
+    if (read_int_lines(splant_path, &splant, &n_splant)) return 1;
+    if (read_int_lines(x_path, &x, &n_x)) return 1;
+    if (read_int_lines(d_path, &d, &n_d)) return 1;
+    if (read_int_lines(y_ref_path, &y_ref, &n_y_ref)) return 1;
+    if (read_int_lines(e_ref_path, &e_ref, &n_e_ref)) return 1;
+    if (n_x != n_d || n_x != n_y_ref || n_x != n_e_ref) {
+        fprintf(stderr, "vector length mismatch: x=%zu d=%zu y=%zu e=%zu\n", n_x, n_d, n_y_ref, n_e_ref);
+        return 1;
+    }
+
+    safe_init(); // audio_enable=0, id_enable=0, mute=1, dma_reset pulsed -- resets the shared core
+    if (wait_core_idle(2000)) { fprintf(stderr, "core did not go idle after reset\n"); return 1; }
+
+    printf("loading %zu shat coefficients...\n", n_shat);
+    load_shat(shat, n_shat);
+    printf("loading %zu digital-plant (s_test) coefficients...\n", n_splant);
+    load_dplant(splant, n_splant);
+
+    reg_w(CW_MODE, 1); // select Phase 4
+
+    printf("running %zu samples...\n", n_x);
+    uint32_t last_count = reg_r(SW_P4_RESULT_COUNT);
+    int y_mismatch = 0, e_mismatch = 0;
+    // ANC performance: disturbance-vs-residual energy ratio (attenuation,
+    // in dB), the standard noise-reduction figure for an ANC regression --
+    // accumulated both from the actual hardware-captured e[n] and from the
+    // MATLAB reference e[n], as a sanity-check baseline.
+    double sum_d2 = 0.0, sum_e2_hw = 0.0, sum_e2_ref = 0.0, sum_y2_hw = 0.0;
+    for (size_t i = 0; i < n_x; i++) {
+        reg_w(CW_P4_X_IN, (uint32_t)x[i] & 0xFFFFFFu);
+        reg_w(CW_P4_D_IN, (uint32_t)d[i] & 0xFFFFFFu);
+        reg_w(CW_P4_SAMPLE_COMMIT, next_doorbell());
+        uint32_t cur;
+        while ((cur = reg_r(SW_P4_RESULT_COUNT)) == last_count) ; // busy-poll, same core turnaround as zu15mini's own DMA-paced wait
+        last_count = cur;
+        int32_t y = sext24(reg_r(SW_P4_Y_OUT));
+        int32_t e = sext24(reg_r(SW_P4_E_OUT));
+        if (y != y_ref[i]) { if (y_mismatch < 10) printf("Y MISMATCH i=%zu got=%d expect=%d\n", i, y, y_ref[i]); y_mismatch++; }
+        if (e != e_ref[i]) { if (e_mismatch < 10) printf("E MISMATCH i=%zu got=%d expect=%d\n", i, e, e_ref[i]); e_mismatch++; }
+        sum_d2 += (double)d[i] * (double)d[i];
+        sum_e2_hw += (double)e * (double)e;
+        sum_e2_ref += (double)e_ref[i] * (double)e_ref[i];
+        sum_y2_hw += (double)y * (double)y;
+    }
+
+    reg_w(CW_MODE, 2); // restore Phase 5 live default
+
+    printf("Y_COMPARE total=%zu mismatches=%d\n", n_x, y_mismatch);
+    printf("E_COMPARE total=%zu mismatches=%d\n", n_x, e_mismatch);
+    int fail = (y_mismatch != 0) || (e_mismatch != 0);
+    printf(fail ? "PHASE4_CLOSED_LOOP: FAIL\n" : "PHASE4_CLOSED_LOOP: PASS\n");
+
+    double atten_hw_db = 10.0 * log10(sum_d2 / sum_e2_hw);
+    double atten_ref_db = 10.0 * log10(sum_d2 / sum_e2_ref);
+    printf("ANC_PERFORMANCE: disturbance_rms=%.1f residual_rms(hw)=%.1f residual_rms(matlab_ref)=%.1f output_rms(hw)=%.1f\n",
+           sqrt(sum_d2 / n_x), sqrt(sum_e2_hw / n_x), sqrt(sum_e2_ref / n_x), sqrt(sum_y2_hw / n_x));
+    printf("ANC_PERFORMANCE: attenuation(hw)=%.2f dB  attenuation(matlab_ref)=%.2f dB\n", atten_hw_db, atten_ref_db);
+    return fail;
 }
 
 static int cmd_clock_check(unsigned timeout_ms) {
@@ -272,22 +390,26 @@ static void usage(const char *p) {
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
         "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
         "       %s load-shat -s shat.hex\n"
+        "       %s phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt\n"
         "Options: -r reg-uio (default /dev/uio5). loopback: -E selects the error-mic\n"
         "channel instead of the reference-mic channel; bypasses the FxLMS core\n"
-        "entirely (direct ADC->DAC), for verifying the live I2S path alone.\n",
-        p, p, p, p, p, p, p, p, p);
+        "entirely (direct ADC->DAC), for verifying the live I2S path alone.\n"
+        "phase4: digital closed-loop regression against MATLAB reference vectors\n"
+        "(see docs/kr260_axil_live_anc_port.md) -- PASS requires zero y/e mismatches.\n",
+        p, p, p, p, p, p, p, p, p, p);
 }
 
 int main(int argc, char **argv) {
     if (argc < 2) { usage(argv[0]); return 2; }
     const char *cmd = argv[1];
     const char *dev = "/dev/uio5", *shat_path = NULL, *out_path = NULL;
+    const char *splant_path = NULL, *x_path = NULL, *d_path = NULL, *y_ref_path = NULL, *e_ref_path = NULL;
     unsigned seconds = 5, ramp_step = 0;
     int32_t gain_q23 = 0;
     uint32_t limiter = 0x00FFFFFF;
     int have_gain = 0, n = 5000, err_select = 0;
     int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:E")) != -1) {
+    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:")) != -1) {
         switch (opt) {
             case 't': seconds = (unsigned)strtoul(optarg, NULL, 0); break;
             case 'g': gain_q23 = (int32_t)strtol(optarg, NULL, 0); have_gain = 1; break;
@@ -297,6 +419,12 @@ int main(int argc, char **argv) {
             case 'o': out_path = optarg; break;
             case 'r': dev = optarg; break;
             case 'E': err_select = 1; break;
+            case 'k': shat_path = optarg; break;
+            case 'p': splant_path = optarg; break;
+            case 'x': x_path = optarg; break;
+            case 'd': d_path = optarg; break;
+            case 'y': y_ref_path = optarg; break;
+            case 'e': e_ref_path = optarg; break;
             default: usage(argv[0]); return 2;
         }
     }
@@ -327,7 +455,10 @@ int main(int argc, char **argv) {
         }
         rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds);
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
-    else { usage(argv[0]); rc = 2; }
+    else if (!strcmp(cmd, "phase4")) {
+        if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }
+        else rc = cmd_phase4(shat_path, splant_path, x_path, d_path, y_ref_path, e_ref_path);
+    } else { usage(argv[0]); rc = 2; }
 
 done:
     munmap((void *)regs, REG_MAP);

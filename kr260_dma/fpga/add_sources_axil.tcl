@@ -18,6 +18,9 @@ add_files -norecurse [list \
   /data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv \
   /data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv \
   /data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv \
+  /data/fxlms/kr260_dma/fpga/rtl/secondary_path_fir.sv \
+  /data/fxlms/kr260_dma/fpga/rtl/fxlms_closed_loop_stream.sv \
+  /data/fxlms/kr260_dma/fpga/rtl/axil_phase4_bridge.sv \
 ]
 update_compile_order -fileset sources_1
 set_property top kr260_axil_top [current_fileset]

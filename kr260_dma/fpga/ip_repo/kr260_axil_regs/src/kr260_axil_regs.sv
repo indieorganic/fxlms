@@ -78,6 +78,27 @@ module kr260_axil_regs #(
   output logic [PATH_ADDR_W-1:0] shat_read_addr,
   input  logic signed [23:0]     shat_read_data,
 
+  // Phase 4 (digital closed-loop, see docs/kr260_axil_live_anc_port.md):
+  // MODE selects which fxlms_core_arbiter bundle drives the shared core
+  // (2'd2 = Phase 5 live, the reset default, so all existing behavior is
+  // unchanged unless software opts in; 2'd1 = Phase 4). dplant_coef_* load
+  // secondary_path_fir's own coefficients (local to the Phase 4 wrapper,
+  // not shared-core state, same pattern as shat_load_*). p4_x_in/p4_d_in/
+  // p4_sample_commit and p4_y_out/p4_e_out/p4_result_count/core_idle talk
+  // to axil_phase4_bridge.sv, the register-driven stand-in for zu15mini's
+  // axi_dma-fed AXI-stream delivery (this project has no DMA at all).
+  output logic [1:0]   mode,
+  output logic         dplant_coef_load,
+  output logic [PATH_ADDR_W-1:0] dplant_coef_load_addr,
+  output logic signed [23:0]     dplant_coef_load_data,
+  output logic signed [23:0]     p4_x_in,
+  output logic signed [23:0]     p4_d_in,
+  output logic         p4_sample_commit,
+  input  logic signed [23:0]     p4_y_out,
+  input  logic signed [23:0]     p4_e_out,
+  input  logic [31:0]  p4_result_count,
+  input  logic         core_idle,
+
   // Live status/fault inputs, all ACLK domain already.
   input  logic         busy, // gates ID_ENABLE writes, mirroring kr260_fxlms_regs_bridge.sv's busy gate
   input  logic         audio_clk_locked,
@@ -112,6 +133,13 @@ module kr260_axil_regs #(
   localparam int CW_RECORD_SOURCE_RAW   = 8'h38;
   localparam int CW_STATUS_CLEAR_COMMIT = 8'h3C; // doorbell: any write clears sticky FIFO fault bits
   localparam int CW_LOOPBACK_CTRL       = 8'h64; // bit0 enable (direct ADC->DAC, bypasses the FxLMS core), bit1 error_select (0=ref/1=err channel)
+  localparam int CW_MODE                = 8'h68; // [1:0]: 0=Phase3(unused), 1=Phase4 closed-loop, 2=Phase5 live (reset default), 3=idle
+  localparam int CW_DPLANT_COEF_ADDR    = 8'h6C; // doorbell: any write (re)loads the digital-plant load-address counter
+  localparam int CW_DPLANT_COEF_DATA    = 8'h70; // plain: staged Q1.23 digital-plant coefficient value
+  localparam int CW_DPLANT_COEF_COMMIT  = 8'h74; // doorbell: any write commits DPLANT_COEF_DATA at the active address, then address++
+  localparam int CW_P4_X_IN             = 8'h78; // plain: staged Q1.23 x[n] for the next Phase 4 sample
+  localparam int CW_P4_D_IN             = 8'h7C; // plain: staged Q1.23 d[n] for the next Phase 4 sample
+  localparam int CW_P4_SAMPLE_COMMIT    = 8'h80; // doorbell: any write submits staged x[n]/d[n] as one sample to axil_phase4_bridge.sv
 
   // ---------------------------------------------------------------------
   // STATUS word map (this module drives on read, PS read-only), byte
@@ -129,6 +157,10 @@ module kr260_axil_regs #(
   localparam int SW_SHAT_READ_DATA     = 8'h58;
   localparam int SW_CAPTURE_DROP_COUNT = 8'h5C;
   localparam int SW_SCRATCH_ECHO       = 8'h60; // loops CW_SCRATCH back -- trivial end-to-end sanity word
+  localparam int SW_P4_Y_OUT           = 8'h84; // last completed Phase 4 sample's y[n]
+  localparam int SW_P4_E_OUT           = 8'h88; // last completed Phase 4 sample's e[n]
+  localparam int SW_P4_RESULT_COUNT    = 8'h8C; // increments once per completed Phase 4 sample -- poll target, same idiom as ID_COMPLETED
+  localparam int SW_CORE_IDLE          = 8'h90; // bit0: shared FxLMS core idle (wait for this after DMA_RESET, same discipline used everywhere else)
 
   localparam ADDR_BITS = C_S_AXI_ADDR_WIDTH;
   localparam WRIDLE = 2'd0, WRDATA = 2'd1, WRRESP = 2'd2, WRRESET = 2'd3;
@@ -208,6 +240,14 @@ module kr260_axil_regs #(
   logic load_shat_r;
   logic [PATH_ADDR_W-1:0] shat_load_addr_r;
   logic signed [23:0] shat_load_data_r;
+  logic [1:0] mode_r;
+  logic [31:0] dplant_coef_data_r;
+  logic [PATH_ADDR_W-1:0] active_dplant_coef_addr;
+  logic dplant_coef_load_r;
+  logic [PATH_ADDR_W-1:0] dplant_coef_load_addr_r;
+  logic signed [23:0] dplant_coef_load_data_r;
+  logic [31:0] p4_x_in_r, p4_d_in_r;
+  logic p4_sample_commit_r;
 
   always_ff @(posedge ACLK) begin
     if (ARESET) begin
@@ -221,12 +261,18 @@ module kr260_axil_regs #(
       active_coef_addr <= '0;
       status_clear_pulse <= 1'b0; load_shat_r <= 1'b0; heartbeat <= 1'b0;
       shat_load_addr_r <= '0; shat_load_data_r <= '0;
+      mode_r <= 2'd2; // Phase 5 live out of reset -- existing behavior unchanged unless software opts into Phase 4
+      dplant_coef_data_r <= '0; active_dplant_coef_addr <= '0;
+      dplant_coef_load_r <= 1'b0; dplant_coef_load_addr_r <= '0; dplant_coef_load_data_r <= '0;
+      p4_x_in_r <= '0; p4_d_in_r <= '0; p4_sample_commit_r <= 1'b0;
     end else begin
       // One-cycle-pulse outputs default low each cycle, set below on a
       // genuine write-handshake to the relevant address.
       status_clear_pulse <= 1'b0;
       load_shat_r         <= 1'b0;
       heartbeat            <= 1'b0;
+      dplant_coef_load_r  <= 1'b0;
+      p4_sample_commit_r  <= 1'b0;
 
       if (w_hs && WSTRB[0]) begin
         case (waddr)
@@ -245,6 +291,10 @@ module kr260_axil_regs #(
           CW_SHAT_READ_ADDR:    shat_read_addr_r <= WDATA;
           CW_RECORD_SOURCE_RAW: record_source_raw_r <= WDATA;
           CW_LOOPBACK_CTRL:     loopback_ctrl_r <= WDATA;
+          CW_MODE:              mode_r <= WDATA[1:0];
+          CW_DPLANT_COEF_DATA:  dplant_coef_data_r <= WDATA;
+          CW_P4_X_IN:           p4_x_in_r <= WDATA;
+          CW_P4_D_IN:           p4_d_in_r <= WDATA;
 
           // Doorbells: a genuine AXI4-Lite write-handshake IS the "new
           // event" signal -- no value-change tracking needed (unlike the
@@ -258,6 +308,14 @@ module kr260_axil_regs #(
             shat_load_data_r <= coef_data_r[23:0];
             active_coef_addr <= active_coef_addr + 1'b1;
           end
+          CW_DPLANT_COEF_ADDR:   active_dplant_coef_addr <= WDATA[PATH_ADDR_W-1:0];
+          CW_DPLANT_COEF_COMMIT: begin
+            dplant_coef_load_r      <= 1'b1;
+            dplant_coef_load_addr_r <= active_dplant_coef_addr;
+            dplant_coef_load_data_r <= dplant_coef_data_r[23:0];
+            active_dplant_coef_addr <= active_dplant_coef_addr + 1'b1;
+          end
+          CW_P4_SAMPLE_COMMIT: p4_sample_commit_r <= 1'b1;
           CW_STATUS_CLEAR_COMMIT: status_clear_pulse <= 1'b1;
           default: ;
         endcase
@@ -283,6 +341,13 @@ module kr260_axil_regs #(
   assign load_shat             = load_shat_r;
   assign shat_load_addr        = shat_load_addr_r;
   assign shat_load_data        = shat_load_data_r;
+  assign mode                  = mode_r;
+  assign dplant_coef_load      = dplant_coef_load_r;
+  assign dplant_coef_load_addr = dplant_coef_load_addr_r;
+  assign dplant_coef_load_data = dplant_coef_load_data_r;
+  assign p4_x_in                = p4_x_in_r[23:0];
+  assign p4_d_in                = p4_d_in_r[23:0];
+  assign p4_sample_commit       = p4_sample_commit_r;
 
   // ---------------------------------------------------------------------
   // Sticky FIFO fault bits, cleared only by an explicit STATUS_CLEAR_COMMIT
@@ -330,6 +395,11 @@ module kr260_axil_regs #(
       CW_SHAT_READ_ADDR:      rdata = shat_read_addr_r;
       CW_RECORD_SOURCE_RAW:   rdata = record_source_raw_r;
       CW_LOOPBACK_CTRL:       rdata = loopback_ctrl_r;
+      CW_MODE:                rdata = {30'd0, mode_r};
+      CW_DPLANT_COEF_ADDR:    rdata = {{(32-PATH_ADDR_W){1'b0}}, active_dplant_coef_addr};
+      CW_DPLANT_COEF_DATA:    rdata = dplant_coef_data_r;
+      CW_P4_X_IN:             rdata = p4_x_in_r;
+      CW_P4_D_IN:             rdata = p4_d_in_r;
 
       SW_VERSION:             rdata = VERSION_VALUE;
       SW_AUDIO_STATUS:        rdata = audio_status_word;
@@ -340,6 +410,10 @@ module kr260_axil_regs #(
       SW_SHAT_READ_DATA:      rdata = {{8{shat_read_data[23]}}, shat_read_data};
       SW_CAPTURE_DROP_COUNT:  rdata = capture_drop_count;
       SW_SCRATCH_ECHO:        rdata = scratch_r;
+      SW_P4_Y_OUT:            rdata = {{8{p4_y_out[23]}}, p4_y_out};
+      SW_P4_E_OUT:            rdata = {{8{p4_e_out[23]}}, p4_e_out};
+      SW_P4_RESULT_COUNT:     rdata = p4_result_count;
+      SW_CORE_IDLE:           rdata = {31'd0, core_idle};
       default:                rdata = 32'h0;
     endcase
   end

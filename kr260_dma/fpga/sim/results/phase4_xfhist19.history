@@ -1,0 +1,2 @@
+#e1(14Sep2026:16:36:39): source ./xcelium.d/env.d/env.history.14Sep2026_16_36_39
+s1(14Sep2026:16:36:39):  xrun -64bit -sv -timescale 1ns/1ps -top tb_phase4_direct /tmp/tb_phase4_direct.sv ../../rtl/fxlms_closed_loop_stream.sv ../../rtl/secondary_path_fir.sv ../../rtl/fxlms_core_arbiter.sv ../../rtl/anc_fxlms_24k_bram.sv ../../rtl/udiv64_seq.sv ../../rtl/nlms_gain_div_q23.sv -l phase4_xfhist19.log 

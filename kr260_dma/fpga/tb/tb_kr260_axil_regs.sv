@@ -33,6 +33,15 @@ module tb_kr260_axil_regs;
   logic [31:0] watchdog_cycles;
   logic heartbeat, record_source_raw;
   logic loopback_enable, loopback_error_select;
+  logic [1:0] mode;
+  logic dplant_coef_load;
+  logic [PATH_ADDR_W-1:0] dplant_coef_load_addr;
+  logic signed [23:0] dplant_coef_load_data;
+  logic signed [23:0] p4_x_in, p4_d_in;
+  logic p4_sample_commit;
+  logic signed [23:0] p4_y_out, p4_e_out;
+  logic [31:0] p4_result_count;
+  logic core_idle;
   logic load_shat;
   logic [PATH_ADDR_W-1:0] shat_load_addr, shat_read_addr;
   logic signed [23:0] shat_load_data;
@@ -56,6 +65,12 @@ module tb_kr260_axil_regs;
     .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
     .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
+    .mode(mode),
+    .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
+    .dplant_coef_load_data(dplant_coef_load_data),
+    .p4_x_in(p4_x_in), .p4_d_in(p4_d_in), .p4_sample_commit(p4_sample_commit),
+    .p4_y_out(p4_y_out), .p4_e_out(p4_e_out), .p4_result_count(p4_result_count),
+    .core_idle(core_idle),
     .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
     .busy(busy), .audio_clk_locked(audio_clk_locked),
@@ -70,10 +85,14 @@ module tb_kr260_axil_regs;
                  CW_OUTPUT_GAIN=8'h10, CW_OUTPUT_CTRL=8'h14, CW_LIMITER_THRESHOLD=8'h18, CW_ID_ENABLE=8'h1C,
                  CW_WATCHDOG_CYCLES=8'h20, CW_HEARTBEAT_COMMIT=8'h24, CW_COEF_ADDR=8'h28, CW_COEF_DATA=8'h2C,
                  CW_COEF_COMMIT=8'h30, CW_SHAT_READ_ADDR=8'h34, CW_RECORD_SOURCE_RAW=8'h38,
-                 CW_STATUS_CLEAR_COMMIT=8'h3C, CW_LOOPBACK_CTRL=8'h64;
+                 CW_STATUS_CLEAR_COMMIT=8'h3C, CW_LOOPBACK_CTRL=8'h64,
+                 CW_MODE=8'h68, CW_DPLANT_COEF_ADDR=8'h6C, CW_DPLANT_COEF_DATA=8'h70,
+                 CW_DPLANT_COEF_COMMIT=8'h74, CW_P4_X_IN=8'h78, CW_P4_D_IN=8'h7C,
+                 CW_P4_SAMPLE_COMMIT=8'h80;
   localparam int SW_VERSION=8'h40, SW_AUDIO_STATUS=8'h44, SW_ID_COMPLETED=8'h48, SW_LIVE_FAULTS=8'h4C,
                  SW_ADC_PEAK=8'h50, SW_DAC_PEAK=8'h54, SW_SHAT_READ_DATA=8'h58, SW_CAPTURE_DROP_COUNT=8'h5C,
-                 SW_SCRATCH_ECHO=8'h60;
+                 SW_SCRATCH_ECHO=8'h60,
+                 SW_P4_Y_OUT=8'h84, SW_P4_E_OUT=8'h88, SW_P4_RESULT_COUNT=8'h8C, SW_CORE_IDLE=8'h90;
 
   int errors = 0;
   task automatic check(string what, logic [31:0] got, logic [31:0] expect_);
@@ -123,6 +142,7 @@ module tb_kr260_axil_regs;
     live_faults = 4'd0; adc_peak_q23 = 24'd0; dac_peak_q23 = 24'd0;
     id_completed = 32'd0; capture_drop_count = 32'd0;
     shat_read_data = 24'sd0;
+    p4_y_out = 24'sd0; p4_e_out = 24'sd0; p4_result_count = 32'd0; core_idle = 1'b1;
 
     repeat (4) @(posedge ACLK);
     ARESETN = 1'b1;
@@ -225,6 +245,51 @@ module tb_kr260_axil_regs;
     check("loopback_error_select set", loopback_error_select, 1);
     axi_write(CW_LOOPBACK_CTRL, 32'b00);
     check("loopback disabled again", loopback_enable, 0);
+
+    // ---- MODE: reset default is Phase 5 live (2), plain read/write ----
+    axi_read(CW_MODE, rd);
+    check("mode reset default = Phase 5 live", rd, 2);
+    axi_write(CW_MODE, 32'd1);
+    check("mode set to Phase 4", mode, 1);
+    axi_write(CW_MODE, 32'd2); // restore, matching real hardware discipline
+
+    // ---- DPLANT_COEF_*: address set, two commits auto-increment (mirrors
+    // the existing shat COEF_* doorbell triplet). ----
+    axi_write(CW_DPLANT_COEF_ADDR, 32'd7);
+    axi_write(CW_DPLANT_COEF_DATA, 32'sh00_0014); // +20
+    axi_write(CW_DPLANT_COEF_COMMIT, 32'd1);
+    check("dplant first commit addr", dplant_coef_load_addr, 7);
+    check("dplant first commit data", dplant_coef_load_data, 32'sh00_0014);
+    axi_write(CW_DPLANT_COEF_DATA, 32'sh00_0015); // +21
+    axi_write(CW_DPLANT_COEF_COMMIT, 32'd1); // same value as before -- must still fire
+    check("dplant second commit auto-incremented addr", dplant_coef_load_addr, 8);
+
+    // ---- P4_X_IN/P4_D_IN/P4_SAMPLE_COMMIT: plain staging + doorbell pulse ----
+    axi_write(CW_P4_X_IN, 32'sd100);
+    axi_write(CW_P4_D_IN, -32'sd100);
+    fork
+      begin: watch_commit
+        automatic int pulses = 0;
+        repeat (8) begin
+          @(posedge ACLK);
+          if (p4_sample_commit) pulses++;
+        end
+        check("p4_sample_commit pulse count", pulses, 1);
+      end
+      axi_write(CW_P4_SAMPLE_COMMIT, 32'd1);
+    join
+    check("p4_x_in staged", p4_x_in, 32'sd100);
+    check("p4_d_in staged", p4_d_in, -32'sd100);
+
+    // ---- P4 status readback: result/idle mirror live inputs directly,
+    // no shadow/scanning of any kind (same as every other STATUS word). ----
+    p4_y_out = 24'sd555; p4_e_out = -24'sd777; p4_result_count = 32'd42; core_idle = 1'b0;
+    axi_read(SW_P4_Y_OUT, rd); check("p4_y_out readback", rd, 32'sd555);
+    axi_read(SW_P4_E_OUT, rd); check("p4_e_out readback", rd, -32'sd777);
+    axi_read(SW_P4_RESULT_COUNT, rd); check("p4_result_count readback", rd, 42);
+    axi_read(SW_CORE_IDLE, rd); check("core_idle readback (0)", rd, 0);
+    core_idle = 1'b1;
+    axi_read(SW_CORE_IDLE, rd); check("core_idle readback (1)", rd, 1);
 
     // ---- SCRATCH / SCRATCH_ECHO roundtrip ----
     axi_write(CW_SCRATCH, 32'hDEAD_BEEF);

@@ -318,3 +318,110 @@ raw loopback has no anti-feedback processing at all. **Caution**: avoid
 long unity-gain loopback runs with the mic and speaker in close proximity
 (the normal ANC setup); prefer short runs or reduced gain (`-g`) if
 testing for more than a few seconds.
+
+## 10. Phase 4: digital closed-loop ANC regression
+
+zu15mini's "Phase 4" is a fully-digital closed-loop bit-exact acceptance
+test: feed real recorded `x[n]`/`d[n]` disturbance data through the
+shared FxLMS core, close the loop on-chip with a digital model of the
+acoustic secondary path (`secondary_path_fir.sv`, computing a simulated
+error-mic residual `e[n]` from the core's own `y[n]`), and compare the
+resulting `y[n]`/`e[n]` against MATLAB reference vectors
+(`matlab/matlab_out_bittrue_fixed_v2_24k/{x,d,s_true,y,e}_q23_int.txt`,
+`shat_final_q23_hex.txt`; 48000 samples, 750 taps) for exact integer
+equality. Unlike Phase 5, it needs no real-time delivery -- only
+software-paced, one sample at a time.
+
+**Design**: `mode` (`CW_MODE`, byte `0x68`, reset default `2'd2` so
+existing live-ANC/loopback behavior is unaffected unless software opts
+in) selects which of Phase 4 / Phase 5 drives the shared
+`anc_fxlms_24k_bram.sv` core via `fxlms_core_arbiter.sv` (already carried
+the full `p3_*/p4_*/p5_*` port list and the `err_valid`/`ANC_ERR_WAIT`
+handshake from the original FxLMS port, unused until now). `fxlms_
+closed_loop_stream.sv` + `secondary_path_fir.sv` were copied verbatim
+from zu15mini. Since this project deliberately has no DMA, a new `axil_
+phase4_bridge.sv` presents one AXI-stream beat per register doorbell
+(`CW_P4_X_IN`/`CW_P4_D_IN`/`CW_P4_SAMPLE_COMMIT`, polling `SW_P4_Y_OUT`/
+`SW_P4_E_OUT`/`SW_P4_RESULT_COUNT`) instead of adding `axi_dma`.
+`CW_DPLANT_COEF_ADDR`/`DATA`/`COMMIT` load `s_test` into the digital
+plant the same way `CW_COEF_*` loads `shat`. New tool command:
+`kr260_axil_tool phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y
+y_ref.txt -e e_ref.txt`, mirroring zu15mini's own
+`phase4_closed_loop_test.c` sequence, plus an `ANC_PERFORMANCE` summary
+(disturbance/residual RMS and attenuation in dB, both hardware-measured
+and against the MATLAB reference) alongside the bit-exact PASS/FAIL.
+
+**BRAM-inference recurrence**: `secondary_path_fir.sv`, copied verbatim,
+used the same single-cycle full-array reset + zero-latency combinational
+reads that `anc_fxlms_24k_bram.sv` needed a full pipeline rework for
+earlier in this port -- LUTs jumped 4,787->16,639 with Block RAM tile
+count unchanged, confirming the arrays dissolved into registers/mux
+trees. Fixed with the same technique already proven for the main core: a
+walking-clear reset state and the UG901 registered-read BRAM template for
+both `y_hist`/`s_coef`, re-timed with a 1-cycle pipeline shift
+(`idx>=2`/`idx==S_LEN+1`). Final: 5,950 LUTs (5.08%); both arrays fall
+back to LUTRAM (same, already-accepted behavior as `shat_reg`) --
+confirmed via a dedicated testbench bit-exact against the full
+48000-sample reference (`tb_secondary_path_fir_ref.sv`, 0 mismatches).
+
+**The bug**: initial hardware/simulation runs matched the MATLAB
+reference exactly through sample 809, then diverged by small (growing)
+amounts starting at sample 810 -- 46,557/48,000 `y` mismatches,
+40,761/48,000 `e` mismatches by the end. Reproduced bit-for-bit in
+simulation (`tb_phase4_integration.sv`), which made it cheap to isolate:
+bypassing the new `axil_phase4_bridge.sv` entirely (driving `fxlms_
+closed_loop_stream` with a hand-rolled AXI-stream master) reproduced the
+identical divergence, ruling out the bridge. A Python re-implementation
+of the exact MATLAB algorithm (`gen_fxlms_online_path_id_bittrue_fs_
+fixed_v2.m`'s ANC loop, matched bit-exact against the reference for
+verification) pinpointed the first wrong internal state to `w_ctrl[14]`
+at sample 809 (205 vs the correct 206) -- traced to the `xf_hist`
+circular-buffer entry from 14 samples earlier holding the wrong value. A
+VCD waveform trace (`$dumpvars` on the specific pipeline registers, since
+several `$display`-based read attempts hit same-edge testbench sampling
+races of their own) showed the true root cause in `anc_fxlms_24k_bram.
+sv`: the sequential block's `xf_reg <= sat24(acc_xf+xf_term)` (correct,
+using ordinary blocking-read-before-NBA-update Verilog semantics) and the
+*separate* `always_comb` write-mux block's `fa_din = sat24(acc_xf+
+xf_term)` (used for the actual `xf_hist` BRAM write) are two different
+processes reading the same expression with different cross-block timing
+relative to `idx`'s externally-visible register value -- the comb block's
+`if (idx == PATH_LEN + 1)` fires one full cycle earlier than the
+sequential block's own internal check, so the write silently drops the
+final tap's contribution to `xf_hist`. Small enough to be invisible while
+`xf` magnitudes are small; only crosses a rounding/saturation boundary
+once the adaptive filter's output has grown large enough (~sample 810 of
+this specific vector set). Since `xf_hist`/`anc_fxlms_24k_bram.sv` is
+shared by Phase 5 (live ANC) too, this bug was silently present during
+all earlier live-loopback/live-ANC testing as well -- inaudible at
+~0.04% magnitude, but a real precision bug nonetheless.
+
+**Fix**: added a new register `xf_write_addr`, capturing the
+pre-increment `xf_wr_ptr` in the same cycle as `xf_reg`. Retimed the
+write-mux's `xf_hist` write to fire one cycle later (`idx == PATH_LEN +
+2`), directly using the by-then-settled `xf_reg`/`xf_write_addr`
+registers instead of independently recomputing the expression in a
+racing process.
+
+**Verification**: `tb_phase4_integration.sv`, full 48000 samples:
+`Y_COMPARE mismatches=0`, `E_COMPARE mismatches=0`,
+`PHASE4_INTEGRATION_PASS`. Rebuilt in Vivado (clean synth/impl/
+bitstream), redeployed to board 2 (`192.168.2.224`). Real hardware:
+`kr260_axil_tool phase4` -- `Y_COMPARE`/`E_COMPARE mismatches=0`,
+`PHASE4_CLOSED_LOOP: PASS`, hardware-measured residual RMS matching the
+MATLAB reference to one decimal place (914232.7 both), 14.17 dB
+attenuation. `loopback -t 3` re-verified afterward (bit-exact ADC->DAC
+passthrough, no faults) to confirm the shared-core fix didn't disturb the
+Phase 5 live path.
+
+**Note on an independent RTL review** (`docs/kr260_axil_fxlms_rtl_
+review.md`): raised a "confirmed behavioral mismatch" in `secondary_path_
+fir.sv` claiming it drops tap 0's contribution, based on a small
+standalone `iverilog` reproducer. Re-verified against both a full
+48000-sample bit-exact test and the exact scenario the review describes
+(`s_coef[0]=0.5, y=1000, d=5000`) -- this project's own existing unit
+test (`tb_secondary_path_fir.sv`) already covers precisely this case and
+passes (`e=4500`, not `e=5000` as the review claims). The review's other
+findings (loopback reset value/mode gating, `coef_load`-idle-only
+timing, mode-3 playback path) are real but separate from this bug and
+remain open follow-ups, not yet addressed.

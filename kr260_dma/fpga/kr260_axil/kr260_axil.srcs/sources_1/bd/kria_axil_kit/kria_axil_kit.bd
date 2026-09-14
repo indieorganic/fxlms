@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC6B6C213FC25491",
+      "boundary_crc": "0x98BCF0EBB0E56C4",
       "device": "xck26-sfvc784-2LV-c",
       "gen_directory": "../../../../kr260_axil.gen/sources_1/bd/kria_axil_kit",
       "name": "kria_axil_kit",
@@ -227,6 +227,55 @@
       },
       "loopback_error_select": {
         "direction": "O"
+      },
+      "mode": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      },
+      "dplant_coef_load": {
+        "direction": "O"
+      },
+      "dplant_coef_load_addr": {
+        "direction": "O",
+        "left": "9",
+        "right": "0"
+      },
+      "dplant_coef_load_data": {
+        "direction": "O",
+        "left": "23",
+        "right": "0"
+      },
+      "p4_x_in": {
+        "direction": "O",
+        "left": "23",
+        "right": "0"
+      },
+      "p4_d_in": {
+        "direction": "O",
+        "left": "23",
+        "right": "0"
+      },
+      "p4_sample_commit": {
+        "direction": "O"
+      },
+      "p4_y_out": {
+        "direction": "I",
+        "left": "23",
+        "right": "0"
+      },
+      "p4_e_out": {
+        "direction": "I",
+        "left": "23",
+        "right": "0"
+      },
+      "p4_result_count": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "core_idle": {
+        "direction": "I"
       }
     },
     "components": {
@@ -2034,6 +2083,12 @@
           "kr260_axil_regs_0/capture_drop_count"
         ]
       },
+      "core_idle_1": {
+        "ports": [
+          "core_idle",
+          "kr260_axil_regs_0/core_idle"
+        ]
+      },
       "dac_fifo_overflow_1": {
         "ports": [
           "dac_fifo_overflow",
@@ -2088,6 +2143,24 @@
           "dma_sw_reset"
         ]
       },
+      "kr260_axil_regs_0_dplant_coef_load": {
+        "ports": [
+          "kr260_axil_regs_0/dplant_coef_load",
+          "dplant_coef_load"
+        ]
+      },
+      "kr260_axil_regs_0_dplant_coef_load_addr": {
+        "ports": [
+          "kr260_axil_regs_0/dplant_coef_load_addr",
+          "dplant_coef_load_addr"
+        ]
+      },
+      "kr260_axil_regs_0_dplant_coef_load_data": {
+        "ports": [
+          "kr260_axil_regs_0/dplant_coef_load_data",
+          "dplant_coef_load_data"
+        ]
+      },
       "kr260_axil_regs_0_heartbeat": {
         "ports": [
           "kr260_axil_regs_0/heartbeat",
@@ -2124,6 +2197,12 @@
           "loopback_error_select"
         ]
       },
+      "kr260_axil_regs_0_mode": {
+        "ports": [
+          "kr260_axil_regs_0/mode",
+          "mode"
+        ]
+      },
       "kr260_axil_regs_0_output_gain_q23": {
         "ports": [
           "kr260_axil_regs_0/output_gain_q23",
@@ -2140,6 +2219,24 @@
         "ports": [
           "kr260_axil_regs_0/output_mute",
           "output_mute"
+        ]
+      },
+      "kr260_axil_regs_0_p4_d_in": {
+        "ports": [
+          "kr260_axil_regs_0/p4_d_in",
+          "p4_d_in"
+        ]
+      },
+      "kr260_axil_regs_0_p4_sample_commit": {
+        "ports": [
+          "kr260_axil_regs_0/p4_sample_commit",
+          "p4_sample_commit"
+        ]
+      },
+      "kr260_axil_regs_0_p4_x_in": {
+        "ports": [
+          "kr260_axil_regs_0/p4_x_in",
+          "p4_x_in"
         ]
       },
       "kr260_axil_regs_0_record_source_raw": {
@@ -2176,6 +2273,24 @@
         "ports": [
           "live_faults",
           "kr260_axil_regs_0/live_faults"
+        ]
+      },
+      "p4_e_out_1": {
+        "ports": [
+          "p4_e_out",
+          "kr260_axil_regs_0/p4_e_out"
+        ]
+      },
+      "p4_result_count_1": {
+        "ports": [
+          "p4_result_count",
+          "kr260_axil_regs_0/p4_result_count"
+        ]
+      },
+      "p4_y_out_1": {
+        "ports": [
+          "p4_y_out",
+          "kr260_axil_regs_0/p4_y_out"
         ]
       },
       "proc_sys_reset_lpd_peripheral_aresetn": {

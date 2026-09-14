@@ -1,0 +1,2 @@
+#e1(14Sep2026:16:45:43): source ./xcelium.d/env.d/env.history.14Sep2026_16_45_43
+s1(14Sep2026:16:45:43):  xrun -64bit -sv -timescale 1ns/1ps -top tb_secondary_path_fir ../../tb/tb_secondary_path_fir.sv ../../rtl/secondary_path_fir.sv -l fir_unit_recheck.log 

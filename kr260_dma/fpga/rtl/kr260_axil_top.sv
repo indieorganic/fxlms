@@ -67,6 +67,24 @@ module kr260_axil_top (
   wire [23:0] adc_peak_q23, dac_peak_q23;
   wire [31:0] id_completed, capture_drop_count;
 
+  // Phase 4 (digital closed-loop, docs/kr260_axil_live_anc_port.md) --
+  // MODE selects which fxlms_core_arbiter bundle drives the shared core.
+  // Reset default is Phase 5 live (2'd2), so all existing behavior is
+  // unchanged unless software opts in.
+  wire [1:0] mode;
+  wire dplant_coef_load;
+  wire [9:0] dplant_coef_load_addr;
+  wire signed [23:0] dplant_coef_load_data;
+  wire signed [23:0] p4_x_in, p4_d_in;
+  wire p4_sample_commit;
+  wire signed [23:0] p4_y_out, p4_e_out;
+  wire [31:0] p4_result_count;
+  // core_idle itself is declared below with the arbiter's other broadcast
+  // outputs (core_id_done etc.) and reused here -- same signal, exposed
+  // to the register module for the same while(!idle) wait discipline this
+  // whole project already uses everywhere else before touching a
+  // freshly-reset core.
+
   kria_axil_kit bd_i (
     .M00_ACLK_0    (pl_clk),
     .M00_ARESETN_0 (pl_resetn),
@@ -85,7 +103,13 @@ module kr260_axil_top (
     .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
     .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
     .live_faults(live_faults), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23),
-    .id_completed(id_completed), .capture_drop_count(capture_drop_count)
+    .id_completed(id_completed), .capture_drop_count(capture_drop_count),
+    .mode(mode),
+    .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
+    .dplant_coef_load_data(dplant_coef_load_data),
+    .p4_x_in(p4_x_in), .p4_d_in(p4_d_in), .p4_sample_commit(p4_sample_commit),
+    .p4_y_out(p4_y_out), .p4_e_out(p4_e_out), .p4_result_count(p4_result_count),
+    .core_idle(core_idle)
   );
 
   // dma_sw_reset only resets this design's own fabric logic (dma_resetn
@@ -209,17 +233,57 @@ module kr260_axil_top (
   wire signed [23:0] core_y_out;
   wire core_y_valid;
 
+  // Phase 4 (digital closed-loop) bundle -- driven by fxlms_closed_loop_stream
+  // below when MODE selects it; harmless (arbiter simply won't route them to
+  // the core) when MODE selects Phase 5 instead.
+  wire p4_sample_tick_w, p4_start_anc_w;
+  wire signed [23:0] p4_x_in_w, p4_err_in_w;
+  wire p4_err_valid_w;
+
   fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) core_arb_i (
-    .clk(pl_clk), .rst_n(dma_resetn), .mode(2'd2),
+    .clk(pl_clk), .rst_n(dma_resetn), .mode(mode),
     .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
-    .p3_sample_tick(1'b0), .p4_sample_tick(1'b0), .p5_sample_tick(core_sample_tick),
-    .p3_start_anc(1'b0), .p4_start_anc(1'b0), .p5_start_anc(core_start_anc),
-    .p3_x_in('0), .p4_x_in('0), .p5_x_in(core_x_in),
-    .p3_err_in('0), .p4_err_in('0), .p5_err_in(core_err_in),
-    .p3_err_valid(1'b1), .p4_err_valid(1'b1), .p5_err_valid(core_err_valid),
+    .p3_sample_tick(1'b0), .p4_sample_tick(p4_sample_tick_w), .p5_sample_tick(core_sample_tick),
+    .p3_start_anc(1'b0), .p4_start_anc(p4_start_anc_w), .p5_start_anc(core_start_anc),
+    .p3_x_in('0), .p4_x_in(p4_x_in_w), .p5_x_in(core_x_in),
+    .p3_err_in('0), .p4_err_in(p4_err_in_w), .p5_err_in(core_err_in),
+    .p3_err_valid(1'b1), .p4_err_valid(p4_err_valid_w), .p5_err_valid(core_err_valid),
     .p5_start_id(core_start_id), .p5_probe_in(core_probe_in), .p5_mic_in(core_mic_in),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .id_done(core_id_done),
     .idle(core_idle), .y_out(core_y_out), .y_valid(core_y_valid)
+  );
+
+  //-------------------------------------------------------------------------
+  // Phase 4: digital closed loop. fxlms_closed_loop_stream.sv and
+  // secondary_path_fir.sv reused unmodified from zu15mini; the AXI-stream
+  // front end that zu15mini feeds from axi_dma is instead driven by
+  // axil_phase4_bridge.sv, a register-triggered single-beat adapter (this
+  // project has no DMA at all -- Phase 4 doesn't need real-time delivery
+  // anyway, only Phase 5's live path is I2S-clocked). enable is MODE-gated
+  // so it's inert whenever Phase 5 (or anything else) is selected instead.
+  //-------------------------------------------------------------------------
+  wire [63:0] p4_s_tdata, p4_m_tdata;
+  wire p4_s_tvalid, p4_s_tready, p4_m_tvalid, p4_m_tready;
+
+  fxlms_closed_loop_stream #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050), .S_LEN(750)) phase4_i (
+    .clk(pl_clk), .rst_n(dma_resetn), .enable(mode == 2'd1),
+    .s_tdata(p4_s_tdata), .s_tkeep(8'hFF), .s_tlast(1'b1),
+    .s_tvalid(p4_s_tvalid), .s_tready(p4_s_tready),
+    .m_tdata(p4_m_tdata), .m_tkeep(), .m_tlast(), .m_tvalid(p4_m_tvalid), .m_tready(p4_m_tready),
+    .busy(), .sample_valid(),
+    .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
+    .dplant_coef_load_data(dplant_coef_load_data),
+    .core_sample_tick(p4_sample_tick_w), .core_start_anc(p4_start_anc_w),
+    .core_x_in(p4_x_in_w), .core_err_in(p4_err_in_w), .core_err_valid(p4_err_valid_w),
+    .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)
+  );
+
+  axil_phase4_bridge #(.DW(24)) phase4_bridge_i (
+    .clk(pl_clk), .rst_n(dma_resetn),
+    .x_in(p4_x_in), .d_in(p4_d_in), .sample_commit(p4_sample_commit),
+    .y_out(p4_y_out), .e_out(p4_e_out), .result_count(p4_result_count),
+    .s_tdata(p4_s_tdata), .s_tvalid(p4_s_tvalid), .s_tready(p4_s_tready),
+    .m_tdata(p4_m_tdata), .m_tvalid(p4_m_tvalid), .m_tready(p4_m_tready)
   );
 
   //-------------------------------------------------------------------------
@@ -233,7 +297,13 @@ module kr260_axil_top (
   wire [63:0] rec_tdata; wire [7:0] rec_tkeep; wire rec_tlast, rec_tvalid;
 
   fxlms_live_stream #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) live_i (
-    .clk(pl_clk), .rst_n(dma_resetn), .enable(audio_enable),
+    // MODE-gated (matching zu15mini's own replay_enable && (mode==2'd2)
+    // pattern): required now that MODE is genuinely switchable, so this
+    // wrapper doesn't misinterpret the shared core's Phase-4 activity as
+    // its own live-ANC result while Phase 4 is selected. Harmless/
+    // redundant while MODE stayed hardwired to Phase 5, which is why it
+    // was previously omitted.
+    .clk(pl_clk), .rst_n(dma_resetn), .enable(audio_enable && (mode == 2'd2)),
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .adc_left_q23(adc_ref_q23), .adc_right_q23(adc_err_q23), .adc_frame_valid(adc_frame_valid),
     .y_out_audio(y_out_audio), .y_out_audio_valid(y_out_audio_valid),
