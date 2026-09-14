@@ -1,0 +1,275 @@
+# Operating the KR260 live FxLMS ANC system remotely
+
+This is an operator runbook for `kr260_axil` -- the live FxLMS active
+noise cancellation design running on two KR260 boards -- written so a
+Claude instance with only network access to the boards (no access to
+this repo checkout) can bring the system up, run it, and interpret
+results. If you *do* have this repo checked out, `docs/kr260_axil_live_
+anc_port.md` has the full design history and rationale; this file is the
+short, practical "how do I drive it" reference.
+
+## 1. What this system is
+
+`kr260_axil` is a Kria KR260 FPGA design implementing:
+- **Live FxLMS ANC** over real I2S audio (mic in, speaker out), with
+  online secondary-path identification.
+- **Live ADC->DAC loopback** (bypasses the ANC core entirely), for
+  testing the raw audio path.
+- **Phase 4**: a fully-digital closed-loop bit-exact regression against
+  MATLAB reference vectors (no live audio needed) -- the standard
+  acceptance test for the ANC core's correctness.
+
+Everything is driven through one AXI4-Lite register bank (no DMA
+anywhere in this design, deliberately) via a small command-line tool,
+`kr260_axil_tool`, that already lives on each board.
+
+## 2. Boards
+
+| IP | Login | Password | Notes |
+|---|---|---|---|
+| `192.168.2.224` | `ubuntu` | `kria8964` | Dedicated to this project. |
+| `192.168.2.226` | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
+
+Both run stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`),
+reachable only on the local `192.168.2.0/24` lab network. Same password
+for both the SSH login and `sudo` on each board.
+
+**Password handling**: this file carries the password in plaintext by
+the repo owner's explicit choice, for direct operability on this private
+lab network. Treat it accordingly if this repo or file is ever shared or
+made public -- it is not a placeholder.
+
+**SSH access**: plain `ssh ubuntu@<ip>` may prompt for a passphrase on
+key auth and fail non-interactively in an unattended session. The
+reliable path used throughout this project is Python's `paramiko` with
+password auth, e.g.:
+
+```python
+import paramiko
+c = paramiko.SSHClient()
+c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+c.connect("192.168.2.224", username="ubuntu", password=PASSWORD, timeout=15)
+stdin, stdout, stderr = c.exec_command("echo hi")
+print(stdout.read().decode())
+c.close()
+```
+
+Commands that need root (writing to `/lib/firmware/xilinx/`, `xmutil`,
+and the register tool itself, since it `mmap`s a UIO device) go through
+`sudo -S -p ''` with the password piped on stdin:
+
+```python
+stdin, stdout, stderr = c.exec_command(
+    "echo " + PASSWORD + " | sudo -S -p '' <command> 2>&1")
+```
+
+## 3. What's already on each board
+
+- App bundle: `/lib/firmware/xilinx/kr260_axil/{kr260_axil_top.bit.bin,
+  kr260_axil_top.dtbo, shell.json}` -- the `xmutil loadapp`/`unloadapp`
+  convention.
+- Prebuilt tool: `/tmp/kr260_axil_tool` (and its source,
+  `/tmp/kr260_axil_tool.c`, if you need to rebuild after a source
+  change: `gcc -O2 -Wall -o kr260_axil_tool kr260_axil_tool.c -lm`).
+- Phase 4 reference vectors: `/tmp/phase4_data/{shat_final_q23_hex.txt,
+  s_true_q23_int.txt, x_q23_int.txt, d_q23_int.txt, y_q23_int.txt,
+  e_q23_int.txt}`.
+- The design is normally already loaded (check with `status` below). If
+  not, or after any redeploy:
+
+```bash
+sudo xmutil unloadapp            # ignore errors if nothing was loaded
+sudo xmutil loadapp kr260_axil   # -> "kr260_axil: loaded to slot 0"
+```
+
+The tool defaults to `/dev/uio5` for the register bank (`-r` overrides
+this). If a command reports it can't open/mmap the device, check
+`ls /sys/class/uio/*/name` for which `uioN` maps to `kr260_axil_regs` --
+the number can shift if other UIO-based apps were loaded first.
+
+## 4. Always start here: a safe, read-only check
+
+**Before running anything that writes registers**, run these two --
+they're bare/read-mostly and match the discipline this board's own
+development history established (earlier hand-written AXI4-Lite RTL on
+this same board hung the whole bus fabric on bad register accesses, not
+recoverable short of a power cycle):
+
+```bash
+sudo /tmp/kr260_axil_tool status
+sudo /tmp/kr260_axil_tool selftest
+```
+
+`status` output looks like:
+```
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+capture_drop_count=0
+```
+`version` should read `0x46584c31` ("ok"); `audio_clk_locked` should be
+1. If either is wrong, stop and investigate before doing anything else
+(wrong bitstream loaded, or a hardware/clocking problem).
+
+`selftest` writes a few scratch registers and reads them back; it should
+end with `SELFTEST_PASS`.
+
+## 5. Command reference
+
+Full usage (`/tmp/kr260_axil_tool` with no args also prints this):
+
+```
+kr260_axil_tool clock-check
+kr260_axil_tool status
+kr260_axil_tool selftest
+kr260_axil_tool version-loop [n]
+kr260_axil_tool monitor -t seconds
+kr260_axil_tool identify -t seconds [-o shat.hex]
+kr260_axil_tool live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]
+kr260_axil_tool loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]
+kr260_axil_tool load-shat -s shat.hex
+kr260_axil_tool phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt
+```
+
+- `clock-check`: confirms the audio clock is locked. Quick smoke test.
+- `status`: one-shot snapshot (see above).
+- `selftest`: bare register read/write round-trip, no audio involved.
+- `version-loop [n]`: reads the version register `n` times (default
+  5000) as a stress/stability check -- should never mismatch.
+- `monitor -t seconds`: polls `status` every second for the given
+  duration -- useful for watching ADC/DAC peak levels or fault flags
+  live without changing any mode.
+- `identify -t seconds [-o shat.hex]`: runs online secondary-path
+  identification for the given duration (mic must be capturing a probe
+  signal through the real acoustic path), optionally saving the learned
+  `shat` coefficients to a hex file for later reuse.
+- `live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s
+  shat.hex]`: runs live FxLMS ANC for the given duration. `-g` sets
+  output gain in Q1.23 fixed point (`1<<23` = unity, the default). `-s`
+  preloads a previously-identified `shat` instead of starting from
+  scratch. **This drives the real speaker** -- expect audible antinoise
+  output.
+- `loopback -t seconds [-E] [-g ...] [-l ...] [-R ...]`: direct ADC->DAC
+  passthrough, bypassing the ANC core entirely (tests the raw I2S path).
+  `-E` selects the error-mic channel instead of the reference-mic
+  channel. **Caution**: at unity gain with the mic and speaker in normal
+  proximity, this builds real acoustic feedback -- peak levels climb
+  over tens of seconds. Prefer short runs (`-t 3` to `-t 5`) or reduced
+  gain (`-g`) for anything longer.
+- `load-shat -s shat.hex`: loads a secondary-path coefficient file into
+  the core without running anything else.
+- `phase4 -k ... -p ... -x ... -d ... -y ... -e ...`: the digital
+  closed-loop bit-exact regression, **no live audio involved** --
+  submits all 48000 samples from `-x`/`-d` through the shared core and a
+  digital model of the secondary path (`-p` = the plant coefficients),
+  comparing the resulting `y`/`e` against the `-y`/`-e` reference files.
+
+  Run it as:
+  ```bash
+  cd /tmp && sudo ./kr260_axil_tool phase4 \
+    -k phase4_data/shat_final_q23_hex.txt \
+    -p phase4_data/s_true_q23_int.txt \
+    -x phase4_data/x_q23_int.txt \
+    -d phase4_data/d_q23_int.txt \
+    -y phase4_data/y_q23_int.txt \
+    -e phase4_data/e_q23_int.txt
+  ```
+  Expected output on a healthy board:
+  ```
+  loading 750 shat coefficients...
+  loading 750 digital-plant (s_test) coefficients...
+  running 48000 samples...
+  Y_COMPARE total=48000 mismatches=0
+  E_COMPARE total=48000 mismatches=0
+  PHASE4_CLOSED_LOOP: PASS
+  ANC_PERFORMANCE: disturbance_rms=4671636.8 residual_rms(hw)=914232.7 residual_rms(matlab_ref)=914232.7 output_rms(hw)=1040377.8
+  ANC_PERFORMANCE: attenuation(hw)=14.17 dB  attenuation(matlab_ref)=14.17 dB
+  ```
+  `PHASE4_CLOSED_LOOP: FAIL` with any nonzero mismatch count means a real
+  regression -- don't dismiss small mismatch counts as noise; this test
+  is designed to be exactly reproducible bit-for-bit. The `ANC_PERFORMANCE`
+  line reports actual noise attenuation in dB even when there's a
+  mismatch, which is useful context (a handful of LSB-level mismatches
+  can still correspond to a negligible dB-scale difference) but does not
+  substitute for a clean PASS. Takes about 15-30 seconds; the register
+  bank is otherwise idle throughout, no speaker output.
+
+  The core auto-restores to live mode (mode 2) after `phase4` finishes,
+  so it's always safe to run `live`/`loopback` right after.
+
+  If `/tmp/phase4_data/` is missing or you suspect it's stale, the
+  authoritative copies live in this repo at
+  `matlab/matlab_out_bittrue_fixed_v2_24k/{x,d,s_true,y,e}_q23_int.txt`
+  and `shat_final_q23_hex.txt` -- copy all six files over via `sftp`/`scp`.
+
+## 6. Redeploying a new build
+
+If the RTL or `kr260_axil_tool.c` changes in this repo and needs to go
+onto a board:
+
+1. **Rebuild the bitstream** (from `kr260_dma/fpga/` in this repo):
+   ```bash
+   vivado -mode batch -source build_axil.tcl -log build_axil.log
+   ```
+   Watch for `SYNTH_OK`, `IMPL_OK`, `BUILD_AXIL_DONE` in the log (grep
+   for these anchored to start-of-line -- Vivado echoes the script's own
+   comments containing these same strings, which is a false-positive
+   trap if you grep unanchored).
+
+2. **Regenerate the device tree** (only needed if the register bank's
+   port list changed; the `.bit.bin` alone is enough for a pure RTL
+   logic change with the same ports):
+   ```bash
+   cd dts_gen_axil && xsct gen_dt.tcl
+   ```
+   Then **manually patch** `kr260_axil_platform/psu_cortexa53_0/
+   device_tree_domain/bsp/pl.dtsi`: XSCT's auto-generated node for the
+   register bank needs its `compatible` string replaced with
+   `"generic-uio"` and the `clock-names`/`clocks` lines removed (XSCT
+   emits a project-specific `xlnx,...` compatible string that the
+   generic UIO driver doesn't match), e.g.:
+   ```dts
+   kr260_axil_regs_0: kr260_axil_regs@80000000 {
+       compatible = "generic-uio";
+       reg = <0x0 0x80000000 0x0 0x1000>;
+   };
+   ```
+   Then compile it: `dtc -@ -O dtb -i . pl.dtsi -o pl.dtbo` (run from the
+   `bsp` directory so relative includes resolve).
+
+3. **Assemble the app bundle**:
+   ```bash
+   cp kr260_axil/kr260_axil.runs/impl_1/kr260_axil_top.bin \
+      app_axil/kr260_axil_top.bit.bin
+   cp dts_gen_axil/kr260_axil_platform/psu_cortexa53_0/device_tree_domain/bsp/pl.dtbo \
+      app_axil/kr260_axil_top.dtbo
+   ```
+
+4. **Deploy to a board**: copy `kr260_axil_top.bit.bin` and
+   `kr260_axil_top.dtbo` (and `kr260_axil_tool.c`, rebuilding it on-board
+   with `gcc`, if the tool changed too) over `sftp`, then:
+   ```bash
+   sudo xmutil unloadapp
+   sudo cp kr260_axil_top.bit.bin kr260_axil_top.dtbo /lib/firmware/xilinx/kr260_axil/
+   sudo xmutil loadapp kr260_axil
+   ```
+   Immediately re-run `status`/`selftest` (Section 4) before anything
+   else.
+
+## 7. Troubleshooting notes
+
+- `version` reads something other than `0x46584c31`: the wrong
+  bitstream is loaded, or the app didn't reload cleanly -- `unloadapp`
+  then `loadapp` again and recheck.
+- `audio_clk_locked=0`: clocking problem, not a register/software issue
+  -- check nothing else is fighting for the same clock resources
+  (unlikely unless another app bundle is also loaded).
+- A register command hangs and doesn't return: **do not** try to kill
+  and retry blindly -- a bad AXI4-Lite transaction can wedge the whole
+  bus fabric on this hardware, which only a power cycle clears. Stop and
+  report back rather than repeating the same command.
+- `loopback` peak levels climbing over a run: expected acoustic feedback
+  at higher gains/durations, not a fault, as long as `adc_peak_q23`
+  exactly tracks `dac_peak_q23` (bit-exact passthrough) and
+  `live_faults` stays `0x0`.
