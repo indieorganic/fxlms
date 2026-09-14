@@ -1,0 +1,224 @@
+`timescale 1ns/1ps
+// Unit test for kr260_axil_regs.sv -- the AXI4-Lite replacement for
+// kr260_fxlms_regs_bridge.sv's BRAM-based control interface. Drives real
+// AXI4-Lite write/read transactions (not a behavioral memory model, since
+// there's no BRAM in this design at all) and checks the exact same
+// register semantics already validated in tb_kr260_fxlms_regs_bridge.sv,
+// adapted for the fact that doorbells here fire on every write (no
+// value-change tracking needed -- see kr260_axil_regs.sv's header).
+module tb_kr260_axil_regs;
+  localparam int PATH_ADDR_W = 10;
+
+  logic ACLK = 0, ARESETN = 0;
+  always #5 ACLK = ~ACLK;
+
+  logic [7:0]  AWADDR;
+  logic        AWVALID, AWREADY;
+  logic [31:0] WDATA;
+  logic [3:0]  WSTRB;
+  logic        WVALID, WREADY;
+  logic [1:0]  BRESP;
+  logic        BVALID, BREADY;
+  logic [7:0]  ARADDR;
+  logic        ARVALID, ARREADY;
+  logic [31:0] RDATA;
+  logic [1:0]  RRESP;
+  logic        RVALID, RREADY;
+
+  logic dma_sw_reset, audio_enable, id_enable, audio_ch_swap, audio_ref_invert, audio_err_invert;
+  logic signed [23:0] output_gain_q23;
+  logic output_mute;
+  logic [7:0] output_gain_ramp_step;
+  logic [23:0] limiter_threshold_q23;
+  logic [31:0] watchdog_cycles;
+  logic heartbeat, record_source_raw;
+  logic load_shat;
+  logic [PATH_ADDR_W-1:0] shat_load_addr, shat_read_addr;
+  logic signed [23:0] shat_load_data;
+  logic signed [23:0] shat_read_data;
+  logic busy;
+  logic audio_clk_locked, adc_fifo_overflow, adc_fifo_underflow, dac_fifo_overflow, dac_fifo_underflow;
+  logic [3:0] live_faults;
+  logic [23:0] adc_peak_q23, dac_peak_q23;
+  logic [31:0] id_completed, capture_drop_count;
+
+  kr260_axil_regs #(.PATH_ADDR_W(PATH_ADDR_W)) dut (
+    .ACLK(ACLK), .ARESETN(ARESETN),
+    .AWADDR(AWADDR), .AWVALID(AWVALID), .AWREADY(AWREADY),
+    .WDATA(WDATA), .WSTRB(WSTRB), .WVALID(WVALID), .WREADY(WREADY),
+    .BRESP(BRESP), .BVALID(BVALID), .BREADY(BREADY),
+    .ARADDR(ARADDR), .ARVALID(ARVALID), .ARREADY(ARREADY),
+    .RDATA(RDATA), .RRESP(RRESP), .RVALID(RVALID), .RREADY(RREADY),
+    .dma_sw_reset(dma_sw_reset), .audio_enable(audio_enable), .id_enable(id_enable),
+    .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
+    .output_gain_q23(output_gain_q23), .output_mute(output_mute),
+    .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
+    .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
+    .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
+    .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
+    .busy(busy), .audio_clk_locked(audio_clk_locked),
+    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
+    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+    .live_faults(live_faults), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23),
+    .id_completed(id_completed), .capture_drop_count(capture_drop_count)
+  );
+
+  // Byte offsets, mirroring the DUT's own localparams.
+  localparam int CW_SCRATCH=8'h00, CW_DMA_RESET=8'h04, CW_AUDIO_ENABLE=8'h08, CW_AUDIO_CTRL=8'h0C,
+                 CW_OUTPUT_GAIN=8'h10, CW_OUTPUT_CTRL=8'h14, CW_LIMITER_THRESHOLD=8'h18, CW_ID_ENABLE=8'h1C,
+                 CW_WATCHDOG_CYCLES=8'h20, CW_HEARTBEAT_COMMIT=8'h24, CW_COEF_ADDR=8'h28, CW_COEF_DATA=8'h2C,
+                 CW_COEF_COMMIT=8'h30, CW_SHAT_READ_ADDR=8'h34, CW_RECORD_SOURCE_RAW=8'h38,
+                 CW_STATUS_CLEAR_COMMIT=8'h3C;
+  localparam int SW_VERSION=8'h40, SW_AUDIO_STATUS=8'h44, SW_ID_COMPLETED=8'h48, SW_LIVE_FAULTS=8'h4C,
+                 SW_ADC_PEAK=8'h50, SW_DAC_PEAK=8'h54, SW_SHAT_READ_DATA=8'h58, SW_CAPTURE_DROP_COUNT=8'h5C,
+                 SW_SCRATCH_ECHO=8'h60;
+
+  int errors = 0;
+  task automatic check(string what, logic [31:0] got, logic [31:0] expect_);
+    if (got !== expect_) begin
+      $display("FAIL: %s got=0x%08x expect=0x%08x", what, got, expect_);
+      errors++;
+    end
+  endtask
+
+  // Minimal AXI4-Lite master BFM tasks. Each channel's own valid/ready
+  // completion is tracked independently and de-asserted the very next
+  // cycle it's observed, so there's no dependence on exactly when a
+  // simulator re-evaluates combinational logic relative to a same-edge
+  // register update -- deliberately avoiding that whole class of subtle,
+  // simulator-specific race.
+  task automatic axi_write(logic [7:0] addr, logic [31:0] data);
+    bit aw_done = 0, w_done = 0, b_done = 0;
+    AWADDR <= addr; AWVALID <= 1'b1;
+    WDATA <= data; WSTRB <= 4'hF; WVALID <= 1'b1;
+    BREADY <= 1'b1;
+    while (!(aw_done && w_done && b_done)) begin
+      @(posedge ACLK);
+      if (AWVALID && AWREADY) begin AWVALID <= 1'b0; aw_done = 1; end
+      if (WVALID && WREADY)   begin WVALID  <= 1'b0; w_done  = 1; end
+      if (BVALID && BREADY)   begin BREADY  <= 1'b0; b_done  = 1; end
+    end
+  endtask
+
+  task automatic axi_read(logic [7:0] addr, output logic [31:0] data);
+    bit ar_done = 0, r_done = 0;
+    ARADDR <= addr; ARVALID <= 1'b1;
+    RREADY <= 1'b1;
+    while (!(ar_done && r_done)) begin
+      @(posedge ACLK);
+      if (ARVALID && ARREADY) begin ARVALID <= 1'b0; ar_done = 1; end
+      if (RVALID && RREADY)   begin data = RDATA; RREADY <= 1'b0; r_done = 1; end
+    end
+  endtask
+
+  logic [31:0] rd;
+
+  initial begin
+    AWADDR = '0; AWVALID = 0; WDATA = '0; WSTRB = '0; WVALID = 0; BREADY = 0;
+    ARADDR = '0; ARVALID = 0; RREADY = 0;
+    busy = 1'b0; audio_clk_locked = 1'b0;
+    adc_fifo_overflow = 0; adc_fifo_underflow = 0; dac_fifo_overflow = 0; dac_fifo_underflow = 0;
+    live_faults = 4'd0; adc_peak_q23 = 24'd0; dac_peak_q23 = 24'd0;
+    id_completed = 32'd0; capture_drop_count = 32'd0;
+    shat_read_data = 24'sd0;
+
+    repeat (4) @(posedge ACLK);
+    ARESETN = 1'b1;
+    @(posedge ACLK);
+
+    // Reset-value sanity: real registers, so these hold forever (unlike
+    // the BRAM design's transient reset-value caveat).
+    check("reset output_mute", output_mute, 1);
+    check("reset audio_enable", audio_enable, 0);
+
+    // ---- Plain scalar passthrough ----
+    axi_write(CW_AUDIO_ENABLE, 32'd1);
+    axi_write(CW_OUTPUT_GAIN, 32'h00_400000); // Q1.23 0.5
+    axi_write(CW_AUDIO_CTRL, 32'b011); // ref_invert, ch_swap
+    check("audio_enable passthrough", audio_enable, 1);
+    check("output_gain passthrough", output_gain_q23, 24'h400000);
+    check("ch_swap", audio_ch_swap, 1);
+    check("ref_invert", audio_ref_invert, 1);
+    check("err_invert", audio_err_invert, 0);
+
+    // ---- VERSION word (real AXI4-Lite read, no scan latency at all) ----
+    axi_read(SW_VERSION, rd);
+    check("version word", rd, 32'h4658_4C31);
+
+    // ---- AUDIO_STATUS live bit + sticky bits + clear doorbell ----
+    audio_clk_locked = 1'b1;
+    adc_fifo_overflow = 1'b1;
+    @(posedge ACLK);
+    adc_fifo_overflow = 1'b0;
+    @(posedge ACLK);
+    axi_read(SW_AUDIO_STATUS, rd);
+    check("audio_status locked+sticky_ovf", rd, 32'b011);
+    axi_write(CW_STATUS_CLEAR_COMMIT, 32'd0); // any write clears -- value doesn't matter
+    axi_read(SW_AUDIO_STATUS, rd);
+    check("audio_status cleared", rd, 32'b001); // still locked, sticky cleared
+
+    // ---- Heartbeat doorbell: pulses exactly once per write, even for a
+    // repeated identical value (the real improvement over the BRAM
+    // design's value-change-detection workaround). ----
+    fork
+      begin: watch_hb
+        automatic int pulses = 0;
+        repeat (8) begin
+          @(posedge ACLK);
+          if (heartbeat) pulses++;
+        end
+        check("heartbeat pulse count", pulses, 1);
+      end
+      axi_write(CW_HEARTBEAT_COMMIT, 32'd1);
+    join
+
+    fork
+      begin: watch_hb_repeat
+        automatic int pulses = 0;
+        repeat (8) begin
+          @(posedge ACLK);
+          if (heartbeat) pulses++;
+        end
+        check("heartbeat repeat-value STILL pulses", pulses, 1);
+      end
+      axi_write(CW_HEARTBEAT_COMMIT, 32'd1); // same value as before -- must still fire
+    join
+
+    // ---- ID_ENABLE busy-gate ----
+    busy = 1'b1;
+    axi_write(CW_ID_ENABLE, 32'd1);
+    check("id_enable held off while busy", id_enable, 0);
+    busy = 1'b0;
+    axi_write(CW_ID_ENABLE, 32'd1);
+    check("id_enable accepted once idle", id_enable, 1);
+
+    // ---- Coefficient load: address set, two commits must auto-increment,
+    // a repeated commit value must still fire (unlike the BRAM design). ----
+    axi_write(CW_COEF_ADDR, 32'd5);
+    axi_write(CW_COEF_DATA, 32'sh00_000A); // +10
+    axi_write(CW_COEF_COMMIT, 32'd1);
+    check("first commit load_addr", shat_load_addr, 5);
+    check("first commit load_data", shat_load_data, 32'sh00_000A);
+
+    axi_write(CW_COEF_DATA, 32'sh00_000B); // +11, address counter should now be 6
+    axi_write(CW_COEF_COMMIT, 32'd1); // SAME value as before -- must still fire
+    check("second commit auto-incremented addr", shat_load_addr, 6);
+    check("second commit load_data", shat_load_data, 32'sh00_000B);
+
+    // ---- shat readback passthrough (combinational on the core side) ----
+    axi_write(CW_SHAT_READ_ADDR, 32'd42);
+    shat_read_data = 24'sd123;
+    check("shat_read_addr passthrough", shat_read_addr, 42);
+    axi_read(SW_SHAT_READ_DATA, rd);
+    check("shat_read_data mirrored to status", rd, 32'sd123);
+
+    // ---- SCRATCH / SCRATCH_ECHO roundtrip ----
+    axi_write(CW_SCRATCH, 32'hDEAD_BEEF);
+    axi_read(SW_SCRATCH_ECHO, rd);
+    check("scratch echo", rd, 32'hDEAD_BEEF);
+
+    if (errors == 0) $display("KR260_AXIL_REGS_PASS");
+    else $display("KR260_AXIL_REGS_FAIL: %0d error(s)", errors);
+    $finish;
+  end
+endmodule

@@ -1,0 +1,18 @@
+#e1(13Sep2026:16:20:28): source ./xcelium.d/env.d/env.history.13Sep2026_16_20_28
+s1(13Sep2026:16:20:28):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l tb_48khz.log 
+#e2(13Sep2026:21:32:38): source ./xcelium.d/env.d/env.history.13Sep2026_21_32_38
+s2(13Sep2026:21:32:38):  xrun -64bit -sv -top tb_i2s_record_stream -define DEBUG_RECORD /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l /tmp/debug_record.log 
+#e3(13Sep2026:21:33:11): source ./xcelium.d/env.d/env.history.13Sep2026_21_33_11
+s3(13Sep2026:21:33:11):  xrun -64bit -sv -top tb_debug /tmp/tb_debug.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l /tmp/dbg.log 
+#e4(14Sep2026:09:02:46): source ./xcelium.d/env.d/env.history.14Sep2026_09_02_46
+s4(14Sep2026:09:02:46):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e5(14Sep2026:09:03:04): source ./xcelium.d/env.d/env.history.14Sep2026_09_03_04
+s5(14Sep2026:09:03:04):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e6(14Sep2026:09:03:24): source ./xcelium.d/env.d/env.history.14Sep2026_09_03_24
+s6(14Sep2026:09:03:24):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e7(14Sep2026:09:03:51): source ./xcelium.d/env.d/env.history.14Sep2026_09_03_51
+s7(14Sep2026:09:03:51):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e8(14Sep2026:09:06:47): source ./xcelium.d/env.d/env.history.14Sep2026_09_06_47
+s8(14Sep2026:09:06:47):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e9(14Sep2026:09:07:41): source ./xcelium.d/env.d/env.history.14Sep2026_09_07_41
+s9(14Sep2026:09:07:41):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 

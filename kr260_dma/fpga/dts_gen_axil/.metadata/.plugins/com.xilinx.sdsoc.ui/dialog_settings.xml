@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="sdx.custom.platform.repository.locations" value="/data/fxlms/kr260_dma/fpga/dts_gen_axil/kr260_axil_platform/export/kr260_axil_platform"/>
+	<item key="sdx.custom.platform.repository.last.directory.dialog.location" value="/data/fxlms/kr260_dma/fpga/dts_gen_axil/kr260_axil_platform/export/kr260_axil_platform"/>
+</section>
