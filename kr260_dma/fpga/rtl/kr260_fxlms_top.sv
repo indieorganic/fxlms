@@ -1,0 +1,381 @@
+`timescale 1ns/1ps
+// KR260 live FxLMS active-noise-cancellation top level -- Milestone 1 of
+// porting zu15mini's FxLMS system to KR260 (see
+// docs/kr260_fxlms_live_anc_port.md). Live-ANC-only: zu15mini's Phase 3
+// (replay) and Phase 4 (digital closed loop) modes are dropped, since
+// kr260_audio_tool already covers WAV playback/record independently and
+// more simply, and Phase 3/4 were themselves just verification aids for
+// the shared FxLMS core before connecting real hardware -- confidence this
+// port inherits for free, since anc_fxlms_24k_bram.sv and friends are
+// reused verbatim, unmodified, from zu15mini. No DMA/AXI-stream anywhere
+// in this milestone either: the optional diagnostic recording tap
+// (fxlms_live_stream's m_tdata/m_tvalid) is deferred to Milestone 2, once
+// this milestone's control path is confirmed solid on real hardware.
+//
+// Control/coefficient interface is kr260_fxlms_regs_bridge.sv, backed by
+// two axi_bram_ctrl + BRAM pairs in the block design -- not a custom
+// AXI4-Lite slave. See that module's header comment for why: a hand-
+// written AXI4-Lite register bank hard-hung this exact board on every
+// access earlier in this project, root cause never found.
+module kr260_fxlms_top (
+  // External 25MHz oscillator, pin C3 -- same audio MMCM reference already
+  // established and proven in kr260_top.sv.
+  input  wire clk_25m,
+
+  output wire fan_en_b,
+
+  // Pmod I2S2 on PMOD1, identical wiring to kr260_top.sv.
+  output wire i2s_dac_mclk,
+  output wire i2s_dac_lrclk,
+  output wire i2s_dac_bclk,
+  output wire i2s_dac_sdata,
+
+  output wire i2s_adc_mclk,
+  output wire i2s_adc_lrclk,
+  output wire i2s_adc_bclk,
+  input  wire i2s_adc_sdata
+);
+  wire pl_clk, pl_resetn;
+
+  // CTRL_BRAM / STATUS_BRAM native port B, broken out of the block design
+  // to this wrapper (Port A of each stays inside the BD, driven by its own
+  // axi_bram_ctrl on M_AXI_HPM0_FPD -- the same PS master port already
+  // proven safe for axi_dma/axi_gpio in kr260_audio).
+  wire [31:0] ctrl_bram_addrb;
+  wire [31:0] ctrl_bram_doutb;
+  wire [31:0] status_bram_addrb;
+  wire [31:0] status_bram_dinb;
+
+  kria_fxlms_kit bd_i (
+    .ctrl_bram_addrb   (ctrl_bram_addrb),
+    .ctrl_bram_doutb   (ctrl_bram_doutb),
+    .status_bram_addrb (status_bram_addrb),
+    .status_bram_dinb  (status_bram_dinb),
+    .fan_en_b (fan_en_b),
+    .pl_clk   (pl_clk),
+    .pl_resetn(pl_resetn)
+  );
+
+  //-------------------------------------------------------------------------
+  // Control/coefficient bridge (pl_clk domain throughout, no CDC).
+  //-------------------------------------------------------------------------
+  wire dma_sw_reset, audio_enable, id_enable;
+  wire audio_ch_swap, audio_ref_invert, audio_err_invert;
+  wire signed [23:0] output_gain_q23;
+  wire output_mute;
+  wire [7:0] output_gain_ramp_step;
+  wire [23:0] limiter_threshold_q23;
+  wire [31:0] watchdog_cycles;
+  wire heartbeat, record_source_raw;
+  wire load_shat;
+  wire [9:0] shat_load_addr, shat_read_addr;
+  wire signed [23:0] shat_load_data;
+  wire signed [23:0] shat_read_data;
+  wire busy;
+  wire audio_clk_locked_pl;
+  wire adc_fifo_overflow, adc_fifo_underflow, dac_fifo_overflow, dac_fifo_underflow;
+  wire [3:0] live_faults;
+  wire [23:0] adc_peak_q23, dac_peak_q23;
+  wire [31:0] id_completed, capture_drop_count;
+
+  kr260_fxlms_regs_bridge #(.PATH_ADDR_W(10)) regs_bridge_i (
+    .clk(pl_clk), .rst_n(pl_resetn),
+    .ctrl_bram_addrb(ctrl_bram_addrb), .ctrl_bram_doutb(ctrl_bram_doutb),
+    .status_bram_addrb(status_bram_addrb), .status_bram_dinb(status_bram_dinb),
+    .dma_sw_reset(dma_sw_reset), .audio_enable(audio_enable), .id_enable(id_enable),
+    .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
+    .output_gain_q23(output_gain_q23), .output_mute(output_mute),
+    .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
+    .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
+    .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
+    .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
+    .busy(busy), .audio_clk_locked(audio_clk_locked_pl),
+    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
+    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+    .live_faults(live_faults), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23),
+    .id_completed(id_completed), .capture_drop_count(capture_drop_count)
+  );
+
+  // dma_sw_reset only resets this design's own fabric logic (dma_resetn
+  // below), not the BRAM/axi_bram_ctrl path itself -- same convention
+  // kr260_top.sv already uses for its DMA_RESET bit.
+  wire dma_resetn;
+  dma_reset_ctrl dma_reset_ctrl_i (
+    .clk(pl_clk), .base_resetn(pl_resetn),
+    .reset_btn_n(1'b1), .sw_reset(dma_sw_reset),
+    .dma_resetn(dma_resetn)
+  );
+
+  //-------------------------------------------------------------------------
+  // Audio clock domain -- identical MMCM/reset-sync structure to
+  // kr260_top.sv (already proven on this board): audio_clk (~24.576MHz,
+  // RX/live-core rate) and audio_clk_tx (~49.152MHz, TX rate), exact 2:1
+  // ratio.
+  //-------------------------------------------------------------------------
+  wire audio_clk, audio_clk_tx, audio_mmcm_locked;
+  clk_wiz_audio clk_wiz_audio_inst (
+    .audio_clk(audio_clk), .audio_clk_tx(audio_clk_tx),
+    .resetn(pl_resetn), .locked(audio_mmcm_locked), .clk_in1(clk_25m)
+  );
+
+  logic audio_rst_n_sync1, audio_rst_n_sync2;
+  always_ff @(posedge audio_clk or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      audio_rst_n_sync1 <= 1'b0; audio_rst_n_sync2 <= 1'b0;
+    end else begin
+      audio_rst_n_sync1 <= 1'b1; audio_rst_n_sync2 <= audio_rst_n_sync1;
+    end
+  end
+  wire audio_rst_n = audio_rst_n_sync2;
+
+  logic audio_enable_sync1, audio_enable_sync2;
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin
+      audio_enable_sync1 <= 1'b0; audio_enable_sync2 <= 1'b0;
+    end else begin
+      audio_enable_sync1 <= audio_enable; audio_enable_sync2 <= audio_enable_sync1;
+    end
+  end
+  wire audio_active_rst_n = audio_rst_n && audio_enable_sync2;
+
+  logic audio_rst_n_tx_sync1, audio_rst_n_tx_sync2;
+  always_ff @(posedge audio_clk_tx or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      audio_rst_n_tx_sync1 <= 1'b0; audio_rst_n_tx_sync2 <= 1'b0;
+    end else begin
+      audio_rst_n_tx_sync1 <= 1'b1; audio_rst_n_tx_sync2 <= audio_rst_n_tx_sync1;
+    end
+  end
+  wire audio_rst_n_tx = audio_rst_n_tx_sync2;
+
+  logic audio_enable_tx_sync1, audio_enable_tx_sync2;
+  always_ff @(posedge audio_clk_tx or negedge audio_rst_n_tx) begin
+    if (!audio_rst_n_tx) begin
+      audio_enable_tx_sync1 <= 1'b0; audio_enable_tx_sync2 <= 1'b0;
+    end else begin
+      audio_enable_tx_sync1 <= audio_enable; audio_enable_tx_sync2 <= audio_enable_tx_sync1;
+    end
+  end
+  wire audio_active_rst_n_tx = audio_rst_n_tx && audio_enable_tx_sync2;
+
+  wire mclk, bclk, lrclk, bclk_rise_en, bclk_fall_en;
+  wire [4:0] bit_pos;
+  audio_clk_gen audio_clk_gen_rx (
+    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+    .mclk(mclk), .bclk(bclk), .lrclk(lrclk),
+    .bclk_rise_en(bclk_rise_en), .bclk_fall_en(bclk_fall_en), .bit_pos(bit_pos)
+  );
+
+  wire mclk_tx, bclk_tx, lrclk_tx, bclk_rise_en_tx, bclk_fall_en_tx;
+  wire [4:0] bit_pos_tx;
+  audio_clk_gen audio_clk_gen_tx (
+    .audio_clk(audio_clk_tx), .audio_rst_n(audio_active_rst_n_tx),
+    .mclk(mclk_tx), .bclk(bclk_tx), .lrclk(lrclk_tx),
+    .bclk_rise_en(bclk_rise_en_tx), .bclk_fall_en(bclk_fall_en_tx), .bit_pos(bit_pos_tx)
+  );
+
+  logic audio_clk_locked_sync1, audio_clk_locked_sync2;
+  always_ff @(posedge pl_clk or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      audio_clk_locked_sync1 <= 1'b0; audio_clk_locked_sync2 <= 1'b0;
+    end else begin
+      audio_clk_locked_sync1 <= audio_mmcm_locked; audio_clk_locked_sync2 <= audio_clk_locked_sync1;
+    end
+  end
+  assign audio_clk_locked_pl = audio_clk_locked_sync2;
+
+  //-------------------------------------------------------------------------
+  // I2S RX, with the same channel-swap/sign-invert correction zu15mini's
+  // fpga_top.sv applies ahead of the FxLMS wrapper (per-cable-wiring
+  // correction, not part of the bit-exact FxLMS datapath).
+  //-------------------------------------------------------------------------
+  wire signed [23:0] adc_left_q23, adc_right_q23;
+  wire adc_frame_valid;
+  i2s_rx #(.DW(24)) i2s_rx_i (
+    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+    .lrclk(lrclk), .bclk_rise_en(bclk_rise_en), .bit_pos(bit_pos),
+    .sdata(i2s_adc_sdata),
+    .adc_left_q23(adc_left_q23), .adc_right_q23(adc_right_q23), .frame_valid(adc_frame_valid)
+  );
+
+  wire signed [23:0] adc_ref_raw = audio_ch_swap ? adc_right_q23 : adc_left_q23;
+  wire signed [23:0] adc_err_raw = audio_ch_swap ? adc_left_q23  : adc_right_q23;
+  wire signed [23:0] adc_ref_q23 = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
+  wire signed [23:0] adc_err_q23 = audio_err_invert ? -adc_err_raw : adc_err_raw;
+
+  //-------------------------------------------------------------------------
+  // Shared FxLMS core via the byte-for-byte-unmodified zu15mini
+  // fxlms_core_arbiter.sv -- kept at its original full port list (mode,
+  // p3_*/p4_*/p5_*) rather than trimmed, specifically so zu15mini's own
+  // existing testbenches (tb_phase5_serial.sv etc.) keep instantiating it
+  // completely unmodified too. mode is hardwired to 2 (Phase 5 live) and
+  // p3_*/p4_* are tied off exactly like tb_phase5_serial.sv already does
+  // for its own unused Phase 3/4 arms -- this project only ever drives the
+  // p5_* bundle.
+  //-------------------------------------------------------------------------
+  wire core_sample_tick, core_start_anc;
+  wire signed [23:0] core_x_in, core_err_in;
+  wire core_err_valid;
+  wire core_start_id;
+  wire signed [23:0] core_probe_in, core_mic_in;
+  wire core_idle, core_id_done;
+  wire signed [23:0] core_y_out;
+  wire core_y_valid;
+
+  fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) core_arb_i (
+    .clk(pl_clk), .rst_n(dma_resetn), .mode(2'd2),
+    .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
+    .p3_sample_tick(1'b0), .p4_sample_tick(1'b0), .p5_sample_tick(core_sample_tick),
+    .p3_start_anc(1'b0), .p4_start_anc(1'b0), .p5_start_anc(core_start_anc),
+    .p3_x_in('0), .p4_x_in('0), .p5_x_in(core_x_in),
+    .p3_err_in('0), .p4_err_in('0), .p5_err_in(core_err_in),
+    .p3_err_valid(1'b1), .p4_err_valid(1'b1), .p5_err_valid(core_err_valid),
+    .p5_start_id(core_start_id), .p5_probe_in(core_probe_in), .p5_mic_in(core_mic_in),
+    .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .id_done(core_id_done),
+    .idle(core_idle), .y_out(core_y_out), .y_valid(core_y_valid)
+  );
+
+  //-------------------------------------------------------------------------
+  // Live I2S closed loop. No DMA in this milestone: the recording tap is
+  // simply never read (m_tready tied high so it can never apply
+  // backpressure to the live audio path, per fxlms_live_stream.sv's own
+  // single-entry-register/drop-and-count design for exactly this case).
+  //-------------------------------------------------------------------------
+  wire signed [23:0] y_out_audio;
+  wire y_out_audio_valid;
+  wire [63:0] rec_tdata; wire [7:0] rec_tkeep; wire rec_tlast, rec_tvalid;
+
+  fxlms_live_stream #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) live_i (
+    .clk(pl_clk), .rst_n(dma_resetn), .enable(audio_enable),
+    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+    .adc_left_q23(adc_ref_q23), .adc_right_q23(adc_err_q23), .adc_frame_valid(adc_frame_valid),
+    .y_out_audio(y_out_audio), .y_out_audio_valid(y_out_audio_valid),
+    .m_tdata(rec_tdata), .m_tkeep(rec_tkeep), .m_tlast(rec_tlast),
+    .m_tvalid(rec_tvalid), .m_tready(1'b1),
+    .capture_drop_count(capture_drop_count),
+    .busy(busy), .sample_valid(),
+    .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
+    .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+    .id_enable(id_enable), .record_source_raw(record_source_raw),
+    .core_id_done(core_id_done), .core_start_id(core_start_id),
+    .core_probe_in(core_probe_in), .core_mic_in(core_mic_in), .id_completed(id_completed),
+    .core_sample_tick(core_sample_tick), .core_start_anc(core_start_anc),
+    .core_x_in(core_x_in), .core_err_in(core_err_in), .core_err_valid(core_err_valid),
+    .core_idle(core_idle), .core_y_out(core_y_out), .core_y_valid(core_y_valid)
+  );
+
+  //-------------------------------------------------------------------------
+  // Output stage (gain/ramp/limiter/mute) + fault monitor, then upsample
+  // to the TX domain exactly like kr260_top.sv's playback path.
+  //-------------------------------------------------------------------------
+  wire live_enabled = audio_enable;
+
+  // adc_frame_pulse: edge-detected version of adc_frame_valid in the
+  // pl_clk domain, for audio_fault_monitor's frame-timeout check --
+  // mirrors zu15mini's fpga_top.sv adc_frame_pulse generation. Declared
+  // ahead of live_fault_monitor_i below since it's used in that
+  // instantiation's port map.
+  logic adc_frame_pulse_sync1, adc_frame_pulse_sync2, adc_frame_previous;
+  always_ff @(posedge pl_clk or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      adc_frame_pulse_sync1 <= 1'b0; adc_frame_pulse_sync2 <= 1'b0; adc_frame_previous <= 1'b0;
+    end else begin
+      adc_frame_pulse_sync1 <= adc_frame_valid; adc_frame_pulse_sync2 <= adc_frame_pulse_sync1;
+      adc_frame_previous <= adc_frame_pulse_sync2;
+    end
+  end
+  wire adc_frame_pulse = adc_frame_pulse_sync2 && !adc_frame_previous;
+
+  logic fault_a1, fault_a2;
+  audio_fault_monitor live_fault_monitor_i (
+    .clk(pl_clk), .rst_n(dma_resetn), .enable(live_enabled), .clock_locked(audio_clk_locked_pl),
+    .frame_pulse(adc_frame_pulse), .sample_tick(core_sample_tick), .core_idle(core_idle),
+    .fifo_fault(adc_fifo_overflow || adc_fifo_underflow || dac_fifo_overflow || dac_fifo_underflow),
+    .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .faults(live_faults)
+  );
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin fault_a1 <= 1'b1; fault_a2 <= 1'b1; end
+    else begin fault_a1 <= !live_enabled || (|live_faults); fault_a2 <= fault_a1; end
+  end
+
+  logic signed [23:0] output_gain_q23_a1, output_gain_q23_a2;
+  logic output_mute_a1, output_mute_a2;
+  logic [7:0] output_gain_ramp_step_a1, output_gain_ramp_step_a2;
+  logic [23:0] limiter_threshold_q23_a1, limiter_threshold_q23_a2;
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin
+      output_gain_q23_a1 <= '0; output_gain_q23_a2 <= '0;
+      output_mute_a1 <= 1'b1; output_mute_a2 <= 1'b1;
+      output_gain_ramp_step_a1 <= '0; output_gain_ramp_step_a2 <= '0;
+      limiter_threshold_q23_a1 <= '0; limiter_threshold_q23_a2 <= '0;
+    end else begin
+      output_gain_q23_a1 <= output_gain_q23; output_gain_q23_a2 <= output_gain_q23_a1;
+      output_mute_a1 <= output_mute; output_mute_a2 <= output_mute_a1;
+      output_gain_ramp_step_a1 <= output_gain_ramp_step; output_gain_ramp_step_a2 <= output_gain_ramp_step_a1;
+      limiter_threshold_q23_a1 <= limiter_threshold_q23; limiter_threshold_q23_a2 <= limiter_threshold_q23_a1;
+    end
+  end
+
+  wire signed [23:0] dac_left_q23, dac_right_q23;
+  wire saturated;
+  audio_output_stage #(.DW(24)) audio_output_stage_i (
+    .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
+    .y_in(y_out_audio), .y_in_valid(y_out_audio_valid),
+    .gain_q23(output_gain_q23_a2), .limiter_threshold_q23(limiter_threshold_q23_a2),
+    .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || fault_a2),
+    .gain_ramp_step(output_gain_ramp_step_a2),
+    .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23), .saturated(saturated)
+  );
+
+  wire [23:0] adc_peak_q23_audio, dac_peak_q23_audio;
+  peak_meter #(.DW(24)) adc_peak_i (
+    .clk(audio_clk), .rst_n(audio_active_rst_n),
+    .sample_in(adc_ref_q23), .sample_valid(adc_frame_valid), .peak_q23(adc_peak_q23_audio)
+  );
+  peak_meter #(.DW(24)) dac_peak_i (
+    .clk(audio_clk), .rst_n(audio_active_rst_n),
+    .sample_in(dac_left_q23), .sample_valid(y_out_audio_valid), .peak_q23(dac_peak_q23_audio)
+  );
+  logic [23:0] adc_peak_q23_sync1, adc_peak_q23_sync2;
+  logic [23:0] dac_peak_q23_sync1, dac_peak_q23_sync2;
+  always_ff @(posedge pl_clk or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      adc_peak_q23_sync1 <= '0; adc_peak_q23_sync2 <= '0;
+      dac_peak_q23_sync1 <= '0; dac_peak_q23_sync2 <= '0;
+    end else begin
+      adc_peak_q23_sync1 <= adc_peak_q23_audio; adc_peak_q23_sync2 <= adc_peak_q23_sync1;
+      dac_peak_q23_sync1 <= dac_peak_q23_audio; dac_peak_q23_sync2 <= dac_peak_q23_sync1;
+    end
+  end
+  assign adc_peak_q23 = adc_peak_q23_sync2;
+  assign dac_peak_q23 = dac_peak_q23_sync2;
+
+  wire dac_tx_frame_tick = audio_active_rst_n_tx && bclk_fall_en_tx && !lrclk_tx && bit_pos_tx == 0;
+  wire audio_rx_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
+  wire signed [23:0] dac_tx_left_q23, dac_tx_right_q23;
+  wire dac_cdc_overflow, dac_cdc_underflow;
+  audio_dac_cdc_upsample #(.DW(24)) dac_cdc_upsample_i (
+    .wr_clk(audio_clk), .wr_rst_n(audio_active_rst_n),
+    .wr_left(dac_left_q23), .wr_right(dac_right_q23), .wr_valid(audio_rx_frame_tick),
+    .rd_clk(audio_clk_tx), .rd_rst_n(audio_active_rst_n_tx), .frame_tick(dac_tx_frame_tick),
+    .rd_left(dac_tx_left_q23), .rd_right(dac_tx_right_q23),
+    .fifo_overflow(dac_cdc_overflow), .fifo_underflow(dac_cdc_underflow)
+  );
+
+  wire i2s_tx_sdata;
+  i2s_tx #(.DW(24)) i2s_tx_i (
+    .audio_clk(audio_clk_tx), .audio_rst_n(audio_active_rst_n_tx),
+    .lrclk(lrclk_tx), .bclk_fall_en(bclk_fall_en_tx), .bit_pos(bit_pos_tx),
+    .dac_left_q23(dac_tx_left_q23), .dac_right_q23(dac_tx_right_q23),
+    .sdata(i2s_tx_sdata)
+  );
+
+  assign i2s_dac_mclk  = mclk_tx;
+  assign i2s_dac_lrclk = lrclk_tx;
+  assign i2s_dac_bclk  = bclk_tx;
+  assign i2s_dac_sdata = i2s_tx_sdata;
+  assign i2s_adc_mclk  = mclk;
+  assign i2s_adc_lrclk = lrclk;
+  assign i2s_adc_bclk  = bclk;
+
+endmodule

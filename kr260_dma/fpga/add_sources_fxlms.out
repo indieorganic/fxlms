@@ -1,0 +1,44 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 04:14:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source add_sources_fxlms.tcl
+# set_param board.repoPaths [list /data/xgspon/ns3/kria-vitis-platforms/kr260/platforms/vivado/board_files]
+# open_project /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# add_files -norecurse [list \
+#   /data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_top.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_regs_bridge.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/fxlms_pkg.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/fxlms_core_arbiter.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/fxlms_live_stream.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/nlms_gain_div_q23.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/audio_fault_monitor.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/peak_meter.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/audio_clk_gen.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv \
+#   /data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv \
+# ]
+# update_compile_order -fileset sources_1
+# set_property top kr260_fxlms_top [current_fileset]
+# update_compile_order -fileset sources_1
+# close_project
+# puts "ADD_SOURCES_FXLMS_DONE"
+ADD_SOURCES_FXLMS_DONE
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 04:14:23 2026...

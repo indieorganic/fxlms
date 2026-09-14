@@ -1,0 +1,121 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 04:06:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source extend_bd_fxlms.tcl
+# set_param board.repoPaths [list /data/xgspon/ns3/kria-vitis-platforms/kr260/platforms/vivado/board_files]
+# open_project /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# open_bd_design /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/bd/kria_fxlms_kit/kria_fxlms_kit.bd
+Reading block design file </data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/bd/kria_fxlms_kit/kria_fxlms_kit.bd>...
+Adding component instance block -- xilinx.com:ip:zynq_ultra_ps_e:3.5 - zynq_ultra_ps_e_0
+Adding component instance block -- xilinx.com:ip:xlslice:1.0 - xlslice_0
+Successfully read diagram <kria_fxlms_kit> from block design file </data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/bd/kria_fxlms_kit/kria_fxlms_kit.bd>
+# set ps [get_bd_cells zynq_ultra_ps_e_0]
+# set_property -dict [list \
+#   CONFIG.PSU__USE__M_AXI_GP0 {1} \
+# ] $ps
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+# foreach {name} {ctrl status} {
+#   create_bd_cell -type ip -vlnv xilinx.com:ip:blk_mem_gen:8.4 blk_mem_${name}
+#   set_property -dict [list \
+#     CONFIG.Memory_Type {True_Dual_Port_RAM} \
+#     CONFIG.Use_Byte_Write_Enable {false} \
+#     CONFIG.Write_Width_A {32} \
+#     CONFIG.Write_Depth_A {512} \
+#     CONFIG.Write_Width_B {32} \
+#     CONFIG.Enable_B {Use_ENB_Pin} \
+#     CONFIG.Register_PortA_Output_of_Memory_Primitives {false} \
+#     CONFIG.Register_PortB_Output_of_Memory_Primitives {false} \
+#     CONFIG.Use_RSTA_Pin {false} \
+#     CONFIG.Use_RSTB_Pin {false} \
+#   ] [get_bd_cells blk_mem_${name}]
+# 
+#   create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl:4.1 axi_bram_ctrl_${name}
+#   set_property -dict [list \
+#     CONFIG.SINGLE_PORT_BRAM {0} \
+#     CONFIG.DATA_WIDTH {32} \
+#   ] [get_bd_cells axi_bram_ctrl_${name}]
+#   connect_bd_intf_net [get_bd_intf_pins axi_bram_ctrl_${name}/BRAM_PORTA] [get_bd_intf_pins blk_mem_${name}/BRAM_PORTA]
+#   connect_bd_intf_net [get_bd_intf_pins axi_bram_ctrl_${name}/BRAM_PORTB] [get_bd_intf_pins blk_mem_${name}/BRAM_PORTB]
+# 
+#   apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} Master {/zynq_ultra_ps_e_0/M_AXI_HPM0_FPD} Slave {/axi_bram_ctrl_${name}/S_AXI} ddr_seg {Auto} intc_ip {Auto} master_apm {0}} [get_bd_intf_pins axi_bram_ctrl_${name}/S_AXI]
+# }
+WARNING: [IP_Flow 19-3374] An attempt to modify the value of disabled parameter 'Use_Byte_Write_Enable' from 'true' to 'false' has been ignored for IP 'blk_mem_ctrl'
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] kria_fxlms_kit_axi_bram_ctrl_ctrl_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] kria_fxlms_kit_axi_bram_ctrl_ctrl_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+Slave segment '/axi_bram_ctrl_ctrl/S_AXI/Mem0' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_0000 [ 8K ]>.
+WARNING: [IP_Flow 19-3374] An attempt to modify the value of disabled parameter 'Use_Byte_Write_Enable' from 'true' to 'false' has been ignored for IP 'blk_mem_status'
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-2] kria_fxlms_kit_axi_bram_ctrl_status_0: In IP Integrator, please note that memory depth value gets calculated based on the Data Width of the IP and Address range selected in the Address Editor.Incase a validation error occured on the range of this parameter, please check if the selected Data width and the Address Range are valid. For valid Data width and memory depth values, please refer to the AXI BRAM Controller Product Guide.
+INFO: [xilinx.com:ip:axi_bram_ctrl:4.1-1] kria_fxlms_kit_axi_bram_ctrl_status_0: In IP Integrator, The Maximum address range supported is 2G. Selecting the address range more than 2G in the address editor may resets the value of Memory depth to default value (1024). please refer to the AXI BRAM Controller Product Guide.
+Slave segment '/axi_bram_ctrl_status/S_AXI/Mem0' is being assigned into address space '/zynq_ultra_ps_e_0/Data' at <0xA000_2000 [ 8K ]>.
+# create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_web_lo
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 may be deprecated in future releases. More information on inline hdl IP is available in UG994 
+# set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {1}] [get_bd_cells const_web_lo]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_hi
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 may be deprecated in future releases. More information on inline hdl IP is available in UG994 
+# set_property -dict [list CONFIG.CONST_VAL {1} CONFIG.CONST_WIDTH {1}] [get_bd_cells const_hi]
+# connect_bd_net [get_bd_pins const_web_lo/dout] [get_bd_pins blk_mem_ctrl/web]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/web> is being overridden by the user with net <const_web_lo_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins const_hi/dout] [get_bd_pins blk_mem_ctrl/enb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/enb> is being overridden by the user with net <const_hi_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins const_hi/dout] [get_bd_pins blk_mem_status/web]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_status/web> is being overridden by the user with net </const_hi_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins const_hi/dout] [get_bd_pins blk_mem_status/enb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_status/enb> is being overridden by the user with net </const_hi_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] [get_bd_pins blk_mem_ctrl/clkb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/clkb> is being overridden by the user with net </zynq_ultra_ps_e_0_pl_clk0>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# connect_bd_net [get_bd_pins zynq_ultra_ps_e_0/pl_clk0] [get_bd_pins blk_mem_status/clkb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_status/clkb> is being overridden by the user with net </zynq_ultra_ps_e_0_pl_clk0>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_dinb_zero
+INFO: [BD 5-1043] It is recommended to use inline hdl version xilinx.com:inline_hdl:ilconstant:1.0 for the IP type xilinx.com:ip:xlconstant:1.1 for improved performance and reduced disk space. IPs with VLNV xilinx.com:ip:xlconstant:1.1 may be deprecated in future releases. More information on inline hdl IP is available in UG994 
+# set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {32}] [get_bd_cells const_dinb_zero]
+# connect_bd_net [get_bd_pins const_dinb_zero/dout] [get_bd_pins blk_mem_ctrl/dinb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/dinb> is being overridden by the user with net <const_dinb_zero_dout>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# make_bd_pins_external -name ctrl_bram_addrb [get_bd_pins blk_mem_ctrl/addrb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/addrb> is being overridden by the user with net <ctrl_bram_addrb_1>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# make_bd_pins_external -name ctrl_bram_doutb [get_bd_pins blk_mem_ctrl/doutb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_ctrl/doutb> is being overridden by the user with net <blk_mem_ctrl_doutb>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# make_bd_pins_external -name status_bram_addrb [get_bd_pins blk_mem_status/addrb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_status/addrb> is being overridden by the user with net <status_bram_addrb_1>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# make_bd_pins_external -name status_bram_dinb [get_bd_pins blk_mem_status/dinb]
+WARNING: [BD 41-1306] The connection to interface pin </blk_mem_status/dinb> is being overridden by the user with net <status_bram_dinb_1>. This pin will not be connected as a part of interface connection <BRAM_PORTB>, and might not recreate the connectivity as expected using the writ_bd_tcl command.
+# validate_bd_design
+INFO: [PSU-1]  DP_AUDIO clock source: RPLL is also being used by other peripheral clocks. Their outputs may get impacted if any driver changes DP_AUDIO PLL source to support runtime audio change 
+INFO: [BD 5-943] Reserving offset range <0xA000_0000 [ 8K ]> from slave interface '/axi_smc/S00_AXI' to master interface '/axi_smc/M00_AXI'. This will be used by smartconnect on path for routing.
+INFO: [BD 5-943] Reserving offset range <0xA000_2000 [ 8K ]> from slave interface '/axi_smc/S00_AXI' to master interface '/axi_smc/M01_AXI'. This will be used by smartconnect on path for routing.
+INFO: [xilinx.com:ip:smartconnect:1.0-1] kria_fxlms_kit_axi_smc_0: SmartConnect kria_fxlms_kit_axi_smc_0 is in High-performance Mode.
+WARNING: [BD 41-2180] Resetting the memory initialization file of </blk_mem_status> to default.
+WARNING: [BD 41-2180] Resetting the memory initialization file of </blk_mem_ctrl> to default.
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /axi_bram_ctrl_ctrl/S_AXI(0) and /axi_smc/M00_AXI(16)
+WARNING: [BD 41-237] Bus Interface property ARUSER_WIDTH does not match between /axi_bram_ctrl_ctrl/S_AXI(0) and /axi_smc/M00_AXI(16)
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /axi_bram_ctrl_status/S_AXI(0) and /axi_smc/M01_AXI(16)
+WARNING: [BD 41-237] Bus Interface property ARUSER_WIDTH does not match between /axi_bram_ctrl_status/S_AXI(0) and /axi_smc/M01_AXI(16)
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/web has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/enb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/addrb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/clkb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/doutb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_ctrl/dinb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_ctrl_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_status/web has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_status_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_status/enb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_status_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_status/addrb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_status_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_status/clkb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_status_BRAM_PORTB 
+WARNING: [BD 41-1271] The connection to the pin: /blk_mem_status/dinb has been overridden by the user. This pin will not be connected as a part of the interface connection: axi_bram_ctrl_status_BRAM_PORTB 
+# save_bd_design
+Wrote  : </data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/bd/kria_fxlms_kit/kria_fxlms_kit.bd> 
+# close_project
+# puts "EXTEND_BD_FXLMS_DONE"
+EXTEND_BD_FXLMS_DONE
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 04:06:27 2026...

@@ -1,0 +1,974 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 05:06:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source synth_only_fxlms.tcl
+# set_param board.repoPaths [list /data/xgspon/ns3/kria-vitis-platforms/kr260/platforms/vivado/board_files]
+# open_project /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# reset_run synth_1
+INFO: [Project 1-1161] Replacing file /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/utils_1/imports/synth_1/kr260_fxlms_top.dcp with file /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/kr260_fxlms_top.dcp
+# launch_runs synth_1 -jobs 12
+[Mon Sep 14 05:06:54 2026] Launched synth_1...
+Run output will be captured here: /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/runme.log
+# wait_on_run synth_1
+[Mon Sep 14 05:06:54 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log kr260_fxlms_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr260_fxlms_top.tcl
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 05:06:56 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source kr260_fxlms_top.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5578] Found utility IPs instantiated in block design /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/bd/kria_fxlms_kit/kria_fxlms_kit.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994. 
+Command: read_checkpoint -auto_incremental -incremental /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/utils_1/imports/synth_1/kr260_fxlms_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/utils_1/imports/synth_1/kr260_fxlms_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top kr260_fxlms_top -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1596603
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2905.551 ; gain = 120.688 ; free physical = 20025 ; free virtual = 111986
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-11065] parameter 'SAMPLE_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:169]
+WARNING: [Synth 8-11065] parameter 'FRAC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:170]
+WARNING: [Synth 8-11065] parameter 'DATA_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:196]
+WARNING: [Synth 8-11065] parameter 'COEF_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:197]
+WARNING: [Synth 8-11065] parameter 'ACC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:198]
+WARNING: [Synth 8-11065] parameter 'MU_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:199]
+INFO: [Synth 8-6157] synthesizing module 'kr260_fxlms_top' [/data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_top.sv:20]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'bram_rst_a' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_rst_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_clk_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_en_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_we_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_addr_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7071] port 'bram_wrdata_b' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' is unconnected for instance 'axi_bram_ctrl_ctrl' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+WARNING: [Synth 8-7023] instance 'axi_bram_ctrl_ctrl' of module 'kria_fxlms_kit_axi_bram_ctrl_ctrl_0' has 47 connections declared, but only 40 given [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:158]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_axi_bram_ctrl_status_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_bram_ctrl_status_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_axi_bram_ctrl_status_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_bram_ctrl_status_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'bram_rst_a' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_rst_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_clk_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_en_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_we_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_addr_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7071] port 'bram_wrdata_b' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' is unconnected for instance 'axi_bram_ctrl_status' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+WARNING: [Synth 8-7023] instance 'axi_bram_ctrl_status' of module 'kria_fxlms_kit_axi_bram_ctrl_status_0' has 47 connections declared, but only 40 given [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:199]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_axi_smc_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_axi_smc_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_axi_smc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'M00_AXI_awqos' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M00_AXI_awuser' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M00_AXI_arqos' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M00_AXI_aruser' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M01_AXI_awqos' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M01_AXI_awuser' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M01_AXI_arqos' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7071] port 'M01_AXI_aruser' of module 'kria_fxlms_kit_axi_smc_0' is unconnected for instance 'axi_smc' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+WARNING: [Synth 8-7023] instance 'axi_smc' of module 'kria_fxlms_kit_axi_smc_0' has 111 connections declared, but only 103 given [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:240]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_blk_mem_ctrl_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_blk_mem_ctrl_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_blk_mem_ctrl_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_blk_mem_ctrl_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_blk_mem_status_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_blk_mem_status_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_blk_mem_status_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_blk_mem_status_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_const_dinb_zero_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_dinb_zero_0/synth/kria_fxlms_kit_const_dinb_zero_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_9_xlconstant' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_9_xlconstant' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_const_dinb_zero_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_dinb_zero_0/synth/kria_fxlms_kit_const_dinb_zero_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_const_hi_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_hi_0/synth/kria_fxlms_kit_const_hi_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_const_hi_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_hi_0/synth/kria_fxlms_kit_const_hi_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_const_web_hi_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_web_hi_0/synth/kria_fxlms_kit_const_web_hi_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized1' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized1' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_const_web_hi_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_web_hi_0/synth/kria_fxlms_kit_const_web_hi_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_const_web_lo_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_web_lo_0/synth/kria_fxlms_kit_const_web_lo_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized2' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_9_xlconstant__parameterized2' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_const_web_lo_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_const_web_lo_0/synth/kria_fxlms_kit_const_web_lo_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_rst_ps8_0_99M_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_rst_ps8_0_99M_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_rst_ps8_0_99M_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_rst_ps8_0_99M_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'kria_fxlms_kit_rst_ps8_0_99M_0' is unconnected for instance 'rst_ps8_0_99M' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:378]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kria_fxlms_kit_rst_ps8_0_99M_0' is unconnected for instance 'rst_ps8_0_99M' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:378]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kria_fxlms_kit_rst_ps8_0_99M_0' is unconnected for instance 'rst_ps8_0_99M' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:378]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kria_fxlms_kit_rst_ps8_0_99M_0' is unconnected for instance 'rst_ps8_0_99M' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:378]
+WARNING: [Synth 8-7023] instance 'rst_ps8_0_99M' of module 'kria_fxlms_kit_rst_ps8_0_99M_0' has 10 connections declared, but only 6 given [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:378]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_xlslice_0_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_xlslice_0_0/synth/kria_fxlms_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlslice_v1_0_4_xlslice' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'xlslice_v1_0_4_xlslice' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_xlslice_0_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_xlslice_0_0/synth/kria_fxlms_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_fxlms_kit_zynq_ultra_ps_e_0_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit_zynq_ultra_ps_e_0_0' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/kria_fxlms_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'emio_enet0_enet_tsu_timer_cnt' of module 'kria_fxlms_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:388]
+WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kria_fxlms_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:388]
+WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kria_fxlms_kit_zynq_ultra_ps_e_0_0' has 46 connections declared, but only 44 given [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:388]
+INFO: [Synth 8-6155] done synthesizing module 'kria_fxlms_kit' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/synth/kria_fxlms_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'kr260_fxlms_regs_bridge' [/data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_regs_bridge.sv:38]
+	Parameter PATH_ADDR_W bound to: 32'b00000000000000000000000000001010 
+INFO: [Synth 8-6155] done synthesizing module 'kr260_fxlms_regs_bridge' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_regs_bridge.sv:38]
+INFO: [Synth 8-6157] synthesizing module 'dma_reset_ctrl' [/data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'dma_reset_ctrl' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'clk_wiz_audio' [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'clk_wiz_audio' (0#1) [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/.Xil/Vivado-1596543-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'audio_clk_gen' [/data/fxlms/kr260_dma/fpga/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6155] done synthesizing module 'audio_clk_gen' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6157] synthesizing module 'i2s_rx' [/data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv:13]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_rx' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/i2s_rx.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_core_arbiter' [/data/fxlms/kr260_dma/fpga/rtl/fxlms_core_arbiter.sv:34]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'anc_fxlms_24k_bram' [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:1]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'nlms_gain_div_q23' [/data/fxlms/kr260_dma/fpga/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'udiv64_seq' [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'udiv64_seq' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'nlms_gain_div_q23' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-155] case statement is not full and has no default [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:464]
+INFO: [Synth 8-155] case statement is not full and has no default [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:572]
+INFO: [Synth 8-155] case statement is not full and has no default [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:364]
+INFO: [Synth 8-6155] done synthesizing module 'anc_fxlms_24k_bram' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_core_arbiter' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/fxlms_core_arbiter.sv:34]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_live_stream' [/data/fxlms/kr260_dma/fpga/rtl/fxlms_live_stream.sv:21]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo' [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000110000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo__parameterized0' [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000011000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo__parameterized0' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_live_stream' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/fxlms_live_stream.sv:21]
+INFO: [Synth 8-6157] synthesizing module 'audio_fault_monitor' [/data/fxlms/kr260_dma/fpga/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'audio_fault_monitor' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'audio_output_stage' [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:15]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_output_stage' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:15]
+INFO: [Synth 8-6157] synthesizing module 'peak_meter' [/data/fxlms/kr260_dma/fpga/rtl/peak_meter.sv:8]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'peak_meter' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/peak_meter.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'audio_dac_cdc_upsample' [/data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv:12]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_dac_cdc_upsample' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'i2s_tx' [/data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv:6]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_tx' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/i2s_tx.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr260_fxlms_top' (0#1) [/data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_top.sv:20]
+WARNING: [Synth 8-6014] Unused sequential element rem_shifted_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:41]
+WARNING: [Synth 8-6014] Unused sequential element rem_sub_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/udiv64_seq.sv:42]
+WARNING: [Synth 8-6014] Unused sequential element addr_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:414]
+WARNING: [Synth 8-6014] Unused sequential element zhat_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:434]
+WARNING: [Synth 8-6014] Unused sequential element y_term_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:517]
+WARNING: [Synth 8-6014] Unused sequential element xf_reg_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:523]
+WARNING: [Synth 8-6014] Unused sequential element y_reg_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:528]
+WARNING: [Synth 8-6014] Unused sequential element addr_next_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:575]
+WARNING: [Synth 8-7137] Register mic_latched_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:385]
+WARNING: [Synth 8-7137] Register pwr_acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:225]
+WARNING: [Synth 8-7137] Register idx_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:389]
+WARNING: [Synth 8-7137] Register acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:390]
+WARNING: [Synth 8-7137] Register acc_y_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:397]
+WARNING: [Synth 8-7137] Register acc_xf_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:398]
+WARNING: [Synth 8-7137] Register mac0_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:415]
+WARNING: [Synth 8-7137] Register mac0_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:416]
+WARNING: [Synth 8-7137] Register mac1_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:417]
+WARNING: [Synth 8-7137] Register mac1_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:418]
+WARNING: [Synth 8-7137] Register eid_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:435]
+WARNING: [Synth 8-7137] Register norm_gain_q23_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:448]
+WARNING: [Synth 8-7137] Register gain_mul_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:472]
+WARNING: [Synth 8-7137] Register gain_mul_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:473]
+WARNING: [Synth 8-7137] Register xf_term_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:518]
+WARNING: [Synth 8-7137] Register y_out_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:529]
+WARNING: [Synth 8-7137] Register e_reg_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:555]
+WARNING: [Synth 8-7137] Register mac0_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:421]
+WARNING: [Synth 8-7137] Register mac1_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:422]
+WARNING: [Synth 8-7137] Register gain_mul_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:649]
+WARNING: [Synth 8-7137] Register mem_reg in module audio_cdc_fifo has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "mem_reg" dissolved into registers
+WARNING: [Synth 8-7137] Register mem_reg in module audio_cdc_fifo__parameterized0 has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code 
+WARNING: [Synth 8-4767] Trying to implement RAM 'mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM is sensitive to asynchronous reset signal. this RTL style is not supported. 
+RAM "mem_reg" dissolved into registers
+WARNING: [Synth 8-6014] Unused sequential element gain_mul_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:77]
+WARNING: [Synth 8-6014] Unused sequential element gained_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:78]
+WARNING: [Synth 8-6014] Unused sequential element limited_reg was removed.  [/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv:81]
+WARNING: [Synth 8-7129] Port Din[1] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[0] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3006.488 ; gain = 221.625 ; free physical = 19902 ; free virtual = 111865
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3006.488 ; gain = 221.625 ; free physical = 19902 ; free virtual = 111865
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3006.488 ; gain = 221.625 ; free physical = 19902 ; free virtual = 111865
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3010.488 ; gain = 0.000 ; free physical = 19902 ; free virtual = 111865
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_ctrl_0/kria_fxlms_kit_blk_mem_ctrl_0/kria_fxlms_kit_blk_mem_status_0_in_context.xdc] for cell 'bd_i/blk_mem_ctrl'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_ctrl_0/kria_fxlms_kit_blk_mem_ctrl_0/kria_fxlms_kit_blk_mem_status_0_in_context.xdc] for cell 'bd_i/blk_mem_ctrl'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc] for cell 'bd_i/axi_bram_ctrl_ctrl'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc] for cell 'bd_i/axi_bram_ctrl_ctrl'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/kria_fxlms_kit_axi_smc_0/kria_fxlms_kit_axi_smc_0_in_context.xdc] for cell 'bd_i/axi_smc'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/kria_fxlms_kit_axi_smc_0/kria_fxlms_kit_axi_smc_0_in_context.xdc] for cell 'bd_i/axi_smc'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0_in_context.xdc] for cell 'bd_i/rst_ps8_0_99M'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0_in_context.xdc] for cell 'bd_i/rst_ps8_0_99M'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_status_0/kria_fxlms_kit_blk_mem_status_0/kria_fxlms_kit_blk_mem_status_0_in_context.xdc] for cell 'bd_i/blk_mem_status'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_status_0/kria_fxlms_kit_blk_mem_status_0/kria_fxlms_kit_blk_mem_status_0_in_context.xdc] for cell 'bd_i/blk_mem_status'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc] for cell 'bd_i/axi_bram_ctrl_status'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc] for cell 'bd_i/axi_bram_ctrl_status'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc]
+WARNING: [Vivado 12-508] No pins matched 'bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]'. [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc:67]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/kr260_fxlms_top_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/kr260_fxlms_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/kr260_fxlms_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3125.953 ; gain = 0.000 ; free physical = 19952 ; free virtual = 111906
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3125.953 ; gain = 0.000 ; free physical = 19952 ; free virtual = 111906
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'bd_i/blk_mem_ctrl' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'bd_i/blk_mem_status' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3125.953 ; gain = 341.090 ; free physical = 19942 ; free virtual = 111904
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3133.957 ; gain = 349.094 ; free physical = 19942 ; free virtual = 111904
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property IO_BUFFER_TYPE = NONE for clk_25m. (constraint file  /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 4).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for clk_25m. (constraint file  /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 5).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/zynq_ultra_ps_e_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/xlslice_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/blk_mem_ctrl. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_bram_ctrl_ctrl. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_smc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/rst_ps8_0_99M. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/blk_mem_status. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_bram_ctrl_status. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/const_web_lo. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/const_hi. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/const_dinb_zero. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/const_web_hi. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for clk_wiz_audio_inst. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3133.957 ; gain = 349.094 ; free physical = 19942 ; free virtual = 111905
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Preparing Guide Design
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Doing Graph Differ : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3133.957 ; gain = 349.094 ; free physical = 19945 ; free virtual = 111909
+---------------------------------------------------------------------------------
+anc_fxlms_24k_bram__GB2anc_fxlms_24k_bram__GB9anc_fxlms_24k_bram__GB6anc_fxlms_24k_bram__GB10kr260_fxlms_top__GC0anc_fxlms_24k_bram__GB13anc_fxlms_24k_bram__GB1anc_fxlms_24k_bram__GB8anc_fxlms_24k_bram__GB4fxlms_core_arbiter__GC0anc_fxlms_24k_bram__GB5anc_fxlms_24k_bram__GB3anc_fxlms_24k_bram__GB7anc_fxlms_24k_bram__GB11---------------------------------------------------------------------------------
+Finished Preparing Guide Design : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3630.277 ; gain = 845.414 ; free physical = 19402 ; free virtual = 111367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3630.277 ; gain = 845.414 ; free physical = 19403 ; free virtual = 111368
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Mimic Skeleton from Reference
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Mimic Skeleton from Reference : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 3630.277 ; gain = 845.414 ; free physical = 19409 ; free virtual = 111374
+---------------------------------------------------------------------------------
+
+
+Incremental Synthesis Report Summary:
+
+1. Incremental synthesis run: yes
+
+   Stitch points used : changed
+
+
+2. Change Summary
+
+Report Incremental Modules: 
++------+-------------------+------------+----------+----------+
+|      |Changed Modules    |Replication |Instances |Changed % |
++------+-------------------+------------+----------+----------+
+|1     |anc_fxlms_24k_bram |           1|     35902|    2.4698|
++------+-------------------+------------+----------+----------+
+
+
+   Full Design Size (number of cells) : 1453617
+   Resynthesis Design Size (number of cells) : 288033
+   Resynth % : 19.8149,  Reuse % : 80.1851
+
+3. Reference Checkpoint Information
+
++----------------------------------------------------------------------------------------------------------------------+
+| DCP Location:  | /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/utils_1/imports/synth_1/kr260_fxlms_top.dcp |
++----------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+------------------------------+
+|         DCP Information        |             Value            |
++--------------------------------+------------------------------+
+| Vivado Version                 |                    v2024.2 |
+| DCP State                      |                              |
++--------------------------------+------------------------------+
+
+
+
+Report RTL Partitions: 
++------+---------------------------------+------------+----------+
+|      |RTL Partition                    |Replication |Instances |
++------+---------------------------------+------------+----------+
+|1     |anc_fxlms_24k_bram__GB12         |           1|    126032|
+|2     |muxpart__6328_anc_fxlms_24k_bram |           1|    162001|
+|3     |anc_fxlms_24k_bram__GB1_#REUSE#  |           1|         0|
+|4     |anc_fxlms_24k_bram__GB2_#REUSE#  |           1|         0|
+|5     |anc_fxlms_24k_bram__GB3_#REUSE#  |           1|         0|
+|6     |anc_fxlms_24k_bram__GB4_#REUSE#  |           1|         0|
+|7     |anc_fxlms_24k_bram__GB5_#REUSE#  |           1|         0|
+|8     |anc_fxlms_24k_bram__GB6_#REUSE#  |           1|         0|
+|9     |anc_fxlms_24k_bram__GB7_#REUSE#  |           1|         0|
+|10    |anc_fxlms_24k_bram__GB8_#REUSE#  |           1|         0|
+|11    |anc_fxlms_24k_bram__GB9_#REUSE#  |           1|         0|
+|12    |anc_fxlms_24k_bram__GB10_#REUSE# |           1|         0|
+|13    |anc_fxlms_24k_bram__GB11_#REUSE# |           1|         0|
+|14    |anc_fxlms_24k_bram__GB13_#REUSE# |           1|         0|
+|15    |fxlms_core_arbiter__GC0_#REUSE#  |           1|         0|
+|16    |kr260_fxlms_top__GC0_#REUSE#     |           1|         0|
++------+---------------------------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   65 Bit       Adders := 1     
+	   2 Input   64 Bit       Adders := 6     
+	   3 Input   32 Bit       Adders := 4     
+	   2 Input   25 Bit       Adders := 2     
+	   3 Input   25 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 1     
+	   2 Input   12 Bit       Adders := 4     
+	   3 Input   11 Bit       Adders := 3     
+	   2 Input   11 Bit       Adders := 2     
+	   3 Input   10 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 1     
++---Registers : 
+	               65 Bit    Registers := 1     
+	               64 Bit    Registers := 16    
+	               24 Bit    Registers := 1058  
+	               11 Bit    Registers := 2     
+	               10 Bit    Registers := 1     
+	                7 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 10    
++---Multipliers : 
+	              64x64  Multipliers := 1     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 2     
+	  15 Input   64 Bit        Muxes := 8     
+	   2 Input   64 Bit        Muxes := 7     
+	   4 Input   64 Bit        Muxes := 4     
+	   2 Input   24 Bit        Muxes := 30    
+	  15 Input   24 Bit        Muxes := 2     
+	   4 Input   24 Bit        Muxes := 6     
+	   4 Input   12 Bit        Muxes := 2     
+	   2 Input   12 Bit        Muxes := 5     
+	  15 Input   11 Bit        Muxes := 5     
+	   2 Input   11 Bit        Muxes := 5     
+	  15 Input   10 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 3     
+	   2 Input    7 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 1     
+	  15 Input    2 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 1     
+	  15 Input    1 Bit        Muxes := 21    
+	   2 Input    1 Bit        Muxes := 17    
+	   4 Input    1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-12192] Not enough pipeline registers after wide multiplier. Pipeline registers present is 0. Recommended levels of pipeline registers is 16. [/data/fxlms/kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv:552]
+DSP Report: Generating DSP mac1_raw0, operation Mode is: A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP mac1_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[0] )
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[47]' (FDE) to 'mac0_raw_reg[48]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[48]' (FDE) to 'mac0_raw_reg[49]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[49]' (FDE) to 'mac0_raw_reg[50]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[50]' (FDE) to 'mac0_raw_reg[51]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[51]' (FDE) to 'mac0_raw_reg[52]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[52]' (FDE) to 'mac0_raw_reg[53]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[53]' (FDE) to 'mac0_raw_reg[54]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[54]' (FDE) to 'mac0_raw_reg[55]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[55]' (FDE) to 'mac0_raw_reg[56]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[56]' (FDE) to 'mac0_raw_reg[57]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[57]' (FDE) to 'mac0_raw_reg[58]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[58]' (FDE) to 'mac0_raw_reg[59]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[59]' (FDE) to 'mac0_raw_reg[60]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[60]' (FDE) to 'mac0_raw_reg[61]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[61]' (FDE) to 'mac0_raw_reg[62]'
+INFO: [Synth 8-3886] merging instance 'mac0_raw_reg[62]' (FDE) to 'mac0_raw_reg[63]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[47]' (FDE) to 'mac1_raw_reg[48]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[48]' (FDE) to 'mac1_raw_reg[49]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[49]' (FDE) to 'mac1_raw_reg[50]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[50]' (FDE) to 'mac1_raw_reg[51]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[51]' (FDE) to 'mac1_raw_reg[52]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[52]' (FDE) to 'mac1_raw_reg[53]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[53]' (FDE) to 'mac1_raw_reg[54]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[54]' (FDE) to 'mac1_raw_reg[55]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[55]' (FDE) to 'mac1_raw_reg[56]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[56]' (FDE) to 'mac1_raw_reg[57]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[57]' (FDE) to 'mac1_raw_reg[58]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[58]' (FDE) to 'mac1_raw_reg[59]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[59]' (FDE) to 'mac1_raw_reg[60]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[60]' (FDE) to 'mac1_raw_reg[61]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[61]' (FDE) to 'mac1_raw_reg[62]'
+INFO: [Synth 8-3886] merging instance 'mac1_raw_reg[62]' (FDE) to 'mac1_raw_reg[63]'
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[0]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[1]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[1] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[1]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[2]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[2] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[2]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[3]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[3] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[3]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[4]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[4] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[4]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[5]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[5] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[5]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[6]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[6] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[6]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[7]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[7] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[7]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[8]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[8] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[8]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[9]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[9] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[9]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[10]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[10] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[10]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[11]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[11] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[11]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[12]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[12] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[12]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[13]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[13] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[13]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[14]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[14] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[14]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[15]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[15] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[15]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[16]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[16] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[16]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[17]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[17] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[17]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[18]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[18] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[18]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[19]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[19] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[19]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[20]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[20] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[20]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[21]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[21] )
+INFO: [Synth 8-3886] merging instance 'u_gain_div/u_div/dividend_shift_reg[21]' (FDCE) to 'u_gain_div/u_div/dividend_shift_reg[22]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_gain_div/\u_div/dividend_shift_reg[22] )
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:31 ; elapsed = 00:00:42 . Memory (MB): peak = 3757.352 ; gain = 972.488 ; free physical = 16580 ; free virtual = 108792
+---------------------------------------------------------------------------------
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_4 : 0 0 : 3101 12442 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_4 : 0 1 : 3120 12442 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_4 : 0 2 : 3101 12442 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_4 : 0 3 : 3120 12442 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_8 : 0 0 : 3101 11605 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_8 : 0 1 : 3101 11605 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_8 : 0 2 : 2302 11605 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_8 : 0 3 : 3101 11605 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_a : 0 0 : 3101 10787 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_a : 0 1 : 2283 10787 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_a : 0 2 : 2302 10787 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_a : 0 3 : 3101 10787 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_c : 0 0 : 2283 8935 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_c : 0 1 : 2302 8935 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_c : 0 2 : 2283 8935 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 gain_mul_raw0_c : 0 3 : 2067 8935 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 mac0_raw0_3 : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 mac0_raw0_3 : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 mac1_raw0_0 : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is anc_fxlms_24k_bram__GB12 mac1_raw0_0 : 0 1 : 1032 4332 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name              | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|anc_fxlms_24k_bram       | A*B            | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | (PCIN>>17)+A*B | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | A*B            | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | (PCIN>>17)+A*B | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B            | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 13     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B       | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | (PCIN>>17)+A*B | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged AreaOpt Partitions
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+WARNING: [Synth 8-6893] IncrSyn ConnManager: unexpected null instance found
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged AreaOpt Partitions : Time (s): cpu = 00:00:33 ; elapsed = 00:00:44 . Memory (MB): peak = 3949.023 ; gain = 1164.160 ; free physical = 16431 ; free virtual = 108648
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:41 ; elapsed = 00:00:52 . Memory (MB): peak = 4791.223 ; gain = 2006.359 ; free physical = 14036 ; free virtual = 106460
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:58 ; elapsed = 00:01:10 . Memory (MB): peak = 4796.145 ; gain = 2011.281 ; free physical = 14052 ; free virtual = 106487
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 2 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc:2]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_generated_clock attempting to set clock on an unknown port/pin for constraint at line 2 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc:2]
+CRITICAL WARNING: [Synth 8-3321] create_generated_clock attempting to set clock on an unknown port/pin for constraint at line 3 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc:3]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 2 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0_in_context.xdc:2]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_clock attempting to set clock on an unknown port/pin for constraint at line 1 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0_in_context.xdc:1]
+CRITICAL WARNING: [Synth 8-3321] create_generated_clock attempting to set clock on an unknown port/pin for constraint at line 2 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc:2]
+CRITICAL WARNING: [Synth 8-3321] create_generated_clock attempting to set clock on an unknown port/pin for constraint at line 3 of /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc:3]
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:07 ; elapsed = 00:01:30 . Memory (MB): peak = 4936.070 ; gain = 2151.207 ; free physical = 11798 ; free virtual = 104249
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged Partitions
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged Partitions : Time (s): cpu = 00:01:08 ; elapsed = 00:01:31 . Memory (MB): peak = 4936.070 ; gain = 2151.207 ; free physical = 11810 ; free virtual = 104261
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:36 ; elapsed = 00:01:59 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11534 ; free virtual = 104144
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:37 ; elapsed = 00:02:00 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11540 ; free virtual = 104141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:47 ; elapsed = 00:02:10 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11605 ; free virtual = 104206
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:48 ; elapsed = 00:02:11 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11609 ; free virtual = 104210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:58 ; elapsed = 00:02:22 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11640 ; free virtual = 104241
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:58 ; elapsed = 00:02:22 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11640 ; free virtual = 104242
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name              | DSP Mapping     | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|audio_output_stage       | A*B             | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage       | PCIN>>17+A*B    | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | A*B             | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | (PCIN>>17+A*B)' | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_fxlms_24k_bram       | A*B             | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram       | (PCIN>>17+A*B)' | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_fxlms_24k_bram__GB12 | A*B             | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B        | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B             | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B        | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN>>17+A*B    | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B        | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | A*B             | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN>>17+A*B    | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN+A*B        | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram__GB12 | PCIN>>17+A*B    | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+--------------------------------------+----------+
+|      |BlackBox name                         |Instances |
++------+--------------------------------------+----------+
+|1     |kria_fxlms_kit_axi_bram_ctrl_ctrl_0   |         1|
+|2     |kria_fxlms_kit_axi_bram_ctrl_status_0 |         1|
+|3     |kria_fxlms_kit_axi_smc_0              |         1|
+|4     |kria_fxlms_kit_blk_mem_ctrl_0         |         1|
+|5     |kria_fxlms_kit_blk_mem_status_0       |         1|
+|6     |kria_fxlms_kit_rst_ps8_0_99M_0        |         1|
+|7     |kria_fxlms_kit_zynq_ultra_ps_e_0_0    |         1|
+|8     |clk_wiz_audio                         |         1|
++------+--------------------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------------------+-------+
+|      |Cell                                |Count  |
++------+------------------------------------+-------+
+|1     |clk_wiz_audio                       |      1|
+|2     |kria_fxlms_kit_axi_bram_ctrl_ctrl   |      1|
+|3     |kria_fxlms_kit_axi_bram_ctrl_status |      1|
+|4     |kria_fxlms_kit_axi_smc              |      1|
+|5     |kria_fxlms_kit_blk_mem_ctrl         |      1|
+|6     |kria_fxlms_kit_blk_mem_status       |      1|
+|7     |kria_fxlms_kit_rst_ps8_0_99M        |      1|
+|8     |kria_fxlms_kit_zynq_ultra_ps_e_0    |      1|
+|9     |CARRY8                              |    216|
+|10    |DSP_ALU                             |     16|
+|11    |DSP_A_B_DATA                        |     16|
+|12    |DSP_C_DATA                          |     16|
+|13    |DSP_MULTIPLIER                      |     16|
+|14    |DSP_M_DATA                          |     16|
+|15    |DSP_OUTPUT                          |     16|
+|17    |DSP_PREADD                          |     16|
+|18    |DSP_PREADD_DATA                     |     16|
+|19    |LUT1                                |    257|
+|20    |LUT2                                |   3653|
+|21    |LUT3                                |  23289|
+|22    |LUT4                                |  31567|
+|23    |LUT5                                |  46820|
+|24    |LUT6                                | 138683|
+|25    |MUXF7                               |  55433|
+|26    |MUXF8                               |  18192|
+|27    |FDCE                                |   2065|
+|28    |FDPE                                |     36|
+|29    |FDRE                                | 112704|
+|30    |FDSE                                |     47|
+|31    |IBUF                                |      1|
+|32    |OBUF                                |      8|
++------+------------------------------------+-------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:59 ; elapsed = 00:02:23 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 11647 ; free virtual = 104249
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 12 critical warnings and 52 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:57 ; elapsed = 00:02:25 . Memory (MB): peak = 5129.258 ; gain = 2224.930 ; free physical = 17761 ; free virtual = 110363
+Synthesis Optimization Complete : Time (s): cpu = 00:02:00 ; elapsed = 00:02:28 . Memory (MB): peak = 5129.258 ; gain = 2344.395 ; free physical = 17794 ; free virtual = 110364
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 5129.258 ; gain = 0.000 ; free physical = 17788 ; free virtual = 110358
+INFO: [Netlist 29-17] Analyzing 73858 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'kr260_fxlms_top' is not ideal for floorplanning, since the cellview 'anc_fxlms_24k_bram' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5129.258 ; gain = 0.000 ; free physical = 17810 ; free virtual = 110380
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 17 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+
+Synth Design complete | Checksum: 581b3664
+INFO: [Common 17-83] Releasing license: Synthesis
+175 Infos, 133 Warnings, 12 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:36 ; elapsed = 00:03:03 . Memory (MB): peak = 5129.258 ; gain = 3366.270 ; free physical = 17803 ; free virtual = 110373
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 10235.772; main = 3970.008; forked = 6410.943
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 16059.371; main = 5129.262; forked = 10930.109
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.82 ; elapsed = 00:00:00.28 . Memory (MB): peak = 5129.258 ; gain = 0.000 ; free physical = 17763 ; free virtual = 110356
+INFO: [Common 17-1381] The checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.runs/synth_1/kr260_fxlms_top.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:14 ; elapsed = 00:00:11 . Memory (MB): peak = 5129.258 ; gain = 0.000 ; free physical = 17690 ; free virtual = 110344
+INFO: [Vivado 12-24828] Executing command : report_utilization -file kr260_fxlms_top_utilization_synth.rpt -pb kr260_fxlms_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 05:10:18 2026...
+[Mon Sep 14 05:10:21 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:02:59 ; elapsed = 00:03:27 . Memory (MB): peak = 2010.395 ; gain = 0.000 ; free physical = 22745 ; free virtual = 114149
+# if {[get_property PROGRESS [get_runs synth_1]] != "100%"} {
+#   puts "SYNTH_FAILED"
+#   close_project
+#   exit 1
+# }
+# puts "SYNTH_OK"
+SYNTH_OK
+# open_run synth_1
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xck26-sfvc784-2LV-c
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.dcp' for cell 'clk_wiz_audio_inst'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_ctrl_0/kria_fxlms_kit_axi_bram_ctrl_ctrl_0.dcp' for cell 'bd_i/axi_bram_ctrl_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_bram_ctrl_status_0/kria_fxlms_kit_axi_bram_ctrl_status_0.dcp' for cell 'bd_i/axi_bram_ctrl_status'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/kria_fxlms_kit_axi_smc_0.dcp' for cell 'bd_i/axi_smc'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_ctrl_0/kria_fxlms_kit_blk_mem_ctrl_0.dcp' for cell 'bd_i/blk_mem_ctrl'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_blk_mem_status_0/kria_fxlms_kit_blk_mem_status_0.dcp' for cell 'bd_i/blk_mem_status'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0.dcp' for cell 'bd_i/rst_ps8_0_99M'
+INFO: [Project 1-454] Reading design checkpoint '/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0.dcp' for cell 'bd_i/zynq_ultra_ps_e_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00.83 ; elapsed = 00:00:00.83 . Memory (MB): peak = 2933.922 ; gain = 0.000 ; free physical = 21532 ; free virtual = 112970
+INFO: [Netlist 29-17] Analyzing 73978 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'kr260_fxlms_top' is not ideal for floorplanning, since the cellview 'anc_fxlms_24k_bram' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2024.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0.xdc] for cell 'bd_i/zynq_ultra_ps_e_0/inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_zynq_ultra_ps_e_0_0/kria_fxlms_kit_zynq_ultra_ps_e_0_0.xdc] for cell 'bd_i/zynq_ultra_ps_e_0/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/bd_0/ip/ip_1/bd_9762_psr_aclk_0_board.xdc] for cell 'bd_i/axi_smc/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/bd_0/ip/ip_1/bd_9762_psr_aclk_0_board.xdc] for cell 'bd_i/axi_smc/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/bd_0/ip/ip_1/bd_9762_psr_aclk_0.xdc] for cell 'bd_i/axi_smc/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/bd_0/ip/ip_1/bd_9762_psr_aclk_0.xdc] for cell 'bd_i/axi_smc/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/smartconnect.xdc] for cell 'bd_i/axi_smc/inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_axi_smc_0/smartconnect.xdc] for cell 'bd_i/axi_smc/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0_board.xdc] for cell 'bd_i/rst_ps8_0_99M/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0_board.xdc] for cell 'bd_i/rst_ps8_0_99M/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0.xdc] for cell 'bd_i/rst_ps8_0_99M/U0'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/bd/kria_fxlms_kit/ip/kria_fxlms_kit_rst_ps8_0_99M_0/kria_fxlms_kit_rst_ps8_0_99M_0.xdc] for cell 'bd_i/rst_ps8_0_99M/U0'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio_board.xdc] for cell 'clk_wiz_audio_inst/inst'
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio_board.xdc] for cell 'clk_wiz_audio_inst/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc] for cell 'clk_wiz_audio_inst/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc:54]
+INFO: [Timing 38-2] Deriving generated clocks [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc:54]
+get_clocks: Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 4472.336 ; gain = 1257.520 ; free physical = 20188 ; free virtual = 111618
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xdc] for cell 'clk_wiz_audio_inst/inst'
+Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc]
+Finished Parsing XDC File [/data/fxlms/kr260_dma/fpga/kr260_fxlms.xdc]
+INFO: [Project 1-1714] 53 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bd_i/blk_mem_ctrl/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bd_i/blk_mem_ctrl/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bd_i/blk_mem_status/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bd_i/blk_mem_status/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.SERIES8_TDP_SP36_NO_ECC_ATTR.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4472.336 ; gain = 0.000 ; free physical = 20185 ; free virtual = 111616
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 132 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 2 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 114 instances
+
+open_run: Time (s): cpu = 00:00:49 ; elapsed = 00:00:37 . Memory (MB): peak = 4472.336 ; gain = 2461.941 ; free physical = 20185 ; free virtual = 111616
+# report_utilization -file /data/fxlms/kr260_dma/fpga/synth_only_util.rpt
+# close_project
+# puts "SYNTH_ONLY_DONE"
+SYNTH_ONLY_DONE
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 05:10:59 2026...

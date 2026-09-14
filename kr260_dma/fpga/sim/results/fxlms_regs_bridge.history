@@ -1,0 +1,56 @@
+#e1(13Sep2026:16:21:30): source ./xcelium.d/env.d/env.history.13Sep2026_16_21_30
+s1(13Sep2026:16:21:30):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e2(13Sep2026:21:31:03): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_03
+s2(13Sep2026:21:31:03):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e3(13Sep2026:21:31:05): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_05
+s3(13Sep2026:21:31:05):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e4(13Sep2026:21:31:05): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_05
+s4(13Sep2026:21:31:05):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e5(13Sep2026:21:31:06): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_06
+s5(13Sep2026:21:31:06):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e6(13Sep2026:21:31:26): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_26
+s6(13Sep2026:21:31:26):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e7(13Sep2026:21:31:26): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_26
+s7(13Sep2026:21:31:26):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e8(13Sep2026:21:31:27): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_27
+s8(13Sep2026:21:31:27):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e9(13Sep2026:21:31:27): source ./xcelium.d/env.d/env.history.13Sep2026_21_31_27
+s9(13Sep2026:21:31:27):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e10(13Sep2026:21:32:08): source ./xcelium.d/env.d/env.history.13Sep2026_21_32_08
+s10(13Sep2026:21:32:08):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e11(13Sep2026:21:32:09): source ./xcelium.d/env.d/env.history.13Sep2026_21_32_09
+s11(13Sep2026:21:32:09):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e12(13Sep2026:21:32:09): source ./xcelium.d/env.d/env.history.13Sep2026_21_32_09
+s12(13Sep2026:21:32:09):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e13(13Sep2026:21:32:09): source ./xcelium.d/env.d/env.history.13Sep2026_21_32_09
+s13(13Sep2026:21:32:09):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e14(13Sep2026:21:35:25): source ./xcelium.d/env.d/env.history.13Sep2026_21_35_25
+s14(13Sep2026:21:35:25):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e15(13Sep2026:21:35:25): source ./xcelium.d/env.d/env.history.13Sep2026_21_35_25
+s15(13Sep2026:21:35:25):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e16(13Sep2026:21:35:26): source ./xcelium.d/env.d/env.history.13Sep2026_21_35_26
+s16(13Sep2026:21:35:26):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e17(13Sep2026:21:35:26): source ./xcelium.d/env.d/env.history.13Sep2026_21_35_26
+s17(13Sep2026:21:35:26):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e18(13Sep2026:21:36:31): source ./xcelium.d/env.d/env.history.13Sep2026_21_36_31
+s18(13Sep2026:21:36:31):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e19(13Sep2026:21:36:31): source ./xcelium.d/env.d/env.history.13Sep2026_21_36_31
+s19(13Sep2026:21:36:31):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e20(13Sep2026:21:36:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_36_32
+s20(13Sep2026:21:36:32):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e21(13Sep2026:21:36:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_36_32
+s21(13Sep2026:21:36:32):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e22(13Sep2026:21:36:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_36_32
+s22(13Sep2026:21:36:32):  xrun -64bit -sv -top tb_kr260_audio_ctrl_regs /data/fxlms/kr260_dma/fpga/tb/tb_kr260_audio_ctrl_regs.sv /data/fxlms/kr260_dma/fpga/rtl/kr260_audio_ctrl_regs.sv -l ctrl_regs.log 
+#e23(13Sep2026:21:37:31): source ./xcelium.d/env.d/env.history.13Sep2026_21_37_31
+s23(13Sep2026:21:37:31):  xrun -64bit -sv -top tb_i2s2_axis_engine_48khz /data/fxlms/kr260_dma/fpga/tb/tb_i2s2_axis_engine_48khz.sv /data/fxlms/kr260_dma/fpga/rtl/i2s2_axis_engine.sv -l i2s2_48khz.log 
+#e24(13Sep2026:21:37:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_37_32
+s24(13Sep2026:21:37:32):  xrun -64bit -sv -top tb_i2s_playback_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_playback_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l playback_stream.log 
+#e25(13Sep2026:21:37:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_37_32
+s25(13Sep2026:21:37:32):  xrun -64bit -sv -top tb_audio_dac_cdc_upsample /data/fxlms/kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_dac_cdc_upsample.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l dac_cdc_upsample.log 
+#e26(13Sep2026:21:37:32): source ./xcelium.d/env.d/env.history.13Sep2026_21_37_32
+s26(13Sep2026:21:37:32):  xrun -64bit -sv -top tb_i2s_record_stream /data/fxlms/kr260_dma/fpga/tb/tb_i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/i2s_record_stream.sv /data/fxlms/kr260_dma/fpga/rtl/audio_cdc_fifo.sv -l record_stream.log 
+#e27(13Sep2026:21:37:33): source ./xcelium.d/env.d/env.history.13Sep2026_21_37_33
+s27(13Sep2026:21:37:33):  xrun -64bit -sv -top tb_kr260_audio_ctrl_regs /data/fxlms/kr260_dma/fpga/tb/tb_kr260_audio_ctrl_regs.sv /data/fxlms/kr260_dma/fpga/rtl/kr260_audio_ctrl_regs.sv -l ctrl_regs.log 
+#e28(14Sep2026:03:58:44): source ./xcelium.d/env.d/env.history.14Sep2026_03_58_44
+s28(14Sep2026:03:58:44):  xrun -64bit -sv -top tb_kr260_fxlms_regs_bridge /data/fxlms/kr260_dma/fpga/tb/tb_kr260_fxlms_regs_bridge.sv /data/fxlms/kr260_dma/fpga/rtl/kr260_fxlms_regs_bridge.sv -l fxlms_regs_bridge.log 

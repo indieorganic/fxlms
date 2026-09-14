@@ -94,3 +94,5 @@ fpga/audio_dma/audio_dma.ip_user_files/
 fpga/phase_4/
 kr260_dma/fpga/kr260_audio/kr260_audio.gen/
 kr260_dma/fpga/kr260_audio/kr260_audio.ip_user_files/
+kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/
+kr260_dma/fpga/kr260_fxlms/kr260_fxlms.ip_user_files/

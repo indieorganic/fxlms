@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="sdx.custom.platform.repository.locations" value="/data/fxlms/kr260_dma/fpga/dts_gen_fxlms/kr260_fxlms_platform/export/kr260_fxlms_platform"/>
+</section>

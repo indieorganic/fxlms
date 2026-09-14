@@ -1,0 +1,49 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Mon Sep 14 04:13:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source create_clk_wiz_fxlms.tcl
+# set_param board.repoPaths [list /data/xgspon/ns3/kria-vitis-platforms/kr260/platforms/vivado/board_files]
+# open_project /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# create_ip -vlnv xilinx.com:ip:clk_wiz:6.0 -module_name clk_wiz_audio -dir /data/fxlms/kr260_dma/fpga/kr260_fxlms/kr260_fxlms.srcs/sources_1/ip
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+# set_property -dict [list \
+#   CONFIG.PRIM_IN_FREQ {25.000} \
+#   CONFIG.PRIM_SOURCE {Single_ended_clock_capable_pin} \
+#   CONFIG.RESET_PORT {resetn} \
+#   CONFIG.RESET_TYPE {ACTIVE_LOW} \
+# ] [get_ips clk_wiz_audio]
+# set_property -dict [list CONFIG.CLKOUT2_USED {true}] [get_ips clk_wiz_audio]
+# set_property -dict [list \
+#   CONFIG.NUM_OUT_CLKS {2} \
+#   CONFIG.CLK_OUT1_PORT {audio_clk_tx} \
+#   CONFIG.CLK_OUT2_PORT {audio_clk} \
+# ] [get_ips clk_wiz_audio]
+# set_property -dict [list CONFIG.OVERRIDE_MMCM {true}] [get_ips clk_wiz_audio]
+# set_property -dict [list \
+#   CONFIG.MMCM_DIVCLK_DIVIDE {1} \
+#   CONFIG.MMCM_CLKFBOUT_MULT_F {58.000} \
+# ] [get_ips clk_wiz_audio]
+# set_property -dict [list CONFIG.MMCM_CLKOUT0_DIVIDE_F {29.500}] [get_ips clk_wiz_audio]
+# set_property -dict [list CONFIG.MMCM_CLKOUT1_DIVIDE {59}] [get_ips clk_wiz_audio]
+# generate_target all [get_ips clk_wiz_audio]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'clk_wiz_audio'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'clk_wiz_audio'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'clk_wiz_audio'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'clk_wiz_audio'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'clk_wiz_audio'...
+# close_project
+# puts "CREATE_CLK_WIZ_FXLMS_DONE"
+CREATE_CLK_WIZ_FXLMS_DONE
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 14 04:13:45 2026...
