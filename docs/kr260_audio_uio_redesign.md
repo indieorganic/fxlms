@@ -197,7 +197,7 @@ Board uptime was unbroken across the entire successful test campaign
 ## 7. `kr260_audio_tool` usage
 
 ```
-kr260_audio_tool play -i input.wav [-t timeout-ms]
+kr260_audio_tool play -i input.wav [-t timeout-ms] [-V volume-percent]
 kr260_audio_tool record -o output.wav -n frames [-B 16|24]
 kr260_audio_tool loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]
 ```
@@ -210,6 +210,14 @@ acoustic) path from the DAC output back to the ADC input to capture
 anything meaningful. Default UIO/udmabuf device paths (`-c`/`-u`/`-b`/`-s`
 override them): control `/dev/uio6`, DMA `/dev/uio5`, buffer
 `/dev/udmabuf0` / `/sys/class/u-dma-buf/udmabuf0`.
+
+`play -V` is a **software** volume control (100 = unity/default, e.g. `-V
+25` for quarter volume, `-V 150` for 150%, clamped to full scale) --
+there is no gain stage anywhere in this design's RTL (the playback path
+is a plain `axi_dma` -> `i2s_playback_stream` -> `i2s_tx` passthrough), so
+`cmd_play` scales each 24-bit PCM sample in software before it's written
+to the DMA buffer. Verified on real hardware: 25% vs. 100% volume played
+back with a clearly audible level difference on the same 1kHz test tone.
 
 ## 8. Known limitations
 

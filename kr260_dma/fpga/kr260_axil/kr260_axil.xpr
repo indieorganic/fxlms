@@ -292,12 +292,6 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="kria_axil_kit_kr260_axil_regs_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/kria_axil_kit_kr260_axil_regs_0_0" RelGenDir="$PGENDIR/kria_axil_kit_kr260_axil_regs_0_0">
-      <Config>
-        <Option Name="TopModule" Val="kria_axil_kit_kr260_axil_regs_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="clk_wiz_audio" Type="BlockSrcs" RelSrcDir="$PSRCDIR/clk_wiz_audio" RelGenDir="$PGENDIR/clk_wiz_audio">
       <File Path="$PSRCDIR/sources_1/ip/clk_wiz_audio/clk_wiz_audio.xci">
         <FileInfo>
@@ -308,6 +302,12 @@
       </File>
       <Config>
         <Option Name="TopModule" Val="clk_wiz_audio"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="kria_axil_kit_kr260_axil_regs_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/kria_axil_kit_kr260_axil_regs_0_0" RelGenDir="$PGENDIR/kria_axil_kit_kr260_axil_regs_0_0">
+      <Config>
+        <Option Name="TopModule" Val="kria_axil_kit_kr260_axil_regs_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -364,7 +364,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="kria_axil_kit_kr260_axil_regs_0_0_synth_1" Type="Ft3:Synth" SrcSet="kria_axil_kit_kr260_axil_regs_0_0" Part="xck26-sfvc784-2LV-c" ConstrsSet="kria_axil_kit_kr260_axil_regs_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/kria_axil_kit_kr260_axil_regs_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="clk_wiz_audio_synth_1" Type="Ft3:Synth" SrcSet="clk_wiz_audio" Part="xck26-sfvc784-2LV-c" ConstrsSet="clk_wiz_audio" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/clk_wiz_audio_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
         <Step Id="synth_design"/>
@@ -374,7 +374,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="clk_wiz_audio_synth_1" Type="Ft3:Synth" SrcSet="clk_wiz_audio" Part="xck26-sfvc784-2LV-c" ConstrsSet="clk_wiz_audio" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/clk_wiz_audio_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_synth_1" ParallelReportGen="true">
+    <Run Id="kria_axil_kit_kr260_axil_regs_0_0_synth_1" Type="Ft3:Synth" SrcSet="kria_axil_kit_kr260_axil_regs_0_0" Part="xck26-sfvc784-2LV-c" ConstrsSet="kria_axil_kit_kr260_axil_regs_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/kria_axil_kit_kr260_axil_regs_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024">
           <Desc>Vivado Synthesis Defaults</Desc>
@@ -440,7 +440,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="kria_axil_kit_kr260_axil_regs_0_0_impl_1" Type="Ft2:EntireDesign" Part="xck26-sfvc784-2LV-c" ConstrsSet="kria_axil_kit_kr260_axil_regs_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="kria_axil_kit_kr260_axil_regs_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="clk_wiz_audio_impl_1" Type="Ft2:EntireDesign" Part="xck26-sfvc784-2LV-c" ConstrsSet="clk_wiz_audio" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="clk_wiz_audio_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
         <Step Id="init_design"/>
@@ -457,7 +457,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="clk_wiz_audio_impl_1" Type="Ft2:EntireDesign" Part="xck26-sfvc784-2LV-c" ConstrsSet="clk_wiz_audio" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="clk_wiz_audio_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/clk_wiz_audio_impl_1" ParallelReportGen="true">
+    <Run Id="kria_axil_kit_kr260_axil_regs_0_0_impl_1" Type="Ft2:EntireDesign" Part="xck26-sfvc784-2LV-c" ConstrsSet="kria_axil_kit_kr260_axil_regs_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="kria_axil_kit_kr260_axil_regs_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/kria_axil_kit_kr260_axil_regs_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024">
           <Desc>Default settings for Implementation.</Desc>

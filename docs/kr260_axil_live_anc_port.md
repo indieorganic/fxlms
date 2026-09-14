@@ -278,3 +278,43 @@ the physical setup's feedback risk hasn't been characterized).
 `kr260_axil` now supersedes `kr260_fxlms` for live ANC. `kr260_audio`
 (separate project, WAV playback/record via `axi_dma`) is untouched and
 still independently loadable.
+
+## 9. Live loopback path
+
+A real-time, direct ADC->DAC passthrough mode, bypassing the FxLMS core
+entirely -- reusing zu15mini's original `LOOPBACK_CTRL` concept
+(`axi_control_regs.sv`: enable + error/ref channel select) but
+implemented as a simple mux ahead of `audio_output_stage` in
+`kr260_axil_top.sv`, rather than zu15mini's separate standalone 44.1kHz
+`i2s2_axis_engine` path -- reuses the already-verified `i2s_rx`/
+`audio_output_stage`/`i2s_tx` chain directly (same clock domain as
+`y_out_audio`, so the mux itself needs no CDC; only the two control bits
+do, via the same 2-flop sync already used for gain/mute/limiter).
+
+New `kr260_axil_regs.sv` register: `CW_LOOPBACK_CTRL` (byte `0x64`, bit0
+enable, bit1 error/ref channel select), plain read/write scalar, no
+doorbell needed. New `kr260_axil_tool` command: `loopback -t seconds [-E]
+[-g gain-q23] [-l limiter-q23] [-R ramp-step]` (`-E` selects the
+error-mic channel instead of reference-mic).
+
+Adding two ports to an already-packaged BD IP required `upgrade_ip` on
+the stale cell after re-running `package_axil_regs.tcl` (`add_loopback_
+ports.tcl`) -- worked cleanly on the first try, no BD rework needed
+beyond that.
+
+Build impact: +50 LUTs (4,787 total, 4.09%) for the mux and sync flops.
+
+**Hardware verification**: `version-loop`/`selftest` still pass after the
+change. `loopback -t 5` at unity gain: **`adc_peak_q23` exactly equalled
+`dac_peak_q23` on every single status poll** (a bit-exact passthrough
+confirmation), audio clock stayed locked, no live faults, confirmed
+audible by ear. A follow-up `loopback -t 30` run showed peak levels
+climbing steadily throughout the run (382,566 -> 4,450,156, ~53% of full
+scale by the end) while `adc_peak_q23`/`dac_peak_q23` continued to match
+each other exactly at every step -- the signature of real acoustic
+feedback building up (mic picking up the speaker's own output), not a
+data-path fault. Expected and inherent to this mode: unlike FxLMS ANC,
+raw loopback has no anti-feedback processing at all. **Caution**: avoid
+long unity-gain loopback runs with the mic and speaker in close proximity
+(the normal ANC setup); prefer short runs or reduced gain (`-g`) if
+testing for more than a few seconds.

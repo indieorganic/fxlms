@@ -43,6 +43,7 @@
 #define CW_SHAT_READ_ADDR      0x34u
 #define CW_RECORD_SOURCE_RAW   0x38u
 #define CW_STATUS_CLEAR_COMMIT 0x3Cu
+#define CW_LOOPBACK_CTRL       0x64u
 
 #define SW_VERSION            0x40u
 #define SW_AUDIO_STATUS       0x44u
@@ -224,6 +225,27 @@ static int cmd_identify(unsigned seconds, const char *out_path) {
     return 0;
 }
 
+// Live direct ADC->DAC loopback, bypassing the FxLMS core entirely (see
+// kr260_axil_top.sv's loopback mux). err_select picks the error-mic
+// channel instead of the reference-mic channel; gain/limiter/ramp still
+// apply, same as "live", since the mux sits ahead of audio_output_stage.
+static int cmd_loopback(int err_select, int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds) {
+    safe_init();
+    reg_w(CW_LOOPBACK_CTRL, (err_select ? 0x3u : 0x1u));
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
+    reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    printf("live loopback (%s channel) running for %us\n", err_select ? "error-mic" : "reference-mic", seconds);
+    for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
+    reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute before disabling
+    delay_ms(50);
+    reg_w(CW_AUDIO_ENABLE, 0);
+    reg_w(CW_LOOPBACK_CTRL, 0);
+    return 0;
+}
+
 static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds) {
     safe_init();
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
@@ -248,9 +270,12 @@ static void usage(const char *p) {
         "       %s monitor -t seconds\n"
         "       %s identify -t seconds [-o shat.hex]\n"
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
+        "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
         "       %s load-shat -s shat.hex\n"
-        "Options: -r reg-uio (default /dev/uio5)\n",
-        p, p, p, p, p, p, p, p);
+        "Options: -r reg-uio (default /dev/uio5). loopback: -E selects the error-mic\n"
+        "channel instead of the reference-mic channel; bypasses the FxLMS core\n"
+        "entirely (direct ADC->DAC), for verifying the live I2S path alone.\n",
+        p, p, p, p, p, p, p, p, p);
 }
 
 int main(int argc, char **argv) {
@@ -260,9 +285,9 @@ int main(int argc, char **argv) {
     unsigned seconds = 5, ramp_step = 0;
     int32_t gain_q23 = 0;
     uint32_t limiter = 0x00FFFFFF;
-    int have_gain = 0, n = 5000;
+    int have_gain = 0, n = 5000, err_select = 0;
     int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:")) != -1) {
+    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:E")) != -1) {
         switch (opt) {
             case 't': seconds = (unsigned)strtoul(optarg, NULL, 0); break;
             case 'g': gain_q23 = (int32_t)strtol(optarg, NULL, 0); have_gain = 1; break;
@@ -271,6 +296,7 @@ int main(int argc, char **argv) {
             case 's': shat_path = optarg; break;
             case 'o': out_path = optarg; break;
             case 'r': dev = optarg; break;
+            case 'E': err_select = 1; break;
             default: usage(argv[0]); return 2;
         }
     }
@@ -300,7 +326,8 @@ int main(int argc, char **argv) {
             load_shat(coefs, n2); free(coefs);
         }
         rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds);
-    } else { usage(argv[0]); rc = 2; }
+    } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
+    else { usage(argv[0]); rc = 2; }
 
 done:
     munmap((void *)regs, REG_MAP);

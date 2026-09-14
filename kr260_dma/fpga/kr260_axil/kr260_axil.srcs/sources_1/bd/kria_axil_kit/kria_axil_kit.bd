@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xBF8F8D5D9B128E",
+      "boundary_crc": "0xC6B6C213FC25491",
       "device": "xck26-sfvc784-2LV-c",
       "gen_directory": "../../../../kr260_axil.gen/sources_1/bd/kria_axil_kit",
       "name": "kria_axil_kit",
@@ -221,6 +221,12 @@
         "direction": "I",
         "left": "31",
         "right": "0"
+      },
+      "loopback_enable": {
+        "direction": "O"
+      },
+      "loopback_error_select": {
+        "direction": "O"
       }
     },
     "components": {
@@ -2104,6 +2110,18 @@
         "ports": [
           "kr260_axil_regs_0/load_shat",
           "load_shat"
+        ]
+      },
+      "kr260_axil_regs_0_loopback_enable": {
+        "ports": [
+          "kr260_axil_regs_0/loopback_enable",
+          "loopback_enable"
+        ]
+      },
+      "kr260_axil_regs_0_loopback_error_select": {
+        "ports": [
+          "kr260_axil_regs_0/loopback_error_select",
+          "loopback_error_select"
         ]
       },
       "kr260_axil_regs_0_output_gain_q23": {

@@ -32,6 +32,7 @@ module tb_kr260_axil_regs;
   logic [23:0] limiter_threshold_q23;
   logic [31:0] watchdog_cycles;
   logic heartbeat, record_source_raw;
+  logic loopback_enable, loopback_error_select;
   logic load_shat;
   logic [PATH_ADDR_W-1:0] shat_load_addr, shat_read_addr;
   logic signed [23:0] shat_load_data;
@@ -54,6 +55,7 @@ module tb_kr260_axil_regs;
     .output_gain_q23(output_gain_q23), .output_mute(output_mute),
     .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
+    .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
     .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
     .busy(busy), .audio_clk_locked(audio_clk_locked),
@@ -68,7 +70,7 @@ module tb_kr260_axil_regs;
                  CW_OUTPUT_GAIN=8'h10, CW_OUTPUT_CTRL=8'h14, CW_LIMITER_THRESHOLD=8'h18, CW_ID_ENABLE=8'h1C,
                  CW_WATCHDOG_CYCLES=8'h20, CW_HEARTBEAT_COMMIT=8'h24, CW_COEF_ADDR=8'h28, CW_COEF_DATA=8'h2C,
                  CW_COEF_COMMIT=8'h30, CW_SHAT_READ_ADDR=8'h34, CW_RECORD_SOURCE_RAW=8'h38,
-                 CW_STATUS_CLEAR_COMMIT=8'h3C;
+                 CW_STATUS_CLEAR_COMMIT=8'h3C, CW_LOOPBACK_CTRL=8'h64;
   localparam int SW_VERSION=8'h40, SW_AUDIO_STATUS=8'h44, SW_ID_COMPLETED=8'h48, SW_LIVE_FAULTS=8'h4C,
                  SW_ADC_PEAK=8'h50, SW_DAC_PEAK=8'h54, SW_SHAT_READ_DATA=8'h58, SW_CAPTURE_DROP_COUNT=8'h5C,
                  SW_SCRATCH_ECHO=8'h60;
@@ -211,6 +213,18 @@ module tb_kr260_axil_regs;
     check("shat_read_addr passthrough", shat_read_addr, 42);
     axi_read(SW_SHAT_READ_DATA, rd);
     check("shat_read_data mirrored to status", rd, 32'sd123);
+
+    // ---- LOOPBACK_CTRL: plain read/write scalar, both bits ----
+    check("loopback disabled out of reset", loopback_enable, 0);
+    axi_write(CW_LOOPBACK_CTRL, 32'b01);
+    check("loopback_enable set", loopback_enable, 1);
+    check("loopback_error_select still 0", loopback_error_select, 0);
+    axi_read(CW_LOOPBACK_CTRL, rd);
+    check("loopback_ctrl readback", rd, 32'b01);
+    axi_write(CW_LOOPBACK_CTRL, 32'b11);
+    check("loopback_error_select set", loopback_error_select, 1);
+    axi_write(CW_LOOPBACK_CTRL, 32'b00);
+    check("loopback disabled again", loopback_enable, 0);
 
     // ---- SCRATCH / SCRATCH_ECHO roundtrip ----
     axi_write(CW_SCRATCH, 32'hDEAD_BEEF);

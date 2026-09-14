@@ -55,6 +55,7 @@ module kr260_axil_top (
   wire [23:0] limiter_threshold_q23;
   wire [31:0] watchdog_cycles;
   wire heartbeat, record_source_raw;
+  wire loopback_enable, loopback_error_select;
   wire load_shat;
   wire [9:0] shat_load_addr, shat_read_addr;
   wire signed [23:0] shat_load_data;
@@ -77,6 +78,7 @@ module kr260_axil_top (
     .output_gain_q23(output_gain_q23), .output_mute(output_mute),
     .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
+    .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
     .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
     .busy(busy), .audio_clk_locked(audio_clk_locked_pl),
@@ -282,25 +284,43 @@ module kr260_axil_top (
   logic output_mute_a1, output_mute_a2;
   logic [7:0] output_gain_ramp_step_a1, output_gain_ramp_step_a2;
   logic [23:0] limiter_threshold_q23_a1, limiter_threshold_q23_a2;
+  logic loopback_enable_a1, loopback_enable_a2;
+  logic loopback_error_select_a1, loopback_error_select_a2;
   always_ff @(posedge audio_clk or negedge audio_rst_n) begin
     if (!audio_rst_n) begin
       output_gain_q23_a1 <= '0; output_gain_q23_a2 <= '0;
       output_mute_a1 <= 1'b1; output_mute_a2 <= 1'b1;
       output_gain_ramp_step_a1 <= '0; output_gain_ramp_step_a2 <= '0;
       limiter_threshold_q23_a1 <= '0; limiter_threshold_q23_a2 <= '0;
+      loopback_enable_a1 <= 1'b0; loopback_enable_a2 <= 1'b0;
+      loopback_error_select_a1 <= 1'b0; loopback_error_select_a2 <= 1'b0;
     end else begin
       output_gain_q23_a1 <= output_gain_q23; output_gain_q23_a2 <= output_gain_q23_a1;
       output_mute_a1 <= output_mute; output_mute_a2 <= output_mute_a1;
       output_gain_ramp_step_a1 <= output_gain_ramp_step; output_gain_ramp_step_a2 <= output_gain_ramp_step_a1;
       limiter_threshold_q23_a1 <= limiter_threshold_q23; limiter_threshold_q23_a2 <= limiter_threshold_q23_a1;
+      loopback_enable_a1 <= loopback_enable; loopback_enable_a2 <= loopback_enable_a1;
+      loopback_error_select_a1 <= loopback_error_select; loopback_error_select_a2 <= loopback_error_select_a1;
     end
   end
+
+  // Live loopback: direct ADC->DAC passthrough, bypassing the FxLMS core
+  // entirely, reusing the already-verified audio_output_stage/i2s_tx path
+  // (so gain/mute/limiter still apply, and force_mute/fault gating still
+  // protects the output). Mirrors zu15mini's original LOOPBACK_CTRL
+  // concept (axi_control_regs.sv: enable + error/ref channel select) --
+  // adc_ref_q23/adc_err_q23 are already in the audio_clk domain (same as
+  // y_out_audio), so no CDC is needed for the mux itself, only for the two
+  // slowly-changing control bits above.
+  wire signed [23:0] loopback_sample = loopback_error_select_a2 ? adc_err_q23 : adc_ref_q23;
+  wire signed [23:0] y_in_selected = loopback_enable_a2 ? loopback_sample : y_out_audio;
+  wire y_in_selected_valid = loopback_enable_a2 ? adc_frame_valid : y_out_audio_valid;
 
   wire signed [23:0] dac_left_q23, dac_right_q23;
   wire saturated;
   audio_output_stage #(.DW(24)) audio_output_stage_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
-    .y_in(y_out_audio), .y_in_valid(y_out_audio_valid),
+    .y_in(y_in_selected), .y_in_valid(y_in_selected_valid),
     .gain_q23(output_gain_q23_a2), .limiter_threshold_q23(limiter_threshold_q23_a2),
     .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || fault_a2),
     .gain_ramp_step(output_gain_ramp_step_a2),
@@ -314,7 +334,7 @@ module kr260_axil_top (
   );
   peak_meter #(.DW(24)) dac_peak_i (
     .clk(audio_clk), .rst_n(audio_active_rst_n),
-    .sample_in(dac_left_q23), .sample_valid(y_out_audio_valid), .peak_q23(dac_peak_q23_audio)
+    .sample_in(dac_left_q23), .sample_valid(y_in_selected_valid), .peak_q23(dac_peak_q23_audio)
   );
   logic [23:0] adc_peak_q23_sync1, adc_peak_q23_sync2;
   logic [23:0] dac_peak_q23_sync1, dac_peak_q23_sync2;

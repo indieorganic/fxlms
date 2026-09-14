@@ -16,3 +16,5 @@ s7(14Sep2026:09:03:51):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr2
 s8(14Sep2026:09:06:47):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
 #e9(14Sep2026:09:07:41): source ./xcelium.d/env.d/env.history.14Sep2026_09_07_41
 s9(14Sep2026:09:07:41):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 
+#e10(14Sep2026:09:55:21): source ./xcelium.d/env.d/env.history.14Sep2026_09_55_21
+s10(14Sep2026:09:55:21):  xrun -64bit -sv -top tb_kr260_axil_regs /data/fxlms/kr260_dma/fpga/rtl/kr260_axil_regs.sv /data/fxlms/kr260_dma/fpga/tb/tb_kr260_axil_regs.sv -l results/kr260_axil_regs.log 

@@ -68,6 +68,8 @@ module kr260_axil_regs #(
   output logic [31:0]  watchdog_cycles,
   output logic         heartbeat,
   output logic         record_source_raw,
+  output logic         loopback_enable,
+  output logic         loopback_error_select,
 
   // Coefficient load (to fxlms_core_arbiter).
   output logic         load_shat,
@@ -109,6 +111,7 @@ module kr260_axil_regs #(
   localparam int CW_SHAT_READ_ADDR      = 8'h34;
   localparam int CW_RECORD_SOURCE_RAW   = 8'h38;
   localparam int CW_STATUS_CLEAR_COMMIT = 8'h3C; // doorbell: any write clears sticky FIFO fault bits
+  localparam int CW_LOOPBACK_CTRL       = 8'h64; // bit0 enable (direct ADC->DAC, bypasses the FxLMS core), bit1 error_select (0=ref/1=err channel)
 
   // ---------------------------------------------------------------------
   // STATUS word map (this module drives on read, PS read-only), byte
@@ -199,6 +202,7 @@ module kr260_axil_regs #(
   logic [31:0] scratch_r, dma_reset_r, audio_enable_r, audio_ctrl_r;
   logic [31:0] output_gain_r, output_ctrl_r, limiter_threshold_r;
   logic [31:0] id_enable_r, watchdog_cycles_r, coef_data_r, shat_read_addr_r, record_source_raw_r;
+  logic [31:0] loopback_ctrl_r;
   logic [PATH_ADDR_W-1:0] active_coef_addr;
   logic status_clear_pulse;
   logic load_shat_r;
@@ -213,6 +217,7 @@ module kr260_axil_regs #(
       limiter_threshold_r <= 32'h00FF_FFFF;
       id_enable_r <= '0; watchdog_cycles_r <= '0; coef_data_r <= '0;
       shat_read_addr_r <= '0; record_source_raw_r <= '0;
+      loopback_ctrl_r <= '0; // loopback disabled out of reset
       active_coef_addr <= '0;
       status_clear_pulse <= 1'b0; load_shat_r <= 1'b0; heartbeat <= 1'b0;
       shat_load_addr_r <= '0; shat_load_data_r <= '0;
@@ -239,6 +244,7 @@ module kr260_axil_regs #(
           CW_COEF_DATA:         coef_data_r <= WDATA;
           CW_SHAT_READ_ADDR:    shat_read_addr_r <= WDATA;
           CW_RECORD_SOURCE_RAW: record_source_raw_r <= WDATA;
+          CW_LOOPBACK_CTRL:     loopback_ctrl_r <= WDATA;
 
           // Doorbells: a genuine AXI4-Lite write-handshake IS the "new
           // event" signal -- no value-change tracking needed (unlike the
@@ -271,6 +277,8 @@ module kr260_axil_regs #(
   assign limiter_threshold_q23 = limiter_threshold_r[23:0];
   assign watchdog_cycles       = watchdog_cycles_r;
   assign record_source_raw     = record_source_raw_r[0];
+  assign loopback_enable       = loopback_ctrl_r[0];
+  assign loopback_error_select = loopback_ctrl_r[1];
   assign shat_read_addr        = shat_read_addr_r[PATH_ADDR_W-1:0];
   assign load_shat             = load_shat_r;
   assign shat_load_addr        = shat_load_addr_r;
@@ -321,6 +329,7 @@ module kr260_axil_regs #(
       CW_COEF_DATA:           rdata = coef_data_r;
       CW_SHAT_READ_ADDR:      rdata = shat_read_addr_r;
       CW_RECORD_SOURCE_RAW:   rdata = record_source_raw_r;
+      CW_LOOPBACK_CTRL:       rdata = loopback_ctrl_r;
 
       SW_VERSION:             rdata = VERSION_VALUE;
       SW_AUDIO_STATUS:        rdata = audio_status_word;

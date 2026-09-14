@@ -162,11 +162,25 @@ static void suffixed_path(char *out, size_t out_sz, const char *base, const char
     else snprintf(out, out_sz, "%s_%s", base, suffix);
 }
 
-static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
+// Software volume: scales each 24-bit sample by `volume` (1.0 = 100%,
+// unity) before it's written to the DMA buffer. There's no gain stage
+// anywhere in this design's RTL (kr260_top.sv's playback path is a plain
+// DMA->i2s_playback_stream->i2s_tx passthrough), so this is done entirely
+// in software on the PCM data itself -- no FPGA rebuild needed. Clamped
+// to the signed 24-bit range to avoid wraparound distortion if volume>1.0
+// pushes a sample past full scale.
+static int32_t apply_volume(int32_t sample, double volume) {
+    double scaled = (double)sample * volume;
+    if (scaled > 8388607.0) scaled = 8388607.0;
+    if (scaled < -8388608.0) scaled = -8388608.0;
+    return (int32_t)scaled;
+}
+
+static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, double volume, const char *cu, const char *du, const char *bu, const char *su) {
     struct wav w; if (read_wav(in, &w)) return 1; int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys; if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     reset_core(); ctrl_write_bit(CTRL_BIT_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
     ctrl_write_bit(CTRL_BIT_REPLAY_ENABLE, 1);
-    unsigned char *src = mem; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = wav_sample(&w, base + i, 0), r = w.channels == 2 ? wav_sample(&w, base + i, 1) : l; uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (mm2s_transfer(phys, n * FRAME_BYTES, timeout, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; } }
+    unsigned char *src = mem; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = apply_volume(wav_sample(&w, base + i, 0), volume), r = apply_volume(w.channels == 2 ? wav_sample(&w, base + i, 1) : wav_sample(&w, base + i, 0), volume); uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (mm2s_transfer(phys, n * FRAME_BYTES, timeout, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; } }
     delay_ms((unsigned)((w.frames * 1000ull) / 24000ull + 100)); ctrl_write_bit(CTRL_BIT_REPLAY_ENABLE, 0); free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); (void)bits_out; return 0;
 }
 
@@ -305,15 +319,16 @@ static int cmd_loopback(const char *in, const char *out, unsigned tail_ms, unsig
 }
 
 static void usage(const char *p) {
-    fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms]\n       %s record -o output.wav -n frames [-B 16|24]\n       %s loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]\n", p, p, p);
+    fprintf(stderr, "Usage: %s play -i input.wav [-t timeout-ms] [-V volume-percent]\n       %s record -o output.wav -n frames [-B 16|24]\n       %s loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]\n", p, p, p);
     fprintf(stderr, "WAV playback/recording is fixed at 24 kHz mono/stereo 16/24-bit PCM. record/loopback write two mono files: <output>_left.wav, <output>_right.wav. loopback plays -i while recording, for round-trip DAC->ADC testing.\n");
+    fprintf(stderr, "play -V: software volume scale applied to samples before DMA, 100=unity (default), e.g. -V 50 for half volume, -V 150 for 150%% (clamped to full scale, no RTL gain stage exists in this design).\n");
 }
 int main(int argc, char **argv) {
     if (argc < 2) { usage(argv[0]); return 2; } const char *cmd = argv[1], *in = NULL, *out = NULL;
     const char *cu = "/dev/uio6", *du = "/dev/uio5", *bu = "/dev/udmabuf0", *su = "/sys/class/u-dma-buf/udmabuf0";
-    unsigned timeout = 2000, bits = 16, tail_ms = 300; long frames = -1; int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "i:o:n:B:t:T:c:u:b:s:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'T': tail_ms = (unsigned)strtoul(optarg, NULL, 0); break; case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; default: usage(argv[0]); return 2; } }
-    if (!strcmp(cmd, "play")) return in ? cmd_play(in, bits, timeout, cu, du, bu, su) : 2;
+    unsigned timeout = 2000, bits = 16, tail_ms = 300; long frames = -1; double volume_pct = 100.0; int opt; optind = 2;
+    while ((opt = getopt(argc, argv, "i:o:n:B:t:T:c:u:b:s:V:")) != -1) { switch (opt) { case 'i': in = optarg; break; case 'o': out = optarg; break; case 'n': frames = strtol(optarg, NULL, 0); break; case 'B': bits = (unsigned)strtoul(optarg, NULL, 0); break; case 't': timeout = (unsigned)strtoul(optarg, NULL, 0); break; case 'T': tail_ms = (unsigned)strtoul(optarg, NULL, 0); break; case 'c': cu = optarg; break; case 'u': du = optarg; break; case 'b': bu = optarg; break; case 's': su = optarg; break; case 'V': volume_pct = strtod(optarg, NULL); break; default: usage(argv[0]); return 2; } }
+    if (!strcmp(cmd, "play")) return in ? cmd_play(in, bits, timeout, volume_pct / 100.0, cu, du, bu, su) : 2;
     if (!strcmp(cmd, "record")) return out && frames > 0 ? cmd_record(out, (size_t)frames, bits, timeout, cu, du, bu, su) : 2;
     if (!strcmp(cmd, "loopback")) return in && out ? cmd_loopback(in, out, tail_ms, bits, timeout, cu, du, bu, su) : 2;
     usage(argv[0]); return 2;
