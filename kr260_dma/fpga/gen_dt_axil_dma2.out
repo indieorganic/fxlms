@@ -1,0 +1,41 @@
+
+****** Software Commandline Tool (XSCT) v2024.2.0
+  **** SW Build 5239620 on Fri Nov 08 16:21:51 MST 2024
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+Warning: XSCT is deprecated and will be removed in future releases.
+We recommend using the new Python command-line tool for project management and debugging:
+- Run "vitis -i" for interactive mode.
+- Run "vitis -s <script>" for script mode.
+Starting vitis. This could take few seconds...Autocomplete enabled for the xrt-smi command
+Autocomplete enabled for the xbmgmt command
+XILINX_XRT        : /opt/xilinx/xrt
+PATH              : /opt/xilinx/xrt/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/lin/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/lin64_le/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/lin64_be/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/arm/lin/bin:/data/tools/Xilinx/Vivado/2024.2/gnu/microblaze/lin/bin:/data/tools/Xilinx/Vitis/2024.2/bin:/data/tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/lin/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/arm/lin/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/nt64_be/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/nt64_le/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/aarch64/lin/aarch64-linux/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/aarch64/lin/aarch64-none/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/armr5/lin/gcc-arm-none-eabi/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/riscv/lin/riscv64-unknown-elf/bin:/data/tools/Xilinx/Vitis_HLS/2024.2/bin:/data/tools/Xilinx/Model_Composer/2024.2/bin:/data/tools/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/lin64_le/bin:/data/tools/Xilinx/Vitis/2024.2/aietools/bin:/data/tools/Xilinx/Vivado/2024.2/bin:/tools/Xilinx/DocNav:/data/tools/Xilinx/PDM/2024.2/bin:/home/harry/.nvm/versions/node/v18.20.8/bin:/home/harry/.local/bin:/home/harry/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+LD_LIBRARY_PATH   : /opt/xilinx/xrt/lib:/data/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/data/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/data/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:/data/tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/libs/Ubuntu/22:/data/tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/libs/Ubuntu:/data/tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/libs
+PYTHONPATH        : /opt/xilinx/xrt/python:/data/tools/Xilinx/Vitis/2024.2/vfs/python
+Eclipse:
+The Eclipse executable launcher no longer supports running with GTK + 2.x. Continuing using GTK+ 3.x.
+done
+INFO: [Hsi 55-2053] elapsed time for repository (/data/tools/Xilinx/Vitis/2024.2/data/embeddedsw) loading 0 seconds
+Opening the hardware design, this may take few seconds.
+INFO: Populating the default qemu data for the domain "device_tree_domain" from the install location /data/tools/Xilinx/Vitis/2024.2/data/emulation/platforms/zynqmp/sw/a53_standalone/qemu/
+WARNING: The DTG tool is scheduled to be deprecated in a future release. It is recommended to adopt the SDTGEN tool for Device Tree generation
+WARNING: Interrupt pin "mm2s_introut" of IP block: "axi_dma_0" is not connected to any interrupt controller
+
+WARNING: Interrupt pin "s2mm_introut" of IP block: "axi_dma_0" is not connected to any interrupt controller
+
+WARNING: Clock pin "ACLK" of IP block "kr260_axil_regs_0" is not connected to any of the pl_clk"
+
+zocl:true
+ext_platform:
+WARNING: axi_dma_0 connected ip is NULL for the pin M_AXIS_MM2S
+WARNING: axi_dma_0 connected ip is NULL for the pin M_AXIS_MM2S
+WARNING: ERROR: axi_dma_0: mm2s_introut port is not connected
+WARNING: ERROR: axi_dma_0: s2mm_introut port is not connected
+WARNING: label 'usb0' found in existing tree
+WARNING: label 'usb1' found in existing tree
+Building the BSP Library for domain  - device_tree_domain on processor psu_cortexa53_0
+make: Nothing to be done for 'all'.
+

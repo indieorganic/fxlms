@@ -1,0 +1,2 @@
+#e1(15Sep2026:20:05:42): source ./xcelium.d/env.d/env.history.15Sep2026_20_05_42
+s1(15Sep2026:20:05:42):  xrun -64bit -sv -timescale 1ns/1ps -top tb_kr260_axil_regs ../../tb/tb_kr260_axil_regs.sv ../../rtl/kr260_axil_regs.sv -l kr260_axil_regs_wav.log 

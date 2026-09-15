@@ -1,0 +1,868 @@
+// SPDX-License-Identifier: MIT
+// KR260 combined live-FxLMS-ANC + WAV-record/playback control tool, for
+// the kr260_axil_dma design ("Stage C" of docs/kr260_axil_live_anc_port.md,
+// merging kr260_axil and kr260_audio into one hardware app). Merges
+// kr260_axil_tool.c and kr260_audio_tool.c into one binary, with zero
+// behavior change to any individual command's semantics except:
+//
+//   - Every command that touches the WAV datapath (play/record/wav-loopback)
+//     now writes MODE=4 (WAV) on entry and restores MODE=2 (Phase 5 live,
+//     the reset default) on exit, since the shared FxLMS core and the WAV
+//     DMA path now coexist on one register file and MODE arbitrates which
+//     one is active (see kr260_axil_regs.sv, kr260_axil_dma_top.sv).
+//   - REPLAY_ENABLE/RECORD_ENABLE/the WAV-specific reset now go through
+//     kr260_axil_regs.sv's CW_WAV_CTRL word instead of kr260_audio_tool.c's
+//     axi_gpio -- there is no axi_gpio in this design at all, one control
+//     interface for everything. Playback/record overflow/underflow status
+//     moves from axi_gpio's live GPIO status levels to SW_AUDIO_STATUS's
+//     new sticky bits [8:5] (cleared the same way the pre-existing adc/dac
+//     sticky bits already are, via STATUS_CLEAR_COMMIT).
+//   - kr260_audio_tool.c's WAV-file "loopback" command is renamed
+//     "wav-loopback" here to resolve the name collision with
+//     kr260_axil_tool.c's own live ADC->DAC "loopback" command (a real,
+//     user-visible behavior-surface change -- update any scripts).
+//   - A few getopt letters that meant different things in the two original
+//     tools have been resolved (see usage()): kr260_audio_tool.c's DMA
+//     transfer timeout moves from -t to -w (axil's -t is the much more
+//     commonly used "seconds" duration knob), and its u-dma-buf sysfs path
+//     override moves from -s to -U (axil's -s is the commonly used shat.hex
+//     path). kr260_audio_tool.c's separate axi_gpio UIO device flag (-c) is
+//     dropped entirely -- there is no longer a separate control device to
+//     point at, -r (regs UIO) already covers it.
+//
+// Everything else below is copied close to verbatim from the two source
+// tools; see their own header comments (still present in git history) for
+// the full rationale behind each piece.
+#define _POSIX_C_SOURCE 200809L
+#include <errno.h>
+#include <fcntl.h>
+#include <inttypes.h>
+#include <math.h>
+#include <pthread.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
+
+// ---------------------------------------------------------------------
+// kr260_axil_regs.sv register map (from kr260_axil_tool.c, unchanged,
+// plus CW_WAV_CTRL for this design's WAV datapath).
+// ---------------------------------------------------------------------
+#define REG_MAP 0x1000u
+
+#define CW_SCRATCH             0x00u
+#define CW_DMA_RESET           0x04u
+#define CW_AUDIO_ENABLE        0x08u
+#define CW_AUDIO_CTRL          0x0Cu
+#define CW_OUTPUT_GAIN         0x10u
+#define CW_OUTPUT_CTRL         0x14u
+#define CW_LIMITER_THRESHOLD   0x18u
+#define CW_ID_ENABLE           0x1Cu
+#define CW_WATCHDOG_CYCLES     0x20u
+#define CW_HEARTBEAT_COMMIT    0x24u
+#define CW_COEF_ADDR           0x28u
+#define CW_COEF_DATA           0x2Cu
+#define CW_COEF_COMMIT         0x30u
+#define CW_SHAT_READ_ADDR      0x34u
+#define CW_RECORD_SOURCE_RAW   0x38u
+#define CW_STATUS_CLEAR_COMMIT 0x3Cu
+#define CW_LOOPBACK_CTRL       0x64u
+#define CW_MODE                0x68u
+#define CW_DPLANT_COEF_ADDR    0x6Cu
+#define CW_DPLANT_COEF_DATA    0x70u
+#define CW_DPLANT_COEF_COMMIT  0x74u
+#define CW_P4_X_IN             0x78u
+#define CW_P4_D_IN             0x7Cu
+#define CW_P4_SAMPLE_COMMIT    0x80u
+#define CW_WAV_CTRL            0x94u
+
+#define SW_VERSION            0x40u
+#define SW_AUDIO_STATUS       0x44u
+#define SW_ID_COMPLETED       0x48u
+#define SW_LIVE_FAULTS        0x4Cu
+#define SW_ADC_PEAK           0x50u
+#define SW_DAC_PEAK           0x54u
+#define SW_SHAT_READ_DATA     0x58u
+#define SW_CAPTURE_DROP_COUNT 0x5Cu
+#define SW_SCRATCH_ECHO       0x60u
+#define SW_P4_Y_OUT           0x84u
+#define SW_P4_E_OUT           0x88u
+#define SW_P4_RESULT_COUNT    0x8Cu
+#define SW_CORE_IDLE          0x90u
+
+#define VERSION_EXPECT 0x46584C31u /* "FXL1" */
+
+#define MODE_PHASE4 1u
+#define MODE_LIVE   2u
+#define MODE_WAV    4u
+
+#define WAV_BIT_REPLAY_ENABLE 0u
+#define WAV_BIT_RECORD_ENABLE 1u
+#define WAV_BIT_FABRIC_RESET  2u
+
+// ---------------------------------------------------------------------
+// axi_dma register map (from kr260_audio_tool.c, unchanged). Its own
+// AXI4-Lite slave, a separate UIO device from kr260_axil_regs above --
+// software drives it directly, same as before, not proxied through the
+// register file.
+// ---------------------------------------------------------------------
+#define DMA_MAP 0x1000u
+#define FRAME_BYTES 8u
+#define CHUNK_FRAMES 2000u
+#define RECORD_CHUNK_FRAMES 1u /* the record path asserts TLAST on every frame */
+
+#define MM2S_CR 0x00u
+#define MM2S_SR 0x04u
+#define MM2S_SA 0x18u
+#define MM2S_LEN 0x28u
+#define S2MM_CR 0x30u
+#define S2MM_SR 0x34u
+#define S2MM_DA 0x48u
+#define S2MM_LEN 0x58u
+#define RUN 1u
+#define RESET 4u
+#define IDLE 2u
+#define ERR 0x770u
+
+static volatile uint32_t *regs; // kr260_axil_regs
+static volatile uint32_t *dma;  // axi_dma control
+
+static inline uint32_t reg_r(unsigned o) { return regs[o / 4]; }
+static inline void reg_w(unsigned o, uint32_t v) { regs[o / 4] = v; __sync_synchronize(); }
+static inline uint32_t dr(unsigned o) { return dma[o / 4]; }
+static inline void dw(unsigned o, uint32_t v) { dma[o / 4] = v; __sync_synchronize(); }
+
+static uint64_t now_ns(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (uint64_t)t.tv_sec * 1000000000ull + t.tv_nsec; }
+static void delay_ms(unsigned ms) { struct timespec t = {ms / 1000, (long)(ms % 1000) * 1000000L}; nanosleep(&t, NULL); }
+static int32_t sext24(uint32_t v) { v &= 0xffffffu; return (v & 0x800000u) ? (int32_t)(v | 0xff000000u) : (int32_t)v; }
+
+static uint32_t g_doorbell = 1;
+static uint32_t next_doorbell(void) { return g_doorbell++; }
+
+static int map_regs(const char *dev) {
+    int fd = open(dev, O_RDWR | O_SYNC);
+    if (fd < 0) { perror("regs UIO open"); return -1; }
+    regs = mmap(NULL, REG_MAP, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    if (regs == MAP_FAILED) { perror("regs UIO mmap"); return -1; }
+    return 0;
+}
+
+// Maps the axi_dma control UIO window plus the u-dma-buf transfer buffer.
+// Unlike kr260_audio_tool.c's map_buffer(), there is no separate "ctrl"
+// UIO device to map here -- control now goes through regs/reg_w() above.
+static int map_dma_buffer(const char *dma_uio, const char *buf_dev, const char *phys_sysfs,
+                           int *ufd, int *bfd, unsigned char **mem, size_t *map_n, uint64_t *phys) {
+    *ufd = open(dma_uio, O_RDWR | O_SYNC); *bfd = open(buf_dev, O_RDWR | O_SYNC);
+    if (*ufd < 0 || *bfd < 0) { perror("dma/udmabuf open"); return -1; }
+    dma = mmap(NULL, DMA_MAP, PROT_READ | PROT_WRITE, MAP_SHARED, *ufd, 0);
+    if (dma == MAP_FAILED) { perror("dma UIO mmap"); return -1; }
+    char p[512];
+    snprintf(p, sizeof p, "%s/phys_addr", phys_sysfs);
+    FILE *f = fopen(p, "r"); if (!f || fscanf(f, "0x%" SCNx64, phys) != 1) return -1; fclose(f);
+    snprintf(p, sizeof p, "%s/size", phys_sysfs);
+    f = fopen(p, "r"); uint64_t n; if (!f || fscanf(f, "%" SCNu64, &n) != 1) return -1; fclose(f);
+    *map_n = (size_t)n;
+    *mem = mmap(NULL, *map_n, PROT_READ | PROT_WRITE, MAP_SHARED, *bfd, 0);
+    return *mem == MAP_FAILED ? -1 : 0;
+}
+
+// Real registers have well-defined AXI4-Lite reset values (see
+// kr260_axil_regs.sv: mute=1, audio_enable=0, gain=0 out of reset) so this
+// is less strictly required than the BRAM design's equivalent safe_init()
+// (CTRL_BRAM had no hardware-guaranteed reset value at all), but kept for
+// safety on repeated invocations against a board that's already running.
+static void safe_init(void) {
+    reg_w(CW_AUDIO_ENABLE, 0);
+    reg_w(CW_ID_ENABLE, 0);
+    reg_w(CW_OUTPUT_CTRL, 0x1); // mute=1, ramp_step=0
+    reg_w(CW_OUTPUT_GAIN, 0);
+    reg_w(CW_LIMITER_THRESHOLD, 0x00FFFFFF);
+    reg_w(CW_AUDIO_CTRL, 0);
+    reg_w(CW_RECORD_SOURCE_RAW, 0);
+    reg_w(CW_WATCHDOG_CYCLES, 0);
+    reg_w(CW_DMA_RESET, 1);
+    delay_ms(1);
+    reg_w(CW_DMA_RESET, 0);
+    delay_ms(1);
+}
+
+// WAV datapath control (kr260_axil_dma_top.sv's Stage C addition): a
+// software-held shadow of CW_WAV_CTRL, same read-modify-write-by-shadow
+// idiom kr260_audio_tool.c used for its axi_gpio control word, since a
+// single register write here sets/clears one of three independent bits.
+static uint32_t wav_ctrl_shadow = 0;
+static void wav_ctrl_write_bit(unsigned bit, int val) {
+    if (val) wav_ctrl_shadow |= (1u << bit); else wav_ctrl_shadow &= ~(1u << bit);
+    reg_w(CW_WAV_CTRL, wav_ctrl_shadow);
+}
+
+// Own, independent reset pulse for the WAV fabric (i2s_record_stream/
+// i2s_playback_stream), separate from CW_DMA_RESET's shared-core reset --
+// see kr260_axil_regs.sv's wav_fabric_reset comment for why.
+static void wav_reset(void) {
+    wav_ctrl_write_bit(WAV_BIT_FABRIC_RESET, 1);
+    delay_ms(1);
+    wav_ctrl_write_bit(WAV_BIT_FABRIC_RESET, 0);
+    delay_ms(1);
+}
+
+// Common entry sequence for every WAV command: reset the shared ANC core
+// to a known state (safe_init) and the WAV fabric separately (wav_reset),
+// clear any stale sticky playback/record fault bits from a previous run,
+// select MODE=WAV (structurally forces the shared FxLMS core idle -- see
+// kr260_axil_dma_top.sv's arbiter_mode translation), then enable the
+// shared I2S front end and wait for the clock to lock.
+static int wav_enter(void) {
+    safe_init();
+    wav_reset();
+    reg_w(CW_STATUS_CLEAR_COMMIT, next_doorbell());
+    reg_w(CW_MODE, MODE_WAV);
+    reg_w(CW_AUDIO_ENABLE, 1);
+    uint64_t end = now_ns() + 2000000000ull;
+    while (now_ns() < end) { if (reg_r(SW_AUDIO_STATUS) & 1u) return 0; delay_ms(10); }
+    return -1;
+}
+static void wav_exit(void) {
+    wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 0);
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 0);
+    reg_w(CW_AUDIO_ENABLE, 0);
+    reg_w(CW_MODE, MODE_LIVE); // restore Phase 5 live default
+}
+
+static int wait_clk_locked(unsigned timeout_ms) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull;
+    while (now_ns() < end) {
+        if (reg_r(SW_AUDIO_STATUS) & 1u) return 0;
+        delay_ms(10);
+    }
+    return -1;
+}
+
+static void print_status(void) {
+    uint32_t ver = reg_r(SW_VERSION);
+    uint32_t st = reg_r(SW_AUDIO_STATUS);
+    printf("version=0x%08x (%s)\n", ver, ver == VERSION_EXPECT ? "ok" : "MISMATCH");
+    printf("audio_clk_locked=%u adc_ovf=%u adc_udf=%u dac_ovf=%u dac_udf=%u\n",
+           st & 1u, (st >> 1) & 1u, (st >> 2) & 1u, (st >> 3) & 1u, (st >> 4) & 1u);
+    printf("wav_playback_ovf=%u wav_playback_udf=%u wav_record_ovf=%u wav_record_udf=%u\n",
+           (st >> 5) & 1u, (st >> 6) & 1u, (st >> 7) & 1u, (st >> 8) & 1u);
+    printf("id_completed=%u live_faults=0x%x\n", reg_r(SW_ID_COMPLETED), reg_r(SW_LIVE_FAULTS));
+    printf("adc_peak_q23=%d dac_peak_q23=%d\n", sext24(reg_r(SW_ADC_PEAK)), sext24(reg_r(SW_DAC_PEAK)));
+    printf("capture_drop_count=%u\n", reg_r(SW_CAPTURE_DROP_COUNT));
+}
+
+static int read_hex24_lines(const char *path, int32_t **out, size_t *count) {
+    FILE *f = fopen(path, "r"); if (!f) { perror(path); return -1; }
+    size_t cap = 1024, n = 0; int32_t *buf = malloc(cap * sizeof *buf);
+    char line[64];
+    while (fgets(line, sizeof line, f)) {
+        char *end; long v = strtol(line, &end, 16);
+        if (end == line) continue;
+        if (n == cap) { cap *= 2; buf = realloc(buf, cap * sizeof *buf); }
+        buf[n++] = (int32_t)sext24((uint32_t)v);
+    }
+    fclose(f); *out = buf; *count = n; return 0;
+}
+
+static void load_shat(const int32_t *coefs, size_t count) {
+    reg_w(CW_COEF_ADDR, 0);
+    for (size_t i = 0; i < count; i++) {
+        reg_w(CW_COEF_DATA, (uint32_t)coefs[i] & 0xFFFFFFu);
+        reg_w(CW_COEF_COMMIT, next_doorbell());
+    }
+}
+
+static int32_t read_shat(unsigned addr) {
+    reg_w(CW_SHAT_READ_ADDR, addr);
+    return sext24(reg_r(SW_SHAT_READ_DATA));
+}
+
+// Plain decimal signed integers, one per line (MATLAB's *_q23_int.txt
+// reference vectors -- x/d/s_true/y/e), as opposed to read_hex24_lines'
+// hex format (shat_final_q23_hex.txt).
+static int read_int_lines(const char *path, int32_t **out, size_t *count) {
+    FILE *f = fopen(path, "r"); if (!f) { perror(path); return -1; }
+    size_t cap = 1024, n = 0; int32_t *buf = malloc(cap * sizeof *buf);
+    char line[64];
+    while (fgets(line, sizeof line, f)) {
+        char *end; long v = strtol(line, &end, 10);
+        if (end == line) continue;
+        if (n == cap) { cap *= 2; buf = realloc(buf, cap * sizeof *buf); }
+        buf[n++] = (int32_t)v;
+    }
+    fclose(f); *out = buf; *count = n; return 0;
+}
+
+static void load_dplant(const int32_t *coefs, size_t count) {
+    reg_w(CW_DPLANT_COEF_ADDR, 0);
+    for (size_t i = 0; i < count; i++) {
+        reg_w(CW_DPLANT_COEF_DATA, (uint32_t)coefs[i] & 0xFFFFFFu);
+        reg_w(CW_DPLANT_COEF_COMMIT, next_doorbell());
+    }
+}
+
+static int wait_core_idle(unsigned timeout_ms) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull;
+    while (now_ns() < end) {
+        if (reg_r(SW_CORE_IDLE) & 1u) return 0;
+    }
+    return -1;
+}
+
+// zu15mini's Phase 4 digital closed-loop regression, ported onto this
+// project's register-driven (no-DMA) delivery mechanism -- see
+// docs/kr260_axil_live_anc_port.md and axil_phase4_bridge.sv. Submits
+// x[n]/d[n] one sample at a time via P4_X_IN/P4_D_IN/P4_SAMPLE_COMMIT,
+// polls P4_RESULT_COUNT for completion (same idiom as id_completed), and
+// compares y[n]/e[n] against MATLAB reference vectors for exact integer
+// equality -- PASS requires zero mismatches on both, matching zu15mini's
+// own phase4_closed_loop_test.c pass criterion exactly.
+static int cmd_phase4(const char *shat_path, const char *splant_path,
+                       const char *x_path, const char *d_path,
+                       const char *y_ref_path, const char *e_ref_path) {
+    int32_t *shat, *splant, *x, *d, *y_ref, *e_ref;
+    size_t n_shat, n_splant, n_x, n_d, n_y_ref, n_e_ref;
+    if (read_hex24_lines(shat_path, &shat, &n_shat)) return 1;
+    if (read_int_lines(splant_path, &splant, &n_splant)) return 1;
+    if (read_int_lines(x_path, &x, &n_x)) return 1;
+    if (read_int_lines(d_path, &d, &n_d)) return 1;
+    if (read_int_lines(y_ref_path, &y_ref, &n_y_ref)) return 1;
+    if (read_int_lines(e_ref_path, &e_ref, &n_e_ref)) return 1;
+    if (n_x != n_d || n_x != n_y_ref || n_x != n_e_ref) {
+        fprintf(stderr, "vector length mismatch: x=%zu d=%zu y=%zu e=%zu\n", n_x, n_d, n_y_ref, n_e_ref);
+        return 1;
+    }
+
+    safe_init(); // audio_enable=0, id_enable=0, mute=1, dma_reset pulsed -- resets the shared core
+    if (wait_core_idle(2000)) { fprintf(stderr, "core did not go idle after reset\n"); return 1; }
+
+    printf("loading %zu shat coefficients...\n", n_shat);
+    load_shat(shat, n_shat);
+    printf("loading %zu digital-plant (s_test) coefficients...\n", n_splant);
+    load_dplant(splant, n_splant);
+
+    reg_w(CW_MODE, MODE_PHASE4);
+
+    printf("running %zu samples...\n", n_x);
+    uint32_t last_count = reg_r(SW_P4_RESULT_COUNT);
+    int y_mismatch = 0, e_mismatch = 0;
+    // ANC performance: disturbance-vs-residual energy ratio (attenuation,
+    // in dB), the standard noise-reduction figure for an ANC regression --
+    // accumulated both from the actual hardware-captured e[n] and from the
+    // MATLAB reference e[n], as a sanity-check baseline.
+    double sum_d2 = 0.0, sum_e2_hw = 0.0, sum_e2_ref = 0.0, sum_y2_hw = 0.0;
+    for (size_t i = 0; i < n_x; i++) {
+        reg_w(CW_P4_X_IN, (uint32_t)x[i] & 0xFFFFFFu);
+        reg_w(CW_P4_D_IN, (uint32_t)d[i] & 0xFFFFFFu);
+        reg_w(CW_P4_SAMPLE_COMMIT, next_doorbell());
+        uint32_t cur;
+        while ((cur = reg_r(SW_P4_RESULT_COUNT)) == last_count) ; // busy-poll, same core turnaround as zu15mini's own DMA-paced wait
+        last_count = cur;
+        int32_t y = sext24(reg_r(SW_P4_Y_OUT));
+        int32_t e = sext24(reg_r(SW_P4_E_OUT));
+        if (y != y_ref[i]) { if (y_mismatch < 10) printf("Y MISMATCH i=%zu got=%d expect=%d\n", i, y, y_ref[i]); y_mismatch++; }
+        if (e != e_ref[i]) { if (e_mismatch < 10) printf("E MISMATCH i=%zu got=%d expect=%d\n", i, e, e_ref[i]); e_mismatch++; }
+        sum_d2 += (double)d[i] * (double)d[i];
+        sum_e2_hw += (double)e * (double)e;
+        sum_e2_ref += (double)e_ref[i] * (double)e_ref[i];
+        sum_y2_hw += (double)y * (double)y;
+    }
+
+    reg_w(CW_MODE, MODE_LIVE); // restore Phase 5 live default
+
+    printf("Y_COMPARE total=%zu mismatches=%d\n", n_x, y_mismatch);
+    printf("E_COMPARE total=%zu mismatches=%d\n", n_x, e_mismatch);
+    int fail = (y_mismatch != 0) || (e_mismatch != 0);
+    printf(fail ? "PHASE4_CLOSED_LOOP: FAIL\n" : "PHASE4_CLOSED_LOOP: PASS\n");
+
+    double atten_hw_db = 10.0 * log10(sum_d2 / sum_e2_hw);
+    double atten_ref_db = 10.0 * log10(sum_d2 / sum_e2_ref);
+    printf("ANC_PERFORMANCE: disturbance_rms=%.1f residual_rms(hw)=%.1f residual_rms(matlab_ref)=%.1f output_rms(hw)=%.1f\n",
+           sqrt(sum_d2 / n_x), sqrt(sum_e2_hw / n_x), sqrt(sum_e2_ref / n_x), sqrt(sum_y2_hw / n_x));
+    printf("ANC_PERFORMANCE: attenuation(hw)=%.2f dB  attenuation(matlab_ref)=%.2f dB\n", atten_hw_db, atten_ref_db);
+    return fail;
+}
+
+static int cmd_clock_check(unsigned timeout_ms) {
+    safe_init();
+    reg_w(CW_AUDIO_ENABLE, 1);
+    int rc = wait_clk_locked(timeout_ms);
+    printf(rc ? "audio clock did NOT lock\n" : "audio clock locked\n");
+    reg_w(CW_AUDIO_ENABLE, 0);
+    return rc;
+}
+
+static int cmd_status(void) { print_status(); return 0; }
+
+// Bare register self-test, kept from Stage A: write distinct values to a
+// few CTRL words and read them back, plus the SCRATCH -> SCRATCH_ECHO
+// round trip.
+static int cmd_selftest(void) {
+    int errors = 0;
+    uint32_t got;
+    reg_w(CW_SCRATCH, 0xDEADBEEFu);
+    got = reg_r(SW_SCRATCH_ECHO);
+    printf("scratch echo: wrote=0xdeadbeef got=0x%08x %s\n", got, got == 0xDEADBEEFu ? "OK" : "FAIL");
+    if (got != 0xDEADBEEFu) errors++;
+    printf("version: 0x%08x (%s)\n", reg_r(SW_VERSION), reg_r(SW_VERSION) == VERSION_EXPECT ? "OK" : "FAIL");
+    if (reg_r(SW_VERSION) != VERSION_EXPECT) errors++;
+    for (uint32_t i = 1; i <= 5; i++) {
+        reg_w(CW_SCRATCH, i * 0x01010101u);
+        got = reg_r(SW_SCRATCH_ECHO);
+        printf("iter %u: wrote=0x%08x got=0x%08x %s\n", i, i * 0x01010101u, got,
+               got == i * 0x01010101u ? "OK" : "FAIL");
+        if (got != i * 0x01010101u) errors++;
+    }
+    printf(errors == 0 ? "SELFTEST_PASS\n" : "SELFTEST_FAIL: %d error(s)\n", errors);
+    return errors ? 1 : 0;
+}
+
+static int cmd_version_loop(int n) {
+    int bad = 0, first_bad = -1;
+    for (int i = 0; i < n; i++) {
+        uint32_t v = reg_r(SW_VERSION);
+        if (v != VERSION_EXPECT) {
+            bad++;
+            if (first_bad < 0) first_bad = i;
+            if (bad <= 5) printf("iter %d: version=0x%08x\n", i, v);
+        }
+    }
+    printf("total=%d bad=%d first_bad_iter=%d\n", n, bad, first_bad);
+    return bad ? 1 : 0;
+}
+
+static int cmd_monitor(unsigned seconds) {
+    safe_init();
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    printf("monitoring muted (mute stays asserted) for %us -- peak meters should move if there is real signal on the ADC\n", seconds);
+    for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
+    reg_w(CW_AUDIO_ENABLE, 0);
+    return 0;
+}
+
+static int cmd_identify(unsigned seconds, const char *out_path) {
+    safe_init();
+    reg_w(CW_ID_ENABLE, 1);
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    printf("identifying for up to %us...\n", seconds);
+    uint32_t last = reg_r(SW_ID_COMPLETED);
+    for (unsigned i = 0; i < seconds; i++) {
+        delay_ms(1000);
+        uint32_t cur = reg_r(SW_ID_COMPLETED);
+        printf("id_completed=%u (+%u)\n", cur, cur - last);
+        last = cur;
+    }
+    reg_w(CW_AUDIO_ENABLE, 0);
+    if (out_path) {
+        FILE *f = fopen(out_path, "w");
+        if (!f) { perror(out_path); return 1; }
+        for (unsigned a = 0; a < 750; a++) fprintf(f, "%06x\n", read_shat(a) & 0xFFFFFFu);
+        fclose(f);
+        printf("wrote %s\n", out_path);
+    }
+    return 0;
+}
+
+// Live direct ADC->DAC loopback, bypassing the FxLMS core entirely (see
+// kr260_axil_dma_top.sv's loopback mux). err_select picks the error-mic
+// channel instead of the reference-mic channel; gain/limiter/ramp still
+// apply, same as "live", since the mux sits ahead of audio_output_stage.
+// Named "loopback" -- see cmd_wav_loopback below for the unrelated,
+// WAV-file-based "wav-loopback" command from kr260_audio_tool.c.
+static int cmd_loopback(int err_select, int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds) {
+    safe_init();
+    reg_w(CW_LOOPBACK_CTRL, (err_select ? 0x3u : 0x1u));
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
+    reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    printf("live loopback (%s channel) running for %us\n", err_select ? "error-mic" : "reference-mic", seconds);
+    for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
+    reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute before disabling
+    delay_ms(50);
+    reg_w(CW_AUDIO_ENABLE, 0);
+    reg_w(CW_LOOPBACK_CTRL, 0);
+    return 0;
+}
+
+static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds) {
+    safe_init();
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
+    reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    printf("live ANC running for %us (Ctrl-C to stop early is not handled -- runs exactly this long)\n", seconds);
+    for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
+    reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute before disabling
+    delay_ms(50);
+    reg_w(CW_AUDIO_ENABLE, 0);
+    return 0;
+}
+
+// ---------------------------------------------------------------------
+// WAV playback/record (from kr260_audio_tool.c), driven onto the shared
+// axi_dma UIO region mapped by map_dma_buffer() above. Frame format
+// unchanged: one 64-bit beat per stereo frame, left in bits [23:0], right
+// in bits [55:32].
+// ---------------------------------------------------------------------
+struct wav { unsigned rate, bits, channels; size_t frames; uint8_t *data; size_t bytes; };
+static uint32_t le32(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24); }
+static uint16_t le16(const uint8_t *p) { return (uint16_t)(p[0] | ((uint16_t)p[1] << 8)); }
+
+static int read_wav(const char *path, struct wav *w) {
+    memset(w, 0, sizeof *w); FILE *f = fopen(path, "rb"); if (!f) { perror(path); return -1; }
+    uint8_t h[12]; if (fread(h, 1, 12, f) != 12 || memcmp(h, "RIFF", 4) || memcmp(h + 8, "WAVE", 4)) { fprintf(stderr, "%s: not RIFF/WAVE\n", path); fclose(f); return -1; }
+    int got_fmt = 0, got_data = 0; uint16_t block = 0;
+    while (!got_data) {
+        uint8_t ch[8]; if (fread(ch, 1, 8, f) != 8) break; uint32_t n = le32(ch + 4);
+        if (!memcmp(ch, "fmt ", 4)) { uint8_t b[40]; if (n < 16 || n > sizeof b || fread(b, 1, n, f) != n) break; if (le16(b) != 1) { fprintf(stderr, "%s: only PCM WAV is supported\n", path); fclose(f); return -1; } w->channels = le16(b + 2); w->rate = le32(b + 4); block = le16(b + 12); w->bits = le16(b + 14); got_fmt = 1; }
+        else if (!memcmp(ch, "data", 4)) { w->data = malloc(n); if (!w->data || fread(w->data, 1, n, f) != n) { free(w->data); fclose(f); return -1; } w->bytes = n; got_data = 1; }
+        else if (fseek(f, n + (n & 1u), SEEK_CUR)) break;
+    }
+    fclose(f); if (!got_fmt || !got_data || (w->channels != 1 && w->channels != 2) || (w->bits != 16 && w->bits != 24) || block != w->channels * w->bits / 8 || w->rate != 24000) { fprintf(stderr, "%s: require 24 kHz mono/stereo 16/24-bit PCM WAV\n", path); free(w->data); return -1; }
+    w->frames = w->bytes / block; return 0;
+}
+
+static int32_t wav_sample(const struct wav *w, size_t frame, unsigned channel) {
+    size_t bps = w->bits / 8, off = frame * w->channels * bps + channel * bps; const uint8_t *p = w->data + off;
+    if (w->bits == 16) return (int32_t)(int16_t)le16(p) << 8;
+    return sext24((uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16));
+}
+
+static int write_wav(const char *path, const int32_t *samples, size_t n, unsigned bits) {
+    FILE *f = fopen(path, "wb"); if (!f) { perror(path); return -1; } unsigned bps = bits / 8; uint32_t data_n = (uint32_t)(n * bps), riff_n = 36u + data_n;
+    uint16_t fmt = 1, channels = 1, block = (uint16_t)bps, depth = (uint16_t)bits; uint32_t rate = 24000, byte_rate = rate * bps;
+    fwrite("RIFF", 1, 4, f); fwrite(&riff_n, 4, 1, f); fwrite("WAVEfmt ", 1, 8, f); uint32_t fmt_n = 16; fwrite(&fmt_n, 4, 1, f); fwrite(&fmt, 2, 1, f); fwrite(&channels, 2, 1, f); fwrite(&rate, 4, 1, f); fwrite(&byte_rate, 4, 1, f); fwrite(&block, 2, 1, f); fwrite(&depth, 2, 1, f); fwrite("data", 1, 4, f); fwrite(&data_n, 4, 1, f);
+    for (size_t i = 0; i < n; i++) { if (bits == 16) { int64_t v = ((int64_t)samples[i] * 32767 + (samples[i] >= 0 ? (1 << 22) : -(1 << 22))) >> 23; if (v > 32767) v = 32767; if (v < -32768) v = -32768; int16_t s = (int16_t)v; fwrite(&s, 2, 1, f); } else { uint32_t v = (uint32_t)samples[i] & 0xffffffu; uint8_t b[3] = {(uint8_t)v, (uint8_t)(v >> 8), (uint8_t)(v >> 16)}; fwrite(b, 1, 3, f); } }
+    int rc = ferror(f) ? -1 : 0; fclose(f); return rc;
+}
+
+static void suffixed_path(char *out, size_t out_sz, const char *base, const char *suffix) {
+    const char *slash = strrchr(base, '/'), *dot = strrchr(base, '.');
+    if (dot && (!slash || dot > slash)) snprintf(out, out_sz, "%.*s_%s%s", (int)(dot - base), base, suffix, dot);
+    else snprintf(out, out_sz, "%s_%s", base, suffix);
+}
+
+// Software volume: scales each 24-bit sample by `volume` (1.0 = 100%,
+// unity) before it's written to the DMA buffer. There's no gain stage in
+// the WAV playback path's RTL (a plain DMA->i2s_playback_stream->i2s_tx
+// passthrough, distinct from the ANC path's audio_output_stage -- see
+// kr260_axil_dma_top.sv's DAC-source mux comment), so this is done
+// entirely in software on the PCM data itself.
+static int32_t apply_volume(int32_t sample, double volume) {
+    double scaled = (double)sample * volume;
+    if (scaled > 8388607.0) scaled = 8388607.0;
+    if (scaled < -8388608.0) scaled = -8388608.0;
+    return (int32_t)scaled;
+}
+
+// do_reset must be 0 when the other channel may be concurrently in flight:
+// axi_dma's Reset (RS) bit in EITHER channel's control register resets the
+// whole IP core, not just that channel (PG021) -- issuing it from both a
+// play and a record thread running concurrently makes each transfer
+// destroy the other's in-progress one. Sequential-only callers (cmd_play/
+// cmd_record) keep do_reset=1, matching the original, separately-verified
+// behavior; cmd_wav_loopback resets the core once up front, then runs both
+// channels with do_reset=0.
+static int mm2s_transfer(uint64_t src, size_t len, unsigned timeout_ms, int do_reset) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull;
+    if (do_reset) { dw(MM2S_CR, RESET); while (dr(MM2S_CR) & RESET) if (now_ns() >= end) return -1; }
+    dw(MM2S_SR, 0x7000u); dw(MM2S_CR, RUN); dw(MM2S_SA, (uint32_t)src); dw(MM2S_LEN, (uint32_t)len); while (now_ns() < end) { uint32_t a = dr(MM2S_SR); if (a & ERR) return -1; if (a & IDLE) return dr(MM2S_LEN) == len ? 0 : -1; } return -1;
+}
+static int s2mm_transfer(uint64_t dst, size_t len, unsigned timeout_ms, int do_reset) {
+    uint64_t end = now_ns() + (uint64_t)timeout_ms * 1000000ull;
+    if (do_reset) { dw(S2MM_CR, RESET); while (dr(S2MM_CR) & RESET) if (now_ns() >= end) return -1; }
+    dw(S2MM_SR, 0x7000u); dw(S2MM_CR, RUN); dw(S2MM_DA, (uint32_t)dst); dw(S2MM_LEN, (uint32_t)len); while (now_ns() < end) { uint32_t s = dr(S2MM_SR); if (s & ERR) return -1; if (s & IDLE) return dr(S2MM_LEN) == len ? 0 : -1; } return -1;
+}
+
+static int cmd_play(const char *in, unsigned bits_out, unsigned dma_timeout_ms, double volume,
+                     const char *du, const char *bu, const char *su) {
+    struct wav w; if (read_wav(in, &w)) return 1;
+    int ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
+    if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
+    if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 1);
+    unsigned char *src = mem; uint32_t status_accum = 0;
+    for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) {
+        size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES;
+        for (size_t i = 0; i < n; i++) {
+            int32_t l = apply_volume(wav_sample(&w, base + i, 0), volume);
+            int32_t r = apply_volume(w.channels == 2 ? wav_sample(&w, base + i, 1) : wav_sample(&w, base + i, 0), volume);
+            uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu);
+            memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES);
+        }
+        __sync_synchronize();
+        if (mm2s_transfer(phys, n * FRAME_BYTES, dma_timeout_ms, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; }
+        status_accum |= reg_r(SW_AUDIO_STATUS);
+    }
+    // SW_AUDIO_STATUS's playback ovf/udf bits are sticky (unlike
+    // kr260_audio_tool.c's original axi_gpio live-level status), so this
+    // polling loop is no longer strictly necessary to catch a transient
+    // fault -- kept anyway for a minimal diff and because it costs nothing.
+    unsigned tail_ms = (unsigned)((w.frames * 1000ull) / 24000ull + 100);
+    for (unsigned waited = 0; waited < tail_ms; waited += 5) { status_accum |= reg_r(SW_AUDIO_STATUS); delay_ms(5); }
+    fprintf(stderr, "playback status (accumulated over run): clk_locked=%u overflow=%u underflow=%u\n",
+        status_accum & 1u, (status_accum >> 5) & 1u, (status_accum >> 6) & 1u);
+    wav_exit();
+    free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd);
+    (void)bits_out;
+    return 0;
+}
+
+static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned dma_timeout_ms,
+                       const char *du, const char *bu, const char *su) {
+    if (bits != 16 && bits != 24) return 2;
+    int ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
+    if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
+    size_t half = map_n / 2;
+    int32_t *left_samples = calloc(frames, sizeof *left_samples);
+    int32_t *right_samples = calloc(frames, sizeof *right_samples);
+    if (!left_samples || !right_samples) { free(left_samples); free(right_samples); return 1; }
+    if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); free(left_samples); free(right_samples); return 1; }
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 1);
+    unsigned char *dst = mem + half; size_t done = 0;
+    while (done < frames) {
+        size_t n = frames - done < RECORD_CHUNK_FRAMES ? frames - done : RECORD_CHUNK_FRAMES;
+        if (s2mm_transfer(phys + half, n * FRAME_BYTES, dma_timeout_ms, 1)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(left_samples); free(right_samples); return 1; }
+        for (size_t i = 0; i < n; i++) {
+            uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES);
+            left_samples[done + i] = sext24((uint32_t)frame);
+            right_samples[done + i] = sext24((uint32_t)(frame >> 32));
+        }
+        done += n;
+    }
+    wav_exit();
+    char left_path[600], right_path[600];
+    suffixed_path(left_path, sizeof left_path, out, "left");
+    suffixed_path(right_path, sizeof right_path, out, "right");
+    int rc = write_wav(left_path, left_samples, frames, bits) || write_wav(right_path, right_samples, frames, bits);
+    if (!rc) printf("Recorded %zu frames to %s, %s\n", frames, left_path, right_path);
+    free(left_samples); free(right_samples);
+    munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd);
+    return rc;
+}
+
+// Analog loopback test: play a WAV out the DAC while simultaneously
+// capturing on the ADC, to check the round trip through the actual codec
+// hardware. Renamed from kr260_audio_tool.c's "loopback" to "wav-loopback"
+// here to resolve the collision with the ANC's own live ADC->DAC
+// "loopback" command above.
+struct play_thread_arg { const struct wav *w; unsigned char *src; uint64_t phys; unsigned timeout; int rc; };
+struct record_thread_arg { unsigned char *dst; uint64_t phys; size_t frames; unsigned timeout; int32_t *left, *right; int rc; };
+
+static void *play_thread_fn(void *arg) {
+    struct play_thread_arg *a = arg; const struct wav *w = a->w; a->rc = 0;
+    for (size_t base = 0; base < w->frames; base += CHUNK_FRAMES) {
+        size_t n = w->frames - base < CHUNK_FRAMES ? w->frames - base : CHUNK_FRAMES;
+        for (size_t i = 0; i < n; i++) {
+            int32_t l = wav_sample(w, base + i, 0), r = w->channels == 2 ? wav_sample(w, base + i, 1) : l;
+            uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu);
+            memcpy(a->src + i * FRAME_BYTES, &frame, FRAME_BYTES);
+        }
+        __sync_synchronize();
+        if (mm2s_transfer(a->phys, n * FRAME_BYTES, a->timeout, 0)) { a->rc = 1; return NULL; }
+    }
+    return NULL;
+}
+
+static void *record_thread_fn(void *arg) {
+    struct record_thread_arg *a = arg; a->rc = 0;
+    for (size_t done = 0; done < a->frames; done += RECORD_CHUNK_FRAMES) {
+        size_t n = a->frames - done < RECORD_CHUNK_FRAMES ? a->frames - done : RECORD_CHUNK_FRAMES;
+        if (s2mm_transfer(a->phys, n * FRAME_BYTES, a->timeout, 0)) { a->rc = 1; return NULL; }
+        for (size_t i = 0; i < n; i++) {
+            uint64_t frame; memcpy(&frame, a->dst + i * FRAME_BYTES, FRAME_BYTES);
+            a->left[done + i] = sext24((uint32_t)frame);
+            a->right[done + i] = sext24((uint32_t)(frame >> 32));
+        }
+    }
+    return NULL;
+}
+
+static void print_stats(const char *label, const int32_t *s, size_t n) {
+    int32_t mn = s[0], mx = s[0]; double sumsq = 0;
+    for (size_t i = 0; i < n; i++) { if (s[i] < mn) mn = s[i]; if (s[i] > mx) mx = s[i]; sumsq += (double)s[i] * s[i]; }
+    printf("%s: min=%d max=%d rms=%.1f\n", label, mn, mx, sqrt(sumsq / n));
+}
+
+static int cmd_wav_loopback(const char *in, const char *out, unsigned tail_ms, unsigned bits, unsigned dma_timeout_ms,
+                             const char *du, const char *bu, const char *su) {
+    if (bits != 16 && bits != 24) return 2;
+    struct wav w; if (read_wav(in, &w)) return 1;
+    int ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
+    if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
+    size_t half = map_n / 2;
+    size_t record_frames = w.frames + (size_t)tail_ms * 24000u / 1000u;
+    if (w.frames * FRAME_BYTES > half || record_frames * FRAME_BYTES > half) {
+        fprintf(stderr, "input too long for a %zu-byte loopback buffer half\n", half); free(w.data); return 1;
+    }
+    int32_t *left_samples = calloc(record_frames, sizeof *left_samples);
+    int32_t *right_samples = calloc(record_frames, sizeof *right_samples);
+    if (!left_samples || !right_samples) { free(left_samples); free(right_samples); free(w.data); return 1; }
+
+    if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); free(left_samples); free(right_samples); free(w.data); return 1; }
+    wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 1);
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 1);
+
+    // One shared axi_dma core reset (see mm2s_transfer/s2mm_transfer's
+    // do_reset comment) before either channel starts, since MM2S_CR/
+    // S2MM_CR's Reset bit resets the whole IP -- can't let either
+    // concurrent thread re-issue it once both are running.
+    dw(MM2S_CR, RESET);
+    uint64_t rst_end = now_ns() + 2000000000ull;
+    while ((dr(MM2S_CR) & RESET) && now_ns() < rst_end) {}
+    dw(MM2S_SR, 0x7000u); dw(S2MM_SR, 0x7000u);
+
+    struct play_thread_arg pa = { .w = &w, .src = mem, .phys = phys, .timeout = dma_timeout_ms };
+    struct record_thread_arg ra = { .dst = mem + half, .phys = phys + half, .frames = record_frames, .timeout = dma_timeout_ms, .left = left_samples, .right = right_samples };
+    pthread_t pt, rt;
+    pthread_create(&rt, NULL, record_thread_fn, &ra);
+    delay_ms(20); /* let the record thread issue its first S2MM burst before playback starts feeding, so the loopback's leading edge isn't missed */
+    pthread_create(&pt, NULL, play_thread_fn, &pa);
+    pthread_join(pt, NULL); pthread_join(rt, NULL);
+
+    wav_exit();
+    int rc = pa.rc || ra.rc;
+    if (pa.rc) fprintf(stderr, "playback DMA failed\n");
+    if (ra.rc) fprintf(stderr, "record DMA failed\n");
+    if (!rc) {
+        char left_path[600], right_path[600];
+        suffixed_path(left_path, sizeof left_path, out, "left"); suffixed_path(right_path, sizeof right_path, out, "right");
+        rc = write_wav(left_path, left_samples, record_frames, bits) || write_wav(right_path, right_samples, record_frames, bits);
+        if (!rc) {
+            printf("Loopback captured %zu frames to %s, %s\n", record_frames, left_path, right_path);
+            print_stats("left", left_samples, record_frames); print_stats("right", right_samples, record_frames);
+        }
+    }
+    free(left_samples); free(right_samples); free(w.data);
+    munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd);
+    return rc;
+}
+
+static void usage(const char *p) {
+    fprintf(stderr,
+        "Usage: %s clock-check\n"
+        "       %s status\n"
+        "       %s selftest\n"
+        "       %s version-loop [n]\n"
+        "       %s monitor -t seconds\n"
+        "       %s identify -t seconds [-o shat.hex]\n"
+        "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
+        "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
+        "       %s load-shat -s shat.hex\n"
+        "       %s phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt\n"
+        "       %s play -i input.wav [-w dma-timeout-ms] [-V volume-percent]\n"
+        "       %s record -o output.wav -n frames [-B 16|24]\n"
+        "       %s wav-loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]\n"
+        "Options: -r reg-uio (default /dev/uio5, kr260_axil_regs), -u dma-uio\n"
+        "(default /dev/uio6, axi_dma -- verify actual numbers on the board with\n"
+        "ls /sys/class/uio/*/name), -b udmabuf-dev (default /dev/udmabuf0),\n"
+        "-U udmabuf-sysfs (default /sys/class/u-dma-buf/udmabuf0).\n"
+        "loopback: -E selects the error-mic channel instead of the reference-mic\n"
+        "channel; bypasses the FxLMS core entirely (direct ADC->DAC), for verifying\n"
+        "the live I2S path alone. Not to be confused with wav-loopback below.\n"
+        "phase4: digital closed-loop regression against MATLAB reference vectors\n"
+        "(see docs/kr260_axil_live_anc_port.md) -- PASS requires zero y/e mismatches.\n"
+        "WAV playback/recording is fixed at 24 kHz mono/stereo 16/24-bit PCM.\n"
+        "record/wav-loopback write two mono files: <output>_left.wav, <output>_right.wav.\n"
+        "wav-loopback plays -i while recording, for round-trip DAC->ADC testing --\n"
+        "unrelated to the ANC's own \"loopback\" command above.\n"
+        "play -V: software volume scale applied to samples before DMA, 100=unity\n"
+        "(default), e.g. -V 50 for half volume (no RTL gain stage in the WAV path).\n"
+        "-w overrides the axi_dma per-transfer timeout (default 2000ms, an internal\n"
+        "safety net, rarely needs changing).\n",
+        p, p, p, p, p, p, p, p, p, p, p, p, p);
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) { usage(argv[0]); return 2; }
+    const char *cmd = argv[1];
+    const char *reg_dev = "/dev/uio5", *dma_dev = "/dev/uio6";
+    const char *udmabuf_dev = "/dev/udmabuf0", *udmabuf_sysfs = "/sys/class/u-dma-buf/udmabuf0";
+    const char *shat_path = NULL, *out_path = NULL, *in_path = NULL;
+    const char *splant_path = NULL, *x_path = NULL, *d_path = NULL, *y_ref_path = NULL, *e_ref_path = NULL;
+    unsigned seconds = 5, ramp_step = 0, dma_timeout_ms = 2000, wav_bits = 16, tail_ms = 300;
+    long frames = -1;
+    double volume_pct = 100.0;
+    int32_t gain_q23 = 0;
+    uint32_t limiter = 0x00FFFFFF;
+    int have_gain = 0, n = 5000, err_select = 0;
+    int opt; optind = 2;
+    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:i:n:B:T:u:b:U:V:w:")) != -1) {
+        switch (opt) {
+            case 't': seconds = (unsigned)strtoul(optarg, NULL, 0); break;
+            case 'g': gain_q23 = (int32_t)strtol(optarg, NULL, 0); have_gain = 1; break;
+            case 'l': limiter = (uint32_t)strtoul(optarg, NULL, 0); break;
+            case 'R': ramp_step = (unsigned)strtoul(optarg, NULL, 0); break;
+            case 's': shat_path = optarg; break;
+            case 'o': out_path = optarg; break;
+            case 'r': reg_dev = optarg; break;
+            case 'E': err_select = 1; break;
+            case 'k': shat_path = optarg; break;
+            case 'p': splant_path = optarg; break;
+            case 'x': x_path = optarg; break;
+            case 'd': d_path = optarg; break;
+            case 'y': y_ref_path = optarg; break;
+            case 'e': e_ref_path = optarg; break;
+            case 'i': in_path = optarg; break;
+            case 'n': frames = strtol(optarg, NULL, 0); break;
+            case 'B': wav_bits = (unsigned)strtoul(optarg, NULL, 0); break;
+            case 'T': tail_ms = (unsigned)strtoul(optarg, NULL, 0); break;
+            case 'u': dma_dev = optarg; break;
+            case 'b': udmabuf_dev = optarg; break;
+            case 'U': udmabuf_sysfs = optarg; break;
+            case 'V': volume_pct = strtod(optarg, NULL); break;
+            case 'w': dma_timeout_ms = (unsigned)strtoul(optarg, NULL, 0); break;
+            default: usage(argv[0]); return 2;
+        }
+    }
+    if (!have_gain) gain_q23 = 1 << 23; /* unity gain, Q1.23 */
+    if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
+
+    if (map_regs(reg_dev)) return 1;
+
+    int rc;
+    if (!strcmp(cmd, "clock-check")) rc = cmd_clock_check(2000);
+    else if (!strcmp(cmd, "status")) rc = cmd_status();
+    else if (!strcmp(cmd, "selftest")) rc = cmd_selftest();
+    else if (!strcmp(cmd, "version-loop")) rc = cmd_version_loop(n);
+    else if (!strcmp(cmd, "monitor")) rc = cmd_monitor(seconds);
+    else if (!strcmp(cmd, "identify")) rc = cmd_identify(seconds, out_path);
+    else if (!strcmp(cmd, "load-shat")) {
+        if (!shat_path) { usage(argv[0]); rc = 2; }
+        else {
+            int32_t *coefs; size_t n2;
+            if (read_hex24_lines(shat_path, &coefs, &n2)) rc = 1;
+            else { load_shat(coefs, n2); free(coefs); printf("loaded %zu coefficients\n", n2); rc = 0; }
+        }
+    } else if (!strcmp(cmd, "live")) {
+        if (shat_path) {
+            int32_t *coefs; size_t n2;
+            if (read_hex24_lines(shat_path, &coefs, &n2)) { rc = 1; goto done; }
+            load_shat(coefs, n2); free(coefs);
+        }
+        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds);
+    } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
+    else if (!strcmp(cmd, "phase4")) {
+        if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }
+        else rc = cmd_phase4(shat_path, splant_path, x_path, d_path, y_ref_path, e_ref_path);
+    } else if (!strcmp(cmd, "play")) {
+        rc = in_path ? cmd_play(in_path, wav_bits, dma_timeout_ms, volume_pct / 100.0, dma_dev, udmabuf_dev, udmabuf_sysfs) : 2;
+    } else if (!strcmp(cmd, "record")) {
+        rc = (out_path && frames > 0) ? cmd_record(out_path, (size_t)frames, wav_bits, dma_timeout_ms, dma_dev, udmabuf_dev, udmabuf_sysfs) : 2;
+    } else if (!strcmp(cmd, "wav-loopback")) {
+        rc = (in_path && out_path) ? cmd_wav_loopback(in_path, out_path, tail_ms, wav_bits, dma_timeout_ms, dma_dev, udmabuf_dev, udmabuf_sysfs) : 2;
+    } else { usage(argv[0]); rc = 2; }
+
+done:
+    munmap((void *)regs, REG_MAP);
+    return rc;
+}

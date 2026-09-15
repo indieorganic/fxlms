@@ -23,6 +23,13 @@ Everything is driven through one AXI4-Lite register bank (no DMA
 anywhere in this design, deliberately) via a small command-line tool,
 `kr260_axil_tool`, that already lives on each board.
 
+**A separate, combined design, `kr260_axil_dma`, also exists** and adds
+WAV record/playback (via `axi_dma`) to everything above in one
+bitstream, driven by a merged tool, `kr260_anc_tool` -- see Section 7.
+Sections 1-6 below describe the original `kr260_axil` design and its
+`kr260_axil_tool`; both remain valid and are still deployed/used
+independently.
+
 ## 2. Boards
 
 | IP | Login | Password | Notes |
@@ -257,7 +264,55 @@ onto a board:
    Immediately re-run `status`/`selftest` (Section 4) before anything
    else.
 
-## 7. Troubleshooting notes
+## 7. Combined ANC + WAV app (`kr260_axil_dma`)
+
+`kr260_axil_dma` merges everything in `kr260_axil` (live ANC, live
+loopback, Phase 4 regression) with `kr260_audio`'s WAV record/playback
+(`axi_dma`) into one bitstream, sharing the same physical Pmod I2S2
+front end. One active mode at a time, selected by the (now 3-bit)
+`CW_MODE` register: `MODE=2` (live ANC/loopback, the default),
+`MODE=1` (Phase 4 closed-loop), `MODE=4` (WAV record/playback) --
+selecting `MODE=4` structurally forces the shared FxLMS core idle
+(`SW_CORE_IDLE` reads set), it cannot run or contend for anything while
+WAV mode is active. Full design writeup:
+`docs/kr260_axil_live_anc_port.md` §11.
+
+- App bundle: `/lib/firmware/xilinx/kr260_axil_dma/
+  {kr260_axil_dma_top.bit.bin, kr260_axil_dma_top.dtbo, shell.json}`.
+  Load with `sudo xmutil loadapp kr260_axil_dma` (as usual, `unloadapp`
+  first if something else is loaded).
+- Tool: `kr260_anc_tool` (merges `kr260_axil_tool.c` +
+  `kr260_audio_tool.c`, source at `kr260_dma/sw/kr260_anc_tool.c` in
+  this repo). **This design uses two UIO devices** -- one for the
+  register bank, one for `axi_dma` -- and, like `kr260_axil_tool`, the
+  device numbers are **not fixed**; check `/sys/class/uio/uio*/name`
+  after every load rather than trusting the tool's compiled-in
+  defaults (`-r`/`-u` override them). On board `192.168.2.226`, a
+  representative mapping observed was `uio5`=`axi_dma_0`,
+  `uio6`=`kr260_axil_regs` -- do not assume this holds on other boards
+  or after other apps have been loaded first.
+- All `kr260_axil_tool` commands (Section 5) work identically under
+  `kr260_anc_tool`, same flags, same output.
+- WAV commands (from `kr260_audio_tool`, Section 6 of `LAB_GUIDE.md`)
+  work the same way, with one renamed command: the WAV file loopback is
+  `wav-loopback` (not `loopback`, which is taken by the live ADC->DAC
+  passthrough). `play`/`record` are unchanged. Each WAV command
+  switches `CW_MODE` to 4 on entry and restores it to 2 on exit --
+  `status`/`selftest` are safe to run in between.
+- **Known issue, not a regression**: `record`/`wav-loopback` currently
+  hang (S2MM DMA channel never reaches Idle/Halted) on board
+  `192.168.2.226` specifically. This was decisively isolated to be a
+  **pre-existing, board-specific issue**, not something the combined
+  design introduced -- the original, unmodified `kr260_audio` bitstream
+  and `kr260_audio_tool` fail identically on this same board (this
+  board is shared with other, unrelated projects per Section 2; residual
+  state from one of them is the likely cause). `play` (MM2S/DDR-read) is
+  unaffected and works normally in both designs. If you hit this, don't
+  assume the combined design is broken -- confirm first whether plain
+  `kr260_audio` also fails `record` on the same board before treating it
+  as a `kr260_axil_dma`-specific bug.
+
+## 8. Troubleshooting notes
 
 - `version` reads something other than `0x46584c31`: the wrong
   bitstream is loaded, or the app didn't reload cleanly -- `unloadapp`

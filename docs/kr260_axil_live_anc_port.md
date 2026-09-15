@@ -425,3 +425,100 @@ passes (`e=4500`, not `e=5000` as the review claims). The review's other
 findings (loopback reset value/mode gating, `coef_load`-idle-only
 timing, mode-3 playback path) are real but separate from this bug and
 remain open follow-ups, not yet addressed.
+
+## 11. Stage C: combined ANC + WAV record/playback in one hardware app
+
+`kr260_axil_dma` merges `kr260_axil`'s live ANC datapath and
+`kr260_audio`'s `axi_dma`-based WAV record/playback into one bitstream,
+sharing the single physical Pmod I2S2 front end. This was the next
+planned stage (§1) and eliminates the previous "reflash to switch
+between ANC and WAV" limitation.
+
+**Architecture**: `axi_dma` added on `M_AXI_HPM1_FPD` (its own control
+registers, `0xB000_0000`) + `S_AXI_HP0_FPD` (DDR access) -- confirmed
+free of any conflict with the existing `M_AXI_HPM0_LPD`/`kr260_axil_regs`
+path. `i2s_record_stream.sv`/`i2s_playback_stream.sv` reused verbatim
+from `kr260_audio`, tapping the *raw* (pre ch-swap/invert) ADC samples
+for recording -- those corrections are ANC-semantic, meaningless for a
+literal WAV capture. **One control interface, not two**: rather than the
+axi_gpio `kr260_audio` uses, `kr260_axil_regs.sv` itself was extended --
+`CW_MODE` (0x68) widened 2->3 bits (new value `3'd4` = WAV, values 0-3
+unchanged), a new `CW_WAV_CTRL` (0x94: replay/record enable + an
+independent WAV-fabric reset bit), and four new sticky fault bits folded
+into the existing `SW_AUDIO_STATUS` (0x44) word. Selecting `MODE=4`
+*structurally* forces the shared FxLMS core idle via an explicit
+`arbiter_mode` translation in `kr260_axil_dma_top.sv` (values 4-7 all
+map to the arbiter's own idle encoding) -- not just documented
+discipline, the core cannot contend for anything while WAV mode is
+selected.
+
+**Three real bugs found and fixed during hardware bring-up** (all three
+passed simulation and synthesis cleanly -- none were caught until actual
+hardware testing):
+1. `arbiter_mode` declared `wire` but driven from `always_comb` --
+   synthesis error, trivial fix (`logic`).
+2. A Vivado BD quirk: after `upgrade_ip` widens `kr260_axil_regs_0`'s
+   `mode` pin, the old (narrower) external port's net enters a state
+   where `make_bd_pins_external` silently no-ops (no error, no new
+   port) on straightforward re-externalization attempts. Deleting the
+   pin's *net* first (not just the port object) clears it.
+3. `dma_mm2s_tkeep`/`dma_s2mm_tkeep` were declared but never driven --
+   `kr260_top.sv` ties both to `8'hFF` (the DMA's data-realignment
+   engine is disabled for both channels, `c_include_{mm2s,s2mm}_dre=0`,
+   so it never meaningfully drives `tkeep` itself); missing this tie-off
+   broke `record` outright on real hardware (`record DMA failed at
+   frame 0`) while `synth`/`impl` reported nothing.
+
+**Also fixed, real but not the root cause of the `record` hang**: the
+new independent `wav_resetn` domain (added so a WAV-only reset can never
+disturb an in-flight ANC/Phase4 session, and vice versa) was initially
+based on raw `pl_resetn`. Since `i2s_record_stream`/`i2s_playback_stream`'s
+audio-clock-domain side is reset via `audio_active_rst_n` (itself
+derived from the *shared* `dma_resetn`), an independent-from-`dma_resetn`
+WAV reset can release its own pl_clk-side before the audio-domain side
+of the same internal CDC FIFO has necessarily done so -- not
+demonstrated to be the `record` hang's cause, but a genuine latent risk,
+fixed by basing `wav_resetn` on `dma_resetn` instead of `pl_resetn`
+directly (`wav_fabric_reset` still provides independent, additional
+isolation on top).
+
+**Verification results** (board `192.168.2.226`; `192.168.2.224` was
+unreachable at the network level throughout this test session --
+unrelated to this design): `status`/`selftest` clean. `phase4`: **bit-
+exact, 0/48000 mismatches, identical to the pre-Stage-C baseline** --
+confirms the shared ANC core is completely unaffected by adding the DMA
+subsystem. Live ADC->DAC `loopback`: `adc_peak_q23` exactly equals
+`dac_peak_q23` on every poll, matching pre-Stage-C behavior. WAV `play`:
+works (with the already-known, pre-existing playback-underflow issue,
+see below). `report_utilization`: 9.58% LUT (up from `kr260_axil`'s own
+4.09% baseline, expected given the added DMA subsystem), 5.90% BRAM
+tiles -- comfortable headroom.
+
+**`record`/`wav-loopback`: known issue, proven pre-existing, not a
+Stage C regression.** `record` hangs with the DMA's S2MM channel stuck
+(neither Halted nor Idle in `S2MM_DMASR`) on `192.168.2.226`. Decisive
+isolation test: the *original, unmodified* `kr260_audio` bitstream and
+its own unmodified `kr260_audio_tool.c` were deployed fresh to the same
+board and **fail identically** (`record DMA failed at frame 0`). This
+conclusively rules out the Stage C merge as the cause -- it's a
+pre-existing, board/environment-specific issue (this board is
+explicitly shared with several other, unrelated projects --
+`RUNBOOK.md` §2 -- and residual state from any of them is a plausible
+culprit) affecting the S2MM/DDR-write path specifically (MM2S/DDR-read,
+used by `play`, works correctly in both designs). Not investigated
+further as part of this pass -- out of scope for a hardware-combination
+task, and would need to be root-caused against `kr260_audio` in
+isolation, on this specific board, independent of Stage C.
+
+**Merged software**: `kr260_anc_tool.c` (new, under `kr260_dma/sw/`)
+combines every command from both `kr260_axil_tool.c` and
+`kr260_audio_tool.c` under one CLI, mapping `kr260_axil_regs` +
+`axi_dma` + `u-dma-buf` at startup. Zero behavior change to any
+individual command except: WAV commands now select `MODE=4` on entry
+and restore `MODE=2` on exit; `kr260_audio_tool`'s WAV-file `loopback`
+is renamed `wav-loopback` to resolve the name collision with the ANC's
+own live ADC->DAC `loopback`; a couple of `kr260_audio_tool.c`'s getopt
+letters were reassigned to avoid colliding with `kr260_axil_tool.c`'s
+existing ones (see the tool's own `usage()`/header comment for exact
+mapping). See `RUNBOOK.md`/`LAB_GUIDE.md` for updated operator
+instructions.

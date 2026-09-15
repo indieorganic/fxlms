@@ -27,6 +27,10 @@ foreach bi [ipx::get_bus_interfaces -of_objects [ipx::current_core]] {
   puts "bus interface: [get_property NAME $bi] type=[get_property BUS_TYPE_NAME $bi]"
 }
 ipx::remove_bus_interface dma_sw_reset [ipx::current_core]
+# Same false-positive as dma_sw_reset above, now also hit by the new
+# wav_fabric_reset plain register-field output (kr260_axil_dma_top.sv's
+# Stage C WAV path) -- same fix, same reason.
+ipx::remove_bus_interface wav_fabric_reset [ipx::current_core]
 
 ipx::create_xgui_files [ipx::current_core]
 ipx::update_checksums [ipx::current_core]

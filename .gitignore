@@ -98,3 +98,5 @@ kr260_dma/fpga/kr260_fxlms/kr260_fxlms.gen/
 kr260_dma/fpga/kr260_fxlms/kr260_fxlms.ip_user_files/
 kr260_dma/fpga/kr260_axil/kr260_axil.gen/
 kr260_dma/fpga/kr260_axil/kr260_axil.ip_user_files/
+kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.gen/
+kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.ip_user_files/

@@ -145,11 +145,24 @@ The `kr260_axil` design has no DMA and no sample-capture path by design
 audio itself. To capture real `x[n]`/`d[n]` data for later offline study
 (MATLAB algorithm development, generating new bit-exact reference
 vectors the way this project's own `matlab/gen_fxlms_online_path_id_
-bittrue_fs_fixed_v2.m` did, or just inspecting real signals), use the
-**separate** `kr260_audio` design instead -- it has `axi_dma` and a WAV
-record command. **The two bitstreams cannot be loaded at the same time**
-(one FPGA configuration at a time), so recording happens as a distinct
-step, not simultaneously with `kr260_axil` live ANC.
+bittrue_fs_fixed_v2.m` did, or just inspecting real signals), use either
+the combined `kr260_axil_dma` design (RUNBOOK.md Section 7 --
+`kr260_anc_tool`, `MODE=4`) or the separate `kr260_audio` design below
+-- both have `axi_dma` and a WAV record command with the same CLI
+syntax. `kr260_axil_dma` avoids the reflash-to-switch-designs step this
+section originally described (one app, `MODE` selects live ANC vs. WAV),
+but as of this writing `record` hangs on board `192.168.2.226`
+specifically in *both* designs (a pre-existing, board-specific DMA
+issue, not something either design introduces -- see RUNBOOK.md §7) --
+if you hit that, try the other board or troubleshoot the DMA issue
+directly rather than assuming a design bug. The steps below use
+`kr260_audio` as originally written; substitute `kr260_axil_dma`/
+`kr260_anc_tool` if using the combined app, in which case skip the
+`unloadapp`/`loadapp kr260_audio` step (already loaded) and use
+`kr260_anc_tool record` instead of `kr260_audio_tool record`. **If using
+separate bitstreams, they cannot be loaded at the same time** (one FPGA
+configuration at a time), so recording happens as a distinct step, not
+simultaneously with `kr260_axil` live ANC.
 
 ```bash
 sudo xmutil unloadapp

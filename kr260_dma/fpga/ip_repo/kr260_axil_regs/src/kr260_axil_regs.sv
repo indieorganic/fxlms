@@ -71,6 +71,16 @@ module kr260_axil_regs #(
   output logic         loopback_enable,
   output logic         loopback_error_select,
 
+  // WAV DMA path (kr260_axil_dma_top.sv's Stage C addition): gated by
+  // MODE==WAV (see below), not by AUDIO_ENABLE -- AUDIO_ENABLE stays the
+  // single "shared I2S front end enabled" bit, unaffected. wav_fabric_reset
+  // drives a SECOND, independent dma_reset_ctrl instance (not the shared
+  // dma_sw_reset above) so resetting the WAV datapath mid-transfer can
+  // never also blow away an in-flight ANC/Phase4 session, and vice versa.
+  output logic         wav_replay_enable,
+  output logic         wav_record_enable,
+  output logic         wav_fabric_reset,
+
   // Coefficient load (to fxlms_core_arbiter).
   output logic         load_shat,
   output logic [PATH_ADDR_W-1:0] shat_load_addr,
@@ -87,7 +97,9 @@ module kr260_axil_regs #(
   // p4_sample_commit and p4_y_out/p4_e_out/p4_result_count/core_idle talk
   // to axil_phase4_bridge.sv, the register-driven stand-in for zu15mini's
   // axi_dma-fed AXI-stream delivery (this project has no DMA at all).
-  output logic [1:0]   mode,
+  // Widened 2->3 bits for kr260_axil_dma_top.sv's Stage C WAV mode
+  // (3'd4) -- values 0-3 keep their exact original meaning/encoding.
+  output logic [2:0]   mode,
   output logic         dplant_coef_load,
   output logic [PATH_ADDR_W-1:0] dplant_coef_load_addr,
   output logic signed [23:0]     dplant_coef_load_data,
@@ -106,6 +118,10 @@ module kr260_axil_regs #(
   input  logic         adc_fifo_underflow,
   input  logic         dac_fifo_overflow,
   input  logic         dac_fifo_underflow,
+  input  logic         playback_fifo_overflow,
+  input  logic         playback_fifo_underflow,
+  input  logic         record_fifo_overflow,
+  input  logic         record_fifo_underflow,
   input  logic [3:0]   live_faults,
   input  logic [23:0]  adc_peak_q23,
   input  logic [23:0]  dac_peak_q23,
@@ -133,13 +149,14 @@ module kr260_axil_regs #(
   localparam int CW_RECORD_SOURCE_RAW   = 8'h38;
   localparam int CW_STATUS_CLEAR_COMMIT = 8'h3C; // doorbell: any write clears sticky FIFO fault bits
   localparam int CW_LOOPBACK_CTRL       = 8'h64; // bit0 enable (direct ADC->DAC, bypasses the FxLMS core), bit1 error_select (0=ref/1=err channel)
-  localparam int CW_MODE                = 8'h68; // [1:0]: 0=Phase3(unused), 1=Phase4 closed-loop, 2=Phase5 live (reset default), 3=idle
+  localparam int CW_MODE                = 8'h68; // [2:0]: 0=Phase3(unused), 1=Phase4 closed-loop, 2=Phase5 live (reset default), 3=idle, 4=WAV (kr260_axil_dma_top.sv), 5-7=reserved
   localparam int CW_DPLANT_COEF_ADDR    = 8'h6C; // doorbell: any write (re)loads the digital-plant load-address counter
   localparam int CW_DPLANT_COEF_DATA    = 8'h70; // plain: staged Q1.23 digital-plant coefficient value
   localparam int CW_DPLANT_COEF_COMMIT  = 8'h74; // doorbell: any write commits DPLANT_COEF_DATA at the active address, then address++
   localparam int CW_P4_X_IN             = 8'h78; // plain: staged Q1.23 x[n] for the next Phase 4 sample
   localparam int CW_P4_D_IN             = 8'h7C; // plain: staged Q1.23 d[n] for the next Phase 4 sample
   localparam int CW_P4_SAMPLE_COMMIT    = 8'h80; // doorbell: any write submits staged x[n]/d[n] as one sample to axil_phase4_bridge.sv
+  localparam int CW_WAV_CTRL            = 8'h94; // bit0 wav_replay_enable, bit1 wav_record_enable, bit2 wav_fabric_reset (kr260_axil_dma_top.sv)
 
   // ---------------------------------------------------------------------
   // STATUS word map (this module drives on read, PS read-only), byte
@@ -149,7 +166,7 @@ module kr260_axil_regs #(
   // the way a single shared BRAM word space would have.
   // ---------------------------------------------------------------------
   localparam int SW_VERSION            = 8'h40;
-  localparam int SW_AUDIO_STATUS       = 8'h44; // bit0 clk_locked (live), bits[4:1] sticky adc/dac ovf/udf
+  localparam int SW_AUDIO_STATUS       = 8'h44; // bit0 clk_locked (live), bits[4:1] sticky adc/dac ovf/udf, bits[8:5] sticky wav playback/record ovf/udf (kr260_axil_dma_top.sv)
   localparam int SW_ID_COMPLETED       = 8'h48;
   localparam int SW_LIVE_FAULTS        = 8'h4C;
   localparam int SW_ADC_PEAK           = 8'h50;
@@ -235,12 +252,13 @@ module kr260_axil_regs #(
   logic [31:0] output_gain_r, output_ctrl_r, limiter_threshold_r;
   logic [31:0] id_enable_r, watchdog_cycles_r, coef_data_r, shat_read_addr_r, record_source_raw_r;
   logic [31:0] loopback_ctrl_r;
+  logic [31:0] wav_ctrl_r;
   logic [PATH_ADDR_W-1:0] active_coef_addr;
   logic status_clear_pulse;
   logic load_shat_r;
   logic [PATH_ADDR_W-1:0] shat_load_addr_r;
   logic signed [23:0] shat_load_data_r;
-  logic [1:0] mode_r;
+  logic [2:0] mode_r;
   logic [31:0] dplant_coef_data_r;
   logic [PATH_ADDR_W-1:0] active_dplant_coef_addr;
   logic dplant_coef_load_r;
@@ -258,10 +276,11 @@ module kr260_axil_regs #(
       id_enable_r <= '0; watchdog_cycles_r <= '0; coef_data_r <= '0;
       shat_read_addr_r <= '0; record_source_raw_r <= '0;
       loopback_ctrl_r <= '0; // loopback disabled out of reset
+      wav_ctrl_r <= '0; // WAV replay/record disabled out of reset
       active_coef_addr <= '0;
       status_clear_pulse <= 1'b0; load_shat_r <= 1'b0; heartbeat <= 1'b0;
       shat_load_addr_r <= '0; shat_load_data_r <= '0;
-      mode_r <= 2'd2; // Phase 5 live out of reset -- existing behavior unchanged unless software opts into Phase 4
+      mode_r <= 3'd2; // Phase 5 live out of reset -- existing behavior unchanged unless software opts into Phase 4
       dplant_coef_data_r <= '0; active_dplant_coef_addr <= '0;
       dplant_coef_load_r <= 1'b0; dplant_coef_load_addr_r <= '0; dplant_coef_load_data_r <= '0;
       p4_x_in_r <= '0; p4_d_in_r <= '0; p4_sample_commit_r <= 1'b0;
@@ -291,10 +310,11 @@ module kr260_axil_regs #(
           CW_SHAT_READ_ADDR:    shat_read_addr_r <= WDATA;
           CW_RECORD_SOURCE_RAW: record_source_raw_r <= WDATA;
           CW_LOOPBACK_CTRL:     loopback_ctrl_r <= WDATA;
-          CW_MODE:              mode_r <= WDATA[1:0];
+          CW_MODE:              mode_r <= WDATA[2:0];
           CW_DPLANT_COEF_DATA:  dplant_coef_data_r <= WDATA;
           CW_P4_X_IN:           p4_x_in_r <= WDATA;
           CW_P4_D_IN:           p4_d_in_r <= WDATA;
+          CW_WAV_CTRL:          wav_ctrl_r <= WDATA;
 
           // Doorbells: a genuine AXI4-Lite write-handshake IS the "new
           // event" signal -- no value-change tracking needed (unlike the
@@ -337,6 +357,9 @@ module kr260_axil_regs #(
   assign record_source_raw     = record_source_raw_r[0];
   assign loopback_enable       = loopback_ctrl_r[0];
   assign loopback_error_select = loopback_ctrl_r[1];
+  assign wav_replay_enable     = wav_ctrl_r[0];
+  assign wav_record_enable     = wav_ctrl_r[1];
+  assign wav_fabric_reset      = wav_ctrl_r[2];
   assign shat_read_addr        = shat_read_addr_r[PATH_ADDR_W-1:0];
   assign load_shat             = load_shat_r;
   assign shat_load_addr        = shat_load_addr_r;
@@ -354,22 +377,33 @@ module kr260_axil_regs #(
   // doorbell -- mirrors kr260_fxlms_regs_bridge.sv's AUDIO_STATUS convention.
   // ---------------------------------------------------------------------
   logic adc_ovf_sticky, adc_udf_sticky, dac_ovf_sticky, dac_udf_sticky;
+  logic playback_ovf_sticky, playback_udf_sticky, record_ovf_sticky, record_udf_sticky;
   always_ff @(posedge ACLK) begin
     if (ARESET) begin
       adc_ovf_sticky <= 1'b0; adc_udf_sticky <= 1'b0;
       dac_ovf_sticky <= 1'b0; dac_udf_sticky <= 1'b0;
+      playback_ovf_sticky <= 1'b0; playback_udf_sticky <= 1'b0;
+      record_ovf_sticky <= 1'b0; record_udf_sticky <= 1'b0;
     end else begin
       if (status_clear_pulse) begin
         adc_ovf_sticky <= 1'b0; adc_udf_sticky <= 1'b0;
         dac_ovf_sticky <= 1'b0; dac_udf_sticky <= 1'b0;
+        playback_ovf_sticky <= 1'b0; playback_udf_sticky <= 1'b0;
+        record_ovf_sticky <= 1'b0; record_udf_sticky <= 1'b0;
       end
       if (adc_fifo_overflow)  adc_ovf_sticky <= 1'b1;
       if (adc_fifo_underflow) adc_udf_sticky <= 1'b1;
       if (dac_fifo_overflow)  dac_ovf_sticky <= 1'b1;
       if (dac_fifo_underflow) dac_udf_sticky <= 1'b1;
+      if (playback_fifo_overflow)  playback_ovf_sticky <= 1'b1;
+      if (playback_fifo_underflow) playback_udf_sticky <= 1'b1;
+      if (record_fifo_overflow)    record_ovf_sticky <= 1'b1;
+      if (record_fifo_underflow)   record_udf_sticky <= 1'b1;
     end
   end
-  wire [31:0] audio_status_word = {27'd0, dac_udf_sticky, dac_ovf_sticky, adc_udf_sticky, adc_ovf_sticky, audio_clk_locked};
+  wire [31:0] audio_status_word = {23'd0,
+                                    record_udf_sticky, record_ovf_sticky, playback_udf_sticky, playback_ovf_sticky,
+                                    dac_udf_sticky, dac_ovf_sticky, adc_udf_sticky, adc_ovf_sticky, audio_clk_locked};
 
   // ---------------------------------------------------------------------
   // STATUS read mux: plain combinational decode, no background scanning
@@ -395,11 +429,12 @@ module kr260_axil_regs #(
       CW_SHAT_READ_ADDR:      rdata = shat_read_addr_r;
       CW_RECORD_SOURCE_RAW:   rdata = record_source_raw_r;
       CW_LOOPBACK_CTRL:       rdata = loopback_ctrl_r;
-      CW_MODE:                rdata = {30'd0, mode_r};
+      CW_MODE:                rdata = {29'd0, mode_r};
       CW_DPLANT_COEF_ADDR:    rdata = {{(32-PATH_ADDR_W){1'b0}}, active_dplant_coef_addr};
       CW_DPLANT_COEF_DATA:    rdata = dplant_coef_data_r;
       CW_P4_X_IN:             rdata = p4_x_in_r;
       CW_P4_D_IN:             rdata = p4_d_in_r;
+      CW_WAV_CTRL:            rdata = wav_ctrl_r;
 
       SW_VERSION:             rdata = VERSION_VALUE;
       SW_AUDIO_STATUS:        rdata = audio_status_word;

@@ -33,7 +33,8 @@ module tb_kr260_axil_regs;
   logic [31:0] watchdog_cycles;
   logic heartbeat, record_source_raw;
   logic loopback_enable, loopback_error_select;
-  logic [1:0] mode;
+  logic wav_replay_enable, wav_record_enable, wav_fabric_reset;
+  logic [2:0] mode;
   logic dplant_coef_load;
   logic [PATH_ADDR_W-1:0] dplant_coef_load_addr;
   logic signed [23:0] dplant_coef_load_data;
@@ -48,6 +49,7 @@ module tb_kr260_axil_regs;
   logic signed [23:0] shat_read_data;
   logic busy;
   logic audio_clk_locked, adc_fifo_overflow, adc_fifo_underflow, dac_fifo_overflow, dac_fifo_underflow;
+  logic playback_fifo_overflow, playback_fifo_underflow, record_fifo_overflow, record_fifo_underflow;
   logic [3:0] live_faults;
   logic [23:0] adc_peak_q23, dac_peak_q23;
   logic [31:0] id_completed, capture_drop_count;
@@ -65,6 +67,8 @@ module tb_kr260_axil_regs;
     .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
     .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
+    .wav_replay_enable(wav_replay_enable), .wav_record_enable(wav_record_enable),
+    .wav_fabric_reset(wav_fabric_reset),
     .mode(mode),
     .dplant_coef_load(dplant_coef_load), .dplant_coef_load_addr(dplant_coef_load_addr),
     .dplant_coef_load_data(dplant_coef_load_data),
@@ -76,6 +80,8 @@ module tb_kr260_axil_regs;
     .busy(busy), .audio_clk_locked(audio_clk_locked),
     .adc_fifo_overflow(adc_fifo_overflow), .adc_fifo_underflow(adc_fifo_underflow),
     .dac_fifo_overflow(dac_fifo_overflow), .dac_fifo_underflow(dac_fifo_underflow),
+    .playback_fifo_overflow(playback_fifo_overflow), .playback_fifo_underflow(playback_fifo_underflow),
+    .record_fifo_overflow(record_fifo_overflow), .record_fifo_underflow(record_fifo_underflow),
     .live_faults(live_faults), .adc_peak_q23(adc_peak_q23), .dac_peak_q23(dac_peak_q23),
     .id_completed(id_completed), .capture_drop_count(capture_drop_count)
   );
@@ -88,7 +94,7 @@ module tb_kr260_axil_regs;
                  CW_STATUS_CLEAR_COMMIT=8'h3C, CW_LOOPBACK_CTRL=8'h64,
                  CW_MODE=8'h68, CW_DPLANT_COEF_ADDR=8'h6C, CW_DPLANT_COEF_DATA=8'h70,
                  CW_DPLANT_COEF_COMMIT=8'h74, CW_P4_X_IN=8'h78, CW_P4_D_IN=8'h7C,
-                 CW_P4_SAMPLE_COMMIT=8'h80;
+                 CW_P4_SAMPLE_COMMIT=8'h80, CW_WAV_CTRL=8'h94;
   localparam int SW_VERSION=8'h40, SW_AUDIO_STATUS=8'h44, SW_ID_COMPLETED=8'h48, SW_LIVE_FAULTS=8'h4C,
                  SW_ADC_PEAK=8'h50, SW_DAC_PEAK=8'h54, SW_SHAT_READ_DATA=8'h58, SW_CAPTURE_DROP_COUNT=8'h5C,
                  SW_SCRATCH_ECHO=8'h60,
@@ -139,6 +145,7 @@ module tb_kr260_axil_regs;
     ARADDR = '0; ARVALID = 0; RREADY = 0;
     busy = 1'b0; audio_clk_locked = 1'b0;
     adc_fifo_overflow = 0; adc_fifo_underflow = 0; dac_fifo_overflow = 0; dac_fifo_underflow = 0;
+    playback_fifo_overflow = 0; playback_fifo_underflow = 0; record_fifo_overflow = 0; record_fifo_underflow = 0;
     live_faults = 4'd0; adc_peak_q23 = 24'd0; dac_peak_q23 = 24'd0;
     id_completed = 32'd0; capture_drop_count = 32'd0;
     shat_read_data = 24'sd0;
@@ -178,6 +185,23 @@ module tb_kr260_axil_regs;
     axi_write(CW_STATUS_CLEAR_COMMIT, 32'd0); // any write clears -- value doesn't matter
     axi_read(SW_AUDIO_STATUS, rd);
     check("audio_status cleared", rd, 32'b001); // still locked, sticky cleared
+
+    // ---- AUDIO_STATUS: new WAV playback/record sticky bits [8:5]
+    // (kr260_axil_dma_top.sv's Stage C addition), same latch/clear
+    // discipline as the pre-existing adc/dac sticky bits above. ----
+    playback_fifo_overflow = 1'b1;
+    @(posedge ACLK);
+    playback_fifo_overflow = 1'b0;
+    record_fifo_underflow = 1'b1;
+    @(posedge ACLK);
+    record_fifo_underflow = 1'b0;
+    @(posedge ACLK);
+    axi_read(SW_AUDIO_STATUS, rd);
+    // bit0 clk_locked, bit5 playback_ovf_sticky, bit8 record_udf_sticky
+    check("audio_status wav sticky set", rd, (1 << 8) | (1 << 5) | 32'b001);
+    axi_write(CW_STATUS_CLEAR_COMMIT, 32'd0);
+    axi_read(SW_AUDIO_STATUS, rd);
+    check("audio_status wav sticky cleared", rd, 32'b001);
 
     // ---- Heartbeat doorbell: pulses exactly once per write, even for a
     // repeated identical value (the real improvement over the BRAM
@@ -251,7 +275,38 @@ module tb_kr260_axil_regs;
     check("mode reset default = Phase 5 live", rd, 2);
     axi_write(CW_MODE, 32'd1);
     check("mode set to Phase 4", mode, 1);
+
+    // ---- MODE widened to 3 bits for WAV (kr260_axil_dma_top.sv's Stage C
+    // addition): value 4, and reserved values 5-7, must round-trip through
+    // this register exactly like 0-3 always have -- the "force idle"
+    // translation for the shared core lives in the top-level wiring, not
+    // here, but this register must at minimum store/report the full 3-bit
+    // field correctly for that top-level logic to act on. ----
+    axi_write(CW_MODE, 32'd4);
+    check("mode set to WAV (4)", mode, 4);
+    axi_read(CW_MODE, rd);
+    check("mode WAV readback", rd, 4);
+    axi_write(CW_MODE, 32'd7);
+    check("mode set to reserved (7)", mode, 7);
     axi_write(CW_MODE, 32'd2); // restore, matching real hardware discipline
+
+    // ---- WAV_CTRL: reset default disabled, plain read/write, independent
+    // bits (kr260_axil_dma_top.sv's Stage C addition). ----
+    check("wav_replay_enable disabled out of reset", wav_replay_enable, 0);
+    check("wav_record_enable disabled out of reset", wav_record_enable, 0);
+    check("wav_fabric_reset disabled out of reset", wav_fabric_reset, 0);
+    axi_write(CW_WAV_CTRL, 32'b001);
+    check("wav_replay_enable set", wav_replay_enable, 1);
+    check("wav_record_enable still 0", wav_record_enable, 0);
+    axi_write(CW_WAV_CTRL, 32'b010);
+    check("wav_replay_enable cleared", wav_replay_enable, 0);
+    check("wav_record_enable set", wav_record_enable, 1);
+    axi_write(CW_WAV_CTRL, 32'b100);
+    check("wav_fabric_reset set", wav_fabric_reset, 1);
+    axi_read(CW_WAV_CTRL, rd);
+    check("wav_ctrl readback", rd, 32'b100);
+    axi_write(CW_WAV_CTRL, 32'b000);
+    check("wav_ctrl all cleared", wav_fabric_reset, 0);
 
     // ---- DPLANT_COEF_*: address set, two commits auto-increment (mirrors
     // the existing shat COEF_* doorbell triplet). ----
