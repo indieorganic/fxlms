@@ -26,8 +26,14 @@ single register:
   through UIO (no kernel DMA driver in the data path).
 
 Live ADC->DAC loopback (bypassing the ANC core entirely) is also
-available as a fourth, diagnostic sub-mode of the "live" state. Only one
-of these is ever active; selecting WAV mode *structurally* forces the
+available as a diagnostic path, toggled by its own `CW_LOOPBACK_CTRL`
+register bit independently of `MODE` -- it overrides whatever the FxLMS
+wrapper would otherwise drive to the DAC whenever the shared I2S front
+end is enabled, regardless of which `MODE` is selected (it has no
+audible effect while `MODE`=WAV specifically, since the DAC-source mux
+then picks WAV playback instead of the ANC/loopback output entirely --
+see §3.5). Only one of ANC/Phase4/WAV is ever active; selecting WAV mode
+*structurally* forces the
 shared FxLMS core idle (not just an operator convention -- see section
 3.3).
 
@@ -263,7 +269,7 @@ transitively) by `kr260_axil_dma_top.sv`.
   decode. Doorbell registers (`*_COMMIT`) use the AXI write-handshake
   itself as the "new event" pulse -- no software-side value-change
   tracking needed. Packaged separately as a Vivado IP-XACT component
-  (§6.3) so it can live inside the Block Design as a real, UIO-visible
+  (§6.1) so it can live inside the Block Design as a real, UIO-visible
   peripheral.
 - **`fxlms_pkg.sv`** -- shared `q23_t` typedef and Q1.23 saturating
   multiply helpers (`sat24`, `q23_mul`, `q23_mul3`), used by the FxLMS
@@ -410,64 +416,68 @@ false-positived as bus interfaces and are explicitly removed
 changes, followed by `upgrade_ip` on any BD that references the older
 packaged version.
 
-### 6.2 Clone the base project (`create_axil_dma_project.tcl`)
+### 6.2 Clone the base project, extend the BD, add RTL sources (`create_axil_dma_project.tcl`)
 
-Rather than build the Block Design from scratch, this design clones the
-already-validated `kr260_axil` project (`save_project_as`) so the PS
-configuration, clock wizard, register IP instance, and generated
-device-tree-visible AXI-Lite peripheral all keep the same addresses and
-UIO contract. It then sources `extend_bd_axil_dma.tcl` and
-`add_sources_axil_dma.tcl` (below) before regenerating BD outputs and
-the top-level wrapper (`generate_target all` / `make_wrapper`).
+One script drives all three steps in one run, in this order:
 
-### 6.3 Extend the Block Design (`extend_bd_axil_dma.tcl`)
+1. **Clone.** Rather than build the Block Design from scratch, this
+   design clones the already-validated `kr260_axil` project
+   (`save_project_as`) so the PS configuration, clock wizard, register
+   IP instance, and generated device-tree-visible AXI-Lite peripheral
+   all keep the same addresses and UIO contract.
+2. **`source extend_bd_axil_dma.tcl`** -- extends the cloned Block
+   Design:
+   1. `update_ip_catalog -rebuild` + `upgrade_ip` on the cloned
+      `kr260_axil_regs_0` cell -- required *before* any other BD edit,
+      since the clone still references the catalog version current when
+      `kr260_axil`'s own BD was last saved, and §6.1's repackaging has
+      since moved that forward.
+   2. Enable `PSU__USE__S_AXI_GP2`/`PSU__USE__M_AXI_GP1` on the PS
+      (additional AXI ports needed for `axi_dma`).
+   3. Create `axi_dma_0` (Xilinx `axi_dma:7.1`, simple/non-SG mode
+      `c_include_sg=0`, 64-bit data width both directions,
+      data-realignment engine disabled on both channels
+      `c_include_{mm2s,s2mm}_dre=0` -- the RTL ties both `tkeep` outputs
+      to `8'hFF` to match, §5.1).
+   4. `apply_bd_automation` three times: `axi_dma_0/S_AXI_LITE` onto
+      `M_AXI_HPM1_FPD` (its own control-register access, confirmed free
+      of conflict with the existing `M_AXI_HPM0_LPD` register-bank
+      path), and both `M_AXI_MM2S`/`M_AXI_S2MM` onto `S_AXI_HP0_FPD`
+      (DDR access, through an auto-inserted `axi_smc` with two
+      independent slave ports -- see §2.1's diagram and the
+      write-channel-specific DMA hang investigated in
+      `docs/kr260_axil_live_anc_port.md` §11).
+   5. `make_bd_intf_pins_external` on `M_AXIS_MM2S`/`S_AXIS_S2MM` so
+      `kr260_axil_dma_top.sv` can wire them directly to
+      `i2s_playback_stream`/`i2s_record_stream`.
+3. **`source add_sources_axil_dma.tcl`** -- adds every file in §5
+   (except `kr260_axil_regs.sv`, which enters through the packaged IP
+   catalog, not as a loose source file) to the project, sets
+   `kr260_axil_dma_top` as the top module, and swaps in
+   `kr260_axil_dma.xdc` (pin constraints: the 25 MHz oscillator on pin
+   C3, Pmod I2S2 on PMOD1, `fan_en_b`) in place of the cloned project's
+   old constraints file.
+4. Regenerate BD outputs and the top-level wrapper
+   (`generate_target all` / `make_wrapper -top`).
 
-1. `update_ip_catalog -rebuild` + `upgrade_ip` on the cloned
-   `kr260_axil_regs_0` cell -- required *before* any other BD edit,
-   since the clone still references the catalog version current when
-   `kr260_axil`'s own BD was last saved, and §6.1's repackaging has
-   since moved that forward.
-2. Enable `PSU__USE__S_AXI_GP2`/`PSU__USE__M_AXI_GP1` on the PS
-   (additional AXI ports needed for `axi_dma`).
-3. Create `axi_dma_0` (Xilinx `axi_dma:7.1`, simple/non-SG mode
-   `c_include_sg=0`, 64-bit data width both directions, data-realignment
-   engine disabled on both channels `c_include_{mm2s,s2mm}_dre=0` --
-   the RTL ties both `tkeep` outputs to `8'hFF` to match, §5.1).
-4. `apply_bd_automation` three times: `axi_dma_0/S_AXI_LITE` onto
-   `M_AXI_HPM1_FPD` (its own control-register access, confirmed free of
-   conflict with the existing `M_AXI_HPM0_LPD` register-bank path), and
-   both `M_AXI_MM2S`/`M_AXI_S2MM` onto `S_AXI_HP0_FPD` (DDR access,
-   through an auto-inserted `axi_smc` with two independent slave ports
-   -- see §2.1's diagram and the write-channel-specific DMA hang
-   investigated in `docs/kr260_axil_live_anc_port.md` §11).
-5. `make_bd_intf_pins_external` on `M_AXIS_MM2S`/`S_AXIS_S2MM` so
-   `kr260_axil_dma_top.sv` can wire them directly to
-   `i2s_playback_stream`/`i2s_record_stream`.
+### 6.3 Widen/add register-bank ports (`add_wav_ports_axil_dma.tcl`)
 
-### 6.4 Widen/add register-bank ports (`add_wav_ports_axil_dma.tcl`)
+Run as a separate, later step, after §6.2 has already completed once.
+By this point §6.1 has repackaged `kr260_axil_regs` with a widened
+`mode` port and new WAV ports, so the BD's own external ports need
+updating to match: `upgrade_ip` again, then re-externalize `mode`
+(3 bits now) and externalize the five new WAV/fault ports. One genuine
+Vivado quirk documented inline in this script: `make_bd_pins_external`
+can silently no-op on a pin whose net still carries state from a
+previously deleted, narrower external port -- fixed by explicitly
+deleting that *net* (not just the old port object) before
+re-externalizing. `generate_target all` is run again at the end, since
+BD edits made after §6.2's `generate_target`/`make_wrapper` pass
+otherwise leave stale wrapper/synthesis Verilog behind (confirmed on a
+real build: synthesis failed with a missing `mode` port connection
+until this re-run was added).
 
-After §6.1 repackages `kr260_axil_regs` with a widened `mode` port and
-new WAV ports, the BD's own external ports need updating to match:
-`upgrade_ip` again, then re-externalize `mode` (3 bits now) and
-externalize the five new WAV/fault ports. One genuine Vivado quirk
-documented inline in this script: `make_bd_pins_external` can silently
-no-op on a pin whose net still carries state from a previously deleted,
-narrower external port -- fixed by explicitly deleting that *net* (not
-just the old port object) before re-externalizing. `generate_target all
-... -force` is run again at the end, since BD edits made after the
-project's first `generate_target`/`make_wrapper` pass otherwise leave
-stale wrapper/synthesis Verilog behind.
-
-### 6.5 Add RTL sources (`add_sources_axil_dma.tcl`)
-
-Adds every file in §5 (except `kr260_axil_regs.sv`, which enters through
-the packaged IP catalog, not as a loose source file) to the project,
-sets `kr260_axil_dma_top` as the top module, and swaps in
-`kr260_axil_dma.xdc` (pin constraints: the 25 MHz oscillator on pin C3,
-Pmod I2S2 on PMOD1, `fan_en_b`) in place of the cloned project's old
-constraints file.
-
-### 6.6 Build (`build_axil_dma.tcl`)
+### 6.4 Build (`build_axil_dma.tcl`)
 
 Straight-line `reset_run`/`launch_runs`/`wait_on_run` for `synth_1` then
 `impl_1 -to_step write_bitstream`, checking `PROGRESS == "100%"` after
@@ -478,7 +488,7 @@ non-zero -- these strings, and `SYNTH_OK`/`IMPL_OK`/
 (bitstream + hardware description), the input the device-tree generation
 step below consumes.
 
-### 6.7 Device tree generation
+### 6.5 Device tree generation
 
 `kr260_dma/fpga/dts_gen_axil_dma/gen_dt.tcl`, run via `xsct`: creates a
 DTG platform from the `.xsa`, generates a device-tree-overlay domain
@@ -495,13 +505,13 @@ regenerates `pl.dtsi` from scratch every time) and must be reapplied
 after every regeneration. Compiled with `dtc -@ -O dtb -i . pl.dtsi -o
 pl.dtbo`.
 
-### 6.8 App bundle and deployment
+### 6.6 App bundle and deployment
 
 Three files make up a deployable `xmutil loadapp` bundle, assembled in
 `kr260_dma/fpga/app_axil_dma/`:
 `kr260_axil_dma_top.bit.bin` (from `kr260_axil_dma.runs/impl_1/`,
 `BIN_FILE` output enabled via `STEPS.WRITE_BITSTREAM.ARGS.BIN_FILE` in
-`build_axil_dma.tcl`), `kr260_axil_dma_top.dtbo` (§6.7's compiled
+`build_axil_dma.tcl`), `kr260_axil_dma_top.dtbo` (§6.5's compiled
 overlay), and a `shell.json` (`{"shell_type": "XRT_FLAT", "num_slots":
 "1"}`). Copied to `/lib/firmware/xilinx/kr260_axil_dma/` on the board and
 loaded with `sudo xmutil loadapp kr260_axil_dma`. Full operator
@@ -513,17 +523,37 @@ convenience scripts, are in `kr260_dma/fpga/RUNBOOK.md` section 7 and
 
 `kr260_dma/fpga/rtl/` also contains RTL from this project's earlier,
 separately-deployed designs, kept for reference/history rather than
-reused here: `kr260_top.sv` (the original `axi_mcdma`-based
-`kr260_dma`), `kr260_axil_top.sv` (`kr260_axil`, this design's direct
-predecessor -- everything in §2.2's ANC/loopback/Phase4 path is reused
-from it verbatim), `kr260_fxlms_top.sv`/`kr260_fxlms_regs_bridge.sv`
-(`kr260_fxlms`, the `axi_bram_ctrl`-based register approach that
-motivated `kr260_axil_regs.sv`'s AXI4-Lite redesign -- see that file's
-own header comment), `kr260_audio_ctrl_regs.sv` (a discarded hand-written
-AXI4-Lite control block that hung the whole bus fabric on real hardware,
-replaced by `axi_gpio` in the standalone `kr260_audio` design), and
-`axis_mcdma_channel_split.sv`/`i2s2_axis_engine.sv` (earlier MCDMA- and
-monolithic-I2S-engine approaches, both superseded).
+reused here:
+
+- **`kr260_top.sv`** -- *not* the original `axi_mcdma`-based design
+  (see below); this is the standalone **`kr260_audio`** design's own
+  top-level, the direct architectural sibling for the WAV path:
+  `axi_dma` + UIO-driven WAV record/playback, control/status via a
+  plain `axi_gpio` rather than `kr260_axil_regs.sv`. Its own header
+  comment documents that it superseded an *even earlier* `axi_mcdma` +
+  custom-kernel-module design. Everything in this report's §5.1-§5.3
+  I2S-front-end/CDC/reset-controller RTL (`i2s_rx`/`i2s_tx`/
+  `audio_clk_gen`/`audio_cdc_fifo`/`i2s_record_stream`/
+  `i2s_playback_stream`/`audio_dac_cdc_upsample`/`dma_reset_ctrl`) is
+  shared verbatim with it.
+- **`kr260_axil_top.sv`** -- `kr260_axil`, this design's direct
+  predecessor -- everything in §2.2's ANC/loopback/Phase4 path is
+  reused from it verbatim.
+- **`kr260_fxlms_top.sv`**/**`kr260_fxlms_regs_bridge.sv`** --
+  `kr260_fxlms`, the `axi_bram_ctrl`-based register approach that
+  motivated `kr260_axil_regs.sv`'s AXI4-Lite redesign (see that file's
+  own header comment).
+- **`kr260_audio_ctrl_regs.sv`**, **`axis_mcdma_channel_split.sv`**,
+  **`i2s2_axis_engine.sv`** -- genuinely orphaned: no top-level file
+  anywhere in `rtl/` instantiates any of these three today. They
+  survive only as historical artifacts, referenced solely in other
+  files' comments (`kr260_top.sv`'s and `kr260_fxlms_regs_bridge.sv`'s
+  headers describe `kr260_audio_ctrl_regs.sv` hand-written AXI4-Lite
+  control block hanging the whole bus fabric on real hardware, later
+  replaced by `axi_gpio`; `axis_mcdma_channel_split.sv`/
+  `i2s2_axis_engine.sv` are from the still-earlier `axi_mcdma`-based
+  design `kr260_top.sv`'s own header refers to, whose top-level RTL no
+  longer exists as a separate file in this repo).
 
 ## 8. Verification
 
