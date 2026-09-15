@@ -283,8 +283,13 @@ WAV mode is active. Full design writeup:
   first if something else is loaded).
 - Tool: `kr260_anc_tool` (merges `kr260_axil_tool.c` +
   `kr260_audio_tool.c`, source at `kr260_dma/sw/kr260_anc_tool.c` in
-  this repo). **This design uses two UIO devices** -- one for the
-  register bank, one for `axi_dma` -- and, like `kr260_axil_tool`, the
+  this repo). Convenience wrapper scripts (uio autodetection, a
+  regression runner, and ANC identify/live automation for trying the
+  system with a real live signal) are tracked at
+  `kr260_dma/sw/board_scripts/` -- deploy that directory's contents to
+  `~/kr260_axil_dma/scripts/` on the board; see its own `README.md` for
+  the full bundle layout and usage. **This design uses two UIO devices**
+  -- one for the register bank, one for `axi_dma` -- and, like `kr260_axil_tool`, the
   device numbers are **not fixed**; check `/sys/class/uio/uio*/name`
   after every load rather than trusting the tool's compiled-in
   defaults (`-r`/`-u` override them). On board `192.168.2.226`, a
