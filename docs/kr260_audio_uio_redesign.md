@@ -230,3 +230,77 @@ back with a clearly audible level difference on the same 1kHz test tone.
   measurable software overhead per sample; it was sufficient for the 440 Hz
   test tone but has not been characterized at higher signal frequencies or
   under system load.
+
+## 9. Handover: `play` silent on some files, playback FIFO underflow (open, 2026-09-15)
+
+Remote debugging session on `192.168.1.112` (board had rebooted; `/tmp` and
+`u-dma-buf` were gone and had to be rebuilt/reloaded from scratch -- the
+"reload after every reboot" limitation in section 8 above is real and was
+hit directly). Summary for whoever picks this back up:
+
+**Symptom**: `kr260_audio_tool play -i capture_left.wav` (a 30s, 720000-
+frame real mic recording made this same session) consistently ran to
+completion (`exit 0`, no stderr) but produced **no audible output**. A
+freshly-generated 3s 1kHz full-scale tone WAV played back fine and was
+audible.
+
+**Ruled out**:
+- Not a hardware/wiring problem -- confirmed by swapping to the `kr260_axil`
+  bitstream and running its `loopback` command (live ADC->DAC passthrough,
+  no DMA/WAV involved at all): `adc_peak_q23`/`dac_peak_q23` tracked
+  bit-exact and the operator confirmed it was audible. The Pmod I2S2
+  DAC/amp/speaker chain works.
+- Not a DMA transfer failure -- `mm2s_transfer()` never returned an error
+  for any play attempt, including the silent `capture_left.wav` one.
+
+**Root cause found**: `cmd_play()` (`sw/kr260_audio_tool.c`, originally
+around line 179-184) calls `wait_lock()` to check
+`STATUS_BIT_AUDIO_CLK_LOCKED` but never reads
+`STATUS_BIT_PLAYBACK_OVERFLOW`/`STATUS_BIT_PLAYBACK_UNDERFLOW` from the
+same `gpio_status_in` word -- so a playback FIFO underflow (the DAC CDC
+falling back to its held-at-reset silence default, per `kr260_top.sv`'s
+`audio_dac_cdc_upsample_i` comment in section 6/RTL) was structurally
+invisible to the tool; it would report success regardless.
+
+**Fix applied so far (diagnostic only, not a real fix)**: `cmd_play()` now
+accumulates `status_read()` across the whole transfer loop and tail-out
+wait (status bits are live/non-sticky per section 8, so a one-shot read
+after the loop could miss a transient fault) and prints
+`playback status (accumulated over run): clk_locked=.. overflow=.. underflow=..`
+to stderr before returning. Confirmed on hardware:
+- `capture_left.wav` (the silent one): `underflow=1`.
+- `tone_1khz.wav` (the audible one): `underflow=0`.
+
+**Still open** -- the actual underflow root cause in the playback path
+(`i2s_playback_stream.sv` -> `audio_dac_cdc_upsample.sv` -> `i2s_tx.sv`)
+has not been investigated. Candidate angle: `capture_left.wav` starts with
+~1600 samples of exact silence (`0x000000`) before a large startup
+transient (see the companion recording-path finding below) and is by far
+the largest file played this session (720000 frames vs. 72000 for the
+tone) -- worth checking whether the underflow is a one-time priming/CDC-fill
+race near the start (first `frame_tick` arriving before the FIFO has
+enough margin) that a short/quiet-leading file is more likely to hit, or
+whether it's sustained/content-independent and the tone file simply got
+lucky. Re-running `capture_left.wav` a few more times to check for
+consistency, and bisecting by truncating the file, would be reasonable
+next steps.
+
+**Companion finding (recording path, not yet fully explained either)**:
+`record`-captured audio on this session (both channels, twice) showed the
+same shape both times: a huge transient spike (~±225000-460000 out of
+8388608 full scale) in the first ~0.1s, then a DC offset decaying
+exponentially over ~12s (-56000 -> -18000 -> -3000 -> -100 -> ~0), settling
+into a flat ~±1100-1200 noise floor with no further structure for the
+remaining ~18s. Both channels (independent ADC inputs) tracked each other
+almost exactly in both the transient and the settled noise floor. This
+reads like a DC-servo/high-pass filter settling transient at
+`RECORD_ENABLE` assert time, not real acoustic content -- consistent with
+either no live mic signal being present during the test recordings, or a
+record-path initialization behavior worth understanding on its own. Not
+yet distinguished from each other; needs the section-3-style tap test
+(watch `adc_peak_q23` respond specifically to a mic tap) with a human at
+the board, which wasn't done this session.
+
+Local files from this session (not committed): `wav/board_captures/
+mic_30s_{left,right}.wav` (the 30s `capture_left`/`capture_right`
+recording referenced above).

@@ -180,8 +180,14 @@ static int cmd_play(const char *in, unsigned bits_out, unsigned timeout, double 
     struct wav w; if (read_wav(in, &w)) return 1; int cfd, ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys; if (map_buffer(cu, du, bu, su, &cfd, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     reset_core(); ctrl_write_bit(CTRL_BIT_AUDIO_ENABLE, 1); if (wait_lock(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
     ctrl_write_bit(CTRL_BIT_REPLAY_ENABLE, 1);
-    unsigned char *src = mem; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = apply_volume(wav_sample(&w, base + i, 0), volume), r = apply_volume(w.channels == 2 ? wav_sample(&w, base + i, 1) : wav_sample(&w, base + i, 0), volume); uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (mm2s_transfer(phys, n * FRAME_BYTES, timeout, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; } }
-    delay_ms((unsigned)((w.frames * 1000ull) / 24000ull + 100)); ctrl_write_bit(CTRL_BIT_REPLAY_ENABLE, 0); free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); (void)bits_out; return 0;
+    unsigned char *src = mem; uint32_t status_accum = 0; for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) { size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES; for (size_t i = 0; i < n; i++) { int32_t l = apply_volume(wav_sample(&w, base + i, 0), volume), r = apply_volume(w.channels == 2 ? wav_sample(&w, base + i, 1) : wav_sample(&w, base + i, 0), volume); uint64_t frame = ((uint64_t)((uint32_t)r & 0xffffffu) << 32) | ((uint32_t)l & 0xffffffu); memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES); } __sync_synchronize(); if (mm2s_transfer(phys, n * FRAME_BYTES, timeout, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; } status_accum |= status_read(); }
+    // gpio_status_in's overflow/underflow bits are live levels, not sticky (kr260_top.sv),
+    // so a one-shot read after the transfer loop can miss a transient fault -- poll in small
+    // increments across the tail-out wait (same total delay as before) and OR everything together.
+    unsigned tail_ms = (unsigned)((w.frames * 1000ull) / 24000ull + 100); for (unsigned waited = 0; waited < tail_ms; waited += 5) { status_accum |= status_read(); delay_ms(5); }
+    fprintf(stderr, "playback status (accumulated over run): clk_locked=%u overflow=%u underflow=%u\n",
+        (status_accum >> STATUS_BIT_AUDIO_CLK_LOCKED) & 1u, (status_accum >> STATUS_BIT_PLAYBACK_OVERFLOW) & 1u, (status_accum >> STATUS_BIT_PLAYBACK_UNDERFLOW) & 1u);
+    ctrl_write_bit(CTRL_BIT_REPLAY_ENABLE, 0); free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); munmap((void *)ctrl, CTRL_MAP); close(bfd); close(ufd); close(cfd); (void)bits_out; return 0;
 }
 
 static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned timeout, const char *cu, const char *du, const char *bu, const char *su) {
