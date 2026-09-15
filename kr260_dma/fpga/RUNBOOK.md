@@ -275,7 +275,9 @@ front end. One active mode at a time, selected by the (now 3-bit)
 selecting `MODE=4` structurally forces the shared FxLMS core idle
 (`SW_CORE_IDLE` reads set), it cannot run or contend for anything while
 WAV mode is active. Full design writeup:
-`docs/kr260_axil_live_anc_port.md` §11.
+`docs/kr260_axil_live_anc_port.md` §11. Architecture, block diagrams,
+RTL file guide, and Vivado build flow:
+`docs/kr260_axil_dma_design_report.md`.
 
 - App bundle: `/lib/firmware/xilinx/kr260_axil_dma/
   {kr260_axil_dma_top.bit.bin, kr260_axil_dma_top.dtbo, shell.json}`.

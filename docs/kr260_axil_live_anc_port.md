@@ -428,6 +428,11 @@ remain open follow-ups, not yet addressed.
 
 ## 11. Stage C: combined ANC + WAV record/playback in one hardware app
 
+For a full architecture writeup (block diagrams, a file-by-file RTL
+guide, and the KR260 Vivado build flow), see
+`docs/kr260_axil_dma_design_report.md`. This section stays focused on
+the narrative: what changed, the bugs found, and hardware verification.
+
 `kr260_axil_dma` merges `kr260_axil`'s live ANC datapath and
 `kr260_audio`'s `axi_dma`-based WAV record/playback into one bitstream,
 sharing the single physical Pmod I2S2 front end. This was the next
