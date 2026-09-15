@@ -150,13 +150,12 @@ the combined `kr260_axil_dma` design (RUNBOOK.md Section 7 --
 `kr260_anc_tool`, `MODE=4`) or the separate `kr260_audio` design below
 -- both have `axi_dma` and a WAV record command with the same CLI
 syntax. `kr260_axil_dma` avoids the reflash-to-switch-designs step this
-section originally described (one app, `MODE` selects live ANC vs. WAV),
-but as of this writing `record` hangs on board `192.168.2.226`
-specifically in *both* designs (a pre-existing, board-specific DMA
-issue, not something either design introduces -- see RUNBOOK.md §7) --
-if you hit that, try the other board or troubleshoot the DMA issue
-directly rather than assuming a design bug. The steps below use
-`kr260_audio` as originally written; substitute `kr260_axil_dma`/
+section originally described (one app, `MODE` selects live ANC vs. WAV).
+Note: `record` has been observed to hang on board `192.168.2.226`
+specifically, in a way that turned out to be board state rather than
+either design -- a physical power cycle resolved it; see RUNBOOK.md §7
+if you hit this. The steps below use `kr260_audio` as originally
+written; substitute `kr260_axil_dma`/
 `kr260_anc_tool` if using the combined app, in which case skip the
 `unloadapp`/`loadapp kr260_audio` step (already loaded) and use
 `kr260_anc_tool record` instead of `kr260_audio_tool record`. **If using

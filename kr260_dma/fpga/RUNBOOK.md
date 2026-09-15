@@ -299,18 +299,24 @@ WAV mode is active. Full design writeup:
   passthrough). `play`/`record` are unchanged. Each WAV command
   switches `CW_MODE` to 4 on entry and restores it to 2 on exit --
   `status`/`selftest` are safe to run in between.
-- **Known issue, not a regression**: `record`/`wav-loopback` currently
-  hang (S2MM DMA channel never reaches Idle/Halted) on board
-  `192.168.2.226` specifically. This was decisively isolated to be a
-  **pre-existing, board-specific issue**, not something the combined
-  design introduced -- the original, unmodified `kr260_audio` bitstream
-  and `kr260_audio_tool` fail identically on this same board (this
-  board is shared with other, unrelated projects per Section 2; residual
-  state from one of them is the likely cause). `play` (MM2S/DDR-read) is
-  unaffected and works normally in both designs. If you hit this, don't
-  assume the combined design is broken -- confirm first whether plain
-  `kr260_audio` also fails `record` on the same board before treating it
-  as a `kr260_axil_dma`-specific bug.
+- **If `record`/`wav-loopback` hang** (DMA `S2MM_DMASR` stuck at
+  `0x00000000`, never Idle/Halted/error): this has been seen on board
+  `192.168.2.226` and was decisively isolated to be a **board-state
+  issue, not a design bug** -- the original, unmodified `kr260_audio`
+  bitstream failed identically on the same board, `play` (MM2S/
+  DDR-read) was unaffected throughout, and the BD's `Data_MM2S`/
+  `Data_S2MM` address maps are byte-identical (ruled out as the cause).
+  Since `axi_dma` is pure PL logic fully reset on every bitstream
+  reprogram, the fact that this survived an `unloadapp`/`loadapp` cycle
+  (and even a full rebuild+redeploy) pointed at board state that
+  outlives PL reconfiguration -- likely PS-side HP0 port configuration
+  left over from one of this board's other, unrelated firmware loads
+  (Section 2), or a bus wedge of the kind Section 8 already covers.
+  **A physical power cycle of the board cleared it** -- confirmed via a
+  clean full regression (`record`, `phase4`, `play`, `wav-loopback`,
+  live `loopback`) immediately after. If you hit this, try a power
+  cycle before suspecting the combined design; full details in
+  `docs/kr260_axil_live_anc_port.md` §11.
 
 ## 8. Troubleshooting notes
 

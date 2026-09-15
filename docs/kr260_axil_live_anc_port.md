@@ -483,32 +483,51 @@ directly (`wav_fabric_reset` still provides independent, additional
 isolation on top).
 
 **Verification results** (board `192.168.2.226`; `192.168.2.224` was
-unreachable at the network level throughout this test session --
-unrelated to this design): `status`/`selftest` clean. `phase4`: **bit-
-exact, 0/48000 mismatches, identical to the pre-Stage-C baseline** --
-confirms the shared ANC core is completely unaffected by adding the DMA
-subsystem. Live ADC->DAC `loopback`: `adc_peak_q23` exactly equals
-`dac_peak_q23` on every poll, matching pre-Stage-C behavior. WAV `play`:
-works (with the already-known, pre-existing playback-underflow issue,
-see below). `report_utilization`: 9.58% LUT (up from `kr260_axil`'s own
-4.09% baseline, expected given the added DMA subsystem), 5.90% BRAM
-tiles -- comfortable headroom.
+unreachable at the network level throughout this work -- unrelated to
+this design): `status`/`selftest` clean. `phase4`: **bit-exact, 0/48000
+mismatches, identical to the pre-Stage-C baseline** -- confirms the
+shared ANC core is completely unaffected by adding the DMA subsystem.
+Live ADC->DAC `loopback`: `adc_peak_q23` exactly equals `dac_peak_q23`
+on every poll, matching pre-Stage-C behavior, `live_faults=0x0`. WAV
+`play`: works (with the already-known, pre-existing playback-underflow
+issue from `kr260_audio`, see `docs/kr260_audio_uio_redesign.md` §9 --
+unrelated to Stage C). WAV `record`: `Recorded 48000 frames`, correctly
+sized (144044-byte) output files. `wav-loopback`: round-trips cleanly,
+55200 frames captured with real nonzero RMS on both channels.
+`report_utilization`: 9.58% LUT (up from `kr260_axil`'s own 4.09%
+baseline, expected given the added DMA subsystem), 5.90% BRAM tiles --
+comfortable headroom.
 
-**`record`/`wav-loopback`: known issue, proven pre-existing, not a
-Stage C regression.** `record` hangs with the DMA's S2MM channel stuck
-(neither Halted nor Idle in `S2MM_DMASR`) on `192.168.2.226`. Decisive
-isolation test: the *original, unmodified* `kr260_audio` bitstream and
-its own unmodified `kr260_audio_tool.c` were deployed fresh to the same
-board and **fail identically** (`record DMA failed at frame 0`). This
-conclusively rules out the Stage C merge as the cause -- it's a
-pre-existing, board/environment-specific issue (this board is
-explicitly shared with several other, unrelated projects --
-`RUNBOOK.md` §2 -- and residual state from any of them is a plausible
-culprit) affecting the S2MM/DDR-write path specifically (MM2S/DDR-read,
-used by `play`, works correctly in both designs). Not investigated
-further as part of this pass -- out of scope for a hardware-combination
-task, and would need to be root-caused against `kr260_audio` in
-isolation, on this specific board, independent of Stage C.
+**`record` transiently hung on this board; root-caused to board state,
+not Stage C, and resolved by a power cycle.** During bring-up, `record`
+failed with the DMA's S2MM channel stuck (`S2MM_DMASR` reading
+`0x00000000` -- neither Halted, Idle, nor any error bit) on
+`192.168.2.226`. Two isolation steps nailed this down:
+1. The *original, unmodified* `kr260_audio` bitstream and
+   `kr260_audio_tool.c`, deployed fresh to the same board, failed
+   identically -- ruling out the Stage C merge (RTL/BD/software) as the
+   cause. `MM2S` (DDR-read, used by `play`) worked correctly in both
+   designs throughout; only `S2MM` (DDR-write, used by `record`) was
+   affected.
+2. BD inspection confirmed `Data_MM2S`/`Data_S2MM` have byte-identical
+   address maps, and `M_AXI_MM2S`/`M_AXI_S2MM` reach the same physical
+   `S_AXI_HP0_FPD` PS port through separate `axi_smc` slave ports --
+   ruling out an address-map or BD-wiring asymmetry. Since `axi_dma` is
+   pure PL fabric logic, fully reset on every bitstream reprogram, and
+   the identical S2MM-only symptom reproduced across two independently
+   rebuilt bitstreams, this pointed at board state that survives PL
+   reconfiguration -- e.g. PS-side HP0 port configuration (QoS/ID-width,
+   set at boot) left in a bad state by one of the other, unrelated
+   firmware bundles this shared board runs (`RUNBOOK.md` §2), or a
+   genuine write-channel bus wedge of the kind `RUNBOOK.md` §8 already
+   documents this board being prone to.
+
+**Resolution**: a physical power cycle of `192.168.2.226` cleared it.
+Immediately after, a fresh redeploy of `kr260_axil_dma` (both the
+`tkeep` and reset-domain fixes already in place) ran the full
+regression above cleanly, `record` included -- confirming the earlier
+hang was a recoverable board-state condition, not a defect in this
+design, `kr260_audio`, or their shared `axi_dma` integration.
 
 **Merged software**: `kr260_anc_tool.c` (new, under `kr260_dma/sw/`)
 combines every command from both `kr260_axil_tool.c` and
