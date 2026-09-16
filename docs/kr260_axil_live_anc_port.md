@@ -583,3 +583,59 @@ letters were reassigned to avoid colliding with `kr260_axil_tool.c`'s
 existing ones (see the tool's own `usage()`/header comment for exact
 mapping). See `RUNBOOK.md`/`LAB_GUIDE.md` for updated operator
 instructions.
+
+## 12. `live -s shat.hex` never actually used the loaded shat (found via the calibration test mode, but predates Stage C entirely)
+
+While using the host-injected reference/error calibration procedure
+(§11's tone/demo test mode, `LAB_GUIDE.md` §7) to align levels,
+`live -s shat_final_q23_hex.txt` consistently showed `dac_peak_q23=0`
+for the entire run, no matter how long or how strong the injected
+signal -- not a slow ramp, not a fault, just permanently silent.
+
+**Root cause, confirmed via RTL simulation
+(`kr260_dma/fpga/tb/tb_live_shat_persistence.sv`), and a genuine,
+longstanding bug present since live mode was first built -- not
+something Stage C introduced.** `cmd_live()`'s first action is
+`safe_init()`, which pulses `CW_DMA_RESET`. That resets the entire
+shared FxLMS core via `anc_fxlms_24k_bram.sv`'s `CLR_ALL` walking clear,
+which zeroes `shat` along with everything else. But `main()`'s `live -s
+shat.hex` handling loaded the coefficients *before* calling `cmd_live()`
+-- so the load was always wiped out before `live` ever processed a
+single ADC sample. With `shat=0`, the filtered-reference term
+`xf_hist = dot(shat, x_hist)` is always `0`, so every `w_ctrl` update
+term (`mu_anc * e * xf`) is `mu_anc * e * 0 = 0` -- the adaptive filter
+can never move off zero, and `y_out = dot(w_ctrl=0, x_hist)` stays
+exactly `0` forever, regardless of the actual input signal. Checked the
+original standalone `kr260_axil_tool.c`: it has the *exact same*
+`safe_init()` and the exact same load-before-reset ordering in `main()`
+-- this bug has been present since Phase 5 live mode was first built.
+
+Confirmed definitively via `tb_live_shat_persistence.sv`: feeding the
+real `shat_final_q23_hex.txt`/`x_q23_int.txt`/`d_q23_int.txt` content
+into `fxlms_live_stream`+`fxlms_core_arbiter` directly, loading shat
+*before* the core returns to idle after reset (reproducing the bug)
+gave `sa_dout` (the shat tap read during the dot product) reading `0`
+for every tap despite real, nonzero coefficients -- `w_ctrl` never left
+`0` across thousands of samples while a bit-exact software oracle (same
+math as `matlab/investigate_live_zero_output.m` and
+`tb_phase5_serial.sv`'s own oracle) predicted it should. This also
+answered a real question about the calibration test content itself: with
+shat properly loaded, the oracle predicts `y[n]` **saturates to full
+scale within ~4000 samples and stays there** for this specific pairing
+(`calibration_anc_demo` + `shat_final_q23_hex.txt` fed open-loop through
+`live`, where `err_in` never reflects the core's own output -- a
+genuinely unstable configuration, not a nice cancellation demo; that
+part of the test-mode design is a separate, still-open issue, not fixed
+here).
+
+**Fix**: moved the shat load to *inside* `cmd_live()`, positioned after
+`safe_init()` returns -- verified safe by timing margin alone
+(`safe_init()`'s own `delay_ms(1)+delay_ms(1)` take ~2ms; the hardware's
+post-reset walking clear, `CTRL_LEN`=1050 cycles at ~100MHz, completes
+in ~10.5us). Verified three ways: `tb_live_shat_persistence.sv` now
+passes bit-exact against the software oracle for 2000 samples
+(`LIVE_SHAT_PERSISTENCE_PASS`); real hardware on `192.168.2.226` now
+shows `dac_peak_q23` responding proportionally to input level and gain
+instead of staying stuck at exactly `0`; and the full hardware
+regression (`phase4`, live loopback, play/record/wav-loopback) still
+passes cleanly, confirming nothing else regressed.

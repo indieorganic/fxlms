@@ -301,10 +301,20 @@ first -- same trick works for `calibration_anc_demo_*`.)
    ```bash
    scripts/cal_live.sh 15
    ```
-   and listen at the DAC/speaker output -- you should hear the antinoise
-   track the injected disturbance's harmonic hum. Check `dac_peak_q23`
-   the same way (via `cal_monitor.sh` or `status`) to confirm the output
-   isn't
-   clipping either.
+   and listen at the DAC/speaker output. **Start at low `-g` (e.g. `-g
+   100000`, well below unity's `1<<23`) or low host/amp volume for this
+   step**: this specific pairing (`calibration_anc_demo` fed open-loop
+   through `live`, where `err_in` never reflects the core's own output)
+   is a genuinely unstable configuration, not a clean cancellation demo
+   -- the adaptive filter diverges and `y[n]` saturates to full scale
+   within well under a second (confirmed via RTL simulation, see
+   `docs/kr260_axil_live_anc_port.md` section 12). Expect a loud,
+   possibly harsh-sounding output, not a quiet antinoise track -- that's
+   the correct, expected result for this test content/mode combination,
+   not a fault. `dac_peak_q23` should be clearly nonzero (previously it
+   stayed at exactly `0` due to a since-fixed bug where `shat` never
+   actually survived into the live session at all, see the same section)
+   -- raise `-g` from there only if you want to confirm clipping
+   behavior specifically, not to try to get a "nicer" result.
 5. Swap back to live acoustic mics (disconnect the host, reconnect the
    real mic preamps) before resuming normal ANC bring-up (Sections 3-5).
