@@ -639,3 +639,15 @@ shows `dac_peak_q23` responding proportionally to input level and gain
 instead of staying stuck at exactly `0`; and the full hardware
 regression (`phase4`, live loopback, play/record/wav-loopback) still
 passes cleanly, confirming nothing else regressed.
+
+The identical bug and identical fix (move the `shat` load to inside
+`cmd_live()`, after `safe_init()` returns) were also applied to the
+original standalone `kr260_axil_tool.c` -- confirmed present there with
+the exact same structure (noted above), so it gets the exact same fix.
+Verified with a clean `gcc -O2 -Wall -Wextra` build (zero warnings); not
+separately verified on real hardware, since that tool targets the
+standalone `kr260_axil` design rather than `kr260_axil_dma`/board
+226 -- the fix is a byte-for-byte structural match to the
+already-hardware-verified `kr260_anc_tool.c` fix, and
+`tb_live_shat_persistence.sv` exercises the identical shared-core RTL
+both tools drive, so this is considered sufficient verification.

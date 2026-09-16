@@ -364,8 +364,30 @@ static int cmd_loopback(int err_select, int32_t gain_q23, uint32_t limiter, uint
     return 0;
 }
 
-static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds) {
+static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds,
+                     const char *shat_path) {
     safe_init();
+    // Load shat AFTER safe_init(), not before: safe_init() pulses
+    // CW_DMA_RESET, which resets the whole shared FxLMS core (a walking-
+    // clear that zeroes shat along with everything else -- see
+    // anc_fxlms_24k_bram.sv's CLR_ALL state). Loading shat before this
+    // point (the previous, longstanding bug -- fixed the same way in
+    // kr260_anc_tool.c, see kr260_dma/fpga/tb/tb_live_shat_persistence.sv
+    // and docs/kr260_axil_live_anc_port.md section 12) meant the
+    // coefficients were always wiped before live ever processed a
+    // sample: with shat=0, xf_hist=dot(shat,x_hist) is always 0, so
+    // every w_ctrl update term (mu*e*xf) is 0, so the adaptive filter
+    // can never move off zero and y_out stays exactly 0 forever,
+    // regardless of the actual input signal. Safe to load here:
+    // safe_init()'s own delay_ms(1)+delay_ms(1) take ~2ms, while the
+    // hardware's post-reset walking-clear (CTRL_LEN cycles at ~100MHz)
+    // completes in ~10.5us -- ample margin for the core to have already
+    // returned to idle by the time this runs.
+    if (shat_path) {
+        int32_t *coefs; size_t n2;
+        if (read_hex24_lines(shat_path, &coefs, &n2)) { fprintf(stderr, "failed to read %s\n", shat_path); return 1; }
+        load_shat(coefs, n2); free(coefs);
+    }
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
     reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
     reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
@@ -448,19 +470,13 @@ int main(int argc, char **argv) {
             else { load_shat(coefs, n2); free(coefs); printf("loaded %zu coefficients\n", n2); rc = 0; }
         }
     } else if (!strcmp(cmd, "live")) {
-        if (shat_path) {
-            int32_t *coefs; size_t n2;
-            if (read_hex24_lines(shat_path, &coefs, &n2)) { rc = 1; goto done; }
-            load_shat(coefs, n2); free(coefs);
-        }
-        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds);
+        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path);
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
     else if (!strcmp(cmd, "phase4")) {
         if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }
         else rc = cmd_phase4(shat_path, splant_path, x_path, d_path, y_ref_path, e_ref_path);
     } else { usage(argv[0]); rc = 2; }
 
-done:
     munmap((void *)regs, REG_MAP);
     return rc;
 }
