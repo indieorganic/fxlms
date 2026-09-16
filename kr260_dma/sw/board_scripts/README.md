@@ -63,6 +63,10 @@ gcc -O2 -Wall -Wextra -o kr260_anc_tool kr260_anc_tool.c -lm -lpthread
 - `anc_run.sh [identify-seconds] [live-seconds] [--yes]` -- chains
   preflight -> identify -> live with a confirmation prompt between each
   step; `--yes` runs straight through.
+- `cal_monitor.sh [seconds]` -- like `anc_monitor.sh`, but reformats
+  `adc_peak_q23`/`dac_peak_q23` as %FS and dBFS instead of a raw
+  integer, for the host-injected reference/error level-alignment
+  procedure (LAB_GUIDE.md section 7).
 
 ## Quick start
 
