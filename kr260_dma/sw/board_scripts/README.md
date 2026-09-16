@@ -67,6 +67,12 @@ gcc -O2 -Wall -Wextra -o kr260_anc_tool kr260_anc_tool.c -lm -lpthread
   `adc_peak_q23`/`dac_peak_q23` as %FS and dBFS instead of a raw
   integer, for the host-injected reference/error level-alignment
   procedure (LAB_GUIDE.md section 7).
+- `cal_live.sh [seconds] [shat.hex]` -- like `anc_live.sh`, but defaults
+  to `phase4_data/shat_final_q23_hex.txt` (the pre-trained coefficients
+  the `calibration_anc_demo` WAV content was validated against in
+  Phase4) instead of `shat/latest.hex` -- use this one for LAB_GUIDE.md
+  section 7's injected-signal test, `anc_live.sh` for a normal live-mic
+  session with your own identified shat.
 
 ## Quick start
 

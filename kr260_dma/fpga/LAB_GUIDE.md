@@ -238,10 +238,10 @@ them):
   disturbance vectors (`x_q23_int.txt`/`d_q23_int.txt`, a physically
   consistent pair -- disturbance is the reference filtered through a
   synthetic acoustic path) for actually hearing the ANC core cancel
-  something meaningful once levels are aligned. **Load
-  `shat_final_q23_hex.txt` with `load-shat` before running `live`
-  against this pair -- do not run a fresh `identify` first.** The
-  injected disturbance bypasses the real acoustic secondary path
+  something meaningful once levels are aligned. **Run `live -s
+  shat_final_q23_hex.txt` against this pair (the `-s` flag loads it) --
+  do not run a fresh `identify` first.** The injected disturbance
+  bypasses the real acoustic secondary path
   entirely (that's the point -- known, reproducible content), so a
   freshly-identified real-acoustic `shat` would be mismatched to it; the
   pre-trained `shat_final_q23_hex.txt` is the one this specific content
@@ -274,24 +274,37 @@ first -- same trick works for `calibration_anc_demo_*`.)
    `clock-check` locked.
 2. Connect the host to the ADC input as above; start looping
    `calibration_tone_stereo.wav`.
-3. Run `sudo /tmp/kr260_anc_tool monitor -t 5` (or, for a more readable
-   %FS/dBFS readout instead of a raw Q23 integer, the `cal_monitor.sh`
-   convenience script under `kr260_dma/sw/board_scripts/scripts/` --
-   deploy it alongside `kr260_anc_tool` and run
-   `scripts/cal_monitor.sh 10`) and adjust the host's volume until
-   `adc_peak_q23` sits at a comfortable level with headroom -- **avoid
-   clipping** (`adc_peak_q23` pinned near `0x7FFFFF`/8388607); aim for
-   roughly -6 to -12 dBFS peak, adjusting host volume up or down.
-4. Once the reference/error levels look right, load the matching `shat`
-   and switch to the real demo content:
+3. Run `sudo /tmp/kr260_anc_tool monitor -t 10` (or, for a more readable
+   %FS/dBFS readout instead of a raw Q23 integer, `scripts/cal_monitor.sh
+   10` from `kr260_dma/sw/board_scripts/`) and adjust the host's volume
+   until `adc_peak_q23` sits at a comfortable level with headroom --
+   **avoid clipping** (`adc_peak_q23` pinned near `0x7FFFFF`/8388607);
+   aim for roughly -6 to -12 dBFS peak, adjusting host volume up or
+   down. Either command is self-contained -- it enables the shared I2S
+   front end itself for the duration and disables it again after, so
+   there's no need to also have `live`/`loopback` running in another
+   terminal. (A bare `status`/`cal_monitor.sh` loop with nothing else
+   running will read a flat `0`/`-inf dBFS` forever, host playing or
+   not -- `status` alone never enables the front end. That's a command
+   sequencing issue, not a wiring problem, if you hit it.)
+4. Once the reference/error levels look right, stop the tone loop and
+   start looping `calibration_anc_demo_stereo.wav` instead, then run
+   live ANC with the matching `shat` (the `-s` flag on `live` loads it
+   itself -- no separate `load-shat` step needed):
    ```bash
-   sudo /tmp/kr260_anc_tool load-shat -s shat_final_q23_hex.txt
+   sudo /tmp/kr260_anc_tool live -t 15 -s shat_final_q23_hex.txt
    ```
-   Stop the tone loop, start looping `calibration_anc_demo_stereo.wav`
-   instead, then run `live -t 15 -s shat_final_q23_hex.txt` and listen
-   at the DAC/speaker output -- you should hear the antinoise track the
-   injected disturbance's harmonic hum. Check `dac_peak_q23` the same
-   way (via `cal_monitor.sh` or `status`) to confirm the output isn't
+   or, using `kr260_dma/sw/board_scripts/`'s `cal_live.sh` (auto-detects
+   the current UIO device numbers first, and already defaults to
+   `phase4_data/shat_final_q23_hex.txt` if that's where your bundle put
+   it):
+   ```bash
+   scripts/cal_live.sh 15
+   ```
+   and listen at the DAC/speaker output -- you should hear the antinoise
+   track the injected disturbance's harmonic hum. Check `dac_peak_q23`
+   the same way (via `cal_monitor.sh` or `status`) to confirm the output
+   isn't
    clipping either.
 5. Swap back to live acoustic mics (disconnect the host, reconnect the
    real mic preamps) before resuming normal ANC bring-up (Sections 3-5).
