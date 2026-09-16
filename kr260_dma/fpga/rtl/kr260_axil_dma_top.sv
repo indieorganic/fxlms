@@ -39,18 +39,40 @@ module kr260_axil_dma_top (
   // this BD, no conflict with the existing M_AXI_HPM0_LPD register path).
   wire [63:0] dma_mm2s_tdata, dma_s2mm_tdata;
   wire [7:0] dma_mm2s_tkeep, dma_s2mm_tkeep;
-  // axi_dma's tkeep for both channels is not meaningfully driven by the
-  // DMA itself with c_include_{mm2s,s2mm}_dre=0 (no data-realignment
-  // engine, both channels always transfer full 8-byte beats) -- tie off
-  // both to "all bytes valid", matching kr260_top.sv's own established
-  // pattern exactly (real bug found on real hardware: recording failed
-  // outright with these left floating/undriven).
-  assign dma_mm2s_tkeep = 8'hFF;
+  // S_AXIS_S2MM_tkeep is an INPUT to axi_dma with no other driver
+  // (i2s_record_stream has no m_tkeep port at all) -- tie off "all bytes
+  // valid", matching kr260_top.sv's own established pattern exactly (real
+  // bug found on real hardware: recording failed outright with this left
+  // floating/undriven). M_AXIS_MM2S_tkeep, by contrast, is an OUTPUT of
+  // axi_dma_0 (a genuine, dynamically-computed byte-strobe register
+  // inside the IP, confirmed via its post-synthesis netlist -- not a
+  // tied constant) that nothing downstream even reads
+  // (i2s_playback_stream has no s_tkeep input either): the top-level
+  // `assign` this project's own kr260_top.sv/kr260_axil_dma_top.sv used
+  // to also apply to dma_mm2s_tkeep was a dead, conflicting second driver
+  // on that net for no functional purpose. Left as a passive wire here.
   assign dma_s2mm_tkeep = 8'hFF;
   wire dma_mm2s_tlast, dma_mm2s_tvalid, dma_mm2s_tready;
   wire dma_s2mm_tlast, dma_s2mm_tvalid, dma_s2mm_tready;
-  wire playback_fifo_overflow, playback_fifo_underflow;
-  wire record_fifo_overflow, record_fifo_underflow;
+  // playback_fifo_overflow (i2s_playback_stream's audio_cdc_fifo WRITE
+  // side, wr_clk=pl_clk) and record_fifo_underflow (i2s_record_stream
+  // hardwires this to constant 0) are already pl_clk-native/constant --
+  // no CDC needed, fed straight to kr260_axil_regs below.
+  wire playback_fifo_overflow, record_fifo_underflow;
+  // record_fifo_overflow (i2s_record_stream's audio_cdc_fifo WRITE side,
+  // wr_clk=audio_clk) and playback_fifo_underflow (i2s_playback_stream's
+  // READ side, rd_clk=audio_clk) are genuinely audio_clk-domain signals
+  // sampled by kr260_axil_regs's ACLK(=pl_clk)-domain always_ff -- an
+  // unsynchronized CDC crossing found via
+  // docs/kr260_axil_dma_claude_followup_review.md's review, confirmed
+  // real (unlike that review's other two signals cited alongside these,
+  // dac_cdc_overflow/dac_cdc_underflow below, which are simply
+  // unconnected to anything). Synchronized with the same 2-flop pattern
+  // fxlms_live_stream.sv already uses for adc_fifo_overflow -- see the
+  // record_fifo_overflow_a2/playback_fifo_underflow_a2 sync chain near
+  // this module's other pl_clk synchronizers.
+  wire record_fifo_overflow_raw, playback_fifo_underflow_raw;
+  wire record_fifo_overflow, playback_fifo_underflow;
   wire dac_cdc_overflow, dac_cdc_underflow; // pre-existing gap, unrelated to Stage C -- see kr260_axil_top.sv, left as-is
   wire signed [23:0] playback_left_q23, playback_right_q23;
   wire playback_sample_valid;
@@ -302,7 +324,7 @@ module kr260_axil_dma_top (
     .sample_valid(adc_frame_valid), .clk(pl_clk), .rst_n(wav_resetn),
     .enable(wav_record_enable), .m_tdata(dma_s2mm_tdata),
     .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
-    .m_tlast(dma_s2mm_tlast), .fifo_overflow(record_fifo_overflow),
+    .m_tlast(dma_s2mm_tlast), .fifo_overflow(record_fifo_overflow_raw),
     .fifo_underflow(record_fifo_underflow)
   );
 
@@ -317,8 +339,26 @@ module kr260_axil_dma_top (
     .audio_rst_n(audio_active_rst_n), .frame_tick(audio_rx_frame_tick),
     .sample_left(playback_left_q23), .sample_right(playback_right_q23),
     .sample_valid(playback_sample_valid),
-    .fifo_overflow(playback_fifo_overflow), .fifo_underflow(playback_fifo_underflow)
+    .fifo_overflow(playback_fifo_overflow), .fifo_underflow(playback_fifo_underflow_raw)
   );
+
+  // 2-flop synchronizer for the two genuinely audio_clk-domain WAV fifo
+  // fault signals into pl_clk before kr260_axil_regs latches them -- see
+  // the wire-declaration comment above for why only these two (of the
+  // four WAV fifo status signals) need this.
+  logic record_fifo_overflow_a1, record_fifo_overflow_a2;
+  logic playback_fifo_underflow_a1, playback_fifo_underflow_a2;
+  always_ff @(posedge pl_clk or negedge dma_resetn) begin
+    if (!dma_resetn) begin
+      record_fifo_overflow_a1 <= 1'b0; record_fifo_overflow_a2 <= 1'b0;
+      playback_fifo_underflow_a1 <= 1'b0; playback_fifo_underflow_a2 <= 1'b0;
+    end else begin
+      record_fifo_overflow_a1 <= record_fifo_overflow_raw; record_fifo_overflow_a2 <= record_fifo_overflow_a1;
+      playback_fifo_underflow_a1 <= playback_fifo_underflow_raw; playback_fifo_underflow_a2 <= playback_fifo_underflow_a1;
+    end
+  end
+  assign record_fifo_overflow = record_fifo_overflow_a2;
+  assign playback_fifo_underflow = playback_fifo_underflow_a2;
 
   wire signed [23:0] adc_ref_raw = audio_ch_swap ? adc_right_q23 : adc_left_q23;
   wire signed [23:0] adc_err_raw = audio_ch_swap ? adc_left_q23  : adc_right_q23;
