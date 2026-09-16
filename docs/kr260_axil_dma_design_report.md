@@ -561,5 +561,14 @@ Summary only -- full results and the hardware-bring-up bug list are in
 `docs/kr260_axil_live_anc_port.md` section 11. `phase4`: bit-exact,
 0/48000 mismatches. Live ADC->DAC loopback: `adc_peak_q23` exactly equals
 `dac_peak_q23` on every poll. WAV `play`/`record`/`wav-loopback`: all
-verified working on real hardware. `report_utilization`: ~9.6% LUT,
-~5.9% BRAM tiles on the XCK26 -- comfortable headroom.
+verified working on real hardware, after two `kr260_anc_tool.c` bugs
+found and fixed post-deployment -- `play` was unconditionally silenced
+because `wav_enter()` never cleared the mute bit `audio_output_stage`'s
+DAC-source mux gates on (a genuine Stage C regression, since the
+mute-gated output stage doesn't exist in `kr260_audio`'s own tool at
+all), and `cmd_play`'s per-chunk `axi_dma` core reset stalled the tiny
+playback FIFO at every chunk boundary (pre-existing in
+`kr260_audio_tool.c` too, not Stage-C-specific). See
+`docs/kr260_axil_live_anc_port.md` section 11 for the full writeup.
+`report_utilization`: ~9.6% LUT, ~5.9% BRAM tiles on the XCK26 --
+comfortable headroom.

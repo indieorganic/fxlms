@@ -222,6 +222,13 @@ static int wav_enter(void) {
     reg_w(CW_STATUS_CLEAR_COMMIT, next_doorbell());
     reg_w(CW_MODE, MODE_WAV);
     reg_w(CW_AUDIO_ENABLE, 1);
+    // safe_init() above just forced CW_OUTPUT_CTRL's mute bit to 1 --
+    // the DAC-source mux in kr260_axil_dma_top.sv forces silence whenever
+    // that bit is set, regardless of MODE, so WAV playback would be
+    // unconditionally silent without this. Matches cmd_live/cmd_loopback's
+    // own unmute-before-running convention. Harmless for record (mute only
+    // affects the DAC output stage, not the ADC/record path).
+    reg_w(CW_OUTPUT_CTRL, 0);
     uint64_t end = now_ns() + 2000000000ull;
     while (now_ns() < end) { if (reg_r(SW_AUDIO_STATUS) & 1u) return 0; delay_ms(10); }
     return -1;
@@ -229,6 +236,7 @@ static int wav_enter(void) {
 static void wav_exit(void) {
     wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 0);
     wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 0);
+    reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute, mirroring cmd_live/cmd_loopback's own restore-mute-before-disabling
     reg_w(CW_AUDIO_ENABLE, 0);
     reg_w(CW_MODE, MODE_LIVE); // restore Phase 5 live default
 }
@@ -591,6 +599,15 @@ static int cmd_play(const char *in, unsigned bits_out, unsigned dma_timeout_ms, 
     if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
     wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 1);
     unsigned char *src = mem; uint32_t status_accum = 0;
+    // Reset the axi_dma core once, before the first chunk only. i2s_
+    // playback_stream's FIFO is 16 entries (~0.7ms of margin at 24kHz) --
+    // resetting the whole DMA core (do_reset=1) between every CHUNK_FRAMES
+    // (2000 frames, ~83ms) transfer stalls M_AXIS_MM2S just long enough for
+    // that tiny FIFO to run dry at every chunk boundary, causing a sticky
+    // playback underflow (and silent/garbled output) for any file spanning
+    // more than one chunk. Once the core is running, a fresh SA/LEN/RUN
+    // write for the next chunk (do_reset=0) starts immediately with no
+    // stall -- no reset is needed between back-to-back transfers.
     for (size_t base = 0; base < w.frames; base += CHUNK_FRAMES) {
         size_t n = w.frames - base < CHUNK_FRAMES ? w.frames - base : CHUNK_FRAMES;
         for (size_t i = 0; i < n; i++) {
@@ -600,7 +617,7 @@ static int cmd_play(const char *in, unsigned bits_out, unsigned dma_timeout_ms, 
             memcpy(src + i * FRAME_BYTES, &frame, FRAME_BYTES);
         }
         __sync_synchronize();
-        if (mm2s_transfer(phys, n * FRAME_BYTES, dma_timeout_ms, 1)) { fprintf(stderr, "playback DMA failed\n"); return 1; }
+        if (mm2s_transfer(phys, n * FRAME_BYTES, dma_timeout_ms, base == 0)) { fprintf(stderr, "playback DMA failed\n"); return 1; }
         status_accum |= reg_r(SW_AUDIO_STATUS);
     }
     // SW_AUDIO_STATUS's playback ovf/udf bits are sticky (unlike

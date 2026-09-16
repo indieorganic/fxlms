@@ -494,14 +494,51 @@ mismatches, identical to the pre-Stage-C baseline** -- confirms the
 shared ANC core is completely unaffected by adding the DMA subsystem.
 Live ADC->DAC `loopback`: `adc_peak_q23` exactly equals `dac_peak_q23`
 on every poll, matching pre-Stage-C behavior, `live_faults=0x0`. WAV
-`play`: works (with the already-known, pre-existing playback-underflow
-issue from `kr260_audio`, see `docs/kr260_audio_uio_redesign.md` §9 --
-unrelated to Stage C). WAV `record`: `Recorded 48000 frames`, correctly
-sized (144044-byte) output files. `wav-loopback`: round-trips cleanly,
-55200 frames captured with real nonzero RMS on both channels.
-`report_utilization`: 9.58% LUT (up from `kr260_axil`'s own 4.09%
-baseline, expected given the added DMA subsystem), 5.90% BRAM tiles --
+`record`: `Recorded 48000 frames`, correctly sized (144044-byte) output
+files. `wav-loopback`: round-trips cleanly, 55200 frames captured with
+real nonzero RMS on both channels. `report_utilization`: 9.58% LUT (up
+from `kr260_axil`'s own 4.09% baseline, expected given the added DMA
+subsystem), 5.90% BRAM tiles --
 comfortable headroom.
+
+**WAV `play` was silent: two real bugs in `kr260_anc_tool.c`, both now
+fixed.** After deployment, `play` completed (exit 0) but produced no
+audible output, with `SW_AUDIO_STATUS`'s sticky playback-underflow bit
+set. Two independent, confirmed causes:
+1. **Mute was never cleared for WAV commands.** `wav_enter()` (the
+   common entry sequence for `play`/`record`/`wav-loopback`) calls
+   `safe_init()`, which unconditionally sets `CW_OUTPUT_CTRL`'s mute
+   bit. `cmd_live`/`cmd_loopback` explicitly unmute before running and
+   re-mute after; the WAV commands never did. `kr260_axil_dma_top.sv`'s
+   DAC-source mux forces silence whenever mute is set, *regardless of
+   `MODE`* -- so WAV playback was unconditionally silenced from the
+   moment Stage C reused `audio_output_stage`'s mute/fault gating for
+   the WAV leg (§3.5's safety fix), independent of any DMA/FIFO
+   behavior. This is a genuine Stage C regression: the original
+   `kr260_audio_tool.c`/`kr260_top.sv` has no mute-gated output stage at
+   all, so this bug couldn't have existed there. Fixed by clearing mute
+   in `wav_enter()` and restoring it in `wav_exit()`, mirroring
+   `cmd_live`/`cmd_loopback`'s own convention.
+2. **`cmd_play` reset the entire `axi_dma` core before every 2000-frame
+   chunk** (`CHUNK_FRAMES`, ~83ms of audio at 24kHz), stalling
+   `M_AXIS_MM2S` just long enough for `i2s_playback_stream`'s 16-entry
+   FIFO (~0.7ms of margin) to run dry at every chunk boundary -- for any
+   file spanning more than one chunk, dozens of stall/underflow events
+   throughout playback. This one is *not* a Stage C regression --
+   `kr260_audio_tool.c`'s original `cmd_play()` has the identical
+   per-chunk `do_reset=1` pattern, so it predates Stage C. (The already-
+   working `wav-loopback`/`play_thread_fn` avoided this by resetting
+   once up front for an unrelated concurrency reason -- see its own
+   `do_reset` comment -- which incidentally sidesteps this bug too.)
+   Fixed by resetting only before the first chunk.
+
+Both confirmed fixed by rebuilding, redeploying, and listening on real
+hardware. A separate, smaller sticky-underflow bit still gets set even
+on a single-chunk (sub-2000-frame) file after the fix; traced partway
+through the RTL (the underflow condition requires at least one real
+sample to have already been consumed, so it can't be a "no data yet"
+false trigger) but not fully root-caused -- doesn't appear to be
+audible, and is left as a known, low-priority open item.
 
 **`record` transiently hung on this board; root-caused to board state,
 not Stage C, and resolved by a power cycle.** During bring-up, `record`
