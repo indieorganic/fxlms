@@ -30,14 +30,18 @@ Sections 1-6 below describe the original `kr260_axil` design and its
 `kr260_axil_tool`; both remain valid and are still deployed/used
 independently.
 
-## 2. Board
+## 2. Boards
 
 | IP | Login | Password | Notes |
 |---|---|---|---|
 | `192.168.1.132` | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
+| `192.168.2.224` | `ubuntu` | `kria8964` | Back online as of 2026-09-17 after being unreachable; also shared with other, unrelated projects (`kr260-xgspon-*`, `OLT_1` under `/lib/firmware/xilinx/` -- leave them alone). Has both `kr260_axil` and `kr260_axil_dma` deployed and verified (Section 7). |
 
-Runs stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`),
-reachable only on the local `192.168.1.0/24` lab network. Same password
+Both run stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`).
+Check which subnet is currently reachable before assuming a board is
+down -- these two have been seen on different local lab subnets
+(`192.168.1.0/24` and `192.168.2.0/24`) at different times, and not
+always both reachable at once. Same password
 for both the SSH login and `sudo`.
 
 **Password handling**: this file carries the password in plaintext by
@@ -54,7 +58,7 @@ password auth, e.g.:
 import paramiko
 c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-c.connect("192.168.1.132", username="ubuntu", password=PASSWORD, timeout=15)
+c.connect("192.168.2.224", username="ubuntu", password=PASSWORD, timeout=15)  # or 192.168.1.132, whichever is reachable
 stdin, stdout, stderr = c.exec_command("echo hi")
 print(stdout.read().decode())
 c.close()
@@ -295,8 +299,24 @@ RTL file guide, and Vivado build flow:
   after every load rather than trusting the tool's compiled-in
   defaults (`-r`/`-u` override them). On board `192.168.1.132`, a
   representative mapping observed was `uio5`=`axi_dma_0`,
-  `uio6`=`kr260_axil_regs` -- do not assume this holds on other boards
+  `uio6`=`kr260_axil_regs`; on `192.168.2.224` it was `uio5`=`dma`,
+  `uio6`=`kr260_axil_regs` -- do not assume either holds on other boards
   or after other apps have been loaded first.
+- **Deployed and verified on `192.168.2.224`** (2026-09-17, after this
+  board came back online): app bundle assembled at
+  `~/kr260_axil_dma/` per `kr260_dma/sw/board_scripts/README.md`'s
+  layout, `u-dma-buf` loaded, `kr260_anc_tool` rebuilt on-device
+  (includes the `live -s shat.hex` persistence fix, Section 12 of
+  `docs/kr260_axil_live_anc_port.md`). Full regression passed:
+  `selftest` PASS; `phase4` bit-exact (0 mismatches, 14.17 dB
+  attenuation, matching the MATLAB reference); live `loopback`
+  bit-exact (`adc_peak_q23==dac_peak_q23`, `live_faults=0x0`); `play`,
+  `record`, and `wav-loopback` all completed cleanly with no sign of
+  the DMA-hang board-state issue described below. Note: `load_app.sh`/
+  `run_regression.sh`'s own internal (unpiped) `sudo` calls fail in a
+  non-interactive session (see Section 8's `~` expansion note, same
+  root cause -- no TTY/askpass for the password prompt); ran the
+  equivalent commands individually with `sudo -S` piping instead.
 - All `kr260_axil_tool` commands (Section 5) work identically under
   `kr260_anc_tool`, same flags, same output.
 - WAV commands (from `kr260_audio_tool`, Section 6 of `LAB_GUIDE.md`)
