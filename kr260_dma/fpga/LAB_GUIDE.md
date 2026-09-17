@@ -218,3 +218,118 @@ ANC work:
 sudo xmutil unloadapp
 sudo xmutil loadapp kr260_axil
 ```
+
+(If you're on the combined `kr260_axil_dma` design instead -- see
+`RUNBOOK.md` section 7 -- none of this bitstream-swapping applies: `record`
+and `live`/`loopback` share one loaded bitstream and switch between them
+automatically via the `MODE` register on every command, so just run
+whichever command you need next.)
+
+## 7. Test-pattern-matching flow: simulation <-> hardware loop (pattern 1, single tone)
+
+A companion flow to Section 6, closing the loop the other way: instead of
+just producing raw Q1.23 vectors for later inspection, this pairs a
+known, MATLAB-generated stimulus with the project's own MATLAB FxLMS
+simulator (`matlab/phase5_live_reference.m`), so you can check that real
+hardware and the offline simulation agree on what the converged antinoise
+should look like -- before ever touching a live `-g` gain on real
+hardware. Requires the combined `kr260_axil_dma` design (`RUNBOOK.md`
+section 7) so `record`/`identify` and `live` can be run back-to-back
+without a bitstream swap.
+
+Start with **pattern 1**: a single pure sine tone. It's the simplest
+possible disturbance to verify alignment on -- the correct answer is
+"same frequency, ~180 degree phase-shifted, some amplitude ratio,"
+trivially checkable by FFT and a sinusoid phase/amplitude fit, with no
+ambiguity about whether a mismatch is a real bug or just algorithmic
+convergence noise on a complex signal.
+
+**Handover note (as of this section being written)**: all the code below
+(`gen_hwtest_tone_wav.m`, `load_wav_q23.m`, `load_shat_hex.m`,
+`analyze_hwtest_pattern1_tone.m`, `kr260_dma/sw/host_scripts/
+run_pattern1_tone.py`) is implemented and was checked as thoroughly as
+possible *without* hardware or a working MATLAB in that session's own
+environment (MATLAB itself hung there, likely a license-server check) --
+correctness was instead verified via equivalent from-scratch Python
+reimplementations of the WAV bit-exactness, hex sign-extension (cross-
+checked against the real, already-committed `matlab/
+matlab_out_bittrue_fixed_v2_24k/shat_final_q23_hex.txt`/`_int.txt` pair,
+750/750 exact), FFT peak indexing, and sinusoid phase/amplitude-fit math.
+**The end-to-end flow itself has never been run.** Whoever picks this up
+next needs: a machine with a working MATLAB (to actually run
+`gen_hwtest_tone_wav`/`analyze_hwtest_pattern1_tone` -- run
+`load_wav_q23`/`load_shat_hex` against known-good fixtures first, e.g.
+the `shat_final_q23_hex.txt` pair above, before trusting a live capture),
+physical presence at the board to do the Section 1-3 hardware setup (mic/
+speaker placement, channel-mapping tap test), and the board reachable per
+`RUNBOOK.md` section 2. Expect the first real run to surface things a
+code-only review can't catch -- timing margins in `run_pattern1_tone.py`
+(`--lead-s`/`--trail-s`), whether `window_len`'s 12000-sample default
+convergence window is right for a *real* acoustic secondary path (as
+opposed to the synthetic ones this constant was tuned against elsewhere
+in this project), and the board's documented `record` DMA-hang risk
+(section 6 above / `RUNBOOK.md` section 7) actually occurring mid-flow.
+
+**Procedure**:
+
+1. **Board preflight** (every session): `scripts/quickcheck.sh`. Confirm
+   `version=0x46584c31 (ok)`, `audio_clk_locked=1`, `SELFTEST_PASS` before
+   anything else, per this project's own operational discipline (Section
+   4/RUNBOOK.md section 4).
+2. **Generate the tone WAV** (host, MATLAB):
+   ```matlab
+   gen_hwtest_tone_wav('capture_tone.wav', 1000, 15, 0.25)
+   ```
+   (1 kHz, 15s, amplitude 0.25 of full scale -- headroom below full scale
+   for unknown acoustic gain staging.) Sanity-play it locally
+   (`paplay`/`aplay`) before involving the board at all.
+3. **Physical setup**: per Section 1-2 above, but the host computer's
+   speaker now plays the "noise source" role the board's own DAC plays in
+   Sections 4-5 -- position it near the reference mic, error mic at the
+   target quiet zone. Do the channel-mapping tap test once per physical
+   setup (Section 2), not per capture.
+4. **Capture a real `shat`**: `scripts/anc_identify.sh 30`. This is
+   **mandatory**, not optional, for this flow -- `phase5_live_reference.m`
+   uses its `s` argument to close the negative-feedback term the FxLMS
+   weight update depends on even when a real `disturbance` is supplied
+   (see that function's own header comment), so there's no meaningful
+   substitute for a real, hardware-identified path. Reusable across
+   captures in the same physical setup; only re-run if the geometry
+   changes (same policy as Section 4 above).
+5. **Pull `shat.hex` off the board** (sftp/scp) to your host staging
+   directory now, before recording.
+6. **Host-play + board-record, timed together**: start
+   `scripts/wav_record.sh -o capture -n <frames> -B 24` on the board
+   first (over a non-blocking channel -- it blocks for its whole
+   duration), where `frames = round((lead_s+duration_s+trail_s)*24000)`
+   with a few seconds of `lead_s`/`trail_s` margin on either side of the
+   tone's own duration (generous margin here, since you're coordinating
+   two independent machines, not two threads in one process); wait
+   `lead_s`, then play `capture_tone.wav` on the host; wait for `record`
+   to finish. **If `record` hangs** (`S2MM_SR` stuck at `0x0`): this is
+   the documented board-state issue covered in RUNBOOK.md section 7 --
+   do not blind-retry, it needs a physical power cycle.
+7. **Pull `capture_left.wav`/`capture_right.wav`** off the board to the
+   same host staging directory as the `shat.hex`.
+8. **Run the MATLAB analysis**:
+   ```matlab
+   summary = analyze_hwtest_pattern1_tone('.../capture', '.../shat.hex', 1000)
+   ```
+   Checkpoints, in order: (a) `HWTEST_FFT_CHECK` -- the captured
+   reference mic's dominant FFT peak matches the known tone frequency,
+   plausible amplitude; (b) `HWTEST_SIM_RESULT nr_db=...` -- positive and
+   plausible (coarse "did it converge at all" gate) before trusting
+   anything downstream of it; (c) `HWTEST_TONE_ANALYSIS` -- the actual
+   deliverable, `phase_diff_deg` near 180 and an `amp_ratio` you can feed
+   into a real `live -g ...` cancellation attempt.
+
+Real captures from this flow (`capture_left.wav`/`capture_right.wav`,
+`shat.hex`) are worth committing to `kr260_dma/wav/board_captures/` /
+`kr260_dma/sw/board_scripts/shat/`, matching this project's existing
+practice for real hardware captures (`mic_10s_*`, `mic_30s_*`,
+`loop_test*` are all already committed there).
+
+Once pattern 1 is aligned, later patterns (broadband noise, real
+recorded environmental noise) follow the same shape -- swap the tone WAV
+and the `freq_hz`-specific FFT/phase-fit checks in step 8 for whatever's
+appropriate to the new stimulus; steps 1-7 are unchanged.
