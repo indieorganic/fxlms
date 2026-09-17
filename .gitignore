@@ -46,6 +46,10 @@ xrun.key
 ## others
 unisims
 
+## Python
+__pycache__/
+*.pyc
+
 ## C-files
 *.elf
 *.a
