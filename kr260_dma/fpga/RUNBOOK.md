@@ -1,8 +1,8 @@
 # Operating the KR260 live FxLMS ANC system remotely
 
 This is an operator runbook for `kr260_axil` -- the live FxLMS active
-noise cancellation design running on two KR260 boards -- written so a
-Claude instance with only network access to the boards (no access to
+noise cancellation design running on a KR260 board -- written so a
+Claude instance with only network access to the board (no access to
 this repo checkout) can bring the system up, run it, and interpret
 results. If you *do* have this repo checked out, `docs/kr260_axil_live_
 anc_port.md` has the full design history and rationale; this file is the
@@ -30,16 +30,15 @@ Sections 1-6 below describe the original `kr260_axil` design and its
 `kr260_axil_tool`; both remain valid and are still deployed/used
 independently.
 
-## 2. Boards
+## 2. Board
 
 | IP | Login | Password | Notes |
 |---|---|---|---|
-| `192.168.2.224` | `ubuntu` | `kria8964` | Dedicated to this project. |
-| `192.168.2.226` | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
+| `192.168.1.132` | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
 
-Both run stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`),
-reachable only on the local `192.168.2.0/24` lab network. Same password
-for both the SSH login and `sudo` on each board.
+Runs stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`),
+reachable only on the local `192.168.1.0/24` lab network. Same password
+for both the SSH login and `sudo`.
 
 **Password handling**: this file carries the password in plaintext by
 the repo owner's explicit choice, for direct operability on this private
@@ -55,7 +54,7 @@ password auth, e.g.:
 import paramiko
 c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-c.connect("192.168.2.224", username="ubuntu", password=PASSWORD, timeout=15)
+c.connect("192.168.1.132", username="ubuntu", password=PASSWORD, timeout=15)
 stdin, stdout, stderr = c.exec_command("echo hi")
 print(stdout.read().decode())
 c.close()
@@ -294,7 +293,7 @@ RTL file guide, and Vivado build flow:
   -- one for the register bank, one for `axi_dma` -- and, like `kr260_axil_tool`, the
   device numbers are **not fixed**; check `/sys/class/uio/uio*/name`
   after every load rather than trusting the tool's compiled-in
-  defaults (`-r`/`-u` override them). On board `192.168.2.226`, a
+  defaults (`-r`/`-u` override them). On board `192.168.1.132`, a
   representative mapping observed was `uio5`=`axi_dma_0`,
   `uio6`=`kr260_axil_regs` -- do not assume this holds on other boards
   or after other apps have been loaded first.
@@ -308,7 +307,7 @@ RTL file guide, and Vivado build flow:
   `status`/`selftest` are safe to run in between.
 - **If `record`/`wav-loopback` hang** (DMA `S2MM_DMASR` stuck at
   `0x00000000`, never Idle/Halted/error): this has been seen on board
-  `192.168.2.226` and was decisively isolated to be a **board-state
+  `192.168.1.132` and was decisively isolated to be a **board-state
   issue, not a design bug** -- the original, unmodified `kr260_audio`
   bitstream failed identically on the same board, `play` (MM2S/
   DDR-read) was unaffected throughout, and the BD's `Data_MM2S`/
@@ -341,3 +340,14 @@ RTL file guide, and Vivado build flow:
   at higher gains/durations, not a fault, as long as `adc_peak_q23`
   exactly tracks `dac_peak_q23` (bit-exact passthrough) and
   `live_faults` stays `0x0`.
+- Running `scripts/load_app.sh` (or any board script that internally does
+  `sudo insmod ~/udmabuf/...`) via a wrapper that already elevates the
+  *entire* command to root (e.g. `echo PASSWORD | sudo -S bash -c
+  "<script>"`, the Section 2 pattern applied to a whole script instead of
+  one command) breaks `~` expansion: it resolves to `/root`, not
+  `/home/ubuntu`, so `insmod` fails with "No such file or directory" even
+  though `~ubuntu/udmabuf/u-dma-buf.ko` is right there. Either invoke the
+  script as `ubuntu` and let its own internal `sudo` calls prompt (fine
+  interactively; needs passwordless sudo or per-command `-S` piping for
+  unattended use), or just run the equivalent commands individually with
+  the explicit `/home/ubuntu/...` path instead of `~`.
