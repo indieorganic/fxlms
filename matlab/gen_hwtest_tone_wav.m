@@ -1,6 +1,6 @@
 function manifest = gen_hwtest_tone_wav(out_path, freq_hz, duration_s, amp_fraction, fs)
 % Pure-sine test-tone WAV for the host-speaker -> board-mic hardware test
-% flow (kr260_dma/fpga/LAB_GUIDE.md section 7, "pattern 1"). Unlike this
+% flow (lab/guides/LAB_GUIDE.md section 7, "pattern 1"). Unlike this
 % project's other generators, output is a normalized-float WAV via
 % audiowrite -- NOT pre-scaled by 2^23 -- since audiowrite itself handles
 % the 24-bit PCM quantization. A 24-bit PCM sample written this way is a

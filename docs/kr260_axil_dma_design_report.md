@@ -9,7 +9,7 @@ bundle. For narrative history (why the design evolved the way it did,
 bugs found along the way, hardware verification results) see
 `docs/kr260_axil_live_anc_port.md`, especially its section 11 for this
 specific combined design. For day-to-day operation see
-`kr260_dma/fpga/RUNBOOK.md` and `kr260_dma/fpga/LAB_GUIDE.md`.
+`lab/guides/RUNBOOK.md` and `lab/guides/LAB_GUIDE.md`.
 
 ## 1. What this design does
 
@@ -516,8 +516,8 @@ overlay), and a `shell.json` (`{"shell_type": "XRT_FLAT", "num_slots":
 "1"}`). Copied to `/lib/firmware/xilinx/kr260_axil_dma/` on the board and
 loaded with `sudo xmutil loadapp kr260_axil_dma`. Full operator
 instructions, including the merged `kr260_anc_tool` CLI and its
-convenience scripts, are in `kr260_dma/fpga/RUNBOOK.md` section 7 and
-`kr260_dma/sw/board_scripts/`.
+convenience scripts, are in `lab/guides/RUNBOOK.md` section 7 and
+`lab/scripts/board_scripts/`.
 
 ## 7. Files present in the repo but not part of this design
 

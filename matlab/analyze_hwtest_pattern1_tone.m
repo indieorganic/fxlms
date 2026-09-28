@@ -1,6 +1,6 @@
 function summary = analyze_hwtest_pattern1_tone(capture_prefix, shat_hex_path, freq_hz, delay, ctrl_len, window_len, do_plots)
 % Pattern-1 (single-tone) hardware<->simulation alignment check, the
-% analysis half of kr260_dma/fpga/LAB_GUIDE.md section 7. capture_prefix
+% analysis half of lab/guides/LAB_GUIDE.md section 7. capture_prefix
 % matches kr260_anc_tool record's own output naming convention directly
 % (<prefix>_left.wav = reference mic = x[n], <prefix>_right.wav = error
 % mic = d[n], per the fixed RTL channel mapping in LAB_GUIDE.md section 2)

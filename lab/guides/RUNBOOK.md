@@ -291,7 +291,7 @@ RTL file guide, and Vivado build flow:
   this repo). Convenience wrapper scripts (uio autodetection, a
   regression runner, and ANC identify/live automation for trying the
   system with a real live signal) are tracked at
-  `kr260_dma/sw/board_scripts/` -- deploy that directory's contents to
+  `lab/scripts/board_scripts/` -- deploy that directory's contents to
   `~/kr260_axil_dma/scripts/` on the board; see its own `README.md` for
   the full bundle layout and usage. **This design uses two UIO devices**
   -- one for the register bank, one for `axi_dma` -- and, like `kr260_axil_tool`, the
@@ -304,7 +304,7 @@ RTL file guide, and Vivado build flow:
   or after other apps have been loaded first.
 - **Deployed and verified on `192.168.2.224`** (2026-09-17, after this
   board came back online): app bundle assembled at
-  `~/kr260_axil_dma/` per `kr260_dma/sw/board_scripts/README.md`'s
+  `~/kr260_axil_dma/` per `lab/scripts/board_scripts/README.md`'s
   layout, `u-dma-buf` loaded, `kr260_anc_tool` rebuilt on-device
   (includes the `live -s shat.hex` persistence fix, Section 12 of
   `docs/kr260_axil_live_anc_port.md`). Full regression passed:

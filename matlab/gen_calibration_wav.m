@@ -1,7 +1,7 @@
 % gen_calibration_wav
 %
 % Generates WAV files for the host-injected reference/error-mic test mode
-% used for KR260 lab level alignment (see kr260_dma/fpga/LAB_GUIDE.md's
+% used for KR260 lab level alignment (see lab/guides/LAB_GUIDE.md's
 % calibration section): play these from a host computer's line-out
 % directly into the Pmod I2S2 ADC input (left/tip = reference mic,
 % right/ring = error mic, matching LAB_GUIDE.md section 2's channel
@@ -29,7 +29,7 @@ q23_full_scale = 2^23;
 
 script_dir = fileparts(mfilename('fullpath'));
 vec_dir = fullfile(script_dir, 'matlab_out_bittrue_fixed_v2_24k');
-out_dir = fullfile(script_dir, '..', 'kr260_dma', 'wav', 'calibration');
+out_dir = fullfile(script_dir, '..', 'lab', 'wav');
 if ~exist(out_dir, 'dir')
     mkdir(out_dir);
 end

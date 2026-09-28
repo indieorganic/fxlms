@@ -3,8 +3,8 @@
 Operator convenience scripts for running `kr260_axil_dma` directly on a
 board, without going through this repo checkout for every command. Full
 design writeup: `docs/kr260_axil_live_anc_port.md` section 11. Full
-operator reference: `kr260_dma/fpga/RUNBOOK.md` section 7,
-`kr260_dma/fpga/LAB_GUIDE.md`.
+operator reference: `lab/guides/RUNBOOK.md` section 7,
+`lab/guides/LAB_GUIDE.md`.
 
 These scripts assume they live alongside the deployed bundle on the
 board, at `~/kr260_axil_dma/scripts/` (i.e. one level under the bundle

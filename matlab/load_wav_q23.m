@@ -1,7 +1,7 @@
 function [x_q23, fs, info] = load_wav_q23(wav_path)
 % Bit-exact 24-bit-PCM-WAV -> Q1.23 integer loader, matching the sample
 % interpretation of the Python reference already documented in
-% kr260_dma/fpga/LAB_GUIDE.md section 6: a 24-bit PCM sample already IS a
+% lab/guides/LAB_GUIDE.md section 6: a 24-bit PCM sample already IS a
 % Q1.23 two's-complement integer -- read raw bytes and sign-extend, no
 % rescaling. Deliberately does NOT use audioread(...,'native') as the
 % primary path, since its handling of 24-bit PCM isn't trusted to be

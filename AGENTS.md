@@ -37,7 +37,7 @@ still get bugfixes mirrored into them when the bug is shared (see below).
 ## Hardware
 
 Two boards, both `ubuntu`/`kria8964` (password in plaintext by repo
-owner's choice -- see `kr260_dma/fpga/RUNBOOK.md` §2 for the caveat):
+owner's choice -- see `lab/guides/RUNBOOK.md` §2 for the caveat):
 
 - `192.168.1.132`
 - `192.168.2.224`
@@ -57,14 +57,14 @@ from an x86 dev machine -- `gcc -O2 -Wall -Wextra -o <tool> <tool>.c -lm
 [-lpthread for kr260_anc_tool]`, run over the same SSH session.
 
 Full operator references:
-- `kr260_dma/fpga/RUNBOOK.md` -- remote/headless operation, all boards,
+- `lab/guides/RUNBOOK.md` -- remote/headless operation, all boards,
   all designs, troubleshooting (§8 has known gotchas: bus-wedge risk on
   bad register writes, `~` expansion breaking under elevated `sudo -S
   bash -c`, the DMA-hang board-state issue).
-- `kr260_dma/fpga/LAB_GUIDE.md` -- physical setup (mic/speaker wiring,
+- `lab/guides/LAB_GUIDE.md` -- physical setup (mic/speaker wiring,
   channel convention), identification, live testing, data capture, and
   the host-injected reference/error calibration procedure.
-- `kr260_dma/sw/board_scripts/README.md` -- the `~/kr260_axil_dma/`
+- `lab/scripts/board_scripts/README.md` -- the `~/kr260_axil_dma/`
   on-board bundle layout and the convenience scripts (`load_app.sh`,
   `quickcheck.sh`, `run_regression.sh`, `anc_*.sh`, `cal_*.sh`). These
   scripts' own internal `sudo` calls need a real TTY or passwordless
