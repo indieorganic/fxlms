@@ -62,6 +62,8 @@ module kr260_axil_regs #(
   output logic        audio_ref_invert,
   output logic        audio_err_invert,
   output logic signed [23:0] output_gain_q23,
+  output logic [31:0] ref_input_gain_q16,
+  output logic [31:0] err_input_gain_q16,
   output logic         output_mute,
   output logic [7:0]   output_gain_ramp_step,
   output logic [23:0]  limiter_threshold_q23,
@@ -157,6 +159,8 @@ module kr260_axil_regs #(
   localparam int CW_P4_D_IN             = 8'h7C; // plain: staged Q1.23 d[n] for the next Phase 4 sample
   localparam int CW_P4_SAMPLE_COMMIT    = 8'h80; // doorbell: any write submits staged x[n]/d[n] as one sample to axil_phase4_bridge.sv
   localparam int CW_WAV_CTRL            = 8'h94; // bit0 wav_replay_enable, bit1 wav_record_enable, bit2 wav_fabric_reset (kr260_axil_dma_top.sv)
+  localparam int CW_REF_INPUT_GAIN      = 8'h98; // unsigned Q16.16, 0..16x, unity=0x10000
+  localparam int CW_ERR_INPUT_GAIN      = 8'h9C; // unsigned Q16.16, 0..16x, unity=0x10000
 
   // ---------------------------------------------------------------------
   // STATUS word map (this module drives on read, PS read-only), byte
@@ -253,6 +257,7 @@ module kr260_axil_regs #(
   logic [31:0] id_enable_r, watchdog_cycles_r, coef_data_r, shat_read_addr_r, record_source_raw_r;
   logic [31:0] loopback_ctrl_r;
   logic [31:0] wav_ctrl_r;
+  logic [31:0] ref_input_gain_r, err_input_gain_r;
   logic [PATH_ADDR_W-1:0] active_coef_addr;
   logic status_clear_pulse;
   logic load_shat_r;
@@ -277,6 +282,8 @@ module kr260_axil_regs #(
       shat_read_addr_r <= '0; record_source_raw_r <= '0;
       loopback_ctrl_r <= '0; // loopback disabled out of reset
       wav_ctrl_r <= '0; // WAV replay/record disabled out of reset
+      ref_input_gain_r <= 32'h0001_0000;
+      err_input_gain_r <= 32'h0001_0000;
       active_coef_addr <= '0;
       status_clear_pulse <= 1'b0; load_shat_r <= 1'b0; heartbeat <= 1'b0;
       shat_load_addr_r <= '0; shat_load_data_r <= '0;
@@ -315,6 +322,8 @@ module kr260_axil_regs #(
           CW_P4_X_IN:           p4_x_in_r <= WDATA;
           CW_P4_D_IN:           p4_d_in_r <= WDATA;
           CW_WAV_CTRL:          wav_ctrl_r <= WDATA;
+          CW_REF_INPUT_GAIN:    ref_input_gain_r <= WDATA > 32'h0010_0000 ? 32'h0010_0000 : WDATA;
+          CW_ERR_INPUT_GAIN:    err_input_gain_r <= WDATA > 32'h0010_0000 ? 32'h0010_0000 : WDATA;
 
           // Doorbells: a genuine AXI4-Lite write-handshake IS the "new
           // event" signal -- no value-change tracking needed (unlike the
@@ -350,6 +359,8 @@ module kr260_axil_regs #(
   assign audio_ref_invert      = audio_ctrl_r[1];
   assign audio_err_invert      = audio_ctrl_r[2];
   assign output_gain_q23       = output_gain_r[23:0];
+  assign ref_input_gain_q16    = ref_input_gain_r;
+  assign err_input_gain_q16    = err_input_gain_r;
   assign output_mute           = output_ctrl_r[0];
   assign output_gain_ramp_step = output_ctrl_r[15:8];
   assign limiter_threshold_q23 = limiter_threshold_r[23:0];
@@ -435,6 +446,8 @@ module kr260_axil_regs #(
       CW_P4_X_IN:             rdata = p4_x_in_r;
       CW_P4_D_IN:             rdata = p4_d_in_r;
       CW_WAV_CTRL:            rdata = wav_ctrl_r;
+      CW_REF_INPUT_GAIN:      rdata = ref_input_gain_r;
+      CW_ERR_INPUT_GAIN:      rdata = err_input_gain_r;
 
       SW_VERSION:             rdata = VERSION_VALUE;
       SW_AUDIO_STATUS:        rdata = audio_status_word;

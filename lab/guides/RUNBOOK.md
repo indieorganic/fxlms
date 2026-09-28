@@ -329,6 +329,13 @@ RTL file guide, and Vivado build flow:
   missing/fragmented markers. Use a `shat` identified for the physical
   acoustic path, and consult
   `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md` for the lab sequence.
+- The combined tool accepts `--ref-gain X` and `--err-gain X` on live,
+  live-record, identify, monitor, and loopback commands with the gain-enabled
+  bitstream (unsigned Q16.16 registers at 0x98/0x9C; X=0..16, default 1).
+  Each input saturates to signed 24-bit after scaling. Calibrate from raw
+  `record`/`live-record` WAV peaks, preferably attenuating the stronger input;
+  raw DMA recordings are not scaled. Use identical gain settings during
+  secondary-path identification and live ANC. `status` reads both gains back.
 - WAV commands (from `kr260_audio_tool`, Section 6 of `LAB_GUIDE.md`)
   work the same way, with one renamed command: the WAV file loopback is
   `wav-loopback` (not `loopback`, which is taken by the live ADC->DAC

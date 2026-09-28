@@ -17,6 +17,7 @@ delete_bd_objs [get_bd_cells const_lo1] [get_bd_cells const_hi1] \
 foreach p {
   dma_sw_reset audio_enable id_enable audio_ch_swap audio_ref_invert audio_err_invert
   output_gain_q23 output_mute output_gain_ramp_step limiter_threshold_q23
+  ref_input_gain_q16 err_input_gain_q16
   watchdog_cycles heartbeat record_source_raw
   load_shat shat_load_addr shat_load_data shat_read_addr
   shat_read_data busy audio_clk_locked

@@ -89,6 +89,7 @@ module kr260_axil_dma_top (
   wire dma_sw_reset, audio_enable, id_enable;
   wire audio_ch_swap, audio_ref_invert, audio_err_invert;
   wire signed [23:0] output_gain_q23;
+  wire [31:0] ref_input_gain_q16, err_input_gain_q16;
   wire output_mute;
   wire [7:0] output_gain_ramp_step;
   wire [23:0] limiter_threshold_q23;
@@ -135,6 +136,7 @@ module kr260_axil_dma_top (
     .dma_sw_reset(dma_sw_reset), .audio_enable(audio_enable), .id_enable(id_enable),
     .audio_ch_swap(audio_ch_swap), .audio_ref_invert(audio_ref_invert), .audio_err_invert(audio_err_invert),
     .output_gain_q23(output_gain_q23), .output_mute(output_mute),
+    .ref_input_gain_q16(ref_input_gain_q16), .err_input_gain_q16(err_input_gain_q16),
     .output_gain_ramp_step(output_gain_ramp_step), .limiter_threshold_q23(limiter_threshold_q23),
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
     .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
@@ -376,8 +378,32 @@ module kr260_axil_dma_top (
 
   wire signed [23:0] adc_ref_raw = audio_ch_swap ? adc_right_q23 : adc_left_q23;
   wire signed [23:0] adc_err_raw = audio_ch_swap ? adc_left_q23  : adc_right_q23;
-  wire signed [23:0] adc_ref_q23 = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
-  wire signed [23:0] adc_err_q23 = audio_err_invert ? -adc_err_raw : adc_err_raw;
+  wire signed [23:0] adc_ref_polarity = audio_ref_invert ? -adc_ref_raw : adc_ref_raw;
+  wire signed [23:0] adc_err_polarity = audio_err_invert ? -adc_err_raw : adc_err_raw;
+  // Software writes both gain words while audio is disabled; hold them
+  // steady throughout each run and synchronize into the ADC clock domain.
+  logic [31:0] ref_gain_a1, ref_gain_a2, err_gain_a1, err_gain_a2;
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin
+      ref_gain_a1 <= 32'h0001_0000; ref_gain_a2 <= 32'h0001_0000;
+      err_gain_a1 <= 32'h0001_0000; err_gain_a2 <= 32'h0001_0000;
+    end else begin
+      ref_gain_a1 <= ref_input_gain_q16; ref_gain_a2 <= ref_gain_a1;
+      err_gain_a1 <= err_input_gain_q16; err_gain_a2 <= err_gain_a1;
+    end
+  end
+  function automatic signed [23:0] scale_input(input signed [23:0] sample, input [31:0] gain_q16);
+    logic signed [56:0] product, scaled;
+    begin
+      product = sample * $signed({1'b0, gain_q16});
+      scaled = product >>> 16;
+      if (scaled > 57'sd8388607) scale_input = 24'sh7fffff;
+      else if (scaled < -57'sd8388608) scale_input = 24'sh800000;
+      else scale_input = scaled[23:0];
+    end
+  endfunction
+  wire signed [23:0] adc_ref_q23 = scale_input(adc_ref_polarity, ref_gain_a2);
+  wire signed [23:0] adc_err_q23 = scale_input(adc_err_polarity, err_gain_a2);
 
   //-------------------------------------------------------------------------
   // Shared FxLMS core via the byte-for-byte-unmodified zu15mini

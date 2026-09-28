@@ -36,6 +36,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
 #include <fcntl.h>
+#include <getopt.h>
 #include <inttypes.h>
 #include <math.h>
 #include <pthread.h>
@@ -79,6 +80,10 @@
 #define CW_P4_D_IN             0x7Cu
 #define CW_P4_SAMPLE_COMMIT    0x80u
 #define CW_WAV_CTRL            0x94u
+#define CW_REF_INPUT_GAIN      0x98u
+#define CW_ERR_INPUT_GAIN      0x9Cu
+// Input gains are unsigned Q16.16 (unity=65536, maximum=16x).
+static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 
 #define SW_VERSION            0x40u
 #define SW_AUDIO_STATUS       0x44u
@@ -185,9 +190,12 @@ static void safe_init(void) {
     reg_w(CW_AUDIO_CTRL, 0);
     reg_w(CW_RECORD_SOURCE_RAW, 0);
     reg_w(CW_WATCHDOG_CYCLES, 0);
+    reg_w(CW_STATUS_CLEAR_COMMIT, next_doorbell());
     reg_w(CW_DMA_RESET, 1);
     delay_ms(1);
     reg_w(CW_DMA_RESET, 0);
+    reg_w(CW_REF_INPUT_GAIN, ref_input_gain_q16);
+    reg_w(CW_ERR_INPUT_GAIN, err_input_gain_q16);
     delay_ms(1);
 }
 
@@ -261,6 +269,8 @@ static void print_status(void) {
            (st >> 5) & 1u, (st >> 6) & 1u, (st >> 7) & 1u, (st >> 8) & 1u);
     printf("id_completed=%u live_faults=0x%x\n", reg_r(SW_ID_COMPLETED), reg_r(SW_LIVE_FAULTS));
     printf("adc_peak_q23=%d dac_peak_q23=%d\n", sext24(reg_r(SW_ADC_PEAK)), sext24(reg_r(SW_DAC_PEAK)));
+    printf("ref_input_gain=%.4f err_input_gain=%.4f\n",
+           reg_r(CW_REF_INPUT_GAIN) / 65536.0, reg_r(CW_ERR_INPUT_GAIN) / 65536.0);
     printf("capture_drop_count=%u\n", reg_r(SW_CAPTURE_DROP_COUNT));
 }
 
@@ -918,6 +928,8 @@ static void usage(const char *p) {
         "(default /dev/uio6, axi_dma -- verify actual numbers on the board with\n"
         "ls /sys/class/uio/*/name), -b udmabuf-dev (default /dev/udmabuf0),\n"
         "-U udmabuf-sysfs (default /sys/class/u-dma-buf/udmabuf0).\n"
+        "--ref-gain X and --err-gain X set independent live/ID input gains\n"
+        "(0..16, unity=1; raw WAV/DDR recordings are unaffected).\n"
         "loopback: -E selects the error-mic channel instead of the reference-mic\n"
         "channel; bypasses the FxLMS core entirely (direct ADC->DAC), for verifying\n"
         "the live I2S path alone. Not to be confused with wav-loopback below.\n"
@@ -948,9 +960,27 @@ int main(int argc, char **argv) {
     int32_t gain_q23 = 0;
     uint32_t limiter = 0x00FFFFFF;
     int have_gain = 0, n = 5000, err_select = 0;
+    static const struct option long_opts[] = {
+        {"ref-gain", required_argument, NULL, 1000},
+        {"err-gain", required_argument, NULL, 1001},
+        {NULL, 0, NULL, 0}
+    };
     int opt; optind = 2;
-    while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:i:n:B:T:u:b:U:V:w:")) != -1) {
+    while ((opt = getopt_long(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:i:n:B:T:u:b:U:V:w:", long_opts, NULL)) != -1) {
         switch (opt) {
+            case 1000:
+            case 1001: {
+                char *end;
+                double gain = strtod(optarg, &end);
+                if (end == optarg || *end || !isfinite(gain) || gain < 0 || gain > 16) {
+                    fprintf(stderr, "input gain must be a finite number from 0 to 16\n");
+                    return 2;
+                }
+                uint32_t q16 = (uint32_t)llround(gain * 65536.0);
+                if (opt == 1000) ref_input_gain_q16 = q16;
+                else err_input_gain_q16 = q16;
+                break;
+            }
             case 't': seconds = (unsigned)strtoul(optarg, NULL, 0); break;
             case 'g': gain_q23 = (int32_t)strtol(optarg, NULL, 0); have_gain = 1; break;
             case 'l': limiter = (uint32_t)strtoul(optarg, NULL, 0); break;
