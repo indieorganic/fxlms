@@ -21,7 +21,7 @@ Host MATLAB generates a deterministic reference `x` and disturbance `d`. For eve
 
 ## 2. Measure the effective plant and timing
 
-Start with a unity or low-gain `S_virtual` delayed FIR, then try a measured or synthetic FIR. Run a host bridge that captures KR260 DAC `y`, filters its *previously captured* blocks through `S_virtual`, and sends the response on host output right with host output left held at zero. Use a causal queue: the current output block must depend only on DAC samples already captured. Keep the host bridge alive before starting the board command and through its end.
+Start with a unity or low-gain `S_virtual` delayed FIR, then try a measured or synthetic FIR. Run a host bridge that captures KR260 DAC `y`, filters its *previously captured* blocks through `S_virtual`, and sends the response on host output right with host output left held at zero. Use a causal queue: the current output block must depend only on DAC samples already captured. **Keep the same full-duplex host stream open across identification and the following live run.** Restarting the PulseAudio capture/playback streams changed their effective latency enough to turn a successful trial into amplification with the same `shat`.
 
 Drive a low-level DAC probe using board `play` and record the returned right ADC channel with `wav-loopback -i probe.wav -o plant_probe -B 24 -T 1000` (or an equivalent synchronized play/record run). Use an impulse-like band-limited probe, PRBS, or swept tone, with enough silence for the tail. Estimate the transfer from board playback samples to returned ADC right samples by cross-correlation/FIR fitting at the **board's 24 kHz rate**. Repeat to measure delay variation, gain, polarity, noise floor, and drift. Save the probe, host DAC capture, board capture, and fitted `S_eff`.
 
@@ -32,17 +32,17 @@ The online identifier stores 750 taps, about 31.25 ms at 24 kHz. The live contro
 Keep the same host bridge, rates, gains, and `S_virtual`; hold `x=d=0` during identification. Allow the KR260's identification probe to travel DAC → host capture → `S_virtual` → host output right → KR260 ADC right. Run:
 
 ```text
-sudo ./kr260_anc_tool identify -t 30 -o shat_host.hex -r /dev/uioREG -u /dev/uioDMA
+sudo ./kr260_anc_tool identify -t 30 -o shat_host.hex -g 4194304 --ref-gain REF_GAIN --err-gain ERR_GAIN -r /dev/uioREG -u /dev/uioDMA
 ```
 
-Replace UIO placeholders with the discovered devices. Verify `id_completed` advances and `shat_host.hex` contains 750 taps with a meaningful nonzero response. Compare its impulse shape, polarity, and delay with the independently measured `S_eff`; repeat identification to check stability. A coefficient file learned for the acoustic setup or Phase 4 digital plant does not represent this cable loop.
+Replace UIO and gain placeholders with the measured settings. Verify `id_completed` advances, `dac_peak_q23` is nonzero, `live_faults=0`, and `shat_host.hex` contains 750 taps with a meaningful nonzero response. A zero DAC peak means the identification probe was muted; reject that coefficient file. Compare its impulse shape, polarity, and delay with the independently measured `S_eff`. A coefficient file learned for the acoustic setup or Phase 4 digital plant does not represent this cable loop.
 
 ## 4. Run MATLAB closed-loop trials
 
-Keep the full-duplex host stream running across board start/stop. For each audio frame, capture available `y`, update the causal plant state, and queue host stereo output `[x, d - S_virtual*y]`; log `x`, `d`, captured `y`, computed `e`, frame indices/timestamps, and underrun/overrun counts. The real transport delay is part of `S_eff` measured above. Use identical deterministic `x,d` sequences and levels in repeated trials, with a sync sequence for alignment. Start with low controller output gain and increase only while ADC/DAC remain unclipped.
+Keep that same full-duplex host stream running across board start/stop. For each audio frame, capture available `y`, update the causal plant state, and queue host stereo output `[x, d - S_virtual*y]`; log `x`, `d`, captured `y`, computed `e`, frame indices/timestamps, and underrun/overrun counts. The real transport delay is part of `S_eff` measured above. Use identical deterministic `x,d` sequences and levels in repeated trials, with a sync sequence for alignment. Use the same board output gain and both input gains as identification. Start with low controller output gain and increase only while ADC/DAC remain unclipped.
 
 ```text
-sudo ./kr260_anc_tool live-record -t 20 -s shat_host.hex -o cable_trial01 -g 1000000 -r /dev/uioREG -u /dev/uioDMA
+sudo ./kr260_anc_tool live-record -t 20 -s shat_host.hex -o cable_trial01 -g 4194304 --ref-gain REF_GAIN --err-gain ERR_GAIN -r /dev/uioREG -u /dev/uioDMA
 ```
 
 `live-record` writes `<base>_left.wav`, `<base>_right.wav`, and `<base>_markers.txt`: three seconds ANC off, `-t` seconds ANC on, three seconds off (30 seconds maximum total). The board records raw ADC channels to DDR while ANC runs. Keep MATLAB's `x,d` continuous through all three segments. Run at least three matched closed-loop trials. Optionally run a separate `e=d` injection to verify signal levels and capture alignment; label it open-loop. If `shat` or host gain/latency changes, reidentify before another closed-loop trial.

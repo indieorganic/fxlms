@@ -319,20 +319,29 @@ static int cmd_monitor(unsigned seconds) {
     return 0;
 }
 
-static int cmd_identify(unsigned seconds, const char *out_path) {
+static int cmd_identify(unsigned seconds, const char *out_path, int32_t gain_q23) {
     safe_init();
     reg_w(CW_ID_ENABLE, 1);
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    reg_w(CW_OUTPUT_CTRL, 0); // unmute the identification probe
     reg_w(CW_AUDIO_ENABLE, 1);
-    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    if (wait_clk_locked(2000)) {
+        reg_w(CW_OUTPUT_CTRL, 1); reg_w(CW_AUDIO_ENABLE, 0);
+        fprintf(stderr, "audio clock did not lock\n"); return 1;
+    }
     printf("identifying for up to %us...\n", seconds);
     uint32_t last = reg_r(SW_ID_COMPLETED);
     for (unsigned i = 0; i < seconds; i++) {
         delay_ms(1000);
         uint32_t cur = reg_r(SW_ID_COMPLETED);
-        printf("id_completed=%u (+%u)\n", cur, cur - last);
+        printf("id_completed=%u (+%u) dac_peak_q23=%d live_faults=0x%x\n", cur, cur - last,
+               sext24(reg_r(SW_DAC_PEAK)), reg_r(SW_LIVE_FAULTS));
         last = cur;
     }
+    int probe_peak = sext24(reg_r(SW_DAC_PEAK));
+    reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_AUDIO_ENABLE, 0);
+    if (!probe_peak) { fprintf(stderr, "identification probe never reached the DAC\n"); return 1; }
     if (out_path) {
         FILE *f = fopen(out_path, "w");
         if (!f) { perror(out_path); return 1; }
@@ -450,7 +459,7 @@ int main(int argc, char **argv) {
             default: usage(argv[0]); return 2;
         }
     }
-    if (!have_gain) gain_q23 = 1 << 23; /* unity gain, Q1.23 */
+    if (!have_gain) gain_q23 = !strcmp(cmd, "identify") ? 4194304 : 1 << 23;
     if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
 
     if (map_regs(dev)) return 1;
@@ -461,7 +470,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(cmd, "selftest")) rc = cmd_selftest();
     else if (!strcmp(cmd, "version-loop")) rc = cmd_version_loop(n);
     else if (!strcmp(cmd, "monitor")) rc = cmd_monitor(seconds);
-    else if (!strcmp(cmd, "identify")) rc = cmd_identify(seconds, out_path);
+    else if (!strcmp(cmd, "identify")) rc = cmd_identify(seconds, out_path, gain_q23);
     else if (!strcmp(cmd, "load-shat")) {
         if (!shat_path) { usage(argv[0]); rc = 2; }
         else {

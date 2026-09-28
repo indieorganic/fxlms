@@ -464,20 +464,29 @@ static int cmd_monitor(unsigned seconds) {
     return 0;
 }
 
-static int cmd_identify(unsigned seconds, const char *out_path) {
+static int cmd_identify(unsigned seconds, const char *out_path, int32_t gain_q23) {
     safe_init();
     reg_w(CW_ID_ENABLE, 1);
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    reg_w(CW_OUTPUT_CTRL, 0); // unmute the identification probe
     reg_w(CW_AUDIO_ENABLE, 1);
-    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
+    if (wait_clk_locked(2000)) {
+        reg_w(CW_OUTPUT_CTRL, 1); reg_w(CW_AUDIO_ENABLE, 0);
+        fprintf(stderr, "audio clock did not lock\n"); return 1;
+    }
     printf("identifying for up to %us...\n", seconds);
     uint32_t last = reg_r(SW_ID_COMPLETED);
     for (unsigned i = 0; i < seconds; i++) {
         delay_ms(1000);
         uint32_t cur = reg_r(SW_ID_COMPLETED);
-        printf("id_completed=%u (+%u)\n", cur, cur - last);
+        printf("id_completed=%u (+%u) dac_peak_q23=%d live_faults=0x%x\n", cur, cur - last,
+               sext24(reg_r(SW_DAC_PEAK)), reg_r(SW_LIVE_FAULTS));
         last = cur;
     }
+    int probe_peak = sext24(reg_r(SW_DAC_PEAK));
+    reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_AUDIO_ENABLE, 0);
+    if (!probe_peak) { fprintf(stderr, "identification probe never reached the DAC\n"); return 1; }
     if (out_path) {
         FILE *f = fopen(out_path, "w");
         if (!f) { perror(out_path); return 1; }
@@ -812,8 +821,11 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     if ((reg_r(SW_AUDIO_STATUS) >> 7) & 1u) {
         fprintf(stderr, "live-record FIFO overflow; capture is incomplete\n"); goto done;
     }
-    if (reg_r(SW_LIVE_FAULTS) != 0 || !(reg_r(SW_AUDIO_STATUS) & 1u)) {
-        fprintf(stderr, "live-record ANC fault or audio clock unlock\n"); goto done;
+    uint32_t faults = reg_r(SW_LIVE_FAULTS), audio_status = reg_r(SW_AUDIO_STATUS);
+    if (faults != 0 || !(audio_status & 1u)) {
+        fprintf(stderr, "live-record ANC fault or audio clock unlock: live_faults=0x%x audio_status=0x%x\n",
+                faults, audio_status);
+        goto done;
     }
     size_t first_on = frames, last_on = 0, on_count = 0;
     for (size_t i = 0; i < frames; i++) if (markers[i]) {
@@ -915,7 +927,7 @@ static void usage(const char *p) {
         "       %s selftest\n"
         "       %s version-loop [n]\n"
         "       %s monitor -t seconds\n"
-        "       %s identify -t seconds [-o shat.hex]\n"
+        "       %s identify -t seconds [-o shat.hex] [-g gain-q23]\n"
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
         "       %s live-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
         "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
@@ -1007,7 +1019,7 @@ int main(int argc, char **argv) {
             default: usage(argv[0]); return 2;
         }
     }
-    if (!have_gain) gain_q23 = 1 << 23; /* unity gain, Q1.23 */
+    if (!have_gain) gain_q23 = !strcmp(cmd, "identify") ? 4194304 : 1 << 23;
     if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
 
     if (map_regs(reg_dev)) return 1;
@@ -1018,7 +1030,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(cmd, "selftest")) rc = cmd_selftest();
     else if (!strcmp(cmd, "version-loop")) rc = cmd_version_loop(n);
     else if (!strcmp(cmd, "monitor")) rc = cmd_monitor(seconds);
-    else if (!strcmp(cmd, "identify")) rc = cmd_identify(seconds, out_path);
+    else if (!strcmp(cmd, "identify")) rc = cmd_identify(seconds, out_path, gain_q23);
     else if (!strcmp(cmd, "load-shat")) {
         if (!shat_path) { usage(argv[0]); rc = 2; }
         else {

@@ -336,6 +336,13 @@ RTL file guide, and Vivado build flow:
   `record`/`live-record` WAV peaks, preferably attenuating the stronger input;
   raw DMA recordings are not scaled. Use identical gain settings during
   secondary-path identification and live ANC. `status` reads both gains back.
+  `identify` now unmutes its DAC probe at a default Q1.23 output gain of
+  4194304 (0.5); `-g` overrides it. Require nonzero `dac_peak_q23` and
+  `live_faults=0` before using the resulting `shat`. Match the same output
+  gain during live ANC. The processing fault deadline is 4096 PL cycles so
+  the ID core's measured ~3822-cycle work fits below the ~4167-cycle audio
+  period. Reidentify if host full-duplex streams are restarted or their
+  buffering changes.
 - WAV commands (from `kr260_audio_tool`, Section 6 of `LAB_GUIDE.md`)
   work the same way, with one renamed command: the WAV file loopback is
   `wav-loopback` (not `loopback`, which is taken by the live ADC->DAC
