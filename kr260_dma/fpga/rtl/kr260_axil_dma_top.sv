@@ -318,10 +318,24 @@ module kr260_axil_dma_top (
   // existing convention exactly: one 64-bit beat per stereo frame, left in
   // bits [23:0], right in bits [55:32]. Own independent reset domain
   // (wav_resetn, not dma_resetn) -- see the dma_reset_ctrl instances above.
+  // Marker is sampled with each ADC frame; bit 24 of its DMA word records
+  // whether live ANC was enabled. The record bridge is independent of the
+  // arbiter mode, so it can drain ADC samples while the core runs live.
+  logic anc_marker_a1, anc_marker_a2;
+  always_ff @(posedge audio_clk or negedge audio_active_rst_n) begin
+    if (!audio_active_rst_n) begin
+      anc_marker_a1 <= 1'b0;
+      anc_marker_a2 <= 1'b0;
+    end else begin
+      anc_marker_a1 <= (mode == 3'd2) && !id_enable && !output_mute;
+      anc_marker_a2 <= anc_marker_a1;
+    end
+  end
   i2s_record_stream #(.DW(24)) record_stream_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .sample_left(adc_left_q23), .sample_right(adc_right_q23),
-    .sample_valid(adc_frame_valid), .clk(pl_clk), .rst_n(wav_resetn),
+    .sample_valid(adc_frame_valid), .anc_active(anc_marker_a2),
+    .clk(pl_clk), .rst_n(wav_resetn),
     .enable(wav_record_enable), .m_tdata(dma_s2mm_tdata),
     .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
     .m_tlast(dma_s2mm_tlast), .fifo_overflow(record_fifo_overflow_raw),

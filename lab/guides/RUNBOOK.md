@@ -319,6 +319,16 @@ RTL file guide, and Vivado build flow:
   equivalent commands individually with `sudo -S` piping instead.
 - All `kr260_axil_tool` commands (Section 5) work identically under
   `kr260_anc_tool`, same flags, same output.
+- `live-record -t <1..24> -s shat.hex -o <base> [-g gain-q23]` keeps the
+  raw stereo ADC-to-DDR record path active while live FxLMS runs. It
+  captures three seconds of ANC-off baseline, `-t` seconds of live ANC,
+  then three seconds of baseline (30 seconds maximum total). It writes
+  `<base>_left.wav`, `<base>_right.wav`, and `<base>_markers.txt`; the
+  marker file gives the first and last ANC-on frame indices. The tool
+  rejects DMA errors, record FIFO overflow, ANC faults, clock loss, and
+  missing/fragmented markers. Use a `shat` identified for the physical
+  acoustic path, and consult
+  `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md` for the lab sequence.
 - WAV commands (from `kr260_audio_tool`, Section 6 of `LAB_GUIDE.md`)
   work the same way, with one renamed command: the WAV file loopback is
   `wav-loopback` (not `loopback`, which is taken by the live ADC->DAC

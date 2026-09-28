@@ -98,6 +98,7 @@
 
 #define MODE_PHASE4 1u
 #define MODE_LIVE   2u
+#define MODE_IDLE   3u
 #define MODE_WAV    4u
 
 #define WAV_BIT_REPLAY_ENABLE 0u
@@ -696,7 +697,7 @@ static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned dm
 // here to resolve the collision with the ANC's own live ADC->DAC
 // "loopback" command above.
 struct play_thread_arg { const struct wav *w; unsigned char *src; uint64_t phys; unsigned timeout; int rc; };
-struct record_thread_arg { unsigned char *dst; uint64_t phys; size_t frames; unsigned timeout; int32_t *left, *right; int rc; };
+struct record_thread_arg { unsigned char *dst; uint64_t phys; size_t frames; unsigned timeout; int32_t *left, *right; int rc; uint8_t *markers; };
 
 static void *play_thread_fn(void *arg) {
     struct play_thread_arg *a = arg; const struct wav *w = a->w; a->rc = 0;
@@ -722,6 +723,7 @@ static void *record_thread_fn(void *arg) {
             uint64_t frame; memcpy(&frame, a->dst + i * FRAME_BYTES, FRAME_BYTES);
             a->left[done + i] = sext24((uint32_t)frame);
             a->right[done + i] = sext24((uint32_t)(frame >> 32));
+            if (a->markers) a->markers[done + i] = (uint8_t)((frame >> 24) & 1u);
         }
     }
     return NULL;
@@ -731,6 +733,115 @@ static void print_stats(const char *label, const int32_t *s, size_t n) {
     int32_t mn = s[0], mx = s[0]; double sumsq = 0;
     for (size_t i = 0; i < n; i++) { if (s[i] < mn) mn = s[i]; if (s[i] > mx) mx = s[i]; sumsq += (double)s[i] * s[i]; }
     printf("%s: min=%d max=%d rms=%.1f\n", label, mn, mx, sqrt(sumsq / n));
+}
+
+// Keep the ADC/DMA running while the shared FxLMS core switches from idle
+// (baseline) to live and back. Samples live in ordinary DDR-backed process
+// memory after each DMA beat; bit 24 tags the live interval in hardware.
+// The one-frame S2MM transfers match the existing record path's TLAST=1
+// framing. Never reset the shared core after loading shat.
+static int cmd_live_record(const char *out, const char *shat_path, unsigned live_seconds,
+                           int32_t gain_q23, uint32_t limiter, uint8_t ramp_step,
+                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su) {
+    const unsigned baseline_seconds = 3, after_seconds = 3;
+    if (!out || !shat_path || live_seconds == 0 || live_seconds > 24) {
+        fprintf(stderr, "live-record requires -o and -s, with -t in 1..24 (30s total)\n");
+        return 2;
+    }
+    const size_t frames = (size_t)(baseline_seconds + live_seconds + after_seconds) * 24000u;
+    int ufd = -1, bfd = -1, rc = 1;
+    unsigned char *mem = NULL;
+    size_t map_n = 0;
+    uint64_t phys = 0;
+    int32_t *left = NULL, *right = NULL;
+    uint8_t *markers = NULL;
+    pthread_t thread;
+    int thread_started = 0;
+    if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) goto done;
+    if (map_n < 16) { fprintf(stderr, "u-dma-buf is too small\n"); goto done; }
+    left = calloc(frames, sizeof *left);
+    right = calloc(frames, sizeof *right);
+    markers = calloc(frames, 1);
+    if (!left || !right || !markers) goto done;
+    safe_init();
+    wav_reset();
+    reg_w(CW_STATUS_CLEAR_COMMIT, next_doorbell());
+    reg_w(CW_MODE, MODE_IDLE);
+    int32_t *coefs = NULL; size_t ncoefs = 0;
+    if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
+    load_shat(coefs, ncoefs);
+    free(coefs);
+    reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xffffffu);
+    reg_w(CW_LIMITER_THRESHOLD, limiter & 0xffffffu);
+    uint64_t end = now_ns() + (uint64_t)dma_timeout_ms * 1000000ull;
+    dw(S2MM_CR, RESET);
+    while (dr(S2MM_CR) & RESET) {
+        if (now_ns() >= end) { fprintf(stderr, "S2MM reset timed out\n"); goto done; }
+    }
+    struct record_thread_arg arg = { .dst = mem + map_n / 2, .phys = phys + map_n / 2,
+        .frames = frames, .timeout = dma_timeout_ms, .left = left, .right = right,
+        .markers = markers };
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 1);
+    if (pthread_create(&thread, NULL, record_thread_fn, &arg)) goto done;
+    thread_started = 1;
+    reg_w(CW_AUDIO_ENABLE, 1);
+    if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); goto done; }
+    printf("recording baseline %us, ANC %us, baseline %us\n",
+           baseline_seconds, live_seconds, after_seconds);
+    delay_ms(baseline_seconds * 1000u);
+    reg_w(CW_OUTPUT_CTRL, (uint32_t)ramp_step << 8);
+    reg_w(CW_MODE, MODE_LIVE);
+    delay_ms(live_seconds * 1000u);
+    reg_w(CW_OUTPUT_CTRL, 1);
+    reg_w(CW_MODE, MODE_IDLE);
+    delay_ms(after_seconds * 1000u);
+    pthread_join(thread, NULL);
+    thread_started = 0;
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 0);
+    if (arg.rc) { fprintf(stderr, "live-record DMA transfer failed\n"); goto done; }
+    if ((reg_r(SW_AUDIO_STATUS) >> 7) & 1u) {
+        fprintf(stderr, "live-record FIFO overflow; capture is incomplete\n"); goto done;
+    }
+    if (reg_r(SW_LIVE_FAULTS) != 0 || !(reg_r(SW_AUDIO_STATUS) & 1u)) {
+        fprintf(stderr, "live-record ANC fault or audio clock unlock\n"); goto done;
+    }
+    size_t first_on = frames, last_on = 0, on_count = 0;
+    for (size_t i = 0; i < frames; i++) if (markers[i]) {
+        if (first_on == frames) first_on = i;
+        last_on = i;
+        on_count++;
+    }
+    if (!on_count || first_on == 0 || last_on == frames - 1 || on_count != last_on - first_on + 1) {
+        fprintf(stderr, "live-record marker missing, fragmented, or lacks baseline\n"); goto done;
+    }
+    char lp[600], rp[600], mp[600];
+    if (snprintf(lp, sizeof lp, "%s_left.wav", out) >= (int)sizeof lp ||
+        snprintf(rp, sizeof rp, "%s_right.wav", out) >= (int)sizeof rp ||
+        snprintf(mp, sizeof mp, "%s_markers.txt", out) >= (int)sizeof mp) {
+        fprintf(stderr, "live-record output path is too long\n"); goto done;
+    }
+    if (write_wav(lp, left, frames, 24) || write_wav(rp, right, frames, 24)) goto done;
+    FILE *mf = fopen(mp, "w");
+    if (!mf) { perror(mp); goto done; }
+    fprintf(mf, "sample_rate=24000\nframes=%zu\nanc_first_frame=%zu\nanc_last_frame=%zu\n",
+            frames, first_on, last_on);
+    if (fclose(mf)) goto done;
+    printf("Captured %zu stereo frames; ANC frames %zu..%zu; files %s %s %s\n",
+           frames, first_on, last_on, lp, rp, mp);
+    rc = 0;
+done:
+    reg_w(CW_OUTPUT_CTRL, 1);
+    reg_w(CW_MODE, MODE_IDLE);
+    reg_w(CW_AUDIO_ENABLE, 0);
+    wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 0);
+    if (thread_started) pthread_join(thread, NULL);
+    reg_w(CW_MODE, MODE_LIVE);
+    free(left); free(right); free(markers);
+    if (mem && mem != MAP_FAILED) munmap(mem, map_n);
+    if (dma && dma != MAP_FAILED) { munmap((void *)dma, DMA_MAP); dma = NULL; }
+    if (bfd >= 0) close(bfd);
+    if (ufd >= 0) close(ufd);
+    return rc;
 }
 
 static int cmd_wav_loopback(const char *in, const char *out, unsigned tail_ms, unsigned bits, unsigned dma_timeout_ms,
@@ -796,6 +907,7 @@ static void usage(const char *p) {
         "       %s monitor -t seconds\n"
         "       %s identify -t seconds [-o shat.hex]\n"
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
+        "       %s live-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
         "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
         "       %s load-shat -s shat.hex\n"
         "       %s phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt\n"
@@ -813,13 +925,14 @@ static void usage(const char *p) {
         "(see docs/kr260_axil_live_anc_port.md) -- PASS requires zero y/e mismatches.\n"
         "WAV playback/recording is fixed at 24 kHz mono/stereo 16/24-bit PCM.\n"
         "record/wav-loopback write two mono files: <output>_left.wav, <output>_right.wav.\n"
+        "live-record also writes <output>_markers.txt; 3s baseline before/after live.\n"
         "wav-loopback plays -i while recording, for round-trip DAC->ADC testing --\n"
         "unrelated to the ANC's own \"loopback\" command above.\n"
         "play -V: software volume scale applied to samples before DMA, 100=unity\n"
         "(default), e.g. -V 50 for half volume (no RTL gain stage in the WAV path).\n"
         "-w overrides the axi_dma per-transfer timeout (default 2000ms, an internal\n"
         "safety net, rarely needs changing).\n",
-        p, p, p, p, p, p, p, p, p, p, p, p, p);
+        p, p, p, p, p, p, p, p, p, p, p, p, p, p);
 }
 
 int main(int argc, char **argv) {
@@ -885,6 +998,10 @@ int main(int argc, char **argv) {
         }
     } else if (!strcmp(cmd, "live")) {
         rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path);
+    } else if (!strcmp(cmd, "live-record")) {
+        rc = cmd_live_record(out_path, shat_path, seconds, gain_q23, limiter,
+                             (uint8_t)ramp_step, dma_timeout_ms,
+                             dma_dev, udmabuf_dev, udmabuf_sysfs);
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
     else if (!strcmp(cmd, "phase4")) {
         if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }

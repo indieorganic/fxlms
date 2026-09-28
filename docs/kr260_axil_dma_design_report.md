@@ -32,7 +32,9 @@ wrapper would otherwise drive to the DAC whenever the shared I2S front
 end is enabled, regardless of which `MODE` is selected (it has no
 audible effect while `MODE`=WAV specifically, since the DAC-source mux
 then picks WAV playback instead of the ANC/loopback output entirely --
-see §3.5). Only one of ANC/Phase4/WAV is ever active; selecting WAV mode
+see §3.5). The raw ADC record DMA may also run during live ANC; it
+passively copies input frames and never arbitrates for the FxLMS core.
+Only one of ANC/Phase4/WAV playback is ever active; selecting WAV mode
 *structurally* forces the
 shared FxLMS core idle (not just an operator convention -- see section
 3.3).
@@ -206,6 +208,28 @@ fault_a2 || output_mute_a2`) that `audio_output_stage`'s own
 `force_mute` input already uses. An earlier draft routed WAV playback
 straight to the DAC, bypassing this gating entirely -- fixed as a real
 safety-discipline bug before this design was ever deployed to hardware.
+
+### 3.6 Simultaneous live ANC and DDR capture
+
+`i2s_record_stream` copies raw ADC left/right frames to the S2MM DMA
+regardless of the FxLMS arbiter mode. Its record-enable bit crosses into
+the audio clock domain before allowing FIFO writes. This keeps the FIFO
+quiet outside a capture. Each 64-bit DMA frame retains the existing two
+24-bit samples and uses padding bit 24 as an ANC-active marker; ordinary
+WAV recording sees that bit as zero and ignores it. The marker is sampled
+with the ADC frame after a two-flop synchronization of the live-mode and
+mute controls.
+
+`kr260_anc_tool live-record` starts S2MM before enabling audio, collects
+three seconds of baseline, selects live mode for `-t` seconds, then
+returns to idle for three seconds. Each DMA beat is copied to DDR-backed
+process arrays, along with its marker. The one-frame S2MM transfer
+matches the existing record stream's per-frame `TLAST`. The command caps
+the total requested capture at 30 seconds and writes two mono WAV files
+plus a marker text file containing the ANC frame boundaries. Record FIFO
+overflow, DMA failure, clock unlock, an ANC fault, or a missing/fragmented
+marker makes the command fail. The capture path never applies backpressure
+to the ANC core.
 
 ## 4. Register map summary
 

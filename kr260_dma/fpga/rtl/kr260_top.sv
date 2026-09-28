@@ -182,6 +182,7 @@ module kr260_top (
   i2s_record_stream #(.DW(24)) record_stream_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .sample_left(adc_left_q23), .sample_right(adc_right_q23), .sample_valid(adc_frame_valid),
+    .anc_active(1'b0),
     .clk(pl_clk), .rst_n(dma_resetn), .enable(record_enable),
     .m_tdata(dma_s2mm_tdata), .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
     .m_tlast(dma_s2mm_tlast),

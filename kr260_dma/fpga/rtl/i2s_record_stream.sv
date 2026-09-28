@@ -9,7 +9,9 @@
 // the record consumer (a plain axi_dma S2MM transfer sized for exactly the
 // number of frames requested) needs no larger packet grouping -- same
 // convention as zu15mini's live tap (i2s_wav_tool.c's RECORD_CHUNK_FRAMES=1
-// comment).
+// comment). Writes are gated by a synchronized record enable, so the FIFO
+// stays empty outside a capture. Bit 24 of each output word records whether
+// live ANC was active at the ADC frame boundary.
 module i2s_record_stream #(
   parameter int DW = 24
 ) (
@@ -17,6 +19,7 @@ module i2s_record_stream #(
   input logic signed [DW-1:0] sample_left,
   input logic signed [DW-1:0] sample_right,
   input logic sample_valid,
+  input logic anc_active,
 
   input logic clk, input logic rst_n, input logic enable,
   output logic [63:0] m_tdata, output logic m_tvalid, input logic m_tready,
@@ -34,7 +37,17 @@ module i2s_record_stream #(
   output logic fifo_overflow, output logic fifo_underflow
 );
   logic fifo_full, fifo_empty, fifo_rd_valid;
-  logic [2*DW-1:0] fifo_wr_data, fifo_rd_data;
+  logic [2*DW:0] fifo_wr_data, fifo_rd_data;
+  logic enable_a1, enable_a2;
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if (!audio_rst_n) begin
+      enable_a1 <= 1'b0;
+      enable_a2 <= 1'b0;
+    end else begin
+      enable_a1 <= enable;
+      enable_a2 <= enable_a1;
+    end
+  end
 
   // rd_pending guards against exactly the race i2s_playback_stream.sv's own
   // header comment describes: fifo_rd_valid (and therefore m_tvalid) lags
@@ -44,11 +57,11 @@ module i2s_record_stream #(
   // stream's first sample.
   logic rd_pending;
   assign fifo_underflow = 1'b0;
-  assign fifo_wr_data = {sample_right, sample_left};
+  assign fifo_wr_data = {anc_active, sample_right, sample_left};
   wire fifo_rd_en = enable && !fifo_empty && !rd_pending && (!m_tvalid || m_tready);
-  audio_cdc_fifo #(.WIDTH(2*DW), .DEPTH_LOG2(4)) record_fifo (
+  audio_cdc_fifo #(.WIDTH(2*DW+1), .DEPTH_LOG2(4)) record_fifo (
     .wr_clk(audio_clk), .wr_rst_n(audio_rst_n), .wr_data(fifo_wr_data),
-    .wr_en(sample_valid), .wr_full(fifo_full), .wr_overflow(fifo_overflow),
+    .wr_en(sample_valid && enable_a2), .wr_full(fifo_full), .wr_overflow(fifo_overflow),
     .rd_clk(clk), .rd_rst_n(rst_n), .rd_data(fifo_rd_data),
     .rd_valid(fifo_rd_valid), .rd_en(fifo_rd_en), .rd_empty(fifo_empty),
     .rd_underflow()
@@ -63,7 +76,9 @@ module i2s_record_stream #(
     end else begin
       if (m_tvalid && m_tready) m_tvalid <= 1'b0;
       if (fifo_rd_valid) begin
-        m_tdata  <= {8'b0, fifo_rd_data[2*DW-1:DW], 8'b0, fifo_rd_data[DW-1:0]};
+        // Bit 24 tags ANC-on frames. WAV record ignores this padding bit.
+        m_tdata  <= {8'b0, fifo_rd_data[2*DW-1:DW], 7'b0,
+                     fifo_rd_data[2*DW], fifo_rd_data[DW-1:0]};
         m_tvalid <= 1'b1;
         m_tlast  <= 1'b1;
         rd_pending <= 1'b0;

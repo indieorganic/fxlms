@@ -33,6 +33,10 @@ loopback/identify/phase4 commands, same flags) plus `kr260_audio_tool.c`'s
 WAV commands (`play`, `record`, `wav-loopback`). Prefer working on
 `kr260_axil_dma`/`kr260_anc_tool.c` for anything new; the standalone tools
 still get bugfixes mirrored into them when the bug is shared (see below).
+The combined design also has `live-record`: it captures both raw ADC
+channels into DDR while live ANC runs, with ANC-on frame markers and a
+30-second total capture limit. Lab procedure:
+`lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
 ## Hardware
 

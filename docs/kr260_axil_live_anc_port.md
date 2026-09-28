@@ -651,3 +651,36 @@ standalone `kr260_axil` design rather than `kr260_axil_dma`/board
 already-hardware-verified `kr260_anc_tool.c` fix, and
 `tb_live_shat_persistence.sv` exercises the identical shared-core RTL
 both tools drive, so this is considered sufficient verification.
+
+## 13. One-board live ANC plus DDR microphone capture
+
+For the laboratory acoustic test, `kr260_axil_dma` now supports
+`kr260_anc_tool live-record`. The existing raw ADC-to-S2MM stream can
+run while `MODE=2` live FxLMS is active; the command keeps the DMA
+buffer and FxLMS core independent. It collects three seconds of
+ANC-off baseline, up to 24 seconds of live ANC, and three seconds of
+post-ANC baseline in one continuous capture. Each 64-bit DMA frame
+contains left/right 24-bit ADC samples and an ANC-on marker in padding
+bit 24. The tool copies received frames into DDR-backed arrays and
+writes two WAVs plus the marker boundaries afterward. `i2s_record_stream`
+now gates audio-domain FIFO writes with synchronized record enable, so
+the FIFO does not overflow once the requested capture finishes.
+
+Verified on `192.168.2.224` with a quiet 300 Hz stereo tone from the
+host line output into the I2S2 ADC. A full 30-second run captured
+720000 frames on each channel; the marker spanned frames 72003..648011,
+both WAVs contained nonzero unclipped samples, and the post-run status
+showed `wav_record_ovf=0`, `live_faults=0x0`, and a locked audio clock.
+The bitstream built successfully with positive timing slack, and the
+KR260 unit suite passed. On the updated board, `selftest` passed,
+Phase 4 stayed bit-exact (0/48000 Y and E mismatches, 14.17 dB), live
+loopback showed equal ADC/DAC peaks, and WAV record/play/loopback
+completed. WAV playback's previously documented sticky underflow can
+still appear after `play`; it did not affect the capture test.
+
+This bench setup fed the codec directly from the host line output,
+without a real acoustic secondary path. It validates simultaneous
+capture and live processing, **not acoustic attenuation**. Use the
+physical microphones and speakers and a newly identified `shat` for
+the measurement procedure in
+`lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
