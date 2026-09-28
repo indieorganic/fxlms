@@ -53,7 +53,12 @@ The KR260 FIR accepts `coef_load` only in its `IDLE` state. The origin implement
 
 ## Verification status and required follow-up
 
-The KR260 Xcelium unit script could not run in the review environment because `xrun` terminated with `Bad system call`. The pipeline mismatch was independently reproduced with a small `iverilog` testbench and the origin/KR260 FIR sources.
+The KR260 Xcelium unit script was retried after sourcing `/home/harry/xc2403.env`, but `xrun` still terminated before elaboration with `Bad system call`. The repository's standalone FIR test was then run with Icarus:
+
+- KR260 source: `FAIL: single-tap0 e uses most-recent y got=5000 expect=4500`.
+- Origin source: `SECONDARY_PATH_FIR_PASS`.
+
+This is a second reproduction using the checked-in testbench, in addition to the reduced four-tap test described above.
 
 Before sign-off:
 

@@ -2,6 +2,7 @@
 
 - `guides/` contains the remote operation runbook and physical lab guide.
 - `guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md` covers simultaneous live ANC and 30-second stereo capture on one KR260.
+- `guides/HOST_AUDIO_CLOSED_LOOP_TEST_PLAN.md` covers a cable-only KR260/host test with a MATLAB-emulated error microphone and secondary path.
 - `scripts/board_scripts/` contains scripts deployed with the KR260 board bundle.
 - `scripts/host_scripts/` contains host-side capture orchestration.
 - `wav/` contains calibration audio. Regenerate the four channel WAVs with `matlab/gen_calibration_wav.m`.

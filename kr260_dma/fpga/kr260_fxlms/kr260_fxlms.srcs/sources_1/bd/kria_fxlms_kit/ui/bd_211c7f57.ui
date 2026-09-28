@@ -1,0 +1,51 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.884854",
+   "Default View_TopLeft":"-252,2",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port port-id_pl_resetn -pg 1 -lvl 5 -x 1550 -y 950 -defaultsOSRD
+preplace port port-id_pl_clk -pg 1 -lvl 5 -x 1550 -y 830 -defaultsOSRD
+preplace portBus fan_en_b -pg 1 -lvl 5 -x 1550 -y 890 -defaultsOSRD
+preplace portBus ctrl_bram_addrb -pg 1 -lvl 0 -x 0 -y 20 -defaultsOSRD
+preplace portBus ctrl_bram_doutb -pg 1 -lvl 5 -x 1550 -y 590 -defaultsOSRD
+preplace portBus status_bram_addrb -pg 1 -lvl 0 -x 0 -y 540 -defaultsOSRD
+preplace portBus status_bram_dinb -pg 1 -lvl 0 -x 0 -y 960 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 370 -y 660 -defaultsOSRD
+preplace inst xlslice_0 -pg 1 -lvl 4 -x 1430 -y 890 -defaultsOSRD
+preplace inst blk_mem_ctrl -pg 1 -lvl 4 -x 1430 -y 460 -defaultsOSRD
+preplace inst axi_bram_ctrl_ctrl -pg 1 -lvl 3 -x 1150 -y 400 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 2 -x 870 -y 630 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 1 -x 370 -y 430 -defaultsOSRD
+preplace inst blk_mem_status -pg 1 -lvl 4 -x 1430 -y 710 -defaultsOSRD
+preplace inst axi_bram_ctrl_status -pg 1 -lvl 3 -x 1150 -y 660 -defaultsOSRD
+preplace inst const_web_lo -pg 1 -lvl 3 -x 1150 -y 280 -defaultsOSRD
+preplace inst const_hi -pg 1 -lvl 3 -x 1150 -y 180 -defaultsOSRD
+preplace inst const_dinb_zero -pg 1 -lvl 3 -x 1150 -y 80 -defaultsOSRD
+preplace inst const_web_hi -pg 1 -lvl 3 -x 1150 -y 800 -defaultsOSRD
+preplace netloc blk_mem_ctrl_doutb 1 3 2 1330 590 NJ
+preplace netloc const_dinb_zero_dout 1 3 1 1320J 80n
+preplace netloc const_hi_dout 1 3 1 1290 180n
+preplace netloc const_web_hi_dout 1 3 1 1330J 770n
+preplace netloc const_web_lo_dout 1 3 1 1300J 280n
+preplace netloc ctrl_bram_addrb_1 1 0 4 NJ 20 NJ 20 NJ 20 1330J
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 2 740 550 1020
+preplace netloc status_bram_addrb_1 1 0 4 NJ 540 NJ 540 NJ 540 1280J
+preplace netloc status_bram_dinb_1 1 0 4 NJ 960 NJ 960 NJ 960 1320J
+preplace netloc xlslice_0_Dout 1 4 1 NJ 890
+preplace netloc zynq_ultra_ps_e_0_emio_ttc0_wave_o 1 1 3 710J 890 NJ 890 NJ
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 5 20 550 730 710 1010 740 1310 830 NJ
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 5 30 530 720 950 NJ 950 NJ 950 NJ
+preplace netloc axi_bram_ctrl_ctrl_BRAM_PORTA 1 3 1 N 390
+preplace netloc axi_bram_ctrl_ctrl_BRAM_PORTB 1 3 1 N 410
+preplace netloc axi_bram_ctrl_status_BRAM_PORTA 1 3 1 N 650
+preplace netloc axi_bram_ctrl_status_BRAM_PORTB 1 3 1 N 670
+preplace netloc axi_smc_M00_AXI 1 2 1 1000 380n
+preplace netloc axi_smc_M01_AXI 1 2 1 N 640
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 1 1 N 610
+levelinfo -pg 1 0 370 870 1150 1430 1550
+pagesize -pg 1 -db -bbox -sgen -220 0 1750 980
+"
+}
+
