@@ -38,6 +38,18 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
+**Latest combined build (2026-09-28):**
+`kr260_dma/fpga/app_axil_dma/kr260_axil_dma_top.bit.bin` is the
+gain-enabled, DAC-identification-fix build. It matches the Vivado
+`kr260_axil_dma.runs/impl_1/kr260_axil_dma_top.bin` binary (SHA-256
+`b72c2ff9de82f0aae3e982b1251eb7157de0ba74d7b899033af72b99c4843f81`).
+The corresponding XSA, `app_axil_dma` DTBO and shell JSON, build TCL,
+RTL, and `kr260_anc_tool.c` are tracked. The tool source must be compiled
+on the board; the checked-in bitstream is ready to copy into an `xmutil`
+app bundle. This `.bit.bin` is intentionally tracked despite the general
+`*.bin` ignore rule. If rebuilding, refresh it from the implementation
+`.bin` and verify their hashes before committing.
+
 ## Hardware
 
 Two boards, both `ubuntu`/`kria8964` (password in plaintext by repo
@@ -55,6 +67,19 @@ regression-verified (full pass: `selftest`, bit-exact `phase4` at
 (see RUNBOOK.md §2 for the exact snippet and the `sudo -S -p ''` piping
 pattern needed for non-interactive root commands -- there's no TTY, so
 plain `sudo` in a script hangs or fails).
+
+Board `192.168.2.224` also has the newer gain-enabled combined build
+deployed as the separate `kr260_axil_dma_gain` app, with a tool at
+`~/kr260_axil_dma/gain_test/kr260_anc_tool`. The original
+`kr260_axil_dma` app remains available. The current build includes
+independent reference/error input gains, `live-record`, an unmuted
+identification DAC probe, and a 4096-cycle fault timeout. Its 300 Hz host-audio
+electrical-loop test achieved 31.3 dB and 69.6 dB tone reduction in
+12 s and 20 s ANC runs; see `lab/results/2026-09-28_cable_tone/`.
+One repeat encountered intermittent `live_faults=0x4`; treat such runs
+as invalid. Host capture/playback streams must remain open across
+identification and live ANC because restarting them changes loop delay.
+The repeat script and plotting utility are in `lab/scripts/host_scripts/`.
 
 **Board tools must be built on-device (aarch64)**, not cross-compiled
 from an x86 dev machine -- `gcc -O2 -Wall -Wextra -o <tool> <tool>.c -lm
