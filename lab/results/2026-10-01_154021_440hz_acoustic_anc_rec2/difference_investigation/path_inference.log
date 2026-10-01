@@ -1,0 +1,12 @@
+                                frequency_hz: 439.9836
+                                   shat_gain: 0.5671
+                              shat_phase_deg: 61.6940
+         required_path_relative_to_shat_gain: 0.1055
+    required_path_relative_to_shat_phase_deg: -18.9060
+                required_effective_path_gain: 0.0598
+           required_effective_path_phase_deg: 42.7881
+                                        note: 'Inferred response assumes replayed DAC command is the board command and baseline-derived primary disturbance remains valid. It is not an independent plant measurement.'
+                                 delay_sweep: [1×9 struct]
+                        path_ratio_over_time: [1×23 struct]
+
+REPLAY_EXPORT_COMPLETE samples=287850

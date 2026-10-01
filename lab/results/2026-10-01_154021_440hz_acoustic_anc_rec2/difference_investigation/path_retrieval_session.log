@@ -1,0 +1,51 @@
+{
+  "board": "192.168.1.138",
+  "remote": "/home/ubuntu/kr260_axil_dma/path_measure_20261001_155613",
+  "dac_peak_fraction": 0.0625,
+  "frequency_hz": 440,
+  "note": "Raw ADC capture; ANC disabled. WAV playback bypasses ANC gain stage. Nominal windows allow 20ms record lead plus acoustic delay. Absolute phase not calibrated.",
+  "left": {
+    "clipped_samples": 0,
+    "peak": 0.46350252628326416,
+    "off": {
+      "tone_amplitude": 0.0031869903178049887,
+      "rms": 0.04940168066664661
+    },
+    "on1": {
+      "tone_amplitude": 0.001438367371175875,
+      "rms": 0.05468962158992275
+    },
+    "on2": {
+      "tone_amplitude": 0.0020465509078305254,
+      "rms": 0.024871771830355282
+    },
+    "post": {
+      "tone_amplitude": 0.003327482481664878,
+      "rms": 0.0774378086543879
+    },
+    "physical_gain": 0.03274481452528841,
+    "effective_id_gain_at_half_err_quarter_output": 0.004093101815661051
+  },
+  "right": {
+    "clipped_samples": 0,
+    "peak": 0.8842203617095947,
+    "off": {
+      "tone_amplitude": 0.005340901497015723,
+      "rms": 0.0948285207958988
+    },
+    "on1": {
+      "tone_amplitude": 0.02992810861547781,
+      "rms": 0.10458273773892761
+    },
+    "on2": {
+      "tone_amplitude": 0.025030303612353005,
+      "rms": 0.05150656964501311
+    },
+    "post": {
+      "tone_amplitude": 0.007026487855386434,
+      "rms": 0.15246033757700106
+    },
+    "physical_gain": 0.4004848577976481,
+    "effective_id_gain_at_half_err_quarter_output": 0.05006060722470601
+  }
+}

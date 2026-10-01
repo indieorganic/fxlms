@@ -67,6 +67,17 @@ input gains and reversed 0.25 ANC output also failed with `live_faults=0x4`
 and zero record overflow. No acoustic attenuation result is available; see
 `lab/results/2026-10-01_153443_300hz_acoustic_anc_rec2/`.
 
+A later 440 Hz trial completed with zero live faults/record overflow and
+2.66 dB tone reduction (overall RMS increased 0.17 dB; six raw error samples
+clipped). MATLAB/RTL replay matched all 287850 controller outputs exactly.
+An independent speaker probe indicated effective path gain about 0.050–0.060
+versus identified `shat` gain 0.567 at 440 Hz. Using that measured plant gain
+while retaining the controller shat gives 3.41 dB model reduction and 2.73 dB
+recorded-input replay reduction. Probe noise and a sticky playback-underflow
+flag limit precision; this is not a full live-ANC acceptance pass or proof
+of the cause of the identification mismatch. Evidence and reproduction:
+`lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/README.md`.
+
 **Previous hardware-verified combined build (2026-09-28):**
 `kr260_dma/fpga/app_axil_dma/kr260_axil_dma_top.bit.bin` is the
 gain-enabled, DAC-identification-fix build. It matches the Vivado

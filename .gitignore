@@ -110,3 +110,8 @@ kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.ip_user_files/
 !lab/results/2026-09-30_fifo_fix/*.log
 !lab/results/2026-09-30_fifo_fix/*.rpt
 !lab/results/2026-10-01_153443_300hz_acoustic_anc_rec2/*.log
+
+# 440 Hz acoustic comparison and independent RTL replay evidence
+!lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/**/*.log
+!lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/replay_vectors.bin
+!lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/shat.bin

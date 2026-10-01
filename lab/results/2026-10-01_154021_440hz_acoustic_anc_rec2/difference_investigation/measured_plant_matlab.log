@@ -1,0 +1,13 @@
+Independent effective gain range 0.050061..0.059856; plant scale 0.096905
+        measured_effective_gain_range: [0.0599 0.0501]
+                          plant_scale: 0.0969
+       measured_hardware_reduction_db: 2.6586
+          original_model_reduction_db: 46.3644
+     measured_gain_model_reduction_db: 3.4119
+    measured_gain_replay_reduction_db: 2.7306
+            controller_shat_unchanged: 1
+                                 note: 'Only plant magnitude is scaled from the independent WAV speaker measurement; original shat remains in controller. Phase/delay are still assumed, not measured. Background tone and playback underflow flag limit path-measurement precision.'
+                model_controller_peak: 0.5150
+             model_controller_clipped: 0
+
+MEASURED_PLANT_COMPARISON_COMPLETE

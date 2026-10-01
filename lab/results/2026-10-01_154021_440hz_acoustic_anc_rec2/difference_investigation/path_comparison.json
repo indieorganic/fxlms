@@ -1,0 +1,174 @@
+{
+  "frequency_hz": 439.98360416034012,
+  "shat_gain": 0.56713612196560015,
+  "shat_phase_deg": 61.694028314855416,
+  "required_path_relative_to_shat_gain": 0.10549157636242841,
+  "required_path_relative_to_shat_phase_deg": -18.905967571854916,
+  "required_effective_path_gain": 0.059828083518225612,
+  "required_effective_path_phase_deg": 42.788060743000493,
+  "note": "Inferred response assumes replayed DAC command is the board command and baseline-derived primary disturbance remains valid. It is not an independent plant measurement.",
+  "delay_sweep": [
+    {
+      "delay_samples": 0,
+      "magnitude_error_db": 8.6110657975672087,
+      "phase_error_deg": 176.21650593531851
+    },
+    {
+      "delay_samples": 1,
+      "magnitude_error_db": 8.6069460127148663,
+      "phase_error_deg": 166.22326593053955
+    },
+    {
+      "delay_samples": 2,
+      "magnitude_error_db": 8.6915109199992546,
+      "phase_error_deg": 156.29203485915508
+    },
+    {
+      "delay_samples": 3,
+      "magnitude_error_db": 8.85867775602186,
+      "phase_error_deg": 146.55106182932306
+    },
+    {
+      "delay_samples": 4,
+      "magnitude_error_db": 9.09722763260907,
+      "phase_error_deg": 137.10519878463043
+    },
+    {
+      "delay_samples": 5,
+      "magnitude_error_db": 9.39286477674418,
+      "phase_error_deg": 128.02721661420037
+    },
+    {
+      "delay_samples": 6,
+      "magnitude_error_db": 9.7303735729988023,
+      "phase_error_deg": 119.35667321824592
+    },
+    {
+      "delay_samples": 7,
+      "magnitude_error_db": 10.095323509343185,
+      "phase_error_deg": 111.10445856236061
+    },
+    {
+      "delay_samples": 8,
+      "magnitude_error_db": 10.475103839526303,
+      "phase_error_deg": 103.26005788131748
+    }
+  ],
+  "path_ratio_over_time": [
+    {
+      "anc_time_s": 0.25,
+      "gain": 1.7731469001740192,
+      "phase_deg": 42.141159942430875
+    },
+    {
+      "anc_time_s": 0.75,
+      "gain": 0.27428992545229991,
+      "phase_deg": 11.934712443554623
+    },
+    {
+      "anc_time_s": 1.25,
+      "gain": 0.13192222305553025,
+      "phase_deg": 54.265457653987724
+    },
+    {
+      "anc_time_s": 1.75,
+      "gain": 0.10508371828162438,
+      "phase_deg": 22.508491476135749
+    },
+    {
+      "anc_time_s": 2.25,
+      "gain": 0.097367034808382782,
+      "phase_deg": -28.661570976587338
+    },
+    {
+      "anc_time_s": 2.75,
+      "gain": 0.12930725273435267,
+      "phase_deg": -14.212119223092481
+    },
+    {
+      "anc_time_s": 3.25,
+      "gain": 0.16265368009027648,
+      "phase_deg": -0.9570536892626097
+    },
+    {
+      "anc_time_s": 3.75,
+      "gain": 0.17198080631457593,
+      "phase_deg": 17.560074574121046
+    },
+    {
+      "anc_time_s": 4.25,
+      "gain": 0.11246849925966915,
+      "phase_deg": -17.640603035586931
+    },
+    {
+      "anc_time_s": 4.75,
+      "gain": 0.15691448340412445,
+      "phase_deg": -20.541529610229471
+    },
+    {
+      "anc_time_s": 5.25,
+      "gain": 0.11684772209009611,
+      "phase_deg": -27.143467560559074
+    },
+    {
+      "anc_time_s": 5.75,
+      "gain": 0.11861878951091265,
+      "phase_deg": -20.090533016018181
+    },
+    {
+      "anc_time_s": 6.25,
+      "gain": 0.11427467353875265,
+      "phase_deg": -21.061189042285157
+    },
+    {
+      "anc_time_s": 6.75,
+      "gain": 0.11744088214762306,
+      "phase_deg": -22.248107499641151
+    },
+    {
+      "anc_time_s": 7.25,
+      "gain": 0.10706799339017815,
+      "phase_deg": -14.567077261064691
+    },
+    {
+      "anc_time_s": 7.75,
+      "gain": 0.1077090404802582,
+      "phase_deg": -20.171163762641267
+    },
+    {
+      "anc_time_s": 8.25,
+      "gain": 0.10123730710604437,
+      "phase_deg": -21.121711827462409
+    },
+    {
+      "anc_time_s": 8.75,
+      "gain": 0.12058788510504341,
+      "phase_deg": -27.593537507321106
+    },
+    {
+      "anc_time_s": 9.25,
+      "gain": 0.10978866095848037,
+      "phase_deg": -20.403977991850407
+    },
+    {
+      "anc_time_s": 9.75,
+      "gain": 0.090637815512749714,
+      "phase_deg": -7.825506502284
+    },
+    {
+      "anc_time_s": 10.25,
+      "gain": 0.11041562351229861,
+      "phase_deg": -18.572733886977474
+    },
+    {
+      "anc_time_s": 10.75,
+      "gain": 0.10095561172286542,
+      "phase_deg": -17.121801678089021
+    },
+    {
+      "anc_time_s": 11.25,
+      "gain": 0.11120993300997491,
+      "phase_deg": -16.671199341412969
+    }
+  ]
+}
