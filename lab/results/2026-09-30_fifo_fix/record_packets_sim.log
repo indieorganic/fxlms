@@ -1,0 +1,10 @@
+REC2_PASS frames=1 packets=1 extra_ADC_frames=240 drops=0
+REC2_PASS frames=256 packets=1 extra_ADC_frames=240 drops=0
+REC2_PASS frames=513 packets=3 extra_ADC_frames=240 drops=0
+REC2_PASS frames=6000 packets=24 extra_ADC_frames=240 drops=0
+REC2_OVERLOAD_DETECTED drops=903
+I2S_RECORD_PACKETS_PASS
+- kr260_dma/fpga/tb/tb_i2s_record_packets.sv:67: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
+- Verilator: $finish at 533ms; walltime 116.056 s; speed 5.064 ms/s
+- Verilator: cpu 105.262 s on 1 threads; alloced 30 MB

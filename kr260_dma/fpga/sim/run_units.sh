@@ -34,6 +34,15 @@ xrun -64bit -sv -top tb_i2s_record_stream \
   "$root/rtl/i2s_record_stream.sv" "$root/rtl/audio_cdc_fifo.sv" -l record_stream.log
 rg -q '^I2S_RECORD_STREAM_PASS' record_stream.log
 
+xrun -64bit -sv -top tb_i2s_record_packets \
+  "$root/tb/tb_i2s_record_packets.sv" \
+  "$root/rtl/i2s_record_stream.sv" "$root/rtl/audio_cdc_fifo.sv" -l record_packets.log
+rg -q '^I2S_RECORD_PACKETS_PASS' record_packets.log
+
+xrun -64bit -sv -top tb_kr260_axil_regs \
+  "$root/tb/tb_kr260_axil_regs.sv" "$root/rtl/kr260_axil_regs.sv" -l axil_regs.log
+rg -q '^KR260_AXIL_REGS_PASS' axil_regs.log
+
 xrun -64bit -sv -top tb_kr260_audio_ctrl_regs \
   "$root/tb/tb_kr260_audio_ctrl_regs.sv" \
   "$root/rtl/kr260_audio_ctrl_regs.sv" -l ctrl_regs.log

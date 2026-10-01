@@ -114,29 +114,37 @@ module tb_kr260_axil_regs;
   // simulator re-evaluates combinational logic relative to a same-edge
   // register update -- deliberately avoiding that whole class of subtle,
   // simulator-specific race.
+  // Drive/deassert on falling edges, sample handshakes on rising edges.
+  // This also avoids Verilator's initial-block NBA-to-blocking conversion.
   task automatic axi_write(logic [7:0] addr, logic [31:0] data);
     bit aw_done = 0, w_done = 0, b_done = 0;
-    AWADDR <= addr; AWVALID <= 1'b1;
-    WDATA <= data; WSTRB <= 4'hF; WVALID <= 1'b1;
-    BREADY <= 1'b1;
+    @(negedge ACLK);
+    AWADDR = addr; AWVALID = 1; WDATA = data; WSTRB = 4'hF;
+    WVALID = 1; BREADY = 1;
     while (!(aw_done && w_done && b_done)) begin
       @(posedge ACLK);
-      if (AWVALID && AWREADY) begin AWVALID <= 1'b0; aw_done = 1; end
-      if (WVALID && WREADY)   begin WVALID  <= 1'b0; w_done  = 1; end
-      if (BVALID && BREADY)   begin BREADY  <= 1'b0; b_done  = 1; end
+      if (AWVALID && AWREADY) aw_done = 1;
+      if (WVALID && WREADY) w_done = 1;
+      if (BVALID && BREADY) b_done = 1;
+      @(negedge ACLK);
+      if (aw_done) AWVALID = 0;
+      if (w_done) WVALID = 0;
+      if (b_done) BREADY = 0;
     end
   endtask
-
   task automatic axi_read(logic [7:0] addr, output logic [31:0] data);
     bit ar_done = 0, r_done = 0;
-    ARADDR <= addr; ARVALID <= 1'b1;
-    RREADY <= 1'b1;
+    @(negedge ACLK); ARADDR = addr; ARVALID = 1; RREADY = 1;
     while (!(ar_done && r_done)) begin
       @(posedge ACLK);
-      if (ARVALID && ARREADY) begin ARVALID <= 1'b0; ar_done = 1; end
-      if (RVALID && RREADY)   begin data = RDATA; RREADY <= 1'b0; r_done = 1; end
+      if (ARVALID && ARREADY) ar_done = 1;
+      if (RVALID && RREADY) begin data = RDATA; r_done = 1; end
+      @(negedge ACLK);
+      if (ar_done) ARVALID = 0;
+      if (r_done) RREADY = 0;
     end
   endtask
+  initial begin #1ms; $fatal(1, "AXI register test timeout"); end
 
   logic [31:0] rd;
 
@@ -177,7 +185,7 @@ module tb_kr260_axil_regs;
     // ---- AUDIO_STATUS live bit + sticky bits + clear doorbell ----
     audio_clk_locked = 1'b1;
     adc_fifo_overflow = 1'b1;
-    @(posedge ACLK);
+    @(negedge ACLK);
     adc_fifo_overflow = 1'b0;
     @(posedge ACLK);
     axi_read(SW_AUDIO_STATUS, rd);
@@ -190,10 +198,10 @@ module tb_kr260_axil_regs;
     // (kr260_axil_dma_top.sv's Stage C addition), same latch/clear
     // discipline as the pre-existing adc/dac sticky bits above. ----
     playback_fifo_overflow = 1'b1;
-    @(posedge ACLK);
+    @(negedge ACLK);
     playback_fifo_overflow = 1'b0;
     record_fifo_underflow = 1'b1;
-    @(posedge ACLK);
+    @(negedge ACLK);
     record_fifo_underflow = 1'b0;
     @(posedge ACLK);
     axi_read(SW_AUDIO_STATUS, rd);
@@ -308,6 +316,19 @@ module tb_kr260_axil_regs;
     axi_write(CW_WAV_CTRL, 32'b000);
     check("wav_ctrl all cleared", wav_fabric_reset, 0);
 
+    // REC2 contract and capture length are readable; active capture freezes
+    // the bundled frame limit crossing to the audio domain.
+    axi_read(8'hA0, rd); check("REC2 capability", rd, 32'h52454332);
+    axi_read(8'hA4, rd); check("frame limit reset", rd, 0);
+    axi_write(8'hA4, 32'd513);
+    axi_read(8'hA4, rd); check("frame limit set", rd, 513);
+    axi_write(CW_WAV_CTRL, 32'b010);
+    axi_write(8'hA4, 32'd1);
+    axi_read(8'hA4, rd); check("frame limit frozen while armed", rd, 513);
+    axi_write(CW_WAV_CTRL, 0);
+    axi_write(8'hA4, 32'd256);
+    axi_read(8'hA4, rd); check("frame limit rearmed", rd, 256);
+
     // ---- DPLANT_COEF_*: address set, two commits auto-increment (mirrors
     // the existing shat COEF_* doorbell triplet). ----
     axi_write(CW_DPLANT_COEF_ADDR, 32'd7);
@@ -352,7 +373,7 @@ module tb_kr260_axil_regs;
     check("scratch echo", rd, 32'hDEAD_BEEF);
 
     if (errors == 0) $display("KR260_AXIL_REGS_PASS");
-    else $display("KR260_AXIL_REGS_FAIL: %0d error(s)", errors);
+    else $fatal(1, "KR260_AXIL_REGS_FAIL: %0d error(s)", errors);
     $finish;
   end
 endmodule

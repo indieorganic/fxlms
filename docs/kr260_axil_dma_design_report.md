@@ -223,13 +223,59 @@ mute controls.
 `kr260_anc_tool live-record` starts S2MM before enabling audio, collects
 three seconds of baseline, selects live mode for `-t` seconds, then
 returns to idle for three seconds. Each DMA beat is copied to DDR-backed
-process arrays, along with its marker. The one-frame S2MM transfer
-matches the existing record stream's per-frame `TLAST`. The command caps
+process arrays, along with its marker. The REC2 interface transfers
+256 stereo frames per S2MM packet (10.67 ms at 24 kHz), with `TLAST` on
+the last frame of each packet and on the final partial packet. The command caps
 the total requested capture at 30 seconds and writes two mono WAV files
 plus a marker text file containing the ANC frame boundaries. Record FIFO
 overflow, DMA failure, clock unlock, an ANC fault, or a missing/fragmented
 marker makes the command fail. The capture path never applies backpressure
 to the ANC core.
+
+### 3.7 REC2 recording FIFO correction (2026-09-30)
+
+The previous combined design had a 16-frame record FIFO (0.67 ms) and
+asserted `TLAST` on every frame. Its userspace DMA loop therefore required
+24,000 transfers per second and could lose samples during ordinary Linux
+scheduling delays. It also continued accepting ADC frames after software
+had collected the requested count; a delayed cleanup could report overflow
+even when the saved prefix was complete.
+
+The combined top now selects a 4096-frame FIFO and 256-frame packets,
+reducing the steady transfer rate to 93.75 packets/s and providing about
+170.7 ms of buffering from empty. The shared `audio_cdc_fifo` now has an
+optional unreset memory-read register (`RESET_READ_DATA=0`); the recording
+bridge uses it to permit dual-clock block-RAM inference (six RAMB36 tiles
+for the 4096 × 50-bit record FIFO). Pointers and
+`rd_valid` still reset, and the bridge ignores read data until valid. Other
+consumers retain the previous read-data reset by default. The core and
+board copies of this FIFO are kept identical.
+
+This is finite buffering, not a guarantee
+against arbitrary process suspension. Raw left/right samples and ANC marker
+packing are unchanged. The legacy standalone audio top retains its original
+one-frame packets through the module's default parameters.
+
+Before enabling recording, software programs `CW_RECORD_FRAMES`; writes
+while record-enable is set are ignored. The stable limit and enable cross
+into the audio domain through two registers. The recorder counts ADC frame
+attempts, stops at the limit, and emits the final partial packet. Dropped
+frames still consume the limit, so an overflowing capture fails rather than
+silently extending its time window. Reset the WAV fabric between captures.
+
+The matching tool checks `SW_RECORD_CAPS == 0x52454332` before recording,
+sets the limit for `record`, `live-record`, and `wav-loopback`, and resets
+S2MM once per capture instead of once per frame. All three commands reject
+record overflow. Deploy the REC2 image and matching tool together; the new
+tool rejects an older image, and an old tool cannot arm the new finite
+recorder (the frame limit resets to zero).
+
+`tb_i2s_record_packets` checks exact samples, channel/marker packing, AXIS
+stability during backpressure, 1/256/513-frame lengths, a 6000-frame capture
+with a 50 ms consumer stall, and ADC activity after capture completion.
+It also checks that a 210 ms stall still reports overflow. The register
+test checks capability readback and write protection of an armed limit.
+Both are included in `sim/run_units.sh`.
 
 ## 4. Register map summary
 
@@ -257,6 +303,7 @@ Full detail lives in `kr260_axil_regs.sv` itself (each field is a
 | `CW_DPLANT_COEF_ADDR`/`_DATA`/`_COMMIT` | 0x6C/0x70/0x74 | load Phase 4's digital-plant coefficients |
 | `CW_P4_X_IN`/`CW_P4_D_IN`/`CW_P4_SAMPLE_COMMIT` | 0x78/0x7C/0x80 | submit one Phase 4 sample |
 | `CW_WAV_CTRL` | 0x94 | replay_enable / record_enable / fabric_reset |
+| `CW_RECORD_FRAMES` | 0xA4 | REC2 frame limit; reset 0; writes accepted only while recording disabled |
 
 | STATUS (read-only) | Addr | Purpose |
 |---|---|---|
@@ -270,6 +317,7 @@ Full detail lives in `kr260_axil_regs.sv` itself (each field is a
 | `SW_SCRATCH_ECHO` | 0x60 | loops `CW_SCRATCH` back |
 | `SW_P4_Y_OUT`/`SW_P4_E_OUT`/`SW_P4_RESULT_COUNT` | 0x84/0x88/0x8C | last completed Phase 4 sample |
 | `SW_CORE_IDLE` | 0x90 | bit0: shared FxLMS core idle |
+| `SW_RECORD_CAPS` | 0xA0 | `0x52454332` ("REC2"): 256-frame packets and finite recording |
 
 ## 5. RTL file guide
 
@@ -512,6 +560,14 @@ non-zero -- these strings, and `SYNTH_OK`/`IMPL_OK`/
 (bitstream + hardware description), the input the device-tree generation
 step below consumes.
 
+The REC2 update uses `build_axil_dma_record.tcl`, which resolves paths
+relative to the script (or an optional isolated FPGA-tree argument), uses
+the installed Vivado board store, upgrades the register IP, exports
+`wav_record_frames`, and regenerates the BD before synthesis. It disables
+stale incremental checkpoints, builds the binary, checks setup/hold slack,
+and exports an XSA. The register IP revision is 2. The address windows and
+peripherals are unchanged, so the existing DTBO and shell JSON remain valid.
+
 ### 6.5 Device tree generation
 
 `kr260_dma/fpga/dts_gen_axil_dma/gen_dt.tcl`, run via `xsct`: creates a
@@ -596,3 +652,20 @@ playback FIFO at every chunk boundary (pre-existing in
 `docs/kr260_axil_live_anc_port.md` section 11 for the full writeup.
 `report_utilization`: ~9.6% LUT, ~5.9% BRAM tiles on the XCK26 --
 comfortable headroom.
+
+
+REC2 candidate verification (2026-09-30): packet/stall, legacy record,
+playback, DAC CDC, and register tests passed with Verilator. Vivado 2024.2
+completed with setup/hold slack 1.266/0.010 ns. The placed design uses
+11,139 LUTs (9.51%) and 14.5 BRAM tiles (10.07%). The aarch64 tool compile
+and old-image rejection passed. The new bitstream is staged separately in
+`app_axil_dma_rec2/`. On 2026-10-01 it was deployed to 192.168.1.138 as
+`kr260_axil_dma_rec2`. Selftest and bit-exact Phase4 passed. Recording at
+1/256/513/48000/720000 frames, ten 50 ms process pauses, a 400 ms pause
+across the capture end, low-gain loopback, playback and WAV loopback passed.
+Recording overflow stayed zero. Two 30-second live-record attempts failed
+with `live_faults=0x4`, so full live-ANC acceptance failed and the previous
+normal app/tool were retained. Use the matching tool in
+`~/kr260_axil_dma/rec2_test/`. The known playback sticky underflow was also
+observed after WAV playback. See `lab/results/2026-09-30_fifo_fix/validation.json`
+and the saved logs for the exact results.

@@ -119,7 +119,10 @@ static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 #define DMA_MAP 0x1000u
 #define FRAME_BYTES 8u
 #define CHUNK_FRAMES 2000u
-#define RECORD_CHUNK_FRAMES 1u /* the record path asserts TLAST on every frame */
+#define RECORD_CHUNK_FRAMES 256u /* REC2 hardware packet size, including final short packet */
+#define SW_RECORD_CAPS 0xA0u
+#define CW_RECORD_FRAMES 0xA4u
+#define RECORD_CAPS_V2 0x52454332u
 
 #define MM2S_CR 0x00u
 #define MM2S_SR 0x04u
@@ -267,6 +270,7 @@ static void print_status(void) {
            st & 1u, (st >> 1) & 1u, (st >> 2) & 1u, (st >> 3) & 1u, (st >> 4) & 1u);
     printf("wav_playback_ovf=%u wav_playback_udf=%u wav_record_ovf=%u wav_record_udf=%u\n",
            (st >> 5) & 1u, (st >> 6) & 1u, (st >> 7) & 1u, (st >> 8) & 1u);
+    printf("record_caps=0x%08x record_frames=%u\n", reg_r(SW_RECORD_CAPS), reg_r(CW_RECORD_FRAMES));
     printf("id_completed=%u live_faults=0x%x\n", reg_r(SW_ID_COMPLETED), reg_r(SW_LIVE_FAULTS));
     printf("adc_peak_q23=%d dac_peak_q23=%d\n", sext24(reg_r(SW_ADC_PEAK)), sext24(reg_r(SW_DAC_PEAK)));
     printf("ref_input_gain=%.4f err_input_gain=%.4f\n",
@@ -677,34 +681,65 @@ static int cmd_play(const char *in, unsigned bits_out, unsigned dma_timeout_ms, 
     return 0;
 }
 
+// Never send 256-frame transfers to an older one-frame-TLAST image.
+static int record_contract(size_t frames) {
+    if (!frames || frames > UINT32_MAX) {
+        fprintf(stderr, "record frame count must be 1..UINT32_MAX\n"); return -1;
+    }
+    if (reg_r(SW_RECORD_CAPS) != RECORD_CAPS_V2) {
+        fprintf(stderr, "record requires REC2 packet/finite-capture FPGA image\n"); return -1;
+    }
+    return 0;
+}
+static int record_arm(size_t frames) {
+    reg_w(CW_RECORD_FRAMES, (uint32_t)frames);
+    if (reg_r(CW_RECORD_FRAMES) != frames) {
+        fprintf(stderr, "record frame-limit readback failed\n"); return -1;
+    }
+    return 0;
+}
+
 static int cmd_record(const char *out, size_t frames, unsigned bits, unsigned dma_timeout_ms,
                        const char *du, const char *bu, const char *su) {
     if (bits != 16 && bits != 24) return 2;
+    if (record_contract(frames)) return 1;
     int ufd, bfd; unsigned char *mem; size_t map_n; uint64_t phys;
     if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     size_t half = map_n / 2;
-    int32_t *left_samples = calloc(frames, sizeof *left_samples);
-    int32_t *right_samples = calloc(frames, sizeof *right_samples);
-    if (!left_samples || !right_samples) { free(left_samples); free(right_samples); return 1; }
-    if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); free(left_samples); free(right_samples); return 1; }
+    int rc = 1;
+    int32_t *left_samples = NULL, *right_samples = NULL;
+    if (half < RECORD_CHUNK_FRAMES * FRAME_BYTES) {
+        fprintf(stderr, "u-dma-buf is too small for REC2 packets\n"); goto record_done;
+    }
+    left_samples = calloc(frames, sizeof *left_samples);
+    right_samples = calloc(frames, sizeof *right_samples);
+    if (!left_samples || !right_samples) goto record_done;
+    if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); goto record_done; }
+    if (record_arm(frames)) goto record_done;
     wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 1);
-    unsigned char *dst = mem + half; size_t done = 0;
-    while (done < frames) {
+    unsigned char *dst = mem + half;
+    for (size_t done = 0; done < frames; done += RECORD_CHUNK_FRAMES) {
         size_t n = frames - done < RECORD_CHUNK_FRAMES ? frames - done : RECORD_CHUNK_FRAMES;
-        if (s2mm_transfer(phys + half, n * FRAME_BYTES, dma_timeout_ms, 1)) { fprintf(stderr, "record DMA failed at frame %zu\n", done); free(left_samples); free(right_samples); return 1; }
+        if (s2mm_transfer(phys + half, n * FRAME_BYTES, dma_timeout_ms, done == 0)) {
+            fprintf(stderr, "record DMA failed at frame %zu\n", done); goto record_done;
+        }
         for (size_t i = 0; i < n; i++) {
             uint64_t frame; memcpy(&frame, dst + i * FRAME_BYTES, FRAME_BYTES);
             left_samples[done + i] = sext24((uint32_t)frame);
             right_samples[done + i] = sext24((uint32_t)(frame >> 32));
         }
-        done += n;
     }
     wav_exit();
+    if ((reg_r(SW_AUDIO_STATUS) >> 7) & 1u) {
+        fprintf(stderr, "record FIFO overflow; capture is incomplete\n"); goto record_done;
+    }
     char left_path[600], right_path[600];
     suffixed_path(left_path, sizeof left_path, out, "left");
     suffixed_path(right_path, sizeof right_path, out, "right");
-    int rc = write_wav(left_path, left_samples, frames, bits) || write_wav(right_path, right_samples, frames, bits);
+    rc = write_wav(left_path, left_samples, frames, bits) || write_wav(right_path, right_samples, frames, bits);
     if (!rc) printf("Recorded %zu frames to %s, %s\n", frames, left_path, right_path);
+record_done:
+    wav_exit();
     free(left_samples); free(right_samples);
     munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd);
     return rc;
@@ -757,8 +792,9 @@ static void print_stats(const char *label, const int32_t *s, size_t n) {
 // Keep the ADC/DMA running while the shared FxLMS core switches from idle
 // (baseline) to live and back. Samples live in ordinary DDR-backed process
 // memory after each DMA beat; bit 24 tags the live interval in hardware.
-// The one-frame S2MM transfers match the existing record path's TLAST=1
-// framing. Never reset the shared core after loading shat.
+// REC2 uses 256-frame packets with TLAST on the final short packet.
+// Hardware stops ADC writes after the requested number of frames.
+// Never reset the shared core after loading shat.
 static int cmd_live_record(const char *out, const char *shat_path, unsigned live_seconds,
                            int32_t gain_q23, uint32_t limiter, uint8_t ramp_step,
                            unsigned dma_timeout_ms, const char *du, const char *bu, const char *su) {
@@ -777,7 +813,8 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     pthread_t thread;
     int thread_started = 0;
     if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) goto done;
-    if (map_n < 16) { fprintf(stderr, "u-dma-buf is too small\n"); goto done; }
+    if (record_contract(frames)) goto done;
+    if (map_n / 2 < RECORD_CHUNK_FRAMES * FRAME_BYTES) { fprintf(stderr, "u-dma-buf is too small\n"); goto done; }
     left = calloc(frames, sizeof *left);
     right = calloc(frames, sizeof *right);
     markers = calloc(frames, 1);
@@ -797,6 +834,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     while (dr(S2MM_CR) & RESET) {
         if (now_ns() >= end) { fprintf(stderr, "S2MM reset timed out\n"); goto done; }
     }
+    if (record_arm(frames)) goto done;
     struct record_thread_arg arg = { .dst = mem + map_n / 2, .phys = phys + map_n / 2,
         .frames = frames, .timeout = dma_timeout_ms, .left = left, .right = right,
         .markers = markers };
@@ -874,6 +912,7 @@ static int cmd_wav_loopback(const char *in, const char *out, unsigned tail_ms, u
     if (map_dma_buffer(du, bu, su, &ufd, &bfd, &mem, &map_n, &phys)) return 1;
     size_t half = map_n / 2;
     size_t record_frames = w.frames + (size_t)tail_ms * 24000u / 1000u;
+    if (record_contract(record_frames)) { free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd); return 1; }
     if (w.frames * FRAME_BYTES > half || record_frames * FRAME_BYTES > half) {
         fprintf(stderr, "input too long for a %zu-byte loopback buffer half\n", half); free(w.data); return 1;
     }
@@ -882,6 +921,8 @@ static int cmd_wav_loopback(const char *in, const char *out, unsigned tail_ms, u
     if (!left_samples || !right_samples) { free(left_samples); free(right_samples); free(w.data); return 1; }
 
     if (wav_enter()) { fprintf(stderr, "audio clock did not lock\n"); free(left_samples); free(right_samples); free(w.data); return 1; }
+    if (record_arm(record_frames)) { wav_exit(); free(left_samples); free(right_samples);
+        free(w.data); munmap(mem, map_n); munmap((void *)dma, DMA_MAP); close(bfd); close(ufd); return 1; }
     wav_ctrl_write_bit(WAV_BIT_REPLAY_ENABLE, 1);
     wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 1);
 
@@ -904,6 +945,9 @@ static int cmd_wav_loopback(const char *in, const char *out, unsigned tail_ms, u
 
     wav_exit();
     int rc = pa.rc || ra.rc;
+    if ((reg_r(SW_AUDIO_STATUS) >> 7) & 1u) {
+        fprintf(stderr, "wav-loopback FIFO overflow; capture is incomplete\n"); rc = 1;
+    }
     if (pa.rc) fprintf(stderr, "playback DMA failed\n");
     if (ra.rc) fprintf(stderr, "record DMA failed\n");
     if (!rc) {

@@ -1,0 +1,5 @@
+KR260_AXIL_REGS_PASS
+- kr260_dma/fpga/tb/tb_kr260_axil_regs.sv:377: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
+- Verilator: $finish at 2us; walltime 0.001 s; speed 2.940 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

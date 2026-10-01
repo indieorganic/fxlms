@@ -1,0 +1,5 @@
+PHASE5_PLAYBACK_STREAM_PASS samples=10
+- kr260_dma/fpga/tb/tb_i2s_playback_stream.sv:121: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
+- Verilator: $finish at 2us; walltime 0.001 s; speed 2.024 ms/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB

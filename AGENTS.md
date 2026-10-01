@@ -38,13 +38,44 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
-**Latest combined build (2026-09-28):**
+**REC2 FIFO-fix image (built 2026-09-30; deployed 2026-10-01):**
+`kr260_dma/fpga/app_axil_dma_rec2/kr260_axil_dma_top.bit.bin` has SHA-256
+`6d57a94b8dabd7705212740bdc2f1d1761bb33253d73737ce60f32c605666858`.
+It adds 256-frame recording packets, a 4096-frame FIFO, and an exact hardware
+capture limit. The current `kr260_anc_tool.c` recording commands require this
+REC2 image; they reject the older image below. Matching XSA:
+`kr260_dma/fpga/kr260_axil_dma_rec2_top.xsa`. Build with
+`kr260_dma/fpga/build_axil_dma_record.tcl`.
+
+RTL tests, Vivado synthesis/implementation, timing (setup 1.266 ns, hold
+0.010 ns), and the aarch64 tool compile/old-image rejection passed.
+The board moved from 192.168.1.132 to **192.168.1.138**. REC2 is now
+loaded as `kr260_axil_dma_rec2`; use the matching on-board tool
+`~/kr260_axil_dma/rec2_test/kr260_anc_tool` (`-r /dev/uio6 -u /dev/uio5`).
+Selftest, bit-exact Phase4, 30-second record, partial packets, ten 50 ms
+process pauses, a 400 ms pause across capture termination, low-gain
+loopback, play, and WAV loopback passed. All recording checks had zero
+record overflow. **Two live-record attempts failed with `live_faults=0x4`**
+while record overflow remained zero; full live-ANC acceptance has not passed.
+The previous normal board app/tool and host `app_axil_dma` bundle remain
+available and were not replaced. Do not use the old normal tool for REC2
+recording. Evidence, `validation.json`, and validation scripts are under
+`lab/results/2026-09-30_fifo_fix/`. Capture tests used 0.5 input gains;
+live-record transport checks used zero ANC output gain.
+A subsequent 300 Hz acoustic retry with fresh successful identification, 0.5
+input gains and reversed 0.25 ANC output also failed with `live_faults=0x4`
+and zero record overflow. No acoustic attenuation result is available; see
+`lab/results/2026-10-01_153443_300hz_acoustic_anc_rec2/`.
+
+**Previous hardware-verified combined build (2026-09-28):**
 `kr260_dma/fpga/app_axil_dma/kr260_axil_dma_top.bit.bin` is the
 gain-enabled, DAC-identification-fix build. It matches the Vivado
 `kr260_axil_dma.runs/impl_1/kr260_axil_dma_top.bin` binary (SHA-256
 `b72c2ff9de82f0aae3e982b1251eb7157de0ba74d7b899033af72b99c4843f81`).
 The corresponding XSA, `app_axil_dma` DTBO and shell JSON, build TCL,
-RTL, and `kr260_anc_tool.c` are tracked. The tool source must be compiled
+RTL, and tool source are tracked. The working-tree RTL/tool now target the
+REC2 candidate above; use the older revision together with this older image.
+The tool source must be compiled
 on the board; the checked-in bitstream is ready to copy into an `xmutil`
 app bundle. This `.bit.bin` is intentionally tracked despite the general
 `*.bin` ignore rule. If rebuilding, refresh it from the implementation
@@ -55,7 +86,7 @@ app bundle. This `.bit.bin` is intentionally tracked despite the general
 Two boards, both `ubuntu`/`kria8964` (password in plaintext by repo
 owner's choice -- see `lab/guides/RUNBOOK.md` §2 for the caveat):
 
-- `192.168.1.132`
+- `192.168.1.138` (formerly `192.168.1.132`, changed 2026-10-01)
 - `192.168.2.224`
 
 They live on different lab subnets and have **not both been reachable at

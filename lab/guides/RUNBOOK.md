@@ -34,7 +34,7 @@ independently.
 
 | IP | Login | Password | Notes |
 |---|---|---|---|
-| `192.168.1.132` | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
+| `192.168.1.138` (formerly `.132`) | `ubuntu` | `kria8964` | Shared with other, unrelated projects on this board (several other firmware bundles live under `/lib/firmware/xilinx/` there -- leave them alone). |
 | `192.168.2.224` | `ubuntu` | `kria8964` | Back online as of 2026-09-17 after being unreachable; also shared with other, unrelated projects (`kr260-xgspon-*`, `OLT_1` under `/lib/firmware/xilinx/` -- leave them alone). Has both `kr260_axil` and `kr260_axil_dma` deployed and verified (Section 7). |
 
 Both run stock Ubuntu on a KR260 (kernel `5.15.0-1074-xilinx-zynqmp`).
@@ -58,7 +58,7 @@ password auth, e.g.:
 import paramiko
 c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-c.connect("192.168.2.224", username="ubuntu", password=PASSWORD, timeout=15)  # or 192.168.1.132, whichever is reachable
+c.connect("192.168.2.224", username="ubuntu", password=PASSWORD, timeout=15)  # or 192.168.1.138, whichever is reachable
 stdin, stdout, stderr = c.exec_command("echo hi")
 print(stdout.read().decode())
 c.close()

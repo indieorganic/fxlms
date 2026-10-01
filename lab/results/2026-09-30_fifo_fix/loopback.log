@@ -1,0 +1,17 @@
+live loopback (reference-mic channel) running for 2s
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=697649 dac_peak_q23=6976
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=1116335 dac_peak_q23=11163
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0

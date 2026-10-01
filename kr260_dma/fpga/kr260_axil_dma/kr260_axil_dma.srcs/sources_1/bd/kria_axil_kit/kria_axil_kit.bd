@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x85DE14A975FAF379",
+      "boundary_crc": "0x5E40A8BB1289F4CC",
       "device": "xck26-sfvc784-2LV-c",
       "gen_directory": "../../../../kr260_axil_dma.gen/sources_1/bd/kria_axil_kit",
       "name": "kria_axil_kit",
@@ -478,6 +478,11 @@
         "right": "0"
       },
       "err_input_gain_q16": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "wav_record_frames": {
         "direction": "O",
         "left": "31",
         "right": "0"
@@ -2234,7 +2239,7 @@
       },
       "kr260_axil_regs_0": {
         "vlnv": "user.org:user:kr260_axil_regs:1.0",
-        "ip_revision": "1",
+        "ip_revision": "2",
         "xci_name": "kria_axil_kit_kr260_axil_regs_0_0",
         "xci_path": "ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0.xci",
         "inst_hier_path": "kr260_axil_regs_0",
@@ -2961,6 +2966,12 @@
         "ports": [
           "kr260_axil_regs_0/wav_record_enable",
           "wav_record_enable"
+        ]
+      },
+      "kr260_axil_regs_0_wav_record_frames": {
+        "ports": [
+          "kr260_axil_regs_0/wav_record_frames",
+          "wav_record_frames"
         ]
       },
       "kr260_axil_regs_0_wav_replay_enable": {

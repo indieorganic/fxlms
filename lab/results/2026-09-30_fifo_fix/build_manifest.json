@@ -1,0 +1,19 @@
+{
+  "bitstream": "kr260_dma/fpga/app_axil_dma_rec2/kr260_axil_dma_top.bit.bin",
+  "bitstream_sha256": "6d57a94b8dabd7705212740bdc2f1d1761bb33253d73737ce60f32c605666858",
+  "xsa": "kr260_dma/fpga/kr260_axil_dma_rec2_top.xsa",
+  "xsa_sha256": "2bdf436e212d592b4499892f27ef9a7d86196ab3dd775a6416c307c778d7f41d",
+  "fifo_frames": 4096,
+  "packet_frames": 256,
+  "finite_capture": true,
+  "setup_slack_ns": 1.266,
+  "hold_slack_ns": 0.01,
+  "record_fifo_ramb36": 6,
+  "rtl_simulation": "passed",
+  "vivado_build": "passed",
+  "aarch64_tool_build": "passed on 2026-09-30; old-image rejection passed",
+  "hardware_validation": "2026-10-01: selftest, bit-exact Phase4, record lengths 1/256/513/48000/720000, ten 50ms stalls, 400ms pause across capture end, low-gain loopback, play and WAV loopback passed. Two live-record attempts failed with live_faults=0x4 and zero record overflow. Full ANC acceptance failed; previous normal app/tool retained.",
+  "normal_app_promoted": false,
+  "board": "192.168.1.138",
+  "active_app": "kr260_axil_dma_rec2"
+}

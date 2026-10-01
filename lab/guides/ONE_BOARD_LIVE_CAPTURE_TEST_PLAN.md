@@ -1,5 +1,14 @@
 # One-board live ANC and microphone capture test plan
 
+## Recording image compatibility
+
+Use the REC2 combined image and its matching `kr260_anc_tool` for new
+captures. This revision uses 256-frame DMA packets, a 4096-frame FIFO,
+and a hardware frame limit to avoid scheduler-induced and post-capture
+overflows. A new tool reports `record requires REC2` on an older image;
+deploy both artifacts together. A nonzero overflow still invalidates the
+trial. Do not increase the DMA timeout to hide dropped samples.
+
 ## Setup
 
 Use one KR260 with `kr260_axil_dma`, one Pmod I2S2 on PMOD1, and `kr260_anc_tool`. A host computer drives the noise speaker. Two preamplified microphones feed the I2S2 line input: left/tip is the reference near the noise speaker; right/ring is the error mic at the quiet point. The KR260 DAC drives an amplifier and the antinoise speaker. Fix all positions and gains during a trial. See [LAB_GUIDE.md](LAB_GUIDE.md) for wiring and acoustic placement.

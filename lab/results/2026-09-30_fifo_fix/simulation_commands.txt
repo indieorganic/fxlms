@@ -1,0 +1,9 @@
+Verilator 5.042 (--binary --timing -Wno-fatal), source root kr260_dma/fpga.
+Packet test: tb/tb_i2s_record_packets.sv rtl/i2s_record_stream.sv rtl/audio_cdc_fifo.sv
+Legacy test: tb/tb_i2s_record_stream.sv rtl/i2s_record_stream.sv rtl/audio_cdc_fifo.sv
+Register test: tb/tb_kr260_axil_regs.sv rtl/kr260_axil_regs.sv
+Top module matches each testbench filename without .sv.
+Xcelium environment /home/harry/xc2403.env is absent on this host.
+The same tests are wired into fpga/sim/run_units.sh for Xcelium-equipped hosts.
+Playback test: tb/tb_i2s_playback_stream.sv rtl/i2s_playback_stream.sv rtl/audio_cdc_fifo.sv
+DAC test: tb/tb_audio_dac_cdc_upsample.sv rtl/audio_dac_cdc_upsample.sv rtl/audio_cdc_fifo.sv

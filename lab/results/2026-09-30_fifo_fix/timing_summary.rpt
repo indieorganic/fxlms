@@ -1,0 +1,1368 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date              : Wed Sep 30 15:55:14 2026
+| Host              : farmer running 64-bit Linux Mint 22.2
+| Command           : report_timing_summary -file /tmp/fxlms_rec2_build/record_timing_summary.rpt
+| Design            : kr260_axil_dma_top
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity  Description                                                                                            Violations  
+---------  --------  -----------------------------------------------------------------------------------------------------  ----------  
+DPIR-2     Warning   Asynchronous driver check                                                                              118         
+LUTAR-1    Warning   LUT drives async reset alert                                                                           7           
+SYNTH-5    Warning   Mapped onto distributed RAM because of timing constraints                                              96          
+SYNTH-6    Warning   Timing of a RAM block might be sub-optimal                                                             10          
+SYNTH-10   Warning   Wide multiplier                                                                                        10          
+TIMING-9   Warning   Unknown CDC Logic                                                                                      1           
+TIMING-10  Warning   Missing property on synchronizer                                                                       1           
+TIMING-47  Warning   False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  2           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (7)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There is 1 input port with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (7)
+-------------------------------
+ There are 7 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.266        0.000                      0                53498        0.010        0.000                      0                53498        3.500        0.000                       0                 15637  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                         Waveform(ns)       Period(ns)      Frequency(MHz)
+-----                         ------------       ----------      --------------
+clk_25m                       {0.000 20.000}     40.000          25.000          
+  audio_clk_clk_wiz_audio     {0.000 20.345}     40.690          24.576          
+  audio_clk_tx_clk_wiz_audio  {0.000 10.172}     20.345          49.153          
+clk_pl_0                      {0.000 5.000}      10.000          100.000         
+clk_pl_1                      {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_25m                                                                                                                                                                        10.000        0.000                       0                     1  
+  audio_clk_clk_wiz_audio          23.888        0.000                      0                 1680        0.030        0.000                      0                 1680       19.583        0.000                       0                   905  
+  audio_clk_tx_clk_wiz_audio       17.490        0.000                      0                  319        0.055        0.000                      0                  319        9.897        0.000                       0                   176  
+clk_pl_0                            1.266        0.000                      0                49141        0.010        0.000                      0                49141        3.500        0.000                       0                 14555  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                  From Clock                  To Clock                        WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------                  ----------                  --------                        -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**           audio_clk_clk_wiz_audio     audio_clk_clk_wiz_audio          36.789        0.000                      0                  783        0.168        0.000                      0                  783  
+**async_default**           audio_clk_tx_clk_wiz_audio  audio_clk_tx_clk_wiz_audio       18.868        0.000                      0                  172        0.250        0.000                      0                  172  
+**async_default**           clk_pl_0                    clk_pl_0                          6.517        0.000                      0                 1403        0.151        0.000                      0                 1403  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_25m
+  To Clock:  clk_25m
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       10.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_25m
+Waveform(ns):       { 0.000 20.000 }
+Period(ns):         40.000
+Sources:            { clk_25m }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location   Pin
+Min Period        n/a     MMCME4_ADV/CLKIN1  n/a            1.071         40.000      38.929     MMCM_X0Y3  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKIN1
+Max Period        n/a     MMCME4_ADV/CLKIN1  n/a            100.000       40.000      60.000     MMCM_X0Y3  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME4_ADV/CLKIN1  n/a            10.000        20.000      10.000     MMCM_X0Y3  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME4_ADV/CLKIN1  n/a            10.000        20.000      10.000     MMCM_X0Y3  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  audio_clk_clk_wiz_audio
+  To Clock:  audio_clk_clk_wiz_audio
+
+Setup :            0  Failing Endpoints,  Worst Slack       23.888ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.030ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       19.583ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             23.888ns  (required time - arrival time)
+  Source:                 i2s_rx_i/adc_left_q23_reg[9]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Destination:            audio_output_stage_i/y_out_reg_reg[5]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Path Group:             audio_clk_clk_wiz_audio
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            40.690ns  (audio_clk_clk_wiz_audio rise@40.690ns - audio_clk_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        16.671ns  (logic 9.077ns (54.448%)  route 7.594ns (45.552%))
+  Logic Levels:           33  (CARRY8=9 DSP_A_B_DATA=2 DSP_ALU=4 DSP_M_DATA=2 DSP_MULTIPLIER=2 DSP_OUTPUT=4 DSP_PREADD_DATA=2 LUT1=1 LUT2=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.074ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.827ns = ( 44.517 - 40.690 ) 
+    Source Clock Delay      (SCD):    3.595ns
+    Clock Pessimism Removal (CPR):    -0.306ns
+  Clock Uncertainty:      0.101ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.189ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.210ns (routing 1.123ns, distribution 1.087ns)
+  Clock Net Delay (Destination): 2.013ns (routing 1.033ns, distribution 0.980ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.355     1.341    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.385 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         2.210     3.595    i2s_rx_i/audio_clk
+    SLICE_X18Y135        FDCE                                         r  i2s_rx_i/adc_left_q23_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X18Y135        FDCE (Prop_CFF_SLICEM_C_Q)
+                                                      0.116     3.711 f  i2s_rx_i/adc_left_q23_reg[9]/Q
+                         net (fo=8, routed)           0.530     4.241    i2s_rx_i/Q[9]
+    SLICE_X16Y137        LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.137     4.378 r  i2s_rx_i/scale_input3__1_i_42/O
+                         net (fo=1, routed)           0.014     4.392    i2s_rx_i/scale_input3__1_i_42_n_0
+    SLICE_X16Y137        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278     4.670 r  i2s_rx_i/scale_input3__1_i_26/CO[7]
+                         net (fo=1, routed)           0.030     4.700    i2s_rx_i/scale_input3__1_i_26_n_0
+    SLICE_X16Y138        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.157     4.857 f  i2s_rx_i/scale_input3__1_i_25/O[6]
+                         net (fo=1, routed)           0.230     5.087    i2s_rx_i/adc_err_polarity0[23]
+    SLICE_X17Y138        LUT5 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.228     5.315 f  i2s_rx_i/scale_input3__1_i_1/O
+                         net (fo=14, routed)          0.919     6.234    scale_input3__1/A[23]
+    DSP48E2_X2Y60        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[23]_A2_DATA[23])
+                                                      0.258     6.492 r  scale_input3__1/DSP_A_B_DATA_INST/A2_DATA[23]
+                         net (fo=1, routed)           0.000     6.492    scale_input3__1/DSP_A_B_DATA.A2_DATA<23>
+    DSP48E2_X2Y60        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[23]_A2A1[23])
+                                                      0.114     6.606 r  scale_input3__1/DSP_PREADD_DATA_INST/A2A1[23]
+                         net (fo=1, routed)           0.000     6.606    scale_input3__1/DSP_PREADD_DATA.A2A1<23>
+    DSP48E2_X2Y60        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[23]_U[42])
+                                                      0.700     7.306 f  scale_input3__1/DSP_MULTIPLIER_INST/U[42]
+                         net (fo=1, routed)           0.000     7.306    scale_input3__1/DSP_MULTIPLIER.U<42>
+    DSP48E2_X2Y60        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[42]_U_DATA[42])
+                                                      0.067     7.373 r  scale_input3__1/DSP_M_DATA_INST/U_DATA[42]
+                         net (fo=1, routed)           0.000     7.373    scale_input3__1/DSP_M_DATA.U_DATA<42>
+    DSP48E2_X2Y60        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[42]_ALU_OUT[47])
+                                                      0.727     8.100 f  scale_input3__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.100    scale_input3__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X2Y60        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     8.267 r  scale_input3__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     8.281    scale_input3__2/PCIN[47]
+    DSP48E2_X2Y61        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[23])
+                                                      0.739     9.020 f  scale_input3__2/DSP_ALU_INST/ALU_OUT[23]
+                         net (fo=1, routed)           0.000     9.020    scale_input3__2/DSP_ALU.ALU_OUT<23>
+    DSP48E2_X2Y61        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[23]_P[23])
+                                                      0.146     9.166 r  scale_input3__2/DSP_OUTPUT_INST/P[23]
+                         net (fo=4, routed)           0.412     9.579    audio_output_stage_i/P[23]
+    SLICE_X9Y153         LUT2 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.224     9.803 r  audio_output_stage_i/mem_reg_0_3_0_13_i_57/O
+                         net (fo=1, routed)           0.013     9.816    audio_output_stage_i/mem_reg_0_3_0_13_i_57_n_0
+    SLICE_X9Y153         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.261    10.077 r  audio_output_stage_i/mem_reg_0_3_0_13_i_23/CO[7]
+                         net (fo=1, routed)           0.030    10.107    audio_output_stage_i/mem_reg_0_3_0_13_i_23_n_0
+    SLICE_X9Y154         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    10.172 r  audio_output_stage_i/mem_reg_0_3_0_13_i_18/CO[7]
+                         net (fo=1, routed)           0.030    10.202    audio_output_stage_i/mem_reg_0_3_0_13_i_18_n_0
+    SLICE_X9Y155         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.059    10.261 r  audio_output_stage_i/mem_reg_0_3_0_13_i_16/CO[1]
+                         net (fo=47, routed)          1.379    11.640    audio_output_stage_i/DSP_OUTPUT_INST[0]
+    SLICE_X13Y142        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.226    11.866 f  audio_output_stage_i/x0_i_29/O
+                         net (fo=1, routed)           0.059    11.925    live_i/dac_cdc/DSP_A_B_DATA_INST_7
+    SLICE_X13Y142        LUT6 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.152    12.077 f  live_i/dac_cdc/x0_i_12/O
+                         net (fo=1, routed)           0.755    12.832    audio_output_stage_i/x0/B[5]
+    DSP48E2_X2Y58        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[5]_B2_DATA[5])
+                                                      0.216    13.048 r  audio_output_stage_i/x0/DSP_A_B_DATA_INST/B2_DATA[5]
+                         net (fo=1, routed)           0.000    13.048    audio_output_stage_i/x0/DSP_A_B_DATA.B2_DATA<5>
+    DSP48E2_X2Y58        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[5]_B2B1[5])
+                                                      0.097    13.145 r  audio_output_stage_i/x0/DSP_PREADD_DATA_INST/B2B1[5]
+                         net (fo=1, routed)           0.000    13.145    audio_output_stage_i/x0/DSP_PREADD_DATA.B2B1<5>
+    DSP48E2_X2Y58        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[5]_U[36])
+                                                      0.773    13.918 f  audio_output_stage_i/x0/DSP_MULTIPLIER_INST/U[36]
+                         net (fo=1, routed)           0.000    13.918    audio_output_stage_i/x0/DSP_MULTIPLIER.U<36>
+    DSP48E2_X2Y58        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[36]_U_DATA[36])
+                                                      0.067    13.985 r  audio_output_stage_i/x0/DSP_M_DATA_INST/U_DATA[36]
+                         net (fo=1, routed)           0.000    13.985    audio_output_stage_i/x0/DSP_M_DATA.U_DATA<36>
+    DSP48E2_X2Y58        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[36]_ALU_OUT[47])
+                                                      0.727    14.712 f  audio_output_stage_i/x0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000    14.712    audio_output_stage_i/x0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X2Y58        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167    14.879 r  audio_output_stage_i/x0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014    14.893    audio_output_stage_i/x0__0/PCIN[47]
+    DSP48E2_X2Y59        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[30])
+                                                      0.739    15.632 r  audio_output_stage_i/x0__0/DSP_ALU_INST/ALU_OUT[30]
+                         net (fo=1, routed)           0.000    15.632    audio_output_stage_i/x0__0/DSP_ALU.ALU_OUT<30>
+    DSP48E2_X2Y59        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[30]_P[30])
+                                                      0.146    15.778 f  audio_output_stage_i/x0__0/DSP_OUTPUT_INST/P[30]
+                         net (fo=78, routed)          1.169    16.946    audio_output_stage_i/p_0_in0
+    SLICE_X7Y137         LUT1 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225    17.171 r  audio_output_stage_i/y_out_reg[23]_i_141/O
+                         net (fo=1, routed)           0.022    17.193    audio_output_stage_i/y_out_reg[23]_i_141_n_0
+    SLICE_X7Y137         CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.267    17.460 f  audio_output_stage_i/y_out_reg_reg[23]_i_102/CO[7]
+                         net (fo=1, routed)           0.030    17.490    audio_output_stage_i/y_out_reg_reg[23]_i_102_n_0
+    SLICE_X7Y138         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065    17.555 f  audio_output_stage_i/y_out_reg_reg[23]_i_61/CO[7]
+                         net (fo=1, routed)           0.030    17.585    audio_output_stage_i/y_out_reg_reg[23]_i_61_n_0
+    SLICE_X7Y139         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[4])
+                                                      0.128    17.713 f  audio_output_stage_i/y_out_reg_reg[23]_i_20/CO[4]
+                         net (fo=75, routed)          0.441    18.154    audio_output_stage_i/sat24110_in
+    SLICE_X8Y143         LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.186    18.340 r  audio_output_stage_i/y_out_reg[23]_i_11/O
+                         net (fo=1, routed)           0.644    18.984    audio_output_stage_i/y_out_reg[23]_i_11_n_0
+    SLICE_X7Y142         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[4])
+                                                      0.229    19.213 r  audio_output_stage_i/y_out_reg_reg[23]_i_3/CO[4]
+                         net (fo=24, routed)          0.762    19.975    audio_output_stage_i/y_out_reg_reg[23]_i_3_n_3
+    SLICE_X9Y137         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.224    20.199 r  audio_output_stage_i/y_out_reg[5]_i_1/O
+                         net (fo=1, routed)           0.067    20.266    audio_output_stage_i/p_1_in[5]
+    SLICE_X9Y137         FDCE                                         r  audio_output_stage_i/y_out_reg_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                     40.690    40.690 r  
+    C3                                                0.000    40.690 r  clk_25m (IN)
+                         net (fo=0)                   0.000    40.690    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287    40.977 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000    40.977    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000    40.977 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436    41.413    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739    42.152 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.312    42.464    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    42.503 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         2.013    44.517    audio_output_stage_i/audio_clk
+    SLICE_X9Y137         FDCE                                         r  audio_output_stage_i/y_out_reg_reg[5]/C
+                         clock pessimism             -0.306    44.210    
+                         clock uncertainty           -0.101    44.109    
+    SLICE_X9Y137         FDCE (Setup_BFF_SLICEL_C_D)
+                                                      0.044    44.153    audio_output_stage_i/y_out_reg_reg[5]
+  -------------------------------------------------------------------
+                         required time                         44.153    
+                         arrival time                         -20.266    
+  -------------------------------------------------------------------
+                         slack                                 23.888    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.030ns  (arrival time - required time)
+  Source:                 ref_gain_a1_reg[9]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Destination:            ref_gain_a2_reg[9]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Path Group:             audio_clk_clk_wiz_audio
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (audio_clk_clk_wiz_audio rise@0.000ns - audio_clk_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        0.247ns  (logic 0.115ns (46.559%)  route 0.132ns (53.441%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.115ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.619ns
+    Source Clock Delay      (SCD):    3.809ns
+    Clock Pessimism Removal (CPR):    -0.306ns
+  Clock Net Delay (Source):      1.996ns (routing 1.033ns, distribution 0.963ns)
+  Clock Net Delay (Destination): 2.234ns (routing 1.123ns, distribution 1.111ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287     0.287 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.287    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.287 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436     0.723    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739     1.462 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.312     1.774    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     1.813 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         1.996     3.809    audio_clk
+    SLICE_X9Y142         FDCE                                         r  ref_gain_a1_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y142         FDCE (Prop_DFF2_SLICEL_C_Q)
+                                                      0.115     3.924 r  ref_gain_a1_reg[9]/Q
+                         net (fo=1, routed)           0.132     4.056    ref_gain_a1[9]
+    SLICE_X7Y142         FDCE                                         r  ref_gain_a2_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.355     1.341    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.385 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         2.234     3.619    audio_clk
+    SLICE_X7Y142         FDCE                                         r  ref_gain_a2_reg[9]/C
+                         clock pessimism              0.306     3.925    
+    SLICE_X7Y142         FDCE (Hold_GFF2_SLICEM_C_D)
+                                                      0.102     4.027    ref_gain_a2_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -4.027    
+                         arrival time                           4.056    
+  -------------------------------------------------------------------
+                         slack                                  0.030    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         audio_clk_clk_wiz_audio
+Waveform(ns):       { 0.000 20.345 }
+Period(ns):         40.690
+Sources:            { clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.709         40.690      38.981     RAMB36_X0Y24   record_stream_i/record_fifo/mem_reg_bram_0/CLKARDCLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            0.762         20.345      19.583     SLICE_X10Y132  dac_cdc_upsample_i/upsample_fifo/mem_reg_0_3_0_13/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK          n/a            0.762         20.345      19.583     SLICE_X10Y132  dac_cdc_upsample_i/upsample_fifo/mem_reg_0_3_0_13/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  audio_clk_tx_clk_wiz_audio
+  To Clock:  audio_clk_tx_clk_wiz_audio
+
+Setup :            0  Failing Endpoints,  Worst Slack       17.490ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.055ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        9.897ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             17.490ns  (required time - arrival time)
+  Source:                 audio_rst_n_tx_sync2_reg/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[20]/CE
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_clk_tx_clk_wiz_audio
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.345ns  (audio_clk_tx_clk_wiz_audio rise@20.345ns - audio_clk_tx_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        2.602ns  (logic 0.619ns (23.788%)  route 1.983ns (76.212%))
+  Logic Levels:           4  (LUT2=2 LUT6=2)
+  Clock Path Skew:        -0.079ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.830ns = ( 24.174 - 20.345 ) 
+    Source Clock Delay      (SCD):    3.601ns
+    Clock Pessimism Removal (CPR):    -0.308ns
+  Clock Uncertainty:      0.092ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.170ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.222ns (routing 1.123ns, distribution 1.099ns)
+  Clock Net Delay (Destination): 2.020ns (routing 1.033ns, distribution 0.987ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     1.335    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.379 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.222     3.601    audio_clk_tx
+    SLICE_X9Y129         FDCE                                         r  audio_rst_n_tx_sync2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y129         FDCE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.116     3.717 r  audio_rst_n_tx_sync2_reg/Q
+                         net (fo=4, routed)           0.291     4.007    dac_cdc_upsample_i/upsample_fifo/audio_rst_n_tx
+    SLICE_X7Y127         LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.134     4.141 r  dac_cdc_upsample_i/upsample_fifo/rd_ptr_bin[1]_i_7/O
+                         net (fo=1, routed)           0.169     4.310    audio_clk_gen_tx/audio_active_rst_n_tx
+    SLICE_X8Y126         LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.138     4.448 f  audio_clk_gen_tx/rd_ptr_bin[1]_i_6/O
+                         net (fo=1, routed)           0.049     4.497    dac_cdc_upsample_i/upsample_fifo/rd_valid_reg_1
+    SLICE_X8Y126         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.082     4.579 r  dac_cdc_upsample_i/upsample_fifo/rd_ptr_bin[1]_i_4/O
+                         net (fo=2, routed)           0.110     4.689    dac_cdc_upsample_i/upsample_fifo/fifo_rd_en
+    SLICE_X8Y126         LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.149     4.838 r  dac_cdc_upsample_i/upsample_fifo/rd_ptr_bin[1]_i_1__3/O
+                         net (fo=54, routed)          1.365     6.203    dac_cdc_upsample_i/upsample_fifo/rd_ptr_bin[1]_i_1__3_n_0
+    SLICE_X7Y133         FDCE                                         r  dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[20]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                     20.345    20.345 r  
+    C3                                                0.000    20.345 r  clk_25m (IN)
+                         net (fo=0)                   0.000    20.345    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287    20.632 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000    20.632    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000    20.632 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436    21.068    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739    21.807 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308    22.115    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    22.154 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.020    24.174    dac_cdc_upsample_i/upsample_fifo/CLK
+    SLICE_X7Y133         FDCE                                         r  dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[20]/C
+                         clock pessimism             -0.308    23.866    
+                         clock uncertainty           -0.092    23.774    
+    SLICE_X7Y133         FDCE (Setup_HFF_SLICEM_C_CE)
+                                                     -0.081    23.693    dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[20]
+  -------------------------------------------------------------------
+                         required time                         23.693    
+                         arrival time                          -6.203    
+  -------------------------------------------------------------------
+                         slack                                 17.490    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.055ns  (arrival time - required time)
+  Source:                 dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[29]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            dac_cdc_upsample_i/rd_right_reg[5]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_clk_tx_clk_wiz_audio
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (audio_clk_tx_clk_wiz_audio rise@0.000ns - audio_clk_tx_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        0.171ns  (logic 0.112ns (65.497%)  route 0.059ns (34.503%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.646ns
+    Source Clock Delay      (SCD):    3.837ns
+    Clock Pessimism Removal (CPR):    -0.204ns
+  Clock Net Delay (Source):      2.028ns (routing 1.033ns, distribution 0.995ns)
+  Clock Net Delay (Destination): 2.268ns (routing 1.123ns, distribution 1.145ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287     0.287 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.287    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.287 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436     0.723    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     1.462 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308     1.770    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     1.809 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.028     3.837    dac_cdc_upsample_i/upsample_fifo/CLK
+    SLICE_X9Y128         FDCE                                         r  dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y128         FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.112     3.949 r  dac_cdc_upsample_i/upsample_fifo/g_reset_read.rd_data_reg[29]/Q
+                         net (fo=1, routed)           0.059     4.008    dac_cdc_upsample_i/p_0_in[5]
+    SLICE_X9Y128         FDCE                                         r  dac_cdc_upsample_i/rd_right_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     1.335    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.379 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.268     3.646    dac_cdc_upsample_i/CLK
+    SLICE_X9Y128         FDCE                                         r  dac_cdc_upsample_i/rd_right_reg[5]/C
+                         clock pessimism              0.204     3.850    
+    SLICE_X9Y128         FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.103     3.953    dac_cdc_upsample_i/rd_right_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -3.953    
+                         arrival time                           4.008    
+  -------------------------------------------------------------------
+                         slack                                  0.055    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         audio_clk_tx_clk_wiz_audio
+Waveform(ns):       { 0.000 10.172 }
+Period(ns):         20.345
+Sources:            { clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin   Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     BUFGCE/I  n/a            1.379         20.345      18.966     BUFGCE_X0Y95  clk_wiz_audio_inst/inst/clkout1_buf/I
+Low Pulse Width   Slow    FDCE/C    n/a            0.275         10.172      9.897      SLICE_X7Y127  audio_enable_tx_sync1_reg/C
+High Pulse Width  Slow    FDCE/C    n/a            0.275         10.172      9.897      SLICE_X7Y127  audio_enable_tx_sync1_reg/C
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.266ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.266ns  (required time - arrival time)
+  Source:                 core_arb_i/core/mac0_raw0__0/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core_arb_i/core/gain_mul_raw_reg[62]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        8.311ns  (logic 5.895ns (70.931%)  route 2.416ns (29.069%))
+  Logic Levels:           17  (CARRY8=2 DSP_A_B_DATA=1 DSP_ALU=4 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=4 DSP_PREADD_DATA=1 LUT3=2 LUT4=1)
+  Clock Path Skew:        -0.306ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.149ns = ( 12.149 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.572ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.160ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.305ns (routing 0.754ns, distribution 1.551ns)
+  Clock Net Delay (Destination): 1.933ns (routing 0.689ns, distribution 1.244ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       2.305     2.572    core_arb_i/core/mac0_raw0__0/CLK
+    DSP48E2_X6Y69        DSP_OUTPUT                                   r  core_arb_i/core/mac0_raw0__0/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X6Y69        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_CLK_P[8])
+                                                      0.254     2.826 f  core_arb_i/core/mac0_raw0__0/DSP_OUTPUT_INST/P[8]
+                         net (fo=5, routed)           0.964     3.790    core_arb_i/core/mac0_raw0__1[25]
+    SLICE_X14Y178        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.217     4.007 f  core_arb_i/core/gain_mul_b[2]_i_1/O
+                         net (fo=5, routed)           0.642     4.648    core_arb_i/core/gain_mul_raw0__5/B[2]
+    DSP48E2_X2Y73        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[2]_B2_DATA[2])
+                                                      0.216     4.864 r  core_arb_i/core/gain_mul_raw0__5/DSP_A_B_DATA_INST/B2_DATA[2]
+                         net (fo=1, routed)           0.000     4.864    core_arb_i/core/gain_mul_raw0__5/DSP_A_B_DATA.B2_DATA<2>
+    DSP48E2_X2Y73        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[2]_B2B1[2])
+                                                      0.097     4.961 r  core_arb_i/core/gain_mul_raw0__5/DSP_PREADD_DATA_INST/B2B1[2]
+                         net (fo=1, routed)           0.000     4.961    core_arb_i/core/gain_mul_raw0__5/DSP_PREADD_DATA.B2B1<2>
+    DSP48E2_X2Y73        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[2]_U[33])
+                                                      0.773     5.734 f  core_arb_i/core/gain_mul_raw0__5/DSP_MULTIPLIER_INST/U[33]
+                         net (fo=1, routed)           0.000     5.734    core_arb_i/core/gain_mul_raw0__5/DSP_MULTIPLIER.U<33>
+    DSP48E2_X2Y73        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[33]_U_DATA[33])
+                                                      0.067     5.801 r  core_arb_i/core/gain_mul_raw0__5/DSP_M_DATA_INST/U_DATA[33]
+                         net (fo=1, routed)           0.000     5.801    core_arb_i/core/gain_mul_raw0__5/DSP_M_DATA.U_DATA<33>
+    DSP48E2_X2Y73        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[33]_ALU_OUT[47])
+                                                      0.727     6.528 f  core_arb_i/core/gain_mul_raw0__5/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.528    core_arb_i/core/gain_mul_raw0__5/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X2Y73        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     6.695 r  core_arb_i/core/gain_mul_raw0__5/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.038     6.733    core_arb_i/core/gain_mul_raw0__6/PCIN[47]
+    DSP48E2_X2Y74        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.739     7.472 f  core_arb_i/core/gain_mul_raw0__6/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     7.472    core_arb_i/core/gain_mul_raw0__6/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X2Y74        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     7.639 r  core_arb_i/core/gain_mul_raw0__6/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     7.653    core_arb_i/core/gain_mul_raw0__7/PCIN[47]
+    DSP48E2_X2Y75        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.739     8.392 f  core_arb_i/core/gain_mul_raw0__7/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     8.392    core_arb_i/core/gain_mul_raw0__7/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X2Y75        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     8.559 r  core_arb_i/core/gain_mul_raw0__7/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.038     8.597    core_arb_i/core/gain_mul_raw0__8/PCIN[47]
+    DSP48E2_X2Y76        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[20])
+                                                      0.739     9.336 f  core_arb_i/core/gain_mul_raw0__8/DSP_ALU_INST/ALU_OUT[20]
+                         net (fo=1, routed)           0.000     9.336    core_arb_i/core/gain_mul_raw0__8/DSP_ALU.ALU_OUT<20>
+    DSP48E2_X2Y76        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[20]_P[20])
+                                                      0.146     9.482 r  core_arb_i/core/gain_mul_raw0__8/DSP_OUTPUT_INST/P[20]
+                         net (fo=2, routed)           0.392     9.874    core_arb_i/core/gain_mul_raw0__8_n_85
+    SLICE_X9Y183         LUT3 (Prop_F5LUT_SLICEL_I2_O)
+                                                      0.162    10.036 r  core_arb_i/core/gain_mul_raw[56]_i_3/O
+                         net (fo=2, routed)           0.253    10.290    core_arb_i/core/gain_mul_raw[56]_i_3_n_0
+    SLICE_X9Y183         LUT4 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.186    10.476 r  core_arb_i/core/gain_mul_raw[56]_i_8/O
+                         net (fo=1, routed)           0.012    10.488    core_arb_i/core/gain_mul_raw[56]_i_8_n_0
+    SLICE_X9Y183         CARRY8 (Prop_CARRY8_SLICEL_S[6]_CO[7])
+                                                      0.171    10.659 r  core_arb_i/core/gain_mul_raw_reg[56]_i_1/CO[7]
+                         net (fo=1, routed)           0.030    10.689    core_arb_i/core/gain_mul_raw_reg[56]_i_1_n_0
+    SLICE_X9Y184         CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.161    10.850 r  core_arb_i/core/gain_mul_raw_reg[63]_i_1/O[5]
+                         net (fo=1, routed)           0.033    10.883    core_arb_i/core/gain_mul_raw_reg[63]_i_1_n_10
+    SLICE_X9Y184         FDRE                                         r  core_arb_i/core/gain_mul_raw_reg[62]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r  
+    PS8_X0Y0             PS8                          0.000    10.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       1.933    12.149    core_arb_i/core/pl_clk
+    SLICE_X9Y184         FDRE                                         r  core_arb_i/core/gain_mul_raw_reg[62]/C
+                         clock pessimism              0.116    12.265    
+                         clock uncertainty           -0.160    12.105    
+    SLICE_X9Y184         FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.044    12.149    core_arb_i/core/gain_mul_raw_reg[62]
+  -------------------------------------------------------------------
+                         required time                         12.149    
+                         arrival time                         -10.883    
+  -------------------------------------------------------------------
+                         slack                                  1.266    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/sig_realign_btt_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4/D
+                            (rising edge-triggered cell SRL16E clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.216ns  (logic 0.114ns (52.778%)  route 0.102ns (47.222%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.136ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.392ns
+    Source Clock Delay      (SCD):    2.089ns
+    Clock Pessimism Removal (CPR):    0.167ns
+  Clock Net Delay (Source):      1.873ns (routing 0.689ns, distribution 1.184ns)
+  Clock Net Delay (Destination): 2.125ns (routing 0.754ns, distribution 1.371ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       1.873     2.089    bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/m_axi_s2mm_aclk
+    SLICE_X7Y122         FDRE                                         r  bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/sig_realign_btt_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y122         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.114     2.203 r  bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/sig_realign_btt_reg_reg[1]/Q
+                         net (fo=1, routed)           0.102     2.305    bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/in[1]
+    SLICE_X8Y122         SRL16E                                       r  bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       2.125     2.392    bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/m_axi_s2mm_aclk
+    SLICE_X8Y122         SRL16E                                       r  bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4/CLK
+                         clock pessimism             -0.167     2.225    
+    SLICE_X8Y122         SRL16E (Hold_C5LUT_SLICEM_CLK_D)
+                                                      0.070     2.295    bd_i/axi_dma_0/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/I_SRL_FIFO_RBU_F/DYNSHREG_F_I/INFERRED_GEN.data_reg[3][29]_srl4
+  -------------------------------------------------------------------
+                         required time                         -2.295    
+                         arrival time                           2.305    
+  -------------------------------------------------------------------
+                         slack                                  0.010    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP1ACLK  n/a            3.000         10.000      7.000      PS8_X0Y0  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+Low Pulse Width   Slow    PS8/MAXIGP1ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+High Pulse Width  Slow    PS8/MAXIGP1ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  audio_clk_clk_wiz_audio
+  To Clock:  audio_clk_clk_wiz_audio
+
+Setup :            0  Failing Endpoints,  Worst Slack       36.789ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.168ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             36.789ns  (required time - arrival time)
+  Source:                 audio_rst_n_sync2_reg/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Destination:            dac_peak_i/peak_q23_reg[16]/CLR
+                            (recovery check against rising-edge clock audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            40.690ns  (audio_clk_clk_wiz_audio rise@40.690ns - audio_clk_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        3.635ns  (logic 0.342ns (9.408%)  route 3.293ns (90.592%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.071ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.836ns = ( 44.526 - 40.690 ) 
+    Source Clock Delay      (SCD):    3.601ns
+    Clock Pessimism Removal (CPR):    -0.306ns
+  Clock Uncertainty:      0.101ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.189ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.216ns (routing 1.123ns, distribution 1.093ns)
+  Clock Net Delay (Destination): 2.022ns (routing 1.033ns, distribution 0.989ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.355     1.341    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.385 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         2.216     3.601    audio_clk
+    SLICE_X6Y148         FDCE                                         r  audio_rst_n_sync2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y148         FDCE (Prop_AFF2_SLICEL_C_Q)
+                                                      0.116     3.717 r  audio_rst_n_sync2_reg/Q
+                         net (fo=245, routed)         1.484     5.201    record_stream_i/record_fifo/audio_rst_n
+    SLICE_X16Y134        LUT2 (Prop_B5LUT_SLICEL_I1_O)
+                                                      0.226     5.427 f  record_stream_i/record_fifo/lrclk_d_i_1/O
+                         net (fo=543, routed)         1.809     7.236    dac_peak_i/peak_q23_reg[0]_0
+    SLICE_X8Y137         FDCE                                         f  dac_peak_i/peak_q23_reg[16]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                     40.690    40.690 r  
+    C3                                                0.000    40.690 r  clk_25m (IN)
+                         net (fo=0)                   0.000    40.690    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287    40.977 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000    40.977    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000    40.977 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436    41.413    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739    42.152 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.312    42.464    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    42.503 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         2.022    44.526    dac_peak_i/audio_clk
+    SLICE_X8Y137         FDCE                                         r  dac_peak_i/peak_q23_reg[16]/C
+                         clock pessimism             -0.306    44.219    
+                         clock uncertainty           -0.101    44.118    
+    SLICE_X8Y137         FDCE (Recov_DFF_SLICEM_C_CLR)
+                                                     -0.093    44.025    dac_peak_i/peak_q23_reg[16]
+  -------------------------------------------------------------------
+                         required time                         44.025    
+                         arrival time                          -7.236    
+  -------------------------------------------------------------------
+                         slack                                 36.789    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.168ns  (arrival time - required time)
+  Source:                 audio_rst_n_sync2_reg/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Destination:            output_gain_q23_a1_reg[13]/CLR
+                            (removal check against rising-edge clock audio_clk_clk_wiz_audio  {rise@0.000ns fall@20.345ns period=40.690ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (audio_clk_clk_wiz_audio rise@0.000ns - audio_clk_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        0.165ns  (logic 0.085ns (51.544%)  route 0.080ns (48.456%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.159ns
+    Source Clock Delay      (SCD):    2.364ns
+    Clock Pessimism Removal (CPR):    -0.220ns
+  Clock Net Delay (Source):      1.209ns (routing 0.619ns, distribution 0.590ns)
+  Clock Net Delay (Destination): 1.324ns (routing 0.673ns, distribution 0.651ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.172     0.172 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.172    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.172 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.212     0.384    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.566     0.950 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.182     1.132    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.023     1.155 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         1.209     2.364    audio_clk
+    SLICE_X6Y148         FDCE                                         r  audio_rst_n_sync2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y148         FDCE (Prop_AFF2_SLICEL_C_Q)
+                                                      0.085     2.449 r  audio_rst_n_sync2_reg/Q
+                         net (fo=245, routed)         0.080     2.529    audio_rst_n
+    SLICE_X6Y148         FDCE                                         f  output_gain_q23_a1_reg[13]/CLR  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.358     0.358 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.358    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.358 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.322     0.680    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.079     0.601 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.208     0.809    clk_wiz_audio_inst/inst/audio_clk_clk_wiz_audio
+    BUFGCE_X0Y94         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.026     0.835 r  clk_wiz_audio_inst/inst/clkout2_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=903, routed)         1.324     2.159    audio_clk
+    SLICE_X6Y148         FDCE                                         r  output_gain_q23_a1_reg[13]/C
+                         clock pessimism              0.220     2.379    
+    SLICE_X6Y148         FDCE (Remov_EFF_SLICEL_C_CLR)
+                                                     -0.018     2.361    output_gain_q23_a1_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -2.361    
+                         arrival time                           2.529    
+  -------------------------------------------------------------------
+                         slack                                  0.168    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  audio_clk_tx_clk_wiz_audio
+  To Clock:  audio_clk_tx_clk_wiz_audio
+
+Setup :            0  Failing Endpoints,  Worst Slack       18.868ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.250ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             18.868ns  (required time - arrival time)
+  Source:                 audio_enable_tx_sync2_reg/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            dac_cdc_upsample_i/rd_left_reg[10]/CLR
+                            (recovery check against rising-edge clock audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            20.345ns  (audio_clk_tx_clk_wiz_audio rise@20.345ns - audio_clk_tx_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        1.216ns  (logic 0.272ns (22.370%)  route 0.944ns (77.630%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        -0.076ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.841ns = ( 24.186 - 20.345 ) 
+    Source Clock Delay      (SCD):    3.609ns
+    Clock Pessimism Removal (CPR):    -0.308ns
+  Clock Uncertainty:      0.092ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.170ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.230ns (routing 1.123ns, distribution 1.107ns)
+  Clock Net Delay (Destination): 2.032ns (routing 1.033ns, distribution 0.999ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.538     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.538    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.538 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.551     1.089    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     0.986 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     1.335    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.379 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.230     3.609    audio_clk_tx
+    SLICE_X7Y127         FDCE                                         r  audio_enable_tx_sync2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y127         FDCE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     3.727 r  audio_enable_tx_sync2_reg/Q
+                         net (fo=2, routed)           0.216     3.943    dac_cdc_upsample_i/upsample_fifo/audio_enable_tx_sync2
+    SLICE_X7Y127         LUT2 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.154     4.097 f  dac_cdc_upsample_i/upsample_fifo/rd_ptr_bin[1]_i_3/O
+                         net (fo=170, routed)         0.728     4.825    dac_cdc_upsample_i/audio_enable_tx_sync2_reg
+    SLICE_X8Y132         FDCE                                         f  dac_cdc_upsample_i/rd_left_reg[10]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                     20.345    20.345 r  
+    C3                                                0.000    20.345 r  clk_25m (IN)
+                         net (fo=0)                   0.000    20.345    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.287    20.632 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000    20.632    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000    20.632 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.436    21.068    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739    21.807 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308    22.115    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    22.154 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         2.032    24.186    dac_cdc_upsample_i/CLK
+    SLICE_X8Y132         FDCE                                         r  dac_cdc_upsample_i/rd_left_reg[10]/C
+                         clock pessimism             -0.308    23.878    
+                         clock uncertainty           -0.092    23.786    
+    SLICE_X8Y132         FDCE (Recov_DFF2_SLICEM_C_CLR)
+                                                     -0.093    23.693    dac_cdc_upsample_i/rd_left_reg[10]
+  -------------------------------------------------------------------
+                         required time                         23.693    
+                         arrival time                          -4.825    
+  -------------------------------------------------------------------
+                         slack                                 18.868    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.250ns  (arrival time - required time)
+  Source:                 audio_rst_n_tx_sync2_reg/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            audio_enable_tx_sync1_reg/CLR
+                            (removal check against rising-edge clock audio_clk_tx_clk_wiz_audio  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (audio_clk_tx_clk_wiz_audio rise@0.000ns - audio_clk_tx_clk_wiz_audio rise@0.000ns)
+  Data Path Delay:        0.283ns  (logic 0.085ns (30.038%)  route 0.198ns (69.962%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.051ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.165ns
+    Source Clock Delay      (SCD):    2.368ns
+    Clock Pessimism Removal (CPR):    -0.255ns
+  Clock Net Delay (Source):      1.215ns (routing 0.619ns, distribution 0.596ns)
+  Clock Net Delay (Destination): 1.334ns (routing 0.673ns, distribution 0.661ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.172     0.172 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.172    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.172 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.212     0.384    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.566     0.950 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.180     1.130    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.023     1.153 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         1.215     2.368    audio_clk_tx
+    SLICE_X9Y129         FDCE                                         r  audio_rst_n_tx_sync2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y129         FDCE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.085     2.453 r  audio_rst_n_tx_sync2_reg/Q
+                         net (fo=4, routed)           0.198     2.651    audio_rst_n_tx
+    SLICE_X7Y127         FDCE                                         f  audio_enable_tx_sync1_reg/CLR  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_tx_clk_wiz_audio rise edge)
+                                                      0.000     0.000 r  
+    C3                                                0.000     0.000 r  clk_25m (IN)
+                         net (fo=0)                   0.000     0.000    clk_wiz_audio_inst/inst/clkin1_ibuf/I
+    C3                   INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.358     0.358 r  clk_wiz_audio_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.358    clk_wiz_audio_inst/inst/clkin1_ibuf/OUT
+    C3                   IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.358 r  clk_wiz_audio_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.322     0.680    clk_wiz_audio_inst/inst/clk_in1_clk_wiz_audio
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.079     0.601 r  clk_wiz_audio_inst/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.204     0.805    clk_wiz_audio_inst/inst/audio_clk_tx_clk_wiz_audio
+    BUFGCE_X0Y95         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.026     0.831 r  clk_wiz_audio_inst/inst/clkout1_buf/O
+    X0Y2 (CLOCK_ROOT)    net (fo=174, routed)         1.334     2.165    audio_clk_tx
+    SLICE_X7Y127         FDCE                                         r  audio_enable_tx_sync1_reg/C
+                         clock pessimism              0.255     2.419    
+    SLICE_X7Y127         FDCE (Remov_EFF_SLICEM_C_CLR)
+                                                     -0.018     2.401    audio_enable_tx_sync1_reg
+  -------------------------------------------------------------------
+                         required time                         -2.401    
+                         arrival time                           2.651    
+  -------------------------------------------------------------------
+                         slack                                  0.250    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        6.517ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.151ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             6.517ns  (required time - arrival time)
+  Source:                 dma_reset_ctrl_i/release_sync_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            core_arb_i/core/u_gain_div/gain_q23_reg[2]/CLR
+                            (recovery check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        3.142ns  (logic 0.158ns (5.029%)  route 2.984ns (94.971%))
+  Logic Levels:           1  (BUFGCE=1)
+  Clock Path Skew:        -0.088ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.150ns = ( 12.150 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.355ns
+    Clock Pessimism Removal (CPR):    0.116ns
+  Clock Uncertainty:      0.160ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.088ns (routing 0.754ns, distribution 1.334ns)
+  Clock Net Delay (Destination): 1.934ns (routing 0.689ns, distribution 1.245ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       2.088     2.355    dma_reset_ctrl_i/pl_clk
+    SLICE_X8Y148         FDCE                                         r  dma_reset_ctrl_i/release_sync_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y148         FDCE (Prop_CFF2_SLICEM_C_Q)
+                                                      0.114     2.469 r  dma_reset_ctrl_i/release_sync_reg[3]/Q
+                         net (fo=25, routed)          1.303     3.772    dma_reset_ctrl_i/release_sync[3]_bufg_place
+    BUFGCE_X0Y50         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.816 r  dma_reset_ctrl_i/release_sync_reg[3]_bufg_place/O
+                         net (fo=1230, routed)        1.681     5.496    core_arb_i/core/u_gain_div/rem_r_reg[63]_inv
+    SLICE_X8Y185         FDCE                                         f  core_arb_i/core/u_gain_div/gain_q23_reg[2]/CLR  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r  
+    PS8_X0Y0             PS8                          0.000    10.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       1.934    12.150    core_arb_i/core/u_gain_div/pl_clk
+    SLICE_X8Y185         FDCE                                         r  core_arb_i/core/u_gain_div/gain_q23_reg[2]/C
+                         clock pessimism              0.116    12.266    
+                         clock uncertainty           -0.160    12.106    
+    SLICE_X8Y185         FDCE (Recov_HFF2_SLICEM_C_CLR)
+                                                     -0.093    12.013    core_arb_i/core/u_gain_div/gain_q23_reg[2]
+  -------------------------------------------------------------------
+                         required time                         12.013    
+                         arrival time                          -5.496    
+  -------------------------------------------------------------------
+                         slack                                  6.517    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.151ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDPE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>
+                            (removal check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.180ns  (logic 0.086ns (47.856%)  route 0.094ns (52.144%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.047ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.447ns
+    Source Clock Delay      (SCD):    1.301ns
+    Clock Pessimism Removal (CPR):    0.099ns
+  Clock Net Delay (Source):      1.150ns (routing 0.410ns, distribution 0.740ns)
+  Clock Net Delay (Destination): 1.260ns (routing 0.445ns, distribution 0.815ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       1.150     1.301    <hidden>
+    SLICE_X6Y190         FDPE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y190         FDPE (Prop_DFF2_SLICEL_C_Q)
+                                                      0.086     1.387 f  <hidden>
+                         net (fo=21, routed)          0.094     1.480    <hidden>
+    SLICE_X3Y190         FDPE                                         f  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y72        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=14576, routed)       1.260     1.447    <hidden>
+    SLICE_X3Y190         FDPE                                         r  <hidden>
+                         clock pessimism             -0.099     1.347    
+    SLICE_X3Y190         FDPE (Remov_HFF_SLICEL_C_PRE)
+                                                     -0.018     1.329    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -1.329    
+                         arrival time                           1.480    
+  -------------------------------------------------------------------
+                         slack                                  0.151    
+
+
+
+
+

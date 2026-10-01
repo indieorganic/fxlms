@@ -17,10 +17,12 @@
 // anc_fxlms_24k_bram assumes its own rst_n is already clean.
 module audio_cdc_fifo #(
   parameter int WIDTH = 48,
-  parameter int DEPTH_LOG2 = 2 // 4 entries -- one atomic frame of slack is
-                                // enough for this project's use (audio_clk
-                                // and pl_clk free-run independently but at
-                                // a fixed, non-jittering ratio once locked)
+  // Four entries suffice for the fixed clock ratios of the core audio path.
+  parameter int DEPTH_LOG2 = 2,
+  // Large FIFOs need an unreset memory read register for block-RAM inference.
+  // With 0, rd_data is unspecified until rd_valid; pointer/valid reset stays
+  // unchanged. Default preserves the legacy reset value for other consumers.
+  parameter bit RESET_READ_DATA = 1
 ) (
   input  logic wr_clk,
   input  logic wr_rst_n,
@@ -62,13 +64,33 @@ module audio_cdc_fifo #(
     bin2gray = b ^ (b >> 1);
   endfunction
 
+  // Keep RAM access in purely clocked processes. Asynchronous reset on the
+  // read data prevents Vivado from inferring a dual-clock block RAM.
+  always_ff @(posedge wr_clk) begin
+    if (wr_rst_n && wr_en && !wr_full)
+      mem[wr_ptr_bin[DEPTH_LOG2-1:0]] <= wr_data;
+  end
+  generate
+    if (RESET_READ_DATA) begin : g_reset_read
+      always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+        if (!rd_rst_n) rd_data <= '0;
+        else if (rd_en && !rd_empty)
+          rd_data <= mem[rd_ptr_bin[DEPTH_LOG2-1:0]];
+      end
+    end else begin : g_ram_read
+      always_ff @(posedge rd_clk) begin
+        if (rd_rst_n && rd_en && !rd_empty)
+          rd_data <= mem[rd_ptr_bin[DEPTH_LOG2-1:0]];
+      end
+    end
+  endgenerate
+
   // -------- write domain --------
   always_ff @(posedge wr_clk or negedge wr_rst_n) begin
     if (!wr_rst_n) begin
       wr_ptr_bin <= '0;
       wr_ptr_gray <= '0;
     end else if (wr_en && !wr_full) begin
-      mem[wr_ptr_bin[DEPTH_LOG2-1:0]] <= wr_data;
       wr_ptr_bin  <= wr_ptr_bin + 1'b1;
       wr_ptr_gray <= bin2gray(wr_ptr_bin + 1'b1);
     end
@@ -98,19 +120,17 @@ module audio_cdc_fifo #(
   // one-cycle BRAM-read latency convention this project's core already
   // uses for u_hist/shat/w_ctrl (address registered one cycle before the
   // data is valid). rd_valid pulses exactly that one cycle, generated in
-  // this same always_ff from the same condition as rd_data itself, so a
+  // the pointer process from the same condition as rd_data itself, so a
   // consumer never has to externally reconstruct "is rd_data fresh yet" --
   // it just waits for rd_valid.
   always_ff @(posedge rd_clk or negedge rd_rst_n) begin
     if (!rd_rst_n) begin
       rd_ptr_bin <= '0;
       rd_ptr_gray <= '0;
-      rd_data <= '0;
       rd_valid <= 1'b0;
     end else begin
       rd_valid <= 1'b0;
       if (rd_en && !rd_empty) begin
-        rd_data <= mem[rd_ptr_bin[DEPTH_LOG2-1:0]];
         rd_ptr_bin  <= rd_ptr_bin + 1'b1;
         rd_ptr_gray <= bin2gray(rd_ptr_bin + 1'b1);
         rd_valid <= 1'b1;

@@ -81,6 +81,7 @@ module kr260_axil_regs #(
   // never also blow away an in-flight ANC/Phase4 session, and vice versa.
   output logic         wav_replay_enable,
   output logic         wav_record_enable,
+  output logic [31:0]  wav_record_frames,
   output logic         wav_fabric_reset,
 
   // Coefficient load (to fxlms_core_arbiter).
@@ -161,6 +162,9 @@ module kr260_axil_regs #(
   localparam int CW_WAV_CTRL            = 8'h94; // bit0 wav_replay_enable, bit1 wav_record_enable, bit2 wav_fabric_reset (kr260_axil_dma_top.sv)
   localparam int CW_REF_INPUT_GAIN      = 8'h98; // unsigned Q16.16, 0..16x, unity=0x10000
   localparam int CW_ERR_INPUT_GAIN      = 8'h9C; // unsigned Q16.16, 0..16x, unity=0x10000
+
+  localparam int SW_RECORD_CAPS = 8'hA0; // "REC2": 256-frame packets, finite capture
+  localparam int CW_RECORD_FRAMES = 8'hA4; // raw ADC stereo frames, 0 disables writes
 
   // ---------------------------------------------------------------------
   // STATUS word map (this module drives on read, PS read-only), byte
@@ -281,6 +285,7 @@ module kr260_axil_regs #(
       id_enable_r <= '0; watchdog_cycles_r <= '0; coef_data_r <= '0;
       shat_read_addr_r <= '0; record_source_raw_r <= '0;
       loopback_ctrl_r <= '0; // loopback disabled out of reset
+      wav_record_frames <= 0;
       wav_ctrl_r <= '0; // WAV replay/record disabled out of reset
       ref_input_gain_r <= 32'h0001_0000;
       err_input_gain_r <= 32'h0001_0000;
@@ -322,6 +327,7 @@ module kr260_axil_regs #(
           CW_P4_X_IN:           p4_x_in_r <= WDATA;
           CW_P4_D_IN:           p4_d_in_r <= WDATA;
           CW_WAV_CTRL:          wav_ctrl_r <= WDATA;
+          CW_RECORD_FRAMES:     if (!wav_ctrl_r[1]) wav_record_frames <= WDATA;
           CW_REF_INPUT_GAIN:    ref_input_gain_r <= WDATA > 32'h0010_0000 ? 32'h0010_0000 : WDATA;
           CW_ERR_INPUT_GAIN:    err_input_gain_r <= WDATA > 32'h0010_0000 ? 32'h0010_0000 : WDATA;
 
@@ -446,6 +452,8 @@ module kr260_axil_regs #(
       CW_P4_X_IN:             rdata = p4_x_in_r;
       CW_P4_D_IN:             rdata = p4_d_in_r;
       CW_WAV_CTRL:            rdata = wav_ctrl_r;
+      SW_RECORD_CAPS:         rdata = 32'h5245_4332;
+      CW_RECORD_FRAMES:       rdata = wav_record_frames;
       CW_REF_INPUT_GAIN:      rdata = ref_input_gain_r;
       CW_ERR_INPUT_GAIN:      rdata = err_input_gain_r;
 

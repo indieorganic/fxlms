@@ -664,7 +664,8 @@ contains left/right 24-bit ADC samples and an ANC-on marker in padding
 bit 24. The tool copies received frames into DDR-backed arrays and
 writes two WAVs plus the marker boundaries afterward. `i2s_record_stream`
 now gates audio-domain FIFO writes with synchronized record enable, so
-the FIFO does not overflow once the requested capture finishes.
+the FIFO stays quiet while record enable is low. Exact hardware capture
+termination is added by the REC2 correction in section 14 below.
 
 Verified on `192.168.2.224` with a quiet 300 Hz stereo tone from the
 host line output into the I2S2 ADC. A full 30-second run captured
@@ -684,3 +685,41 @@ capture and live processing, **not acoustic attenuation**. Use the
 physical microphones and speakers and a newly identified `shat` for
 the measurement procedure in
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
+
+
+## 14. REC2 recording FIFO correction (2026-09-30)
+
+The acoustic tests exposed recording loss from the 16-frame FIFO and
+one-frame DMA transactions. A second issue was the time between collecting
+the requested frames and software clearing record enable: ADC writes could
+continue and overflow even after a complete prefix had been captured.
+
+The combined top now uses 256-frame packets, a 4096-frame FIFO implemented
+with six RAMB36 tiles, and a hardware frame limit. The final partial packet
+also carries TLAST. The matching tool arms the limit, checks the REC2
+capability register, and rejects overflow in every recording command.
+The shared FIFO has an optional unreset memory-read register to permit
+block-RAM inference; its pointers and valid flag retain their resets.
+See `kr260_axil_dma_design_report.md` section 3.7 for the interface details.
+
+Packet/stall, legacy record, playback, DAC CDC, and register simulations
+passed using Verilator (the Xcelium environment is absent on this host).
+Vivado 2024.2 built the candidate with setup/hold slack of 1.266/0.010 ns.
+The tool compiled on the aarch64 board and correctly rejected the old image.
+
+The candidate is in `kr260_dma/fpga/app_axil_dma_rec2/`, with matching XSA
+`kr260_dma/fpga/kr260_axil_dma_rec2_top.xsa`. Evidence and a prepared board
+validation script are in `lab/results/2026-09-30_fifo_fix/`. The board's IP changed to 192.168.1.138; the image was loaded there on
+2026-10-01 as `kr260_axil_dma_rec2`. The matching tool is
+`~/kr260_axil_dma/rec2_test/kr260_anc_tool`.
+
+Selftest, bit-exact Phase4 (0/48000 Y/E mismatches), record lengths
+1/256/513/48000/720000, ten 50 ms process pauses, and a 400 ms pause across
+capture termination all passed with zero recording overflow. Low-gain live
+loopback, play, and WAV loopback also completed. Two live-record attempts
+failed with `live_faults=0x4` while recording overflow remained zero.
+These runs are invalid for ANC measurements. Full live-ANC acceptance has
+therefore not passed; the previous normal app/tool were retained while the
+REC2 app remains loaded. Logs and `validation.json` preserve both failed
+attempts and the passing transport checks. The known playback sticky
+underflow appeared after WAV playback.

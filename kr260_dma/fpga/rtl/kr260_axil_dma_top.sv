@@ -97,6 +97,7 @@ module kr260_axil_dma_top (
   wire heartbeat, record_source_raw;
   wire loopback_enable, loopback_error_select;
   wire wav_replay_enable, wav_record_enable, wav_fabric_reset;
+  wire [31:0] wav_record_frames;
   wire load_shat;
   wire [9:0] shat_load_addr, shat_read_addr;
   wire signed [23:0] shat_load_data;
@@ -141,7 +142,7 @@ module kr260_axil_dma_top (
     .watchdog_cycles(watchdog_cycles), .heartbeat(heartbeat), .record_source_raw(record_source_raw),
     .loopback_enable(loopback_enable), .loopback_error_select(loopback_error_select),
     .wav_replay_enable(wav_replay_enable), .wav_record_enable(wav_record_enable),
-    .wav_fabric_reset(wav_fabric_reset),
+    .wav_fabric_reset(wav_fabric_reset), .wav_record_frames(wav_record_frames),
     .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data),
     .busy(busy), .audio_clk_locked(audio_clk_locked_pl),
@@ -333,12 +334,13 @@ module kr260_axil_dma_top (
       anc_marker_a2 <= anc_marker_a1;
     end
   end
-  i2s_record_stream #(.DW(24)) record_stream_i (
+  i2s_record_stream #(.DW(24), .PACKET_FRAMES(256),
+    .FIFO_DEPTH_LOG2(12), .FINITE_CAPTURE(1)) record_stream_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .sample_left(adc_left_q23), .sample_right(adc_right_q23),
     .sample_valid(adc_frame_valid), .anc_active(anc_marker_a2),
     .clk(pl_clk), .rst_n(wav_resetn),
-    .enable(wav_record_enable), .m_tdata(dma_s2mm_tdata),
+    .enable(wav_record_enable), .frame_limit(wav_record_frames), .m_tdata(dma_s2mm_tdata),
     .m_tvalid(dma_s2mm_tvalid), .m_tready(dma_s2mm_tready),
     .m_tlast(dma_s2mm_tlast), .fifo_overflow(record_fifo_overflow_raw),
     .fifo_underflow(record_fifo_underflow)
