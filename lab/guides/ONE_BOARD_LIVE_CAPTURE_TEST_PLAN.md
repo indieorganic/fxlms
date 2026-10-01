@@ -15,22 +15,43 @@ Use one KR260 with `kr260_axil_dma`, one Pmod I2S2 on PMOD1, and `kr260_anc_tool
 
 The new `live-record` command captures both raw ADC channels while live FxLMS runs. The board's S2MM DMA writes each stereo frame into DDR-backed memory; frame bit 24 marks when ANC was enabled. The command saves `<base>_left.wav`, `<base>_right.wav`, and `<base>_markers.txt`. It records three seconds of ANC-off baseline, `-t` seconds of ANC, then three seconds of ANC-off baseline. `-t` must be 1–24, so the requested capture is at most 30 seconds. This path requires a rebuilt bitstream and on-board tool; older deployed builds do not support it.
 
+Apply the proposed [physical setup and identification gates](LAB_GUIDE.md#9-proposed-acoustic-setup-adjustments-2026-10-01)
+before the next test: fixed mounts, reference mic near the noise source, error
+mic near the ANC speaker, analog headroom, and a quiet identification interval.
+The distances and SNR/repeatability targets there are initial lab targets.
+Digital microphone attenuation does not prevent analog/ADC clipping.
+
+For the next 440 Hz trial, follow the [speaker/microphone adjustment order](LAB_GUIDE.md#immediate-speaker-volume-and-microphone-gain-adjustments):
+reduce error-mic **analog** gain by about 6 dB initially, leave reference-mic
+analog gain unchanged, and hold the host tone at 6% full-scale PCM peak with
+unchanged host sink/stream volume. Improve ANC-speaker proximity first;
+increase its amplifier level gradually only if the probe remains weak.
+Check raw peaks around -12 to -6 dBFS with zero clipping, then reidentify
+before running ANC. Do not interpret the estimated 10× path mismatch as a
+speaker-volume multiplier.
+
 ## Preflight
 
 1. Confirm the new app and tool revisions are deployed. Run `status`, `selftest`, and `clock-check`; require the expected version, `SELFTEST_PASS`, and audio clock lock. Use `scripts/find_uio.sh` to locate the current register and DMA UIO devices. In unattended SSH, use the individual commands with the [RUNBOOK.md](RUNBOOK.md) `sudo -S` pattern.
 2. With both amplifiers low, use `monitor -t 10` to check the reference peak and tap each mic separately. Record a short stereo WAV with `record` to verify that the left and right channels are connected correctly and neither clips. `adc_peak_q23` alone measures only the reference channel.
-3. Stop the host noise. Run `identify -t 30 -o shat.hex` in a quiet room. Confirm `id_completed` rises and the coefficient file exists. Repeat identification after moving a mic or speaker or changing the antinoise amplifier gain.
+3. Stop the host noise and run identification with explicit gains matching the planned experiment, for example `identify -t 30 -o shat.hex -g 2097152 --ref-gain 0.5 --err-gain 0.5` (append the discovered UIO arguments). Require rising `id_completed`, nonzero DAC probe, zero faults and nonzero coefficients. These checks establish operation, not path accuracy. Repeat identification three times and independently check gain at 300/440 Hz; compare phase only with calibrated timing. Reidentify after changing position, analog gain, or input gain.
 
 ## Acoustic trial
 
 1. Play a repeatable host WAV through the **host speaker**, starting with a modest 200–500 Hz tone, then a broader band-limited noise file. Keep host volume and microphone preamp gains fixed. Set the input peak below clipping; roughly −12 to −6 dBFS is a starting target.
-2. Start the live capture with reduced output gain first, then increase cautiously if output is clean:
+2. Start live capture with reduced output gain and the validated identification/gain convention:
 
    ```bash
-   sudo ./kr260_anc_tool live-record -t 20 -s shat.hex -o trial01 -g 1000000 -r /dev/uioREG -u /dev/uioDMA
+   sudo ./kr260_anc_tool live-record -t 12 -s shat.hex -o trial01 -g -2097152 --ref-gain 0.5 --err-gain 0.5 -r /dev/uioREG -u /dev/uioDMA
    ```
 
-   `-g` is Q1.23; 8388608 is unity. The command must keep the host noise running for the entire baseline → ANC → baseline interval. Stop if antinoise becomes harsh or clips.
+   This example repeats the reversed -0.25 output convention of the latest
+   experiment with +0.25 identification gain; polarity must be validated for
+   the setup. `-g` is signed Q1.23 (`2097152` is +0.25; `8388607` is the
+   largest positive value, just below unity). Keep identification/live gain
+   ratios explicit, and do not apply the identification gain twice in the
+   plant model. The host tone must run throughout the baseline → ANC →
+   baseline interval. Stop if antinoise becomes harsh or clips.
 3. Verify the two WAV files have equal frame counts, neither channel clips, `wav_record_ovf=0`, and `live_faults=0x0`. Read `anc_first_frame` and `anc_last_frame` from the marker file. Both must lie inside the capture, with nonzero baseline on each side. A missing or fragmented marker invalidates the trial.
 4. Repeat at least three times for each stimulus, holding placement and levels fixed. Save the exact noise WAV, tool output, coefficients, capture files, and positions/gains with each trial.
 
@@ -41,3 +62,11 @@ Use equal-length steady windows of the **same** error-mic recording before and d
 ## Acceptance gates
 
 Before relying on an acoustic measurement, verify the new record-marker packing and FIFO path in RTL simulation; rebuild the combined bitstream; compile `kr260_anc_tool.c` on the KR260; run the existing `selftest`, Phase 4, loopback, WAV play/record regressions; and perform a real 30-second live capture without record overflow, DMA timeout, marker gaps, or ANC faults. Compare the raw channels from `live-record` against the existing `record` command in a stable diagnostic setup. A clean x86 compile or RTL unit test alone does not establish board operation.
+
+
+The 2026-10-01 440 Hz result is evidence of partial tone cancellation, not a
+full acceptance pass: total RMS increased and six raw error samples clipped.
+Its [hardware/MATLAB investigation](../results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/README.md)
+shows why the controller's `shat` must not automatically be treated as the
+true physical plant. Additional synchronized DAC/microphone capture remains
+a proposed instrumentation improvement.

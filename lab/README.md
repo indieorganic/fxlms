@@ -1,6 +1,6 @@
 # KR260 laboratory files
 
-- `guides/` contains the remote operation runbook and physical lab guide.
+- `guides/` contains the remote operation runbook and physical lab guide. See [proposed acoustic setup adjustments](guides/LAB_GUIDE.md#9-proposed-acoustic-setup-adjustments-2026-10-01) for placement, analog gain staging, identification checks, and instrumentation recommendations from the 440 Hz investigation.
 - `guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md` covers simultaneous live ANC and 30-second stereo capture on one KR260.
 - `guides/HOST_AUDIO_CLOSED_LOOP_TEST_PLAN.md` covers a cable-only KR260/host test with a MATLAB-emulated error microphone and secondary path.
 - `scripts/board_scripts/` contains scripts deployed with the KR260 board bundle.

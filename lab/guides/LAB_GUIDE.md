@@ -9,6 +9,13 @@ board), see `RUNBOOK.md` in this same directory -- this guide is the
 physical/procedural complement to it and assumes the same board
 inventory and access pattern described there.
 
+For current real-microphone work, use the combined REC2 image and matching
+`kr260_anc_tool` described in [RUNBOOK.md](RUNBOOK.md). Sections below retain
+some standalone-tool examples. The latest proposed physical setup and
+measurement gates are in [section 9](#9-proposed-acoustic-setup-adjustments-2026-10-01);
+follow the [one-board capture plan](ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md) for
+simultaneous microphone recording and ANC.
+
 ## 1. Hardware needed
 
 - A Kria KR260 starter kit.
@@ -433,3 +440,129 @@ Once pattern 1 is aligned, later patterns (broadband noise, real
 recorded environmental noise) follow the same shape -- swap the tone WAV
 and the `freq_hz`-specific FFT/phase-fit checks in step 8 for whatever's
 appropriate to the new stimulus; steps 1-7 are unchanged.
+
+
+## 9. Proposed acoustic setup adjustments (2026-10-01)
+
+These are proposed starting settings, not an already validated geometry or
+a guarantee of attenuation. Prioritize repeatable secondary-path identification
+and unclipped acquisition before increasing host noise volume.
+
+### Evidence motivating the adjustments
+
+The 440 Hz trial measured 2.66 dB tone reduction, but overall error-mic RMS
+increased 0.17 dB and six raw error samples clipped. RTL replay of all 287850
+ANC input pairs matched the MATLAB controller outputs exactly. The saved
+`shat` predicted an effective 440 Hz gain of 0.567, while an independent
+speaker probe suggested approximately 0.050–0.060. Using that measured
+physical gain, while keeping the original controller coefficients, brought
+MATLAB's predicted reduction from 46.36 dB to 3.41 dB; recorded-input replay
+gave 2.73 dB. See the [full investigation](../results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/README.md).
+
+The independent probe had background noise and a sticky playback-underflow
+flag, so its gain estimate is approximate. The cause of the identification
+mismatch is not established. Do not simply scale all hardware coefficients
+by 0.1 based on this single-frequency result.
+
+### Placement and gain staging
+
+| Item | Proposed initial adjustment | Check |
+|---|---|---|
+| Reference mic | Place 5–10 cm from the host noise speaker, away from the ANC speaker | Strong host-noise pickup; little antinoise contamination |
+| Error mic | Place 10–20 cm from the ANC speaker at the intended quiet point | Strong, repeatable secondary-path response |
+| Host noise speaker | Start 60–100 cm from the error mic | Reference detects disturbance early enough for cancellation |
+| Mounting | Clamp mics/speakers, mark positions and amplifier knobs | Nothing moves between identification and ANC |
+| Error-mic analog preamp | Initially reduce gain by about 6 dB, then measure raw peaks | No ADC clipping, including with both speakers active |
+| Room | Quiet, no conversation or moving objects; avoid reflective corners | Stable background and path between repeated measurements |
+
+Distances must be adjusted to the measured end-to-end delay. The reference
+must provide sufficient acoustic advance for the ADC, processing, DAC and
+speaker-to-error-mic delays; physical spacing alone is not proof. Also check
+acoustic feedback from the ANC speaker to the reference microphone. These
+are established feedforward ANC considerations; see [Analog Devices' ANC
+example](https://www.analog.com/en/resources/analog-dialogue/articles/adaptively-cancelling-server-fan-noise.html).
+
+Use fixed-gain microphone preamps and disable automatic gain control, noise
+suppression and speaker enhancements wherever present. Keep left/tip as
+`ref_mic` and right/ring as `err_mic`. Inspect both **raw** WAV channels;
+start with peaks around -12 to -6 dBFS during the loudest intended condition.
+Digital `--err-gain 0.5` cannot repair clipping at the ADC or in the preamp.
+Lower analog gain creates headroom but does not itself improve acoustic SNR;
+reduce background or improve speaker/mic placement to improve SNR.
+
+### Immediate speaker-volume and microphone-gain adjustments
+
+Apply these in order for the next 440 Hz trial. These are starting adjustments
+requiring measurement, not changes already applied to the lab hardware.
+
+| Control | Initial action | Reason |
+|---|---|---|
+| Error-mic analog preamp | Reduce gain by approximately 6 dB, then inspect raw WAV peaks | Six raw error samples clipped in the last ANC trial |
+| Reference-mic analog preamp | Leave unchanged initially | The last reference recording did not clip |
+| Host noise output | Keep the 440 Hz WAV at 6% full-scale peak and retain the recorded host sink/stream volume | Hold the disturbance constant while calibrating the secondary path |
+| ANC speaker | First improve proximity to the error mic; increase amplifier volume gradually only if the identification probe remains weak relative to background | Improve probe audibility at the error mic without unnecessary level increases |
+| Digital microphone gains | Keep `--ref-gain 0.5 --err-gain 0.5` initially and record them explicitly | Preserve the experiment's processing settings; these do not prevent analog/ADC clipping |
+
+A 6 dB gain reduction is approximately half the voltage gain, not necessarily
+half the knob travel. The host's 6% value is the generated tone's PCM peak,
+not a recommendation to set the operating-system volume slider to 6%.
+
+After each adjustment, check both raw microphone channels with the relevant
+sources active, aiming initially for peaks around -12 to -6 dBFS and zero
+clipped samples. Lower the analog input level further if needed. Do not
+increase the host noise level to compensate for lower error-mic gain.
+
+Once final microphone gains, speaker volume and positions are set, repeat
+secondary-path identification before ANC, then freeze those settings for
+comparison runs. Retain the documented identification/live digital output
+gain convention unless deliberately testing a separately validated change.
+**The approximate 10× path-gain mismatch is not an instruction to raise the
+ANC speaker volume 10×.** It indicates that the path estimate needs validation.
+
+### Identification and acceptance sequence
+
+1. Fix positions and analog gains; record a photo, distances, mic orientations,
+   preamp settings and speaker amplifier settings. Record the exact host WAV,
+   its amplitude, host sink/stream volume, and any audio processing settings.
+2. Record silence and each source separately. Verify channel mapping, raw
+   peaks and background noise. Record a short combined-source trial to check
+   headroom before a full ANC run.
+3. Stop the host noise and identify the final ANC-speaker-to-error-mic path
+   in a quiet room. Seek probe response roughly 10–15 dB above background
+   in the test band as an initial engineering target, without clipping.
+   Improve proximity/background first; if a gain changes, identify again.
+4. Repeat identification three times. Validate the resulting response with
+   independent probes at both 300 and 440 Hz. As initial repeatability goals,
+   seek agreement within 1–2 dB in gain and about 10–15 degrees in phase.
+   Phase comparison requires synchronized, delay-calibrated playback/capture;
+   the earlier WAV probe established approximate magnitude only. These are
+   proposed lab gates, not claimed measured performance or a universal standard.
+5. Keep ADC gains and amplifier settings fixed between identification and ANC.
+   Record identification and live DAC gains separately, including polarity.
+   The current experiment uses +0.25 for identification and -0.25 for live
+   output; this reversed setting is an experimental convention, not a general
+   ANC prescription. If the gain magnitudes differ, explicitly account for
+   their ratio in the model and validation. The identified effective path
+   already includes identification DAC gain and error input gain.
+6. Run three identical 440 Hz off/on/off trials before raising host volume or
+   moving to broadband noise. Use the same host tone level each time; the
+   last trial used 6% full-scale peak (20% above the previous 5%, not 20
+   percentage points). Keep playback continuous through all capture windows.
+7. Require zero raw clipping, ANC faults, recording overflow, DMA errors and
+   marker gaps. Compare equal steady windows, report tone attenuation and
+   total RMS separately, and compare pre/post baselines. Resolve unexplained
+   playback underflow before treating a path probe as a precision measurement.
+
+Secondary-path identification and measurement of acoustic feedback are also
+part of [MathWorks' hardware ANC workflow](https://www.mathworks.com/help/audio/ug/active-noise-control-with-simulink.html).
+
+### Instrumentation improvement
+
+Add synchronized I2S RX/TX logging with a logic analyzer, or a future FPGA
+capture stream carrying raw microphones, accepted controller inputs and
+controller/DAC commands with sample indices. Include the serial clocks/frame
+signals needed to decode I2S and establish latency. The current `live-record`
+WAVs contain raw microphone channels and ANC markers, not DAC samples.
+This additional observation would separate actual output/timing differences
+from acoustic-path errors; it requires instrumentation or a design change
+and has not been implemented by this documentation update.
