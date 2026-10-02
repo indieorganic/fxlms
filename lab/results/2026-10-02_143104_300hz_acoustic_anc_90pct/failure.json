@@ -1,0 +1,16 @@
+{
+  "board": "192.168.1.138",
+  "failed_stage": "live-record",
+  "return_code": 1,
+  "host_tone_hz": 300,
+  "host_peak_fraction": 0.06,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "output_gain_q23": -7549747,
+  "valid_anc_measurement": false,
+  "live_faults": "0x4",
+  "audio_status": "0x1",
+  "record_overflow": false,
+  "identification_passed": true,
+  "capture_wavs_written": false
+}

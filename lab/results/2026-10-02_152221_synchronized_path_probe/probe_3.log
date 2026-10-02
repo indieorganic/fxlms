@@ -1,0 +1,3 @@
+Loopback captured 223200 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_3_left, /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_3_right
+left: min=-710282 max=643658 rms=363283.0
+right: min=-513717 max=462012 rms=124923.3

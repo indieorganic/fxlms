@@ -1,0 +1,10 @@
+{
+  "board": "192.168.1.138",
+  "left": "DAC line-level reference",
+  "right": "err_mic",
+  "probe_peak": 0.06,
+  "id_gain_q23": 7549747,
+  "err_gain": 0.5,
+  "ref_gain": 0.5,
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe"
+}

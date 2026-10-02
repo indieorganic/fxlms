@@ -1,0 +1,161 @@
+OUTPUT /data/github/fxlms/lab/results/2026-10-02_152221_synchronized_path_probe
+mkdir 
+before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=72000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+background Recorded 72000 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/background_left, /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/background_right
+
+probe_1 Loopback captured 223200 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_1_left, /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_1_right
+left: min=-706453 max=650462 rms=361872.0
+right: min=-696985 max=654826 rms=123956.9
+
+probe_1_status version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=1 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=223200
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+probe_2 Loopback captured 223200 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_2_left, /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_2_right
+left: min=-710681 max=644133 rms=363204.5
+right: min=-504784 max=445744 rms=125889.3
+
+probe_2_status version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=1 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=223200
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+probe_3 Loopback captured 223200 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_3_left, /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/probe_3_right
+left: min=-710282 max=643658 rms=363283.0
+right: min=-513717 max=462012 rms=124923.3
+
+probe_3_status version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=1 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=223200
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+shat_1 identifying for up to 30s...
+id_completed=24003 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=48006 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=72008 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=96012 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=120014 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=144017 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=168021 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=192024 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=216027 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=240030 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=264033 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=288036 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=312039 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=336043 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=360045 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=384048 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=408052 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=432056 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=456059 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=480063 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=504066 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=528069 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=552073 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=576076 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=600080 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=624082 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=648086 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=672090 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=696092 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=720096 (+24004) dac_peak_q23=943719 live_faults=0x0
+wrote /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/shat_1.hex
+
+shat_2 identifying for up to 30s...
+id_completed=24004 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=48007 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=72009 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=96013 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=120016 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=144020 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=168022 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=192025 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=216029 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=240033 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=264036 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=288039 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=312042 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=336046 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=360049 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=384052 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=408055 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=432057 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=456061 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=480064 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=504067 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=528071 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=552073 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=576076 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=600079 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=624082 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=648085 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=672088 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=696091 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=720094 (+24003) dac_peak_q23=943719 live_faults=0x0
+wrote /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/shat_2.hex
+
+shat_3 identifying for up to 30s...
+id_completed=24003 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=48006 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=72008 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=96012 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=120016 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=144018 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=168021 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=192024 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=216028 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=240031 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=264033 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=288037 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=312040 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=336043 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=360046 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=384049 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=408052 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=432054 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=456057 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=480061 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=504063 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=528066 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=552070 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=576073 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=600077 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=624081 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=648084 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=672087 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=696090 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=720094 (+24004) dac_peak_q23=943719 live_faults=0x0
+wrote /home/ubuntu/kr260_axil_dma/2026-10-02_152221_synchronized_path_probe/shat_3.hex
+
+after version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=223200
+id_completed=720095 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+DONE

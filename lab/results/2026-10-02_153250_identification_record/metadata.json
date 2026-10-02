@@ -1,0 +1,14 @@
+{
+  "board": "192.168.1.138",
+  "left": "DAC line-level reference",
+  "right": "err_mic",
+  "id_gain_q23": 7549747,
+  "err_gain": 0.5,
+  "ref_gain": 0.5,
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-02_153250_identification_record",
+  "identification_seconds": 20,
+  "baseline_seconds": 3,
+  "after_seconds": 3,
+  "repetitions": 3,
+  "capture_frames": 624000
+}

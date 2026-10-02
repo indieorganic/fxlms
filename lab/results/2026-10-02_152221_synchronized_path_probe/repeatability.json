@@ -1,0 +1,82 @@
+{
+  "path": "lab/results/2026-10-02_152221_synchronized_path_probe",
+  "runs": [
+    {
+      "file": "shat_1.hex",
+      "clipped_taps": 0,
+      "response": {
+        "300": {
+          "gain": 0.046949178244758624,
+          "phase_deg": 19.13819358019285,
+          "real": 0.04435432427883457,
+          "imag": 0.015392181639589081
+        },
+        "440": {
+          "gain": 0.09092419417591578,
+          "phase_deg": 44.18375021313918,
+          "real": 0.06520249462367796,
+          "imag": 0.06337068550512047
+        }
+      }
+    },
+    {
+      "file": "shat_2.hex",
+      "clipped_taps": 0,
+      "response": {
+        "300": {
+          "gain": 0.016486022928687998,
+          "phase_deg": 40.30795900858027,
+          "real": 0.012571886243294977,
+          "imag": 0.010664737610034147
+        },
+        "440": {
+          "gain": 0.035720650600086806,
+          "phase_deg": 50.88413374709304,
+          "real": 0.022535825716456907,
+          "imag": 0.027714643035243323
+        }
+      }
+    },
+    {
+      "file": "shat_3.hex",
+      "clipped_taps": 0,
+      "response": {
+        "300": {
+          "gain": 0.027048018735471746,
+          "phase_deg": 67.35414777425342,
+          "real": 0.01041440736226279,
+          "imag": 0.0249626808818139
+        },
+        "440": {
+          "gain": 0.05292645671945542,
+          "phase_deg": 33.27026226126411,
+          "real": 0.04425139781672256,
+          "imag": 0.029034868901762757
+        }
+      }
+    }
+  ],
+  "background": {
+    "left": {
+      "rms_dbfs": -42.45944886617178,
+      "peak_fraction": 0.02248084545135498
+    },
+    "right": {
+      "rms_dbfs": -37.170684248433005,
+      "peak_fraction": 0.07904624938964844
+    }
+  },
+  "repeatability": {
+    "300": {
+      "max_pairwise_phase_difference_deg": 48.21595419406057,
+      "gain_range_db": 9.090241913089333,
+      "passes_provisional_2db_15deg_gate": false
+    },
+    "440": {
+      "max_pairwise_phase_difference_deg": 17.613871485828923,
+      "gain_range_db": 8.115202008663173,
+      "passes_provisional_2db_15deg_gate": false
+    }
+  },
+  "note": "Repeatability alone does not validate path accuracy or absolute phase. No candidate is promoted automatically."
+}

@@ -1,0 +1,50 @@
+Measured reduction: tone -1.232 dB, RMS -1.177 dB; fitted frequency 299.991840 Hz
+Running existing Q1.23 phase5_live_reference for 12.000 seconds...
+Closed-loop model completed after 14.7 s
+Replaying actual scaled ADC x/e through Q1.23 controller...
+Replayed 3 seconds
+Replayed 6 seconds
+Replayed 9 seconds
+Replayed 12 seconds
+                              capture: '/data/github/fxlms/lab/results/2026-10-02_144121_300hz_acoustic_anc_90pct'
+                 nominal_frequency_hz: 300
+         fitted_baseline_frequency_hz: 299.9918
+                          anc_samples: 288008
+                          anc_seconds: 12.0003
+                             ref_gain: 0.5000
+                             err_gain: 0.5000
+                      output_gain_q23: -7549747
+              identification_gain_q23: 7549747
+                          assumptions: '750-tap shat is the effective plant including identification DAC and error input gains. Same input gains during ID/live. One additional sample causal delay; zero controller history at enable. Measured reference may contain speaker feedback. No recorded DAC or independently measured plant; not bit-exact board verification.'
+            raw_error_clipped_samples: 0
+        raw_reference_clipped_samples: 0
+              measured_tone_amplitude: [0.0761 0.0877 0.0768]
+       measured_fitted_tone_amplitude: [0.0761 0.0877 0.0768]
+                         measured_rms: [0.0549 0.0629 0.0552]
+         window_error_clipped_samples: [0 0 0]
+           measured_tone_reduction_db: -1.2315
+    measured_fitted_tone_reduction_db: -1.2328
+            measured_rms_reduction_db: -1.1770
+                       shat_tone_gain: 0.0605
+                  shat_tone_phase_deg: -42.4704
+                    shat_clipped_taps: 0
+                    primary_tone_gain: 4.5544
+               primary_tone_phase_deg: -29.6568
+                          closed_loop: [1×1 struct]
+                recorded_input_replay: [1×1 struct]
+       replay_tone_magnitude_error_db: -2.1637
+          replay_tone_phase_error_deg: 8.8917
+                          replay_note: 'Replayed controller uses measured error, so is a consistency check, not an independent closed-loop prediction. Floating-point FIR used only for assumed acoustic response.'
+                     closed_loop_note: 'Closed-loop simulation uses narrowband baseline-derived disturbance, not measured ANC-on error. Broadband RMS cannot be predicted from this narrowband plant/disturbance approximation.'
+
+      late_tone_amplitude_scaled: 0.0341
+               tone_reduction_db: 0.9432
+        controller_peak_fraction: 0.0683
+    controller_saturated_samples: 0
+
+      late_tone_amplitude_scaled: 0.0342
+               tone_reduction_db: 0.9309
+        controller_peak_fraction: 0.0678
+    controller_saturated_samples: 0
+
+ANALYSIS_COMPLETE

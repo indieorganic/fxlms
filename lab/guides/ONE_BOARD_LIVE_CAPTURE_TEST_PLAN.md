@@ -70,3 +70,35 @@ Its [hardware/MATLAB investigation](../results/2026-10-01_154021_440hz_acoustic_
 shows why the controller's `shat` must not automatically be treated as the
 true physical plant. Additional synchronized DAC/microphone capture remains
 a proposed instrumentation improvement.
+
+## Identification with simultaneous raw ADC recording
+
+`kr260_anc_tool identify-record` uses the REC2 capture path while hardware
+identification runs. It needs the updated tool compiled on the board; no
+bitstream change is required. Example (use discovered UIO nodes):
+
+```bash
+sudo ./kr260_anc_tool identify-record -t 20 -o id_capture \
+  -g 7549747 --ref-gain 0.5 --err-gain 0.5 -r /dev/uio6 -u /dev/uio5
+```
+
+`-t` is 1–24 seconds of identification, with 3 seconds of muted capture before
+and after (30 seconds maximum total). Outputs are `id_capture_left.wav`,
+`id_capture_right.wav`, `id_capture_shat.hex`, and `id_capture_markers.txt`.
+The metadata records frame count, ID progress, DAC peak, and gains. Existing
+REC2 hardware markers indicate ANC, not identification, so this command does
+**not** claim a sample-accurate digital probe-start marker.
+
+For electrical-reference measurements, connect a suitable line-level DAC
+reference to left ADC and retain err_mic on right ADC. Disable host noise.
+Both ADC channels are synchronized, but the left recording is then an
+electrical reference, not ref_mic. Restore the reference mic before acoustic
+ANC testing. The saved shat remains the hardware estimate of the internal
+probe-to-scaled-error path; an offline left-ADC-to-right-ADC FIR is a different
+transfer function and must not be loaded as its replacement without gain and
+converter/timing calibration.
+
+`matlab/analyze_identification_record.m` analyzes three captures named
+`id_1` through `id_3`. It selects FIR length/regularization on validation data
+and reports prediction accuracy on a separate test interval, alongside
+spectral gain, phase, coherence, and the saved hardware shat responses.

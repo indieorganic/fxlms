@@ -1,0 +1,143 @@
+OUTPUT /data/github/fxlms/lab/results/2026-10-02_162835_300hz_new_speaker_anc_50pct SINK alsa_output.pci-0000_00_1b.0.analog-stereo
+uio /sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+mkdir 
+status_before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=624000
+id_completed=480013 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+selftest scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+PREPARED_IDENTIFICATION_LOADED
+preflight Recorded 72000 frames to /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835/preflight_left, /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835/preflight_right
+
+PREFLIGHT_TONE left 0.01602980900615603
+PREFLIGHT_TONE right 0.08579010732076522
+ANC_TRIAL_RUNNING
+live-record recording baseline 3s, ANC 12s, baseline 3s
+Captured 432000 stereo frames; ANC frames 72003..360010; files /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835/anc_left.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835/anc_right.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835/anc_markers.txt
+
+status_after version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+{
+  "board": "192.168.1.138",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_162835",
+  "host_tone_hz": 300,
+  "host_peak_fraction": 0.06,
+  "output_gain_q23": -4194304,
+  "identification_gain_q23": 4194304,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 432000,
+    "anc_first_frame": 72003,
+    "anc_last_frame": 360010
+  },
+  "windows_frames": {
+    "off_before": [
+      24003,
+      48003
+    ],
+    "on_early": [
+      96003,
+      120003
+    ],
+    "on_middle": [
+      288003,
+      312003
+    ],
+    "on_late": [
+      312010,
+      336010
+    ],
+    "off_after": [
+      384010,
+      408010
+    ]
+  },
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.03649318218231201,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.013798557466807049,
+          "tone_amplitude_fraction": 0.01594378630559414
+        },
+        "on_early": {
+          "rms_fraction": 0.011931846035907386,
+          "tone_amplitude_fraction": 0.015574059299979001
+        },
+        "on_middle": {
+          "rms_fraction": 0.010369297285147867,
+          "tone_amplitude_fraction": 0.014552536394748215
+        },
+        "on_late": {
+          "rms_fraction": 0.010517369925461935,
+          "tone_amplitude_fraction": 0.01477817290817436
+        },
+        "off_after": {
+          "rms_fraction": 0.012154262885780066,
+          "tone_amplitude_fraction": 0.01713831910410363
+        }
+      }
+    },
+    "err_mic": {
+      "peak_fraction": 0.22993731498718262,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.06285296071115493,
+          "tone_amplitude_fraction": 0.08714632804677673
+        },
+        "on_early": {
+          "rms_fraction": 0.054494520471639774,
+          "tone_amplitude_fraction": 0.0759908899268688
+        },
+        "on_middle": {
+          "rms_fraction": 0.02074738160515455,
+          "tone_amplitude_fraction": 0.02759082840501598
+        },
+        "on_late": {
+          "rms_fraction": 0.017759458815641074,
+          "tone_amplitude_fraction": 0.022840864627978984
+        },
+        "off_after": {
+          "rms_fraction": 0.074719286704737,
+          "tone_amplitude_fraction": 0.10516412141683844
+        }
+      }
+    }
+  },
+  "error_tone_reduction_db": 11.630731055288873,
+  "error_rms_reduction_db": 10.977920254420688,
+  "reference_tone_on_vs_off_db": -0.6594144256926794,
+  "error_post_vs_pre_tone_db": 1.6323701058404592
+}
+TRIAL_COMPLETE /data/github/fxlms/lab/results/2026-10-02_162835_300hz_new_speaker_anc_50pct

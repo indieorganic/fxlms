@@ -1,0 +1,3 @@
+Loopback captured 223200 frames to /home/ubuntu/kr260_axil_dma/2026-10-02_161841_new_speaker_chirp_50pct/probe_1_left, /home/ubuntu/kr260_axil_dma/2026-10-02_161841_new_speaker_chirp_50pct/probe_1_right
+left: min=-6031833 max=5951264 rms=3584110.3
+right: min=-8388608 max=8388607 rms=4601663.0

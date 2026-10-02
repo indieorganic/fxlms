@@ -1,0 +1,126 @@
+OUTPUT /data/github/fxlms/lab/results/2026-10-02_141317_440hz_speaker_comparison
+path_uio /sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+path_status_before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+path_mkdir 
+path_capture Loopback captured 247200 frames to /home/ubuntu/kr260_axil_dma/path_measure_20261002_141320/path_left, /home/ubuntu/kr260_axil_dma/path_measure_20261002_141320/path_right
+left: min=-90785 max=187802 rms=40506.6
+right: min=-495120 max=429624 rms=109613.1
+
+path_status_after version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=1 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=247200
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+{
+  "board": "192.168.1.138",
+  "remote": "/home/ubuntu/kr260_axil_dma/path_measure_20261002_141320",
+  "dac_peak_fraction": 0.06,
+  "frequency_hz": 440,
+  "tx_duration_s": 10,
+  "host_capture": "/data/github/fxlms/lab/results/2026-10-02_140728_440hz_real_mics",
+  "comparison_windows_seconds": [
+    2,
+    8
+  ],
+  "note": "ANC adaptation disabled; host playback off during I2S test. WAV output bypasses ANC gain. Compare raw ADC and one-second tone amplitudes; absolute phase is not aligned.",
+  "playback_underflow_flag": true,
+  "channels": {
+    "ref_mic": {
+      "i2s": {
+        "peak_fraction_2_to_8s": 0.00983738899230957,
+        "peak_dbfs_2_to_8s": -40.14240310597277,
+        "rms_dbfs_2_to_8s": -47.4391674773015,
+        "tone_amplitude_fraction": 0.00011204175642140656,
+        "tone_amplitude_dbfs": -79.01240183164528,
+        "tone_amplitude_each_second": [
+          0.0001066845790623735,
+          0.00011075083689787982,
+          0.00013176712930441147,
+          0.00015379363580460476,
+          0.00011333267594493328,
+          0.00010733584713951646
+        ],
+        "clipped_samples_whole_capture": 0,
+        "whole_capture_peak_fraction": 0.02238774299621582
+      },
+      "host": {
+        "peak_fraction_2_to_8s": 0.014845013618469238,
+        "peak_dbfs_2_to_8s": -36.56838799312252,
+        "rms_dbfs_2_to_8s": -44.81556401700911,
+        "tone_amplitude_fraction": 0.005275206296421196,
+        "tone_amplitude_dbfs": -45.555211036641474,
+        "tone_amplitude_each_second": [
+          0.005360532156126142,
+          0.005310276403254532,
+          0.005274297377297987,
+          0.0052151723453962235,
+          0.005247741905931492,
+          0.005276115215544406
+        ],
+        "clipped_samples_whole_capture": 0,
+        "whole_capture_peak_fraction": 0.02785944938659668
+      },
+      "i2s_minus_host_tone_db": -33.4571907950038,
+      "required_dac_peak_fraction_linear_estimate": 2.8249501604992626
+    },
+    "err_mic": {
+      "i2s": {
+        "peak_fraction_2_to_8s": 0.055414557456970215,
+        "peak_dbfs_2_to_8s": -25.12752261419207,
+        "rms_dbfs_2_to_8s": -37.832258977499094,
+        "tone_amplitude_fraction": 0.013190024870849821,
+        "tone_amplitude_dbfs": -37.595087711115674,
+        "tone_amplitude_each_second": [
+          0.013453433928639263,
+          0.013088344949213678,
+          0.01322320643557205,
+          0.013071030997521665,
+          0.013218065256930225,
+          0.013161984484769415
+        ],
+        "clipped_samples_whole_capture": 0,
+        "whole_capture_peak_fraction": 0.05902290344238281
+      },
+      "host": {
+        "peak_fraction_2_to_8s": 0.06519520282745361,
+        "peak_dbfs_2_to_8s": -23.71568718420002,
+        "rms_dbfs_2_to_8s": -32.942097105625656,
+        "tone_amplitude_fraction": 0.029081393373467466,
+        "tone_amplitude_dbfs": -30.727695780255146,
+        "tone_amplitude_each_second": [
+          0.028737206638413625,
+          0.02858031628952739,
+          0.02815755880875905,
+          0.029425580108521306,
+          0.030295918899189065,
+          0.03044586956659366
+        ],
+        "clipped_samples_whole_capture": 0,
+        "whole_capture_peak_fraction": 0.08318948745727539
+      },
+      "i2s_minus_host_tone_db": -6.86739193086053,
+      "required_dac_peak_fraction_linear_estimate": 0.13228812071948934
+    }
+  },
+  "required_controller_peak_at_quarter_output_gain_linear_estimate": 0.5291524828779574
+}
+COMPARISON_COMPLETE /data/github/fxlms/lab/results/2026-10-02_141317_440hz_speaker_comparison

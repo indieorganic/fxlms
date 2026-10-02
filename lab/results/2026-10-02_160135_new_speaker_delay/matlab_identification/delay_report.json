@@ -1,0 +1,130 @@
+{
+  "note": "Electrical-reference ADC to error ADC delay model; not directly deployable as digital-probe shat. Peak delay is a response-lobe location, not exact propagation onset.",
+  "hardware_path_taps": 750,
+  "hardware_window_ms": 31.25,
+  "runs": [
+    {
+      "run": 1,
+      "peak_delay_samples": 4903,
+      "peak_delay_ms": 204.29166666666666,
+      "normalized_peak_correlation": 0.011368672433931415,
+      "fir_offset_samples": 4839,
+      "test_explained_variance": 0.0076805926533499713,
+      "test_correlation": -0.016980914871548704,
+      "block_delay_samples": [
+        657,
+        -8205,
+        449,
+        -2155,
+        -1113,
+        4817,
+        3608,
+        -4480,
+        4310,
+        -644,
+        -327,
+        5230,
+        176,
+        -714,
+        -2788,
+        -8370,
+        -2799,
+        -3535
+      ],
+      "tones": [
+        {
+          "frequency_hz": 300,
+          "gain": 0.035648206409721092,
+          "phase_deg": -141.86399468003944
+        },
+        {
+          "frequency_hz": 440,
+          "gain": 0.021267191186770357,
+          "phase_deg": -6.6257388459684439
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "peak_delay_samples": 16674,
+      "peak_delay_ms": 694.75,
+      "normalized_peak_correlation": 0.01014616968179673,
+      "fir_offset_samples": 16610,
+      "test_explained_variance": 0.02261213875527246,
+      "test_correlation": 0.008817768234614505,
+      "block_delay_samples": [
+        2799,
+        -1064,
+        -6174,
+        -2644,
+        6042,
+        -1310,
+        -747,
+        5689,
+        -4575,
+        365,
+        1755,
+        -5167,
+        660,
+        -1,
+        -2965,
+        378,
+        1503,
+        3332
+      ],
+      "tones": [
+        {
+          "frequency_hz": 300,
+          "gain": 0.015598129097888047,
+          "phase_deg": 65.90416757430431
+        },
+        {
+          "frequency_hz": 440,
+          "gain": 0.048537512592978393,
+          "phase_deg": 76.525315457925387
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "peak_delay_samples": -769,
+      "peak_delay_ms": -32.041666666666664,
+      "normalized_peak_correlation": 0.010745204126623326,
+      "fir_offset_samples": -833,
+      "test_explained_variance": 0.0055930723765609258,
+      "test_correlation": 0.0027276314953698895,
+      "block_delay_samples": [
+        -2273,
+        3346,
+        -109,
+        4112,
+        -6329,
+        -9908,
+        5972,
+        -1139,
+        8095,
+        1062,
+        2209,
+        -9470,
+        8682,
+        -1,
+        123,
+        -1154,
+        6019,
+        1489
+      ],
+      "tones": [
+        {
+          "frequency_hz": 300,
+          "gain": 0.033230143711694755,
+          "phase_deg": -174.04047293602864
+        },
+        {
+          "frequency_hz": 440,
+          "gain": 0.0146459077597216,
+          "phase_deg": 108.86627473782491
+        }
+      ]
+    }
+  ]
+}

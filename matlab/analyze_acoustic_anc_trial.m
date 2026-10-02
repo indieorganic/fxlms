@@ -73,7 +73,7 @@ report.closed_loop_note='Closed-loop simulation uses narrowband baseline-derived
 [t,at]=trace(double(e)/Q,fs,fitted);[~,rt]=trace(double(x)/Q,fs,fitted);
 [tm,mt]=trace(double(model.e)/Q/meta.err_gain,fs,fitted);[~,pt]=trace(pred/meta.err_gain,fs,fitted);
 fig=figure('Visible','off','Position',[100 100 1100 850]);
-subplot(3,1,1);plot(t,20*log10(max(at,1e-12)),t,20*log10(max(rt,1e-12)));xline(first/fs,'--');xline((last+1)/fs,'--');grid on;legend('Error mic','Reference mic');ylabel('Tone dBFS');title('440 Hz capture: dashed lines mark ANC enable/disable');
+subplot(3,1,1);plot(t,20*log10(max(at,1e-12)),t,20*log10(max(rt,1e-12)));xline(first/fs,'--');xline((last+1)/fs,'--');grid on;legend('Error mic','Reference mic');ylabel('Tone dBFS');title(sprintf('%g Hz capture: dashed lines mark ANC enable/disable',f));
 subplot(3,1,2);plot(t-first/fs,20*log10(max(at,1e-12)),tm,20*log10(max(mt,1e-12)),tm,20*log10(max(pt,1e-12)));xlim([0 N/fs]);grid on;legend('Measured error','Closed-loop model','Recorded-input replay');ylabel('Tone dBFS, raw mic scale');xlabel('Seconds after ANC enable');
 subplot(3,1,3);plot((0:749)/fs*1000,double(sh)/Q);grid on;xlabel('Tap time (ms)');ylabel('Q1.23 coefficient');title('Identified effective secondary path');
 exportgraphics(fig,fullfile(out,'comparison.png'),'Resolution',150);close(fig);

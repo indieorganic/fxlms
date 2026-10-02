@@ -1,0 +1,172 @@
+OUTPUT /data/github/fxlms/lab/results/2026-10-02_142124_440hz_acoustic_anc_50pct SINK alsa_output.pci-0000_00_1b.0.analog-stereo
+uio /sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+mkdir 
+status_before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+selftest scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+identify identifying for up to 30s...
+id_completed=24003 (+24003) dac_peak_q23=524287 live_faults=0x0
+id_completed=48005 (+24002) dac_peak_q23=524287 live_faults=0x0
+id_completed=72008 (+24003) dac_peak_q23=524287 live_faults=0x0
+id_completed=96011 (+24003) dac_peak_q23=524287 live_faults=0x0
+id_completed=120013 (+24002) dac_peak_q23=524287 live_faults=0x0
+id_completed=144017 (+24004) dac_peak_q23=524287 live_faults=0x0
+id_completed=168020 (+24003) dac_peak_q23=524287 live_faults=0x0
+id_completed=192023 (+24003) dac_peak_q23=524287 live_faults=0x0
+id_completed=216025 (+24002) dac_peak_q23=524287 live_faults=0x0
+id_completed=240028 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=264030 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=288033 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=312035 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=336039 (+24004) dac_peak_q23=524288 live_faults=0x0
+id_completed=360041 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=384044 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=408046 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=432049 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=456051 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=480055 (+24004) dac_peak_q23=524288 live_faults=0x0
+id_completed=504057 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=528059 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=552062 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=576065 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=600069 (+24004) dac_peak_q23=524288 live_faults=0x0
+id_completed=624071 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=648074 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=672076 (+24002) dac_peak_q23=524288 live_faults=0x0
+id_completed=696079 (+24003) dac_peak_q23=524288 live_faults=0x0
+id_completed=720082 (+24003) dac_peak_q23=524288 live_faults=0x0
+wrote /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142124/shat.hex
+
+IDENTIFICATION_PASSED
+ANC_TRIAL_RUNNING
+live-record recording baseline 3s, ANC 12s, baseline 3s
+Captured 432000 stereo frames; ANC frames 72003..360007; files /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142124/anc_left.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142124/anc_right.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142124/anc_markers.txt
+
+status_after version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+{
+  "board": "192.168.1.138",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142124",
+  "host_tone_hz": 440,
+  "host_peak_fraction": 0.06,
+  "output_gain_q23": -4194304,
+  "identification_gain_q23": 4194304,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 432000,
+    "anc_first_frame": 72003,
+    "anc_last_frame": 360007
+  },
+  "windows_frames": {
+    "off_before": [
+      24003,
+      48003
+    ],
+    "on_early": [
+      96003,
+      120003
+    ],
+    "on_middle": [
+      288003,
+      312003
+    ],
+    "on_late": [
+      312007,
+      336007
+    ],
+    "off_after": [
+      384007,
+      408007
+    ]
+  },
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.029106855392456055,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.008759218524143606,
+          "tone_amplitude_fraction": 0.005525556718274014
+        },
+        "on_early": {
+          "rms_fraction": 0.006363761829255072,
+          "tone_amplitude_fraction": 0.006414483805997446
+        },
+        "on_middle": {
+          "rms_fraction": 0.004645838761666508,
+          "tone_amplitude_fraction": 0.006102120713348604
+        },
+        "on_late": {
+          "rms_fraction": 0.004482421820517991,
+          "tone_amplitude_fraction": 0.006085461919059889
+        },
+        "off_after": {
+          "rms_fraction": 0.004610282959596085,
+          "tone_amplitude_fraction": 0.006221593220676112
+        }
+      }
+    },
+    "err_mic": {
+      "peak_fraction": 0.10842955112457275,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.021090186058095838,
+          "tone_amplitude_fraction": 0.020123682387011517
+        },
+        "on_early": {
+          "rms_fraction": 0.023768128930546948,
+          "tone_amplitude_fraction": 0.029700047499702058
+        },
+        "on_middle": {
+          "rms_fraction": 0.025202555578024616,
+          "tone_amplitude_fraction": 0.027623930832058823
+        },
+        "on_late": {
+          "rms_fraction": 0.0221303885652652,
+          "tone_amplitude_fraction": 0.027804230773091475
+        },
+        "off_after": {
+          "rms_fraction": 0.02334000786425284,
+          "tone_amplitude_fraction": 0.027187831589685994
+        }
+      }
+    }
+  },
+  "error_tone_reduction_db": -2.8080686049355346,
+  "error_rms_reduction_db": -0.4181725644546229,
+  "reference_tone_on_vs_off_db": 0.8383501581655124,
+  "error_post_vs_pre_tone_db": 2.613342337564719
+}
+TRIAL_COMPLETE /data/github/fxlms/lab/results/2026-10-02_142124_440hz_acoustic_anc_50pct

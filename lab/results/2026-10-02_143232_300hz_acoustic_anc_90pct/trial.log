@@ -1,0 +1,84 @@
+OUTPUT /data/github/fxlms/lab/results/2026-10-02_143232_300hz_acoustic_anc_90pct SINK alsa_output.pci-0000_00_1b.0.analog-stereo
+uio /sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+mkdir 
+status_before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+selftest scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+identify identifying for up to 30s...
+id_completed=24003 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=48005 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=72009 (+24004) dac_peak_q23=943717 live_faults=0x0
+id_completed=96011 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=120014 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=144016 (+24002) dac_peak_q23=943717 live_faults=0x0
+id_completed=168021 (+24005) dac_peak_q23=943717 live_faults=0x0
+id_completed=192024 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=216027 (+24003) dac_peak_q23=943717 live_faults=0x0
+id_completed=240029 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=264032 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=288034 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=312037 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=336040 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=360044 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=384047 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=408049 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=432053 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=456055 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=480058 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=504062 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=528064 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=552067 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=576071 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=600074 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=624078 (+24004) dac_peak_q23=943719 live_faults=0x0
+id_completed=648080 (+24002) dac_peak_q23=943719 live_faults=0x0
+id_completed=672083 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=696086 (+24003) dac_peak_q23=943719 live_faults=0x0
+id_completed=720090 (+24004) dac_peak_q23=943719 live_faults=0x0
+wrote /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_143232/shat.hex
+
+IDENTIFICATION_PASSED
+ANC_TRIAL_RUNNING
+live-record recording baseline 3s, ANC 12s, baseline 3s
+live-record ANC fault or audio clock unlock: live_faults=0x4 audio_status=0x1
+
+status_after_failure version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+Traceback (most recent call last):
+  File "/tmp/fxlms_acoustic_anc_300hz_90pct.py", line 63, in <module>
+    run(tool+' live-record -t 12 -s '+remote+'/shat.hex -o '+remote+'/anc'+settings+flags,'live-record',True)
+  File "/tmp/fxlms_acoustic_anc_300hz_90pct.py", line 21, in run
+    def run(cmd,label,root=False):return finish(start(cmd,root),label)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/fxlms_acoustic_anc_300hz_90pct.py", line 19, in finish
+    raise RuntimeError(label+' failed '+str(rc))
+RuntimeError: live-record failed 1

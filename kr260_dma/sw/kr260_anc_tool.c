@@ -794,13 +794,16 @@ static void print_stats(const char *label, const int32_t *s, size_t n) {
 // memory after each DMA beat; bit 24 tags the live interval in hardware.
 // REC2 uses 256-frame packets with TLAST on the final short packet.
 // Hardware stops ADC writes after the requested number of frames.
-// Never reset the shared core after loading shat.
+// Never reset the shared core after loading shat. identify-record uses the
+// same transport, starts ID instead of ANC, and saves the final coefficients.
+// The REC2 marker denotes ANC only: ID metadata intentionally has no claimed
+// sample-accurate probe-start frame. Both raw ADC channels remain synchronized.
 static int cmd_live_record(const char *out, const char *shat_path, unsigned live_seconds,
                            int32_t gain_q23, uint32_t limiter, uint8_t ramp_step,
-                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su) {
+                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su, int identification) {
     const unsigned baseline_seconds = 3, after_seconds = 3;
-    if (!out || !shat_path || live_seconds == 0 || live_seconds > 24) {
-        fprintf(stderr, "live-record requires -o and -s, with -t in 1..24 (30s total)\n");
+    if (!out || (!identification && !shat_path) || live_seconds == 0 || live_seconds > 24) {
+        fprintf(stderr, "capture requires -o, live-record also -s, with -t in 1..24 (30s total)\n");
         return 2;
     }
     const size_t frames = (size_t)(baseline_seconds + live_seconds + after_seconds) * 24000u;
@@ -824,8 +827,10 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     reg_w(CW_STATUS_CLEAR_COMMIT, next_doorbell());
     reg_w(CW_MODE, MODE_IDLE);
     int32_t *coefs = NULL; size_t ncoefs = 0;
-    if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
-    load_shat(coefs, ncoefs);
+    if (!identification) {
+        if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
+        load_shat(coefs, ncoefs);
+    }
     free(coefs);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xffffffu);
     reg_w(CW_LIMITER_THRESHOLD, limiter & 0xffffffu);
@@ -843,9 +848,10 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     thread_started = 1;
     reg_w(CW_AUDIO_ENABLE, 1);
     if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); goto done; }
-    printf("recording baseline %us, ANC %us, baseline %us\n",
-           baseline_seconds, live_seconds, after_seconds);
+    printf("recording baseline %us, %s %us, baseline %us\n",
+           baseline_seconds, identification ? "identification" : "ANC", live_seconds, after_seconds);
     delay_ms(baseline_seconds * 1000u);
+    reg_w(CW_ID_ENABLE, identification ? 1 : 0);
     reg_w(CW_OUTPUT_CTRL, (uint32_t)ramp_step << 8);
     reg_w(CW_MODE, MODE_LIVE);
     delay_ms(live_seconds * 1000u);
@@ -871,7 +877,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
         last_on = i;
         on_count++;
     }
-    if (!on_count || first_on == 0 || last_on == frames - 1 || on_count != last_on - first_on + 1) {
+    if (!identification && (!on_count || first_on == 0 || last_on == frames - 1 || on_count != last_on - first_on + 1)) {
         fprintf(stderr, "live-record marker missing, fragmented, or lacks baseline\n"); goto done;
     }
     char lp[600], rp[600], mp[600];
@@ -883,11 +889,26 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     if (write_wav(lp, left, frames, 24) || write_wav(rp, right, frames, 24)) goto done;
     FILE *mf = fopen(mp, "w");
     if (!mf) { perror(mp); goto done; }
-    fprintf(mf, "sample_rate=24000\nframes=%zu\nanc_first_frame=%zu\nanc_last_frame=%zu\n",
+    if (!identification) fprintf(mf, "sample_rate=24000\nframes=%zu\nanc_first_frame=%zu\nanc_last_frame=%zu\n",
             frames, first_on, last_on);
+    if (identification) {
+        uint32_t completed = reg_r(SW_ID_COMPLETED);
+        int peak = sext24(reg_r(SW_DAC_PEAK));
+        fprintf(mf, "sample_rate=24000\nframes=%zu\nid_completed=%u\ndac_peak_q23=%d\noutput_gain_q23=%d\nref_gain_q16=%u\nerr_gain_q16=%u\n", frames, completed, peak, gain_q23, ref_input_gain_q16, err_input_gain_q16);
+        if (completed < live_seconds * 23000u || peak == 0) {
+            fclose(mf); fprintf(stderr, "identification progress/probe check failed\n"); goto done;
+        }
+        char sp[600];
+        if (snprintf(sp, sizeof sp, "%s_shat.hex", out) >= (int)sizeof sp) { fclose(mf); goto done; }
+        FILE *sf = fopen(sp, "w");
+        if (!sf) { fclose(mf); goto done; }
+        for (unsigned k = 0; k < 750; k++) fprintf(sf, "%06x\n", read_shat(k) & 0xffffffu);
+        int write_error = ferror(sf);
+        if (fclose(sf) || write_error) { fclose(mf); goto done; }
+        printf("ID_RECORD_PASS id_completed=%u dac_peak_q23=%d live_faults=0x%x record_overflow=0\n", completed, peak, faults);
+    }
     if (fclose(mf)) goto done;
-    printf("Captured %zu stereo frames; ANC frames %zu..%zu; files %s %s %s\n",
-           frames, first_on, last_on, lp, rp, mp);
+    printf("Captured %zu stereo frames; files %s %s %s\n", frames, lp, rp, mp);
     rc = 0;
 done:
     reg_w(CW_OUTPUT_CTRL, 1);
@@ -895,6 +916,7 @@ done:
     reg_w(CW_AUDIO_ENABLE, 0);
     wav_ctrl_write_bit(WAV_BIT_RECORD_ENABLE, 0);
     if (thread_started) pthread_join(thread, NULL);
+    reg_w(CW_ID_ENABLE, 0);
     reg_w(CW_MODE, MODE_LIVE);
     free(left); free(right); free(markers);
     if (mem && mem != MAP_FAILED) munmap(mem, map_n);
@@ -980,6 +1002,7 @@ static void usage(const char *p) {
         "       %s play -i input.wav [-w dma-timeout-ms] [-V volume-percent]\n"
         "       %s record -o output.wav -n frames [-B 16|24]\n"
         "       %s wav-loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]\n"
+        "       identify-record -t 1..24 -o prefix [-g gain-q23]: records ADC + saves prefix_shat.hex\n"
         "Options: -r reg-uio (default /dev/uio5, kr260_axil_regs), -u dma-uio\n"
         "(default /dev/uio6, axi_dma -- verify actual numbers on the board with\n"
         "ls /sys/class/uio/*/name), -b udmabuf-dev (default /dev/udmabuf0),\n"
@@ -1063,7 +1086,7 @@ int main(int argc, char **argv) {
             default: usage(argv[0]); return 2;
         }
     }
-    if (!have_gain) gain_q23 = !strcmp(cmd, "identify") ? 4194304 : 1 << 23;
+    if (!have_gain) gain_q23 = (!strcmp(cmd, "identify") || !strcmp(cmd, "identify-record")) ? 4194304 : 1 << 23;
     if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
 
     if (map_regs(reg_dev)) return 1;
@@ -1084,10 +1107,10 @@ int main(int argc, char **argv) {
         }
     } else if (!strcmp(cmd, "live")) {
         rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path);
-    } else if (!strcmp(cmd, "live-record")) {
+    } else if (!strcmp(cmd, "live-record") || !strcmp(cmd, "identify-record")) {
         rc = cmd_live_record(out_path, shat_path, seconds, gain_q23, limiter,
                              (uint8_t)ramp_step, dma_timeout_ms,
-                             dma_dev, udmabuf_dev, udmabuf_sysfs);
+                             dma_dev, udmabuf_dev, udmabuf_sysfs, !strcmp(cmd, "identify-record"));
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
     else if (!strcmp(cmd, "phase4")) {
         if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }

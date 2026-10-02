@@ -1,0 +1,99 @@
+{
+  "board": "192.168.1.138",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-02_142444",
+  "host_tone_hz": 440,
+  "host_peak_fraction": 0.06,
+  "output_gain_q23": -6291456,
+  "identification_gain_q23": 6291456,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 432000,
+    "anc_first_frame": 72003,
+    "anc_last_frame": 360007
+  },
+  "windows_frames": {
+    "off_before": [
+      24003,
+      48003
+    ],
+    "on_early": [
+      96003,
+      120003
+    ],
+    "on_middle": [
+      288003,
+      312003
+    ],
+    "on_late": [
+      312007,
+      336007
+    ],
+    "off_after": [
+      384007,
+      408007
+    ]
+  },
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.03515803813934326,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.007232925503577335,
+          "tone_amplitude_fraction": 0.005534150579205698
+        },
+        "on_early": {
+          "rms_fraction": 0.006466563592757623,
+          "tone_amplitude_fraction": 0.005349677776496352
+        },
+        "on_middle": {
+          "rms_fraction": 0.004163745830372802,
+          "tone_amplitude_fraction": 0.005436678206288761
+        },
+        "on_late": {
+          "rms_fraction": 0.004269813899340057,
+          "tone_amplitude_fraction": 0.005457480839455906
+        },
+        "off_after": {
+          "rms_fraction": 0.004017497283233947,
+          "tone_amplitude_fraction": 0.005277417124249334
+        }
+      }
+    },
+    "err_mic": {
+      "peak_fraction": 0.1011427640914917,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.023220191302040085,
+          "tone_amplitude_fraction": 0.028993997635421778
+        },
+        "on_early": {
+          "rms_fraction": 0.022645304283110457,
+          "tone_amplitude_fraction": 0.02902141419814137
+        },
+        "on_middle": {
+          "rms_fraction": 0.021734403279074267,
+          "tone_amplitude_fraction": 0.028594991584837387
+        },
+        "on_late": {
+          "rms_fraction": 0.025020069024468607,
+          "tone_amplitude_fraction": 0.02916476985638045
+        },
+        "off_after": {
+          "rms_fraction": 0.02442867130528423,
+          "tone_amplitude_fraction": 0.029344103873660828
+        }
+      }
+    }
+  },
+  "error_tone_reduction_db": -0.05100909085515599,
+  "error_rms_reduction_db": -0.648454201521127,
+  "reference_tone_on_vs_off_db": -0.12117504188723717,
+  "error_post_vs_pre_tone_db": 0.10425504351579988,
+  "error_tone_reduction_vs_post_off_db": 0.053245952660643844,
+  "transport_passed": true,
+  "acoustic_result": "No meaningful cancellation: error tone increases 0.05 dB and RMS increases 0.65 dB during ANC relative to initial off baseline. Off baselines agree within 0.10 dB at 440 Hz."
+}

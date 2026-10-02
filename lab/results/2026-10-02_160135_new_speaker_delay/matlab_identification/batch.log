@@ -1,0 +1,40 @@
+RUN 1 taps=750 explained_variance=0.0114 correlation=0.0119
+  1×2 struct array with fields:
+
+    frequency_hz
+    fir_gain
+    fir_phase_deg
+    spectral_gain
+    spectral_phase_deg
+    coherence
+    hardware_shat_gain
+    hardware_shat_phase_deg
+
+RUN 2 taps=256 explained_variance=0.0246 correlation=-0.0078
+  1×2 struct array with fields:
+
+    frequency_hz
+    fir_gain
+    fir_phase_deg
+    spectral_gain
+    spectral_phase_deg
+    coherence
+    hardware_shat_gain
+    hardware_shat_phase_deg
+
+RUN 3 taps=750 explained_variance=0.0054 correlation=-0.0031
+  1×2 struct array with fields:
+
+    frequency_hz
+    fir_gain
+    fir_phase_deg
+    spectral_gain
+    spectral_phase_deg
+    coherence
+    hardware_shat_gain
+    hardware_shat_phase_deg
+
+IDENTIFICATION_ANALYSIS_COMPLETE
+DELAY run=1 samples=4903 ms=204.292 corr=0.01137 explained_variance=0.0077
+DELAY run=2 samples=16674 ms=694.750 corr=0.01015 explained_variance=0.0226
+DELAY run=3 samples=-769 ms=-32.042 corr=0.01075 explained_variance=0.0056

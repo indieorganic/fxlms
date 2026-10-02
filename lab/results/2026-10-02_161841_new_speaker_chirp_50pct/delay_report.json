@@ -1,0 +1,39 @@
+{
+  "probe": "200-3000 Hz swept sine, 50% peak DAC amplitude",
+  "reference": "raw left ADC electrical DAC reference",
+  "response": "raw right ADC err_mic",
+  "note": "Cross-correlation peak measures dominant band-limited response delay relative to the electrical-reference ADC, not exact impulse onset.",
+  "runs": {
+    "run": 1,
+    "left_peak": 0.71905052661895752,
+    "right_peak": 1,
+    "left_clips": 0,
+    "right_clips": 22087,
+    "peak_delay_samples": 10,
+    "peak_delay_ms": 0.41666666666666669,
+    "normalized_peak_correlation": -0.67987014194081408,
+    "background_error_rms_dbfs": -37.049642564836645,
+    "active_error_rms_dbfs": -3.5635307405262577,
+    "tones": [
+      {
+        "frequency_hz": 300,
+        "gain": 1.8374339225738823,
+        "phase_deg": -82.8858318659367
+      },
+      {
+        "frequency_hz": 440,
+        "gain": 1.6065417101276149,
+        "phase_deg": -179.51144315075251
+      }
+    ],
+    "late_window_seconds": [
+      6,
+      8
+    ],
+    "late_window_raw_clips": 0,
+    "late_window_delay_ms": 0.20833333333333334,
+    "late_window_correlation": 0.9869776994390147
+  },
+  "median_peak_delay_ms": 0.41666666666666669,
+  "peak_delay_range_ms": 0
+}
