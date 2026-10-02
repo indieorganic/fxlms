@@ -1,5 +1,8 @@
 # kr260_axil_dma: FPGA design report
 
+For the latest REC2 image, its RTL interfaces, and matching software
+commands, see [KR260 REC2 FPGA design and software report](kr260_rec2_design_report.md).
+
 This is a reference design report for `kr260_axil_dma` -- the combined
 live-ANC + WAV-record/playback FPGA implementation running on the Kria
 KR260 (Zynq UltraScale+, part `xck26-sfvc784-2LV-c`). It covers the

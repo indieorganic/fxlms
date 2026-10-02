@@ -1,0 +1,4 @@
+$ /home/ubuntu/kr260_axil_dma/rec2_deploy_20261002/kr260_anc_tool live-record -t 12 -s /tmp/cable_tone_repeat_shat.hex -o /tmp/cable_tone_repeat -g 4194304 --ref-gain 1.6 --err-gain 4.0 -r /dev/uio6 -u /dev/uio5
+exit=0
+recording baseline 3s, ANC 12s, baseline 3s
+Captured 432000 stereo frames; ANC frames 72002..360004; files /tmp/cable_tone_repeat_left.wav /tmp/cable_tone_repeat_right.wav /tmp/cable_tone_repeat_markers.txt
