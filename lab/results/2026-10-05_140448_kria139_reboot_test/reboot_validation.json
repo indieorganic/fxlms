@@ -1,0 +1,18 @@
+{
+  "board": "192.168.1.139",
+  "hostname": "kria139",
+  "boot_id_before": "1751c9ef-afb1-45ec-a89f-f298f505093d",
+  "boot_id_after": "0126ef9c-cbbe-437e-b1cb-ccdf23426784",
+  "elapsed_seconds": 92.8,
+  "autoload": "kr260_axil_dma_rec2",
+  "wifi": "192.168.1.139/24",
+  "eth1": "10.42.0.3/24",
+  "checks": [
+    "new boot ID",
+    "persistent hostname and network addresses",
+    "automatic REC2 load",
+    "selftest",
+    "clock lock",
+    "zero live faults"
+  ]
+}

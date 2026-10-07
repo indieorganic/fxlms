@@ -1,0 +1,20 @@
+{
+  "board": "192.168.1.132",
+  "source": "KR260 I2S TX",
+  "tone_hz": 300,
+  "tone_seconds": 10,
+  "tone_peak_fraction": 0.1,
+  "capture_seconds": 10.5,
+  "channels": {
+    "ref_mic": {
+      "peak_dbfs": -21.882101059020023,
+      "rms_fraction": 0.010309521638995494,
+      "clipped_samples": 0
+    },
+    "err_mic": {
+      "peak_dbfs": -0.31243364675975643,
+      "rms_fraction": 0.09046960847156775,
+      "clipped_samples": 0
+    }
+  }
+}

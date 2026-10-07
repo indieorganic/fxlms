@@ -1,0 +1,34 @@
+{
+  "board": "192.168.1.132",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-09-30_140332",
+  "host_sink": "alsa_output.pci-0000_00_1b.0.analog-stereo",
+  "tone_hz": 300,
+  "tone_duration_s": 30,
+  "tone_peak_fraction": 0.1,
+  "record_requested_s": 30,
+  "record_ssh_start_unix": 1790748218.3423865,
+  "playback_launch_unix": 1790748218.368235,
+  "timing_note": "Independent host/board starts; no sample-accurate synchronization.",
+  "channels": {
+    "ref_mic": {
+      "frames": 720000,
+      "sample_rate": 24000,
+      "bits": 24,
+      "peak_fraction": 0.16827356815338135,
+      "rms_fraction": 0.07012795036429839,
+      "peak_dbfs": -15.479681923697221,
+      "clipped_samples": 0,
+      "tone_300hz_amplitude_fraction_5_to_25s": 0.10465441229615138
+    },
+    "err_mic": {
+      "frames": 720000,
+      "sample_rate": 24000,
+      "bits": 24,
+      "peak_fraction": 0.5258394479751587,
+      "rms_fraction": 0.19843842939033252,
+      "peak_dbfs": -5.582936732972619,
+      "clipped_samples": 0,
+      "tone_300hz_amplitude_fraction_5_to_25s": 0.2608159778668207
+    }
+  }
+}

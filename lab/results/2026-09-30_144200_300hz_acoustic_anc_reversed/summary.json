@@ -1,0 +1,96 @@
+{
+  "board": "192.168.1.132",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-09-30_144200",
+  "host_tone_hz": 300,
+  "host_peak_fraction": 0.05,
+  "output_gain_q23": -2097152,
+  "identification_gain_q23": 2097152,
+  "ref_gain": 1,
+  "err_gain": 1,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 624000,
+    "anc_first_frame": 72004,
+    "anc_last_frame": 552013
+  },
+  "windows_frames": {
+    "off_before": [
+      24004,
+      48004
+    ],
+    "on_early": [
+      96004,
+      120004
+    ],
+    "on_middle": [
+      288004,
+      312004
+    ],
+    "on_late": [
+      504013,
+      528013
+    ],
+    "off_after": [
+      576013,
+      600013
+    ]
+  },
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.13734102249145508,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.050431599608989415,
+          "tone_amplitude_fraction": 0.07009179050269213
+        },
+        "on_early": {
+          "rms_fraction": 0.05064773127183187,
+          "tone_amplitude_fraction": 0.07000194626254123
+        },
+        "on_middle": {
+          "rms_fraction": 0.049563599444678946,
+          "tone_amplitude_fraction": 0.06926137123269484
+        },
+        "on_late": {
+          "rms_fraction": 0.049956667787631644,
+          "tone_amplitude_fraction": 0.06992524706881306
+        },
+        "off_after": {
+          "rms_fraction": 0.04949090725771787,
+          "tone_amplitude_fraction": 0.06923555930152185
+        }
+      }
+    },
+    "err_mic": {
+      "peak_fraction": 0.14852571487426758,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.0416573881007967,
+          "tone_amplitude_fraction": 0.05333722487669194
+        },
+        "on_early": {
+          "rms_fraction": 0.043039487615815476,
+          "tone_amplitude_fraction": 0.05365981863347308
+        },
+        "on_middle": {
+          "rms_fraction": 0.040844479707687315,
+          "tone_amplitude_fraction": 0.053488903038772906
+        },
+        "on_late": {
+          "rms_fraction": 0.040711924647094944,
+          "tone_amplitude_fraction": 0.053443288443235815
+        },
+        "off_after": {
+          "rms_fraction": 0.04032512080859889,
+          "tone_amplitude_fraction": 0.052789294054703194
+        }
+      }
+    }
+  },
+  "error_tone_reduction_db": -0.017255147179061174,
+  "error_rms_reduction_db": 0.19940804721828412,
+  "reference_tone_on_vs_off_db": -0.02066289351512804,
+  "error_post_vs_pre_tone_db": -0.08969122866177724
+}

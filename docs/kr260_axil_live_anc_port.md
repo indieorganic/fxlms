@@ -723,3 +723,52 @@ therefore not passed; the previous normal app/tool were retained while the
 REC2 app remains loaded. Logs and `validation.json` preserve both failed
 attempts and the passing transport checks. The known playback sticky
 underflow appeared after WAV playback.
+
+
+## 15. Live-record shutdown race behind fault 0x4 (2026-10-05)
+
+Repeated 500 Hz live-record trials on 192.168.1.138 alternated between clean
+completion and `live_faults=0x4`, with clock lock and zero recording overflow.
+An RTL review found a deterministic defect in the live-to-idle transition.
+
+`cmd_live_record()` mutes the speaker and changes `CW_MODE` from live to idle
+after its ANC interval, but keeps audio enabled for the trailing three-second
+raw-ADC baseline. The previous `fxlms_core_arbiter` mux immediately replaced
+the live error/valid inputs with mode-3 zeros. A sample still in `ANC_DOT`
+then entered `ANC_ERR_WAIT` with no possible error-valid event. The monitor's
+4096-cycle processing deadline latched bit 2. A switch after the error was
+accepted did not stall, making the fault depend on the software write's phase
+within the audio frame. A switch at `ANC_ERR` could also corrupt the final
+update by replacing the microphone error with zero.
+
+The corrected arbiter captures the wrapper's mode when the core is idle and
+retains that wrapper's inputs throughout the busy transaction. It returns to
+the software-selected mode once the core is idle. New wrappers must still
+respect the existing idle/transaction-input-hold contract; this does not queue
+start requests. The fix is mirrored in root RTL. Fault detection thresholds,
+REC2 DMA packetization, register layout and FxLMS arithmetic are unchanged.
+
+`tb_live_mode_drain.sv` reproduces the old fault using the full-size KR260 core
+and monitor while valid frame pulses continue. The fixed design passes 28
+ANC/ID stop-phase and destination cases, including exact final-controller and
+SHAT comparisons with an uninterrupted reference. The existing 2000-sample
+live-SHAT oracle regression and fault-monitor unit tests pass with Verilator.
+Both mode-drain and live-SHAT tests are now included in `run_units.sh`.
+
+Build and board validation evidence is maintained in
+[`lab/results/2026-10-05_live_mode_drain_fix/`](../lab/results/2026-10-05_live_mode_drain_fix/README.md).
+This is a reproduced cause of bit 2, not a claim that all possible bit-2
+faults have the same cause: missing ADC frames or a genuinely stalled core
+must still trigger that fault.
+
+On 2026-10-06 the corrected image was deployed to 192.168.1.138 as the separate
+`kr260_axil_dma_drain` app (SHA-256
+`d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03`).
+Vivado timing passed at 1.382 ns setup / 0.010 ns hold. The matching tool was
+compiled on the board at `~/kr260_axil_dma/drain_test/kr260_anc_tool`.
+Selftest, clock/record checks and bit-exact Phase4 passed (0/48000 Y/E
+mismatches, 14.17 dB). Twenty short live start/stop captures and a full
+30-second capture passed with zero live faults, recording overflow and drops.
+Capture lengths and ANC markers were verified. These runs used zero speaker
+output gain and establish transport/shutdown verification, not acoustic
+attenuation. The former REC2 app remains available; boot default is unchanged.

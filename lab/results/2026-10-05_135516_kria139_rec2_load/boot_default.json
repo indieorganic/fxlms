@@ -1,0 +1,7 @@
+{
+  "board": "192.168.1.139",
+  "hostname": "kria139",
+  "default_firmware": "kr260_axil_dma_rec2",
+  "config": "/etc/dfx-mgrd/default_firmware",
+  "verification": "Manager restarted, REC2 automatically loaded, selftest passed; no full reboot performed"
+}

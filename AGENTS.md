@@ -38,6 +38,24 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
+**Live-mode shutdown fix (built 2026-10-05; deployed 2026-10-06):**
+`kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin` has SHA-256
+`d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03`.
+The arbiter now retains the active wrapper until its sample completes, fixing
+an RTL-reproduced live-to-idle race that removes err_valid and triggers 0x4.
+REC2 ABI and timeout thresholds are unchanged. RTL regressions and Vivado
+passed (setup 1.382 ns, hold 0.010 ns). On 192.168.1.138, aarch64 tool
+compile, selftest, clock/record checks, bit-exact Phase4, twenty short live
+start/stop captures and a full 30-second live capture passed with zero live
+faults, recording overflow or capture drops. Live checks used zero speaker
+output gain; acoustic attenuation has not been retested with this image.
+Matching XSA: `kr260_dma/fpga/kr260_axil_dma_drain_top.xsa`. Deployment/validation
+scripts and evidence: `lab/results/2026-10-05_live_mode_drain_fix/`.
+The active app on .138 is `kr260_axil_dma_drain`; matching tool:
+`~/kr260_axil_dma/drain_test/kr260_anc_tool`. Discover UIO nodes dynamically
+(currently registers uio6, DMA uio5). The earlier REC2 app remains available;
+boot-default configuration was not changed.
+
 **REC2 FIFO-fix image (built 2026-09-30; deployed 2026-10-01):**
 `kr260_dma/fpga/app_axil_dma_rec2/kr260_axil_dma_top.bit.bin` has SHA-256
 `6d57a94b8dabd7705212740bdc2f1d1761bb33253d73737ce60f32c605666858`.
@@ -163,11 +181,14 @@ Two separate suites, don't confuse them:
     <file list> +vectors=<path> -l <log>
   ```
 
-**Known gap**: `kr260_dma/fpga/tb/tb_live_shat_persistence.sv` (a
-permanent bit-exact regression test for the shat-persistence bug, see
-below) is verified passing but **not yet wired into `run_units.sh`** --
-run it manually with the pattern above if you touch anything near
-`fxlms_core_arbiter`/`anc_fxlms_24k_bram`/`cmd_live()`.
+**Live regressions:** `kr260_dma/fpga/tb/tb_live_shat_persistence.sv`
+checks loaded SHAT and 2000 bit-exact controller outputs.
+`tb_live_mode_drain.sv` checks that switching out of live mode lets the current
+sample finish without dropping its error-valid input (the 2026-10-05 fix for
+an intermittent `live_faults=0x4` at live-record shutdown). Both are now wired
+into `run_units.sh`; run them when touching the arbiter/core/live sequencing.
+On hosts without Xcelium, a Verilator reproduction script is at
+`lab/results/2026-10-05_live_mode_drain_fix/run_rtl.sh`.
 
 ## MATLAB reference model
 

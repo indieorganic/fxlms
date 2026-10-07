@@ -1,0 +1,9 @@
+{
+  "status": "resolved: deployed and hardware validation passed 2026-10-06",
+  "checked_date": "2026-10-06",
+  "wifi": "192.168.1.138",
+  "ethernet": "10.42.0.2",
+  "deployment_started": true,
+  "hardware_validation_run": true,
+  "superseded_by": "hardware_validation.json"
+}

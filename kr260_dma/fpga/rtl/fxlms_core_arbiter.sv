@@ -8,15 +8,15 @@
 // as opposed to giving each wrapper its own core instance the way Phase 3/4
 // did.
 //
-// `mode` is assumed exclusive and stable for the whole duration of any one
-// wrapper's sample transaction (the same assumption the stream router in
-// fpga_top.sv already relies on for gating each wrapper's AXI-stream
-// signals) -- only one wrapper's request bundle is ever muxed through to
-// the core at a time, and the core's y_out/y_valid/idle are broadcast back
-// to all three wrappers unconditionally. This is safe because an inactive
-// wrapper's own `enable`-gated sequencing never asserts its own
-// sample_tick/pending state in the first place, so it has nothing to react
-// to when it sees a y_valid pulse that "belongs" to a different wrapper.
+// A mode change stops new requests from the old wrapper, but must not remove
+// its operands/err_valid from a transaction already in flight. In particular,
+// live-record switches to mode 3 for its trailing raw-ADC baseline while the
+// core may still be in ANC_DOT. Switching err_valid to 0 there strands the
+// core in ANC_ERR_WAIT and trips the live processing deadline (fault bit 2).
+// Retain the accepting wrapper's ownership until the core returns idle.
+// Wrappers must hold their transaction operands until idle, as before.
+// Response signals remain broadcast; each wrapper qualifies them with its
+// own pending transaction.
 //
 // One consequence of sharing a single core across all three modes: w_ctrl,
 // x_hist, and xf_hist now carry real adaptive state across a mode switch,
@@ -71,9 +71,15 @@ module fxlms_core_arbiter #(
   logic sample_tick, start_anc;
   logic signed [DW-1:0] x_in, err_in;
   logic err_valid;
+  logic [1:0] transaction_mode;
+  wire [1:0] selected_mode = idle ? mode : transaction_mode;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) transaction_mode <= 2'd3;
+    else if (idle) transaction_mode <= mode;
+  end
 
   always_comb begin
-    case (mode)
+    case (selected_mode)
       2'd1: begin
         sample_tick = p4_sample_tick; start_anc = p4_start_anc;
         x_in = p4_x_in; err_in = p4_err_in; err_valid = p4_err_valid;
@@ -95,7 +101,7 @@ module fxlms_core_arbiter #(
   end
 
   anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN)) core (
-    .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(mode==2 ? p5_start_id : 1'b0),
+    .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(selected_mode==2 ? p5_start_id : 1'b0),
     .start_anc(start_anc), .load_shat(load_shat), .shat_load_addr(shat_load_addr),
     .shat_load_data(shat_load_data), .id_done(id_done), .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .anc_active(), .idle(idle),
     .probe_in(p5_probe_in), .mic_in(p5_mic_in), .x_in(x_in), .err_in(err_in), .err_valid(err_valid),

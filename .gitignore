@@ -115,3 +115,8 @@ kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.ip_user_files/
 !lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/**/*.log
 !lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/replay_vectors.bin
 !lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/difference_investigation/shat.bin
+
+# Live transaction-drain fix and verification evidence
+!kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin
+!lab/results/2026-10-05_live_mode_drain_fix/*.log
+!lab/results/2026-10-05_live_mode_drain_fix/*.rpt

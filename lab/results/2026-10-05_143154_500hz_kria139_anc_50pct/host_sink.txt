@@ -1,0 +1,176 @@
+Sink #53
+	State: SUSPENDED
+	Name: alsa_output.pci-0000_00_1b.0.analog-stereo
+	Description: Built-in Audio Analog Stereo
+	Driver: PipeWire
+	Sample Specification: s32le 2ch 48000Hz
+	Channel Map: front-left,front-right
+	Owner Module: 4294967295
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	        balance 0.00
+	Base Volume: 65536 / 100% / 0.00 dB
+	Monitor Source: alsa_output.pci-0000_00_1b.0.analog-stereo.monitor
+	Latency: 0 usec, configured 0 usec
+	Flags: HARDWARE HW_MUTE_CTRL HW_VOLUME_CTRL DECIBEL_VOLUME LATENCY 
+	Properties:
+		alsa.card = "1"
+		alsa.card_name = "HDA Intel PCH"
+		alsa.class = "generic"
+		alsa.components = "HDA:10ec0282,10250781,00100003"
+		alsa.device = "0"
+		alsa.driver_name = "snd_hda_intel"
+		alsa.id = "PCH"
+		alsa.long_card_name = "HDA Intel PCH at 0xd3614000 irq 35"
+		alsa.mixer_name = "Realtek ALC282"
+		alsa.name = "ALC282 Analog"
+		alsa.resolution_bits = "16"
+		alsa.subclass = "generic-mix"
+		alsa.subdevice = "0"
+		alsa.subdevice_name = "subdevice #0"
+		api.alsa.card.longname = "HDA Intel PCH at 0xd3614000 irq 35"
+		api.alsa.card.name = "HDA Intel PCH"
+		api.alsa.path = "front:1"
+		api.alsa.pcm.card = "1"
+		api.alsa.pcm.stream = "playback"
+		audio.channels = "2"
+		audio.position = "FL,FR"
+		card.profile.device = "3"
+		device.api = "alsa"
+		device.class = "sound"
+		device.id = "45"
+		device.profile.description = "Analog Stereo"
+		device.profile.name = "analog-stereo"
+		device.routes = "2"
+		factory.name = "api.alsa.pcm.sink"
+		media.class = "Audio/Sink"
+		device.description = "Built-in Audio"
+		node.name = "alsa_output.pci-0000_00_1b.0.analog-stereo"
+		node.nick = "ALC282 Analog"
+		node.pause-on-idle = "false"
+		object.path = "alsa:pcm:1:front:1:playback"
+		priority.driver = "1009"
+		priority.session = "1009"
+		factory.id = "18"
+		clock.quantum-limit = "8192"
+		client.id = "35"
+		node.driver = "true"
+		factory.mode = "merge"
+		audio.adapt.follower = ""
+		library.name = "audioconvert/libspa-audioconvert"
+		object.id = "33"
+		object.serial = "53"
+		api.acp.auto-port = "false"
+		api.acp.auto-profile = "false"
+		api.alsa.card = "1"
+		api.alsa.use-acp = "true"
+		api.dbus.ReserveDevice1 = "Audio1"
+		device.bus = "pci"
+		device.bus_path = "pci-0000:00:1b.0"
+		device.enum.api = "udev"
+		device.form_factor = "internal"
+		device.icon_name = "audio-card-analog-pci"
+		device.name = "alsa_card.pci-0000_00_1b.0"
+		device.nick = "HDA Intel PCH"
+		device.plugged.usec = "7140617"
+		device.product.id = "0x8c20"
+		device.product.name = "8 Series/C220 Series Chipset High Definition Audio Controller"
+		device.subsystem = "sound"
+		sysfs.path = "/devices/pci0000:00/0000:00:1b.0/sound/card1"
+		device.vendor.id = "0x8086"
+		device.vendor.name = "Intel Corporation"
+		device.string = "1"
+	Ports:
+		analog-output-speaker: Speakers (type: Speaker, priority: 10000, availability group: Legacy 3, not available)
+		analog-output-headphones: Headphones (type: Headphones, priority: 9900, availability group: Legacy 4, available)
+	Active Port: analog-output-headphones
+	Formats:
+		pcm
+
+Sink #1081
+	State: SUSPENDED
+	Name: alsa_output.pci-0000_00_03.0.hdmi-stereo
+	Description: Built-in Audio Digital Stereo (HDMI)
+	Driver: PipeWire
+	Sample Specification: s32le 2ch 48000Hz
+	Channel Map: front-left,front-right
+	Owner Module: 4294967295
+	Mute: no
+	Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB
+	        balance 0.00
+	Base Volume: 65536 / 100% / 0.00 dB
+	Monitor Source: alsa_output.pci-0000_00_03.0.hdmi-stereo.monitor
+	Latency: 0 usec, configured 0 usec
+	Flags: HARDWARE DECIBEL_VOLUME LATENCY SET_FORMATS 
+	Properties:
+		alsa.card = "0"
+		alsa.card_name = "HDA Intel HDMI"
+		alsa.class = "generic"
+		alsa.components = "HDA:80862807,80860101,00100000"
+		alsa.device = "3"
+		alsa.driver_name = "snd_hda_intel"
+		alsa.id = "HDMI"
+		alsa.long_card_name = "HDA Intel HDMI at 0xd3610000 irq 34"
+		alsa.mixer_name = "Intel Haswell HDMI"
+		alsa.name = "DELL U2719DC"
+		alsa.resolution_bits = "16"
+		alsa.subclass = "generic-mix"
+		alsa.subdevice = "0"
+		alsa.subdevice_name = "subdevice #0"
+		api.alsa.card.longname = "HDA Intel HDMI at 0xd3610000 irq 34"
+		api.alsa.card.name = "HDA Intel HDMI"
+		api.alsa.path = "hdmi:0"
+		api.alsa.pcm.card = "0"
+		api.alsa.pcm.stream = "playback"
+		audio.channels = "2"
+		audio.position = "FL,FR"
+		card.profile.device = "3"
+		device.api = "alsa"
+		device.class = "sound"
+		device.id = "44"
+		device.profile.description = "Digital Stereo (HDMI)"
+		device.profile.name = "hdmi-stereo"
+		device.routes = "1"
+		factory.name = "api.alsa.pcm.sink"
+		media.class = "Audio/Sink"
+		device.description = "Built-in Audio"
+		node.name = "alsa_output.pci-0000_00_03.0.hdmi-stereo"
+		node.nick = "DELL U2719DC"
+		node.pause-on-idle = "false"
+		object.path = "alsa:pcm:0:hdmi:0:playback"
+		priority.driver = "696"
+		priority.session = "696"
+		factory.id = "18"
+		clock.quantum-limit = "8192"
+		client.id = "35"
+		node.driver = "true"
+		factory.mode = "merge"
+		audio.adapt.follower = ""
+		library.name = "audioconvert/libspa-audioconvert"
+		object.id = "53"
+		object.serial = "1081"
+		api.acp.auto-port = "false"
+		api.acp.auto-profile = "false"
+		api.alsa.card = "0"
+		api.alsa.use-acp = "true"
+		api.dbus.ReserveDevice1 = "Audio0"
+		device.bus = "pci"
+		device.bus_path = "pci-0000:00:03.0"
+		device.enum.api = "udev"
+		device.form_factor = "internal"
+		device.icon_name = "audio-card-analog-pci"
+		device.name = "alsa_card.pci-0000_00_03.0"
+		device.nick = "HDA Intel HDMI"
+		device.plugged.usec = "6837595"
+		device.product.id = "0x0c0c"
+		device.product.name = "Xeon E3-1200 v3/4th Gen Core Processor HD Audio Controller"
+		device.subsystem = "sound"
+		sysfs.path = "/devices/pci0000:00/0000:00:03.0/sound/card0"
+		device.vendor.id = "0x8086"
+		device.vendor.name = "Intel Corporation"
+		device.string = "0"
+	Ports:
+		hdmi-output-0: HDMI / DisplayPort (type: HDMI, priority: 5900, availability group: Legacy 1, available)
+	Active Port: hdmi-output-0
+	Formats:
+		pcm

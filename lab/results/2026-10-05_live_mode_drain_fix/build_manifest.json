@@ -1,0 +1,11 @@
+{
+  "bitstream": "kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin",
+  "bitstream_sha256": "d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03",
+  "xsa": "kr260_dma/fpga/kr260_axil_dma_drain_top.xsa",
+  "xsa_sha256": "e7322b3680b8eb4ad727c23699966a9f9066849dc1c705cd439de2258e05ffea",
+  "setup_slack_ns": 1.382,
+  "hold_slack_ns": 0.01,
+  "record_interface": "REC2 unchanged",
+  "arbiter_sha256": "8b76deda12f7d485b8afe64ec54d8bde43c090a277948cc43e349e23d839d3af",
+  "change": "Hold transaction mode until core idle; no timeout relaxation"
+}

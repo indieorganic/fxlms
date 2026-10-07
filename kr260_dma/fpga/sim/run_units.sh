@@ -48,4 +48,20 @@ xrun -64bit -sv -top tb_kr260_audio_ctrl_regs \
   "$root/rtl/kr260_audio_ctrl_regs.sv" -l ctrl_regs.log
 rg -q '^KR260_AUDIO_CTRL_REGS_PASS' ctrl_regs.log
 
+# An asynchronous software mode write must not strand an in-flight ANC sample.
+xrun -64bit -sv -top tb_live_mode_drain \
+  "$root/tb/tb_live_mode_drain.sv" "$root/rtl/fxlms_core_arbiter.sv" \
+  "$root/rtl/anc_fxlms_24k_bram.sv" "$root/rtl/nlms_gain_div_q23.sv" \
+  "$root/rtl/udiv64_seq.sv" "$root/rtl/audio_fault_monitor.sv" -l live_mode_drain.log
+rg -q '^LIVE_MODE_DRAIN_PASS' live_mode_drain.log
+
+# Preserve loaded SHAT across live startup; compares 2000 outputs bit-for-bit.
+xrun -64bit -sv -top tb_live_shat_persistence \
+  "$root/tb/tb_live_shat_persistence.sv" "$root/rtl/fxlms_live_stream.sv" \
+  "$root/rtl/fxlms_core_arbiter.sv" "$root/rtl/anc_fxlms_24k_bram.sv" \
+  "$root/rtl/nlms_gain_div_q23.sv" "$root/rtl/udiv64_seq.sv" \
+  "$root/rtl/audio_cdc_fifo.sv" "$root/rtl/audio_output_stage.sv" "$root/rtl/peak_meter.sv" \
+  +vectors="$root/../../matlab/matlab_out_bittrue_fixed_v2_24k" -l live_shat_persistence.log
+rg -q 'LIVE_SHAT_PERSISTENCE_PASS' live_shat_persistence.log
+
 echo "PASS"

@@ -1,0 +1,100 @@
+{
+  "board": "192.168.1.139",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-05_143154",
+  "host_tone_hz": 500,
+  "host_peak_fraction": 0.06,
+  "output_gain_q23": -4194304,
+  "identification_gain_q23": 4194304,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 432000,
+    "anc_first_frame": 72003,
+    "anc_last_frame": 360009
+  },
+  "windows_frames": {
+    "off_before": [
+      24003,
+      48003
+    ],
+    "on_early": [
+      96003,
+      120003
+    ],
+    "on_middle": [
+      288003,
+      312003
+    ],
+    "on_late": [
+      312009,
+      336009
+    ],
+    "off_after": [
+      384009,
+      408009
+    ]
+  },
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.11459827423095703,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.017849266893897448,
+          "tone_amplitude_fraction": 0.021878589317677343
+        },
+        "on_early": {
+          "rms_fraction": 0.016145657207312637,
+          "tone_amplitude_fraction": 0.020171247723815424
+        },
+        "on_middle": {
+          "rms_fraction": 0.014583443398018576,
+          "tone_amplitude_fraction": 0.015204915340039411
+        },
+        "on_late": {
+          "rms_fraction": 0.011271209051115788,
+          "tone_amplitude_fraction": 0.01404030601498119
+        },
+        "off_after": {
+          "rms_fraction": 0.021367581538949708,
+          "tone_amplitude_fraction": 0.024114427124291845
+        }
+      }
+    },
+    "err_mic": {
+      "peak_fraction": 0.11486935615539551,
+      "clipped_samples": 0,
+      "windows": {
+        "off_before": {
+          "rms_fraction": 0.017903394925575127,
+          "tone_amplitude_fraction": 0.021905765898632454
+        },
+        "on_early": {
+          "rms_fraction": 0.016207498113047357,
+          "tone_amplitude_fraction": 0.020196989804669163
+        },
+        "on_middle": {
+          "rms_fraction": 0.014614661906150636,
+          "tone_amplitude_fraction": 0.015224432107089257
+        },
+        "on_late": {
+          "rms_fraction": 0.011293751376545109,
+          "tone_amplitude_fraction": 0.014057928902712097
+        },
+        "off_after": {
+          "rms_fraction": 0.021396369812061652,
+          "tone_amplitude_fraction": 0.024143796475210574
+        }
+      }
+    }
+  },
+  "error_tone_reduction_db": 3.852741992001362,
+  "error_rms_reduction_db": 4.001943378057726,
+  "reference_tone_on_vs_off_db": -3.8528548536861384,
+  "error_post_vs_pre_tone_db": 0.844942386294272,
+  "hostname": "kria139",
+  "connection_ip": "10.42.0.3",
+  "left_right_correlation": 0.9999946138106951,
+  "channel_independence_verified": false
+}
