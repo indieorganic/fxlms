@@ -120,3 +120,6 @@ kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.ip_user_files/
 !kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin
 !lab/results/2026-10-05_live_mode_drain_fix/*.log
 !lab/results/2026-10-05_live_mode_drain_fix/*.rpt
+
+# kria139 deployment and acoustic/noise-test evidence
+!lab/results/2026-10-07_*kria139*/*.log

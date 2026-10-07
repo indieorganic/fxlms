@@ -1,0 +1,21 @@
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+kr260-xgspon-analyzer-scrambler-10G            XRT_FLATkr260-xgspon-analyzer-scrambler-10G            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+    kr260-xgspon-analyzer-ns3-ds            XRT_FLAT    kr260-xgspon-analyzer-ns3-ds            XRT_FLAT               (0+0)                  -1
+kr260-xgspon-analyzer-ns3-us-selftest            XRT_FLATkr260-xgspon-analyzer-ns3-us-selftest            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_gain            XRT_FLAT             kr260_axil_dma_gain            XRT_FLAT               (0+0)                  -1
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+ kr260-xgspon-analyzer-scrambler            XRT_FLAT kr260-xgspon-analyzer-scrambler            XRT_FLAT               (0+0)                  -1
+kr260-xgspon-analyzer-ns3-ds-selftest            XRT_FLATkr260-xgspon-analyzer-ns3-ds-selftest            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+      kr260-xgspon-analyzer-xgem            XRT_FLAT      kr260-xgspon-analyzer-xgem            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+        kr260-xgspon-analyzer-rs            XRT_FLAT        kr260-xgspon-analyzer-rs            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  0,

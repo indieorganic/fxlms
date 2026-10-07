@@ -1,0 +1,31 @@
+{
+  "sample_rate": 24000,
+  "duration_s": 45,
+  "seed": 7,
+  "discarded_probe_draws": 48000,
+  "tone_hz": [
+    60,
+    120,
+    180,
+    240
+  ],
+  "model_tone_amplitudes": [
+    0.18,
+    0.14,
+    0.12,
+    0.08
+  ],
+  "model_phases": [
+    0,
+    0.2,
+    0.4,
+    0.6
+  ],
+  "model_gaussian_std": 0.05,
+  "model_clip": 0.95,
+  "scale": 0.094450355228705374,
+  "peak": 0.06,
+  "rms": 0.018613328508004155,
+  "source": "matlab/gen_fxlms_online_path_id_bittrue_fs_fixed_v2.m Phase B",
+  "note": "Same mixture and RNG prefix as 24kHz model; extended continuously to 45s, uniformly scaled and faded. Real acoustic primary path replaces the simulated plant."
+}
