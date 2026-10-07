@@ -1,0 +1,78 @@
+hostname kria139
+
+idle 
+OUTPUT /data/github/fxlms/lab/results/2026-10-07_144216_synthetic_noise2_kria139_anc_50pct SINK alsa_output.pci-0000_00_1b.0.analog-stereo
+uio /sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name dma
+/sys/class/uio/uio5/name kr260_axil_regs
+/sys/class/uio/uio6/name fabric
+
+mkdir 
+status_before version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+selftest scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+PREPARED_IDENTIFICATION_LOADED
+preflight Recorded 72000 frames to /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505/preflight_left, /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505/preflight_right
+
+PREFLIGHT_AC_RMS left 0.011311783861983858
+PREFLIGHT_AC_RMS right 0.02594556267079028
+ANC_TRIAL_RUNNING
+live-record recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505/anc_left.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505/anc_right.wav /home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505/anc_markers.txt
+
+status_after version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+{
+  "board": "192.168.1.139",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_144505",
+  "output_gain_q23": -4194304,
+  "identification_gain_q23": 4194304,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 720000,
+    "anc_first_frame": 72002,
+    "anc_last_frame": 648008
+  },
+  "stimulus": "host_noise2.wav",
+  "identification_source": "/data/github/fxlms/lab/results/2026-10-07_142105_kria139_440hz_anc_50pct_preparation",
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.05481255054473877,
+      "clipped_samples": 0
+    },
+    "err_mic": {
+      "peak_fraction": 0.09923827648162842,
+      "clipped_samples": 0
+    }
+  },
+  "valid_transport": true,
+  "unclipped": true
+}
+TRIAL_COMPLETE /data/github/fxlms/lab/results/2026-10-07_144216_synthetic_noise2_kria139_anc_50pct

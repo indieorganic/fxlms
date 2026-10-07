@@ -1,0 +1,13 @@
+{
+  "board": "192.168.1.139",
+  "left": "ref_mic",
+  "right": "err_mic",
+  "identification_seconds": 20,
+  "baseline_seconds": 3,
+  "after_seconds": 3,
+  "repetitions": 1,
+  "id_gain_q23": 4194304,
+  "err_gain": 0.5,
+  "ref_gain": 0.5,
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-07_144857_kria139_440hz_anc_50pct_preparation"
+}
