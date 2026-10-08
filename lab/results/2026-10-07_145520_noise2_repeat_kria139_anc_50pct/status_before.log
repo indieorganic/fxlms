@@ -1,0 +1,8 @@
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0

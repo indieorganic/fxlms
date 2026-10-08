@@ -1,0 +1,28 @@
+{
+  "board": "192.168.1.139",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-07_145530",
+  "output_gain_q23": -4194304,
+  "identification_gain_q23": 4194304,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "markers": {
+    "sample_rate": 24000,
+    "frames": 720000,
+    "anc_first_frame": 72004,
+    "anc_last_frame": 648010
+  },
+  "stimulus": "host_noise2.wav",
+  "identification_source": "/data/github/fxlms/lab/results/2026-10-07_144857_kria139_440hz_anc_50pct_preparation",
+  "channels": {
+    "ref_mic": {
+      "peak_fraction": 0.06054258346557617,
+      "clipped_samples": 0
+    },
+    "err_mic": {
+      "peak_fraction": 0.18330252170562744,
+      "clipped_samples": 0
+    }
+  },
+  "valid_transport": true,
+  "unclipped": true
+}

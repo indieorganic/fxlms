@@ -1,0 +1,17 @@
+{
+  "channels": {
+    "left": {
+      "frames": 624000,
+      "peak_fraction": 0.04373955726623535,
+      "clipped_samples": 0
+    },
+    "right": {
+      "frames": 624000,
+      "peak_fraction": 0.9560668468475342,
+      "clipped_samples": 0
+    }
+  },
+  "tap_count": 750,
+  "nonzero_taps": 750,
+  "usable_unclipped": true
+}
