@@ -1,0 +1,1 @@
+Recorded 720000 frames to /home/ubuntu/kr260_axil_dma/drain_test/diagnostic_recovery_30s_left.wav, /home/ubuntu/kr260_axil_dma/drain_test/diagnostic_recovery_30s_right.wav

@@ -1,0 +1,87 @@
+=== active_processes.log ===
+
+
+=== after.log ===
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=624000
+id_completed=480067 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+
+=== background.log ===
+Recorded 72000 frames to /home/ubuntu/kr260_axil_dma/2026-10-13_150325_kria138_path_identification_50pct/background_left, /home/ubuntu/kr260_axil_dma/2026-10-13_150325_kria138_path_identification_50pct/background_right
+
+
+=== before.log ===
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=720000
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=1.0000 err_input_gain=1.0000
+capture_drop_count=0
+
+
+=== id_1.log ===
+recording baseline 3s, identification 20s, baseline 3s
+ID_RECORD_PASS id_completed=480067 dac_peak_q23=524288 live_faults=0x0 record_overflow=0
+Captured 624000 stereo frames; files /home/ubuntu/kr260_axil_dma/2026-10-13_150325_kria138_path_identification_50pct/id_1_left.wav /home/ubuntu/kr260_axil_dma/2026-10-13_150325_kria138_path_identification_50pct/id_1_right.wav /home/ubuntu/kr260_axil_dma/2026-10-13_150325_kria138_path_identification_50pct/id_1_markers.txt
+
+
+=== load.log ===
+hostname
+kria
+
+if pgrep -x kr260_anc_tool; then exit 1; fi
+
+sha256sum /lib/firmware/xilinx/kr260_axil_dma_drain/kr260_axil_dma_top.bit.bin
+d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03  /lib/firmware/xilinx/kr260_axil_dma_drain/kr260_axil_dma_top.bit.bin
+
+xmutil listapps
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  0,
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1
+
+if [ ! -e /dev/udmabuf0 ]; then insmod /home/ubuntu/udmabuf/u-dma-buf.ko udmabuf0=4194304; fi
+
+
+
+=== mkdir.log ===
+
+
+=== selftest.log ===
+scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+
+=== uio.log ===
+/sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name dma
+/sys/class/uio/uio5/name kr260_axil_regs
+/sys/class/uio/uio6/name fabric

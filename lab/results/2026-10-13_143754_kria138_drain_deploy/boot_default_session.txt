@@ -1,0 +1,163 @@
+kria
+# /lib/systemd/system/dfx-mgr.service
+# SPDX-License-Identifier: MIT
+#
+# DFX manager daemon is used to demonstrate Dynamic Function eXchange (DFX)
+# or partial reconfiguration feature on Xilinx Zynq UltraScale+ and newer.
+# See: UG909 "Vivado Design Suite User Guide Dynamic Function eXchange"
+
+[Unit]
+Description=dfx-mgrd Dynamic Function eXchange
+Documentation=https://github.com/Xilinx/dfx-mgr
+
+[Service]
+ExecStartPre=-/usr/bin/xlnx-firmware-detect
+ExecStart=/usr/bin/dfx-mgrd
+
+[Install]
+WantedBy=multi-user.target
+k26-starter-kits
+#!/bin/sh
+
+# (C) Copyright 2022 Xilinx, Inc.
+# SPDX-License-Identifier: MIT
+
+# read values from dfx-mgr conf file
+conffile="/etc/dfx-mgrd/daemon.conf"
+if [ ! -f "${conffile}" ]; then
+        echo "dfx-mgrd configuration file not found: ${conffile}"
+        exit 1
+fi
+
+fwbasedir=$(grep "firmware_location" ${conffile} | sed 's/.*:.*\[\"\(.*\)\"\],\?/\1/')
+if [ -z "${fwbasedir}" ]; then
+        echo "Property 'firmware_location' not found in ${conffile}"
+        exit 1
+fi
+
+fwfile=$(grep "default_accel" ${conffile} | sed 's/.*:.*\"\(.*\)\",\?/\1/')
+if [ -z "${fwfile}" ]; then
+        echo "Property 'default_accel' not found in ${conffile}"
+        exit 1
+fi
+
+# check if default firmware is already set and present
+if [ -f "${fwfile}" ]; then
+    fwname=$(cat ${fwfile})
+    fwdir="${fwbasedir}/${fwname}"
+    if [ -n "${fwname}" ] && [ -d "${fwdir}" ]; then
+        echo "Default firmware detected: ${fwname}"
+        exit 0
+    fi
+fi
+
+# search for firmware based on EEPROM board id
+echo "Trying to detect default firmware based on EEPROM..."
+
+# check if board is a SOM product
+eeprom=$(ls /sys/bus/i2c/devices/*50/eeprom 2> /dev/null)
+if [ -n "${eeprom}" ]; then
+    boardid=$(ipmi-fru --fru-file=${eeprom} --interpret-oem-data | awk -F"-" '/FRU Board Product/ { print tolower($2) }')
+    fwname="${boardid}-starter-kits"
+    fwdir="${fwbasedir}/${fwname}"
+    if [ ! -d "${fwdir}" ]; then
+        echo "No default firmware named ${fwname} found in ${fwbasedir}"
+        exit 1
+    fi
+    echo "Default firmware detected: ${fwname}"
+    echo "${fwname}" > "${fwfile}"
+    exit 0
+fi
+
+# check if board is a System Controller product
+eeprom=$(ls /sys/bus/i2c/devices/*54/eeprom 2> /dev/null)
+if [ -n "${eeprom}" ]; then
+    boardid=$(ipmi-fru --fru-file=${eeprom} --interpret-oem-data | awk -F": " '/FRU Board Product/ { print tolower ($2) }')
+    revision=$(ipmi-fru --fru-file=${eeprom} --interpret-oem-data | awk -F": " '/FRU Board Custom/ { print tolower ($2); exit }')
+    fwname="${boardid}-${revision}"
+    fwdir="${fwbasedir}/${fwname}"
+    if [ ! -d "${fwdir}" ]; then
+        echo "No default firmware named ${fwname} found in ${fwbasedir}"
+        exit 1
+    fi
+    echo "Default firmware detected: ${fwname}"
+    echo "${fwname}" > "${fwfile}"
+    exit 0
+fi
+
+echo "No known Board ID found"
+exit 1
+
+
+Default firmware detected: kr260_axil_dma_drain
+kr260_axil_dma_drain
+
+remove from slot 0 returns: 0 (Ok)
+
+
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  0,
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1
+
+/sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=0
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=1.0000 err_input_gain=1.0000
+capture_drop_count=0
+
+enabled
+active
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> findBaseDesign():51 Found base design kr260_axil
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> parse_packages():636 kr260_axil : XRT_FLAT
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> acell_dir_add():832 Found dir /lib/firmware/xilinx/kr260-xgspon-onu
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> add_base_design():718 Adding base design /lib/firmware/xilinx/kr260-xgspon-onu
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> findBaseDesign():51 Found base design kr260-xgspon-onu
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> parse_packages():636 kr260-xgspon-onu : XRT_FLAT
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> acell_dir_add():832 Found dir /lib/firmware/xilinx/OLT_1
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> add_base_design():718 Adding base design /lib/firmware/xilinx/OLT_1
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> findBaseDesign():51 Found base design OLT_1
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> parse_packages():636 OLT_1 : XRT_FLAT
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> acell_dir_add():832 Found dir /lib/firmware/xilinx/KR260_ONU_TOP
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> add_base_design():718 Adding base design /lib/firmware/xilinx/KR260_ONU_TOP
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> findBaseDesign():51 Found base design KR260_ONU_TOP
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> parse_packages():636 KR260_ONU_TOP : XRT_FLAT
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> findBaseDesign():51 Found base design kr260_axil_dma_drain
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> load_accelerator():186 load flat shell from /lib/firmware/xilinx/kr260_axil_dma_drain
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> load_accel():56 accel=kr260_axil_dma_drain shell_config=/lib/firmware/xilinx/kr260_axil_dma_drain/shell.json
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> sys_needs_load_accel():169 ACCEL_CONFIG_PATH (null)
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> sys_fetch_accel():182
+Oct 13 14:40:27 kria dfx-mgrd[2885]: DFX-MGRD> sys_load_accel():199
+
+BOOT_DEFAULT_VERIFIED

@@ -1,0 +1,106 @@
+RUN test "$(hostname)" = kria && hostname && uname -m && uptime
+kria
+aarch64
+ 14:38:11 up 3 min,  1 user,  load average: 0.83, 1.22, 0.56
+
+RUN xmutil listapps
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  -1
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1
+
+RUN if pgrep -x kr260_anc_tool; then exit 1; fi
+
+RUN mkdir -p /home/ubuntu/kr260_axil_dma/drain_test/app
+
+RUN gcc -O2 -Wall -Wextra -o /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool.c -lm -lpthread
+
+RUN sha256sum /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.bit.bin /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.dtbo /home/ubuntu/kr260_axil_dma/drain_test/app/shell.json
+d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03  /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.bit.bin
+606111afa6ce6cbf636d6b87b06b98b013ae56d8f37ba2d9e036c7d9548fae0c  /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.dtbo
+23bd4d2e324efa4876c92feb49d80b3e54e3028e204610a1fd36773039929ae9  /home/ubuntu/kr260_axil_dma/drain_test/app/shell.json
+
+RUN mkdir -p /lib/firmware/xilinx/kr260_axil_dma_drain; cp /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.bit.bin /home/ubuntu/kr260_axil_dma/drain_test/app/kr260_axil_dma_top.dtbo /home/ubuntu/kr260_axil_dma/drain_test/app/shell.json /lib/firmware/xilinx/kr260_axil_dma_drain/
+
+RUN xmutil loadapp kr260_axil_dma_drain
+kr260_axil_dma_drain: loaded to slot 0
+
+RUN for f in /sys/class/uio/uio*/name; do echo "$f $(cat "$f")"; done
+/sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name fabric
+/sys/class/uio/uio5/name dma
+/sys/class/uio/uio6/name kr260_axil_regs
+
+RUN /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool status -r /dev/uio6 -u /dev/uio5 --ref-gain 0.5 --err-gain 0.5
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=0
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=1.0000 err_input_gain=1.0000
+capture_drop_count=0
+
+RUN /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool selftest -r /dev/uio6 -u /dev/uio5 --ref-gain 0.5 --err-gain 0.5
+scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
+version: 0x46584c31 (OK)
+iter 1: wrote=0x01010101 got=0x01010101 OK
+iter 2: wrote=0x02020202 got=0x02020202 OK
+iter 3: wrote=0x03030303 got=0x03030303 OK
+iter 4: wrote=0x04040404 got=0x04040404 OK
+iter 5: wrote=0x05050505 got=0x05050505 OK
+SELFTEST_PASS
+
+RUN /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool clock-check -r /dev/uio6 -u /dev/uio5 --ref-gain 0.5 --err-gain 0.5
+audio clock locked
+
+RUN if [ ! -e /dev/udmabuf0 ]; then insmod /home/ubuntu/udmabuf/u-dma-buf.ko udmabuf0=4194304; fi
+
+RUN /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool record -n 513 -B 24 -o /home/ubuntu/kr260_axil_dma/drain_test/bootcheck_20261013.wav -r /dev/uio6 -u /dev/uio5 --ref-gain 0.5 --err-gain 0.5
+Recorded 513 frames to /home/ubuntu/kr260_axil_dma/drain_test/bootcheck_20261013_left.wav, /home/ubuntu/kr260_axil_dma/drain_test/bootcheck_20261013_right.wav
+
+RUN /home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool status -r /dev/uio6 -u /dev/uio5 --ref-gain 0.5 --err-gain 0.5
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=513
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=0.5000 err_input_gain=0.5000
+capture_drop_count=0
+
+RUN xmutil listapps
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  0,
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1
+
+RUN sha256sum /lib/firmware/xilinx/kr260_axil_dma_drain/kr260_axil_dma_top.bit.bin
+d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03  /lib/firmware/xilinx/kr260_axil_dma_drain/kr260_axil_dma_top.bit.bin
+
+DEPLOYMENT_PASS {"board": "192.168.1.138", "app": "kr260_axil_dma_drain", "tool": "/home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool", "regs": "/dev/uio6", "dma": "/dev/uio5", "bitstream_sha256": "d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03", "checks": ["on-board tool compile", "bundle hashes", "selftest", "clock-check", "513-frame record", "active app"], "status": "loaded; checks passed; no acoustic ANC test performed"}

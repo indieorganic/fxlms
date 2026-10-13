@@ -1,0 +1,9 @@
+{
+  "record_exit_code": 1,
+  "uio": {
+    "axi-pmon": "/dev/uio3",
+    "dma": "/dev/uio4",
+    "kr260_axil_regs": "/dev/uio5",
+    "fabric": "/dev/uio6"
+  }
+}

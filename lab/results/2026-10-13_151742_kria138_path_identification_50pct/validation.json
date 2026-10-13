@@ -1,0 +1,13 @@
+{
+  "ref_mic": {
+    "peak_percent": 16.700279712677002,
+    "clipped_samples": 0
+  },
+  "err_mic": {
+    "peak_percent": 13.654887676239014,
+    "clipped_samples": 0
+  },
+  "shat_taps": 750,
+  "nonzero_taps": 750,
+  "id_completed": 479997
+}

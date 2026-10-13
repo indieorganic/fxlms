@@ -1,0 +1,55 @@
+kr260_axil_dma_drain
+d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03  /lib/firmware/xilinx/kr260_axil_dma_drain/kr260_axil_dma_top.bit.bin
+crw------- 1 root root 506, 0 Oct 13 14:51 /dev/udmabuf0
+0x0000000037c00000
+4194304
+[   40.347490] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /fpga-full/resets
+[   40.356997] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /fpga-full/uid
+[   40.366445] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/clocking0
+[   40.376400] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/clocking1
+[   40.386350] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/afi0
+[   40.395910] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/misc_clk_0
+[   40.405955] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/axi_dma_0
+[   40.416078] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/kr260_axil_regs_0
+[   40.977787] [drm] Probing for xlnx,zocl
+[   40.977861] zocl-drm fpga-full:zyxclmm_drm: IRQ index 8 not found
+[   40.984206] [drm] FPGA programming device pcap founded.
+[   40.984300] [drm] PR[0] Isolation addr 0x0
+[   40.984764] [drm] Initialized zocl 2.13.479 13907132 for fpga-full:zyxclmm_drm on minor 1
+[   43.229724] rtl8192cu: MAC auto ON okay!
+[   43.243991] rtl8192cu: Tx queue select: 0x05
+[   43.754514] rtl8192c_common: Polling FW ready fail! REG_MCUFWDL:0x00000006.
+[   43.761505] rtl8192c_common: Firmware is not ready to run!
+[   44.528043] kauditd_printk_skb: 47 callbacks suppressed
+[   44.528055] audit: type=1400 audit(1791874208.484:59): apparmor="DENIED" operation="capable" profile="/usr/sbin/cupsd" pid=1300 comm="cupsd" capability=12  capname="net_admin"
+[   46.494599] wlx74da385a091e: authenticate with 74:93:da:0c:58:af
+[   46.506451] wlx74da385a091e: send auth to 74:93:da:0c:58:af (try 1/3)
+[   46.521140] wlx74da385a091e: authenticated
+[   46.528207] wlx74da385a091e: associate with 74:93:da:0c:58:af (try 1/3)
+[   46.577912] wlx74da385a091e: RX AssocResp from 74:93:da:0c:58:af (capab=0x411 status=0 aid=1)
+[   46.580532] wlx74da385a091e: associated
+[   46.900610] IPv6: ADDRCONF(NETDEV_CHANGE): wlx74da385a091e: link becomes ready
+[   50.021954] audit: type=1400 audit(1791874213.980:60): apparmor="DENIED" operation="capable" profile="/usr/sbin/cups-browsed" pid=1463 comm="cups-browsed" capability=23  capname="sys_nice"
+[   54.054283] zocl-drm fpga-full:zyxclmm_drm: zocl_create_client: created KDS client for pid(1034), ret: 0
+[   62.372228] set_capacity_and_notify: 10 callbacks suppressed
+[   62.372243] loop20: detected capacity change from 0 to 8
+[   63.690149] [drm] Probing for xlnx,zocl
+[   63.690177] zocl-drm axi:zyxclmm_drm: IRQ index 0 not found
+[   63.696082] [drm] FPGA programming device pcap founded.
+[   63.696338] [drm] PR[0] Isolation addr 0x0
+[   63.699822] [drm] Initialized zocl 2.13.479 13907132 for axi:zyxclmm_drm on minor 2
+[   63.883880] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(1034), ret: 0
+[   63.936867] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(1034)
+[   77.664889] rfkill: input handler disabled
+[   83.550780] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(2207), ret: 0
+[   83.550868] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(2207)
+[   83.551076] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(2207), ret: 0
+[   84.389337] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(2207)
+[  148.517653] u_dma_buf: loading out-of-tree module taints kernel.
+[  148.518028] u_dma_buf: module verification failed: signature and/or required key missing - tainting kernel
+[  148.527501] u-dma-buf udmabuf0: driver version = 5.5.0
+[  148.527524] u-dma-buf udmabuf0: major number   = 506
+[  148.527529] u-dma-buf udmabuf0: minor number   = 0
+[  148.527534] u-dma-buf udmabuf0: phys address   = 0x0000000037c00000
+[  148.527540] u-dma-buf udmabuf0: buffer size    = 4194304
+[  148.527547] u-dma-buf u-dma-buf.0: driver installed.

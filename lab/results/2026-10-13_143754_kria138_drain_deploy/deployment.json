@@ -1,0 +1,17 @@
+{
+  "board": "192.168.1.138",
+  "app": "kr260_axil_dma_drain",
+  "tool": "/home/ubuntu/kr260_axil_dma/drain_test/kr260_anc_tool",
+  "regs": "/dev/uio6",
+  "dma": "/dev/uio5",
+  "bitstream_sha256": "d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03",
+  "checks": [
+    "on-board tool compile",
+    "bundle hashes",
+    "selftest",
+    "clock-check",
+    "513-frame record",
+    "active app"
+  ],
+  "status": "loaded; checks passed; no acoustic ANC test performed"
+}
