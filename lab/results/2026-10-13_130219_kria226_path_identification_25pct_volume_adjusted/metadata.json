@@ -1,0 +1,13 @@
+{
+  "board": "192.168.2.226",
+  "left": "ref_mic",
+  "right": "err_mic",
+  "identification_seconds": 20,
+  "baseline_seconds": 3,
+  "after_seconds": 3,
+  "repetitions": 1,
+  "id_gain_q23": 2097152,
+  "err_gain": 0.5,
+  "ref_gain": 0.5,
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-13_130219_kria226_path_identification_25pct_volume_adjusted"
+}

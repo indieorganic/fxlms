@@ -1,0 +1,7 @@
+sample_rate=24000
+frames=624000
+id_completed=480008
+dac_peak_q23=262144
+output_gain_q23=2097152
+ref_gain_q16=32768
+err_gain_q16=32768
