@@ -112,8 +112,8 @@ module kr260_axil_dma_top (
   // Phase 4 (digital closed-loop, docs/kr260_axil_live_anc_port.md) --
   // MODE selects which fxlms_core_arbiter bundle drives the shared core.
   // Reset default is Phase 5 live (3'd2), so all existing behavior is
-  // unchanged unless software opts in. Widened to 3 bits for MODE=WAV
-  // (3'd4) -- see arbiter_mode translation below.
+  // unchanged unless software opts in. MODE=4 is WAV; MODE=5 is the
+  // separate Aurras fixed-filter comparison core.
   wire [2:0] mode;
   wire dplant_coef_load;
   wire [9:0] dplant_coef_load_addr;
@@ -170,7 +170,7 @@ module kr260_axil_dma_top (
   // only knows about 2'd0-3 (Phase3/4/5/idle) -- translate explicitly
   // rather than truncate WDATA[1:0] (truncating 3'd4/5/6/7 down to 2 bits
   // would alias onto real Phase3/4/5/idle encodings, a real footgun).
-  // MODE=WAV (4) and every reserved value (5-7) both land on idle here,
+  // MODE=WAV (4), MODE=Aurras (5), and reserved values (6-7) land on idle here,
   // structurally guaranteeing the shared core goes idle the instant
   // software selects WAV mode -- not just documented discipline.
   logic [1:0] arbiter_mode;
@@ -178,8 +178,9 @@ module kr260_axil_dma_top (
     case (mode)
       3'd0:    arbiter_mode = 2'd0; // Phase3 (unused)
       3'd1:    arbiter_mode = 2'd1; // Phase4
-      3'd2:    arbiter_mode = 2'd2; // Phase5 live (default)
-      default: arbiter_mode = 2'd3; // 3=idle, 4=WAV, 5-7=reserved -> idle
+      3'd2:    arbiter_mode = 2'd2; // Phase5 FxLMS live (default)
+      3'd5:    arbiter_mode = 2'd3; // Aurras fixed FIR uses its own live core
+      default: arbiter_mode = 2'd3; // 3=idle, 4=WAV, 6-7=reserved -> idle
     endcase
   end
   wire wav_mode_pl = (mode == 3'd4);
@@ -330,7 +331,7 @@ module kr260_axil_dma_top (
       anc_marker_a1 <= 1'b0;
       anc_marker_a2 <= 1'b0;
     end else begin
-      anc_marker_a1 <= (mode == 3'd2) && !id_enable && !output_mute;
+      anc_marker_a1 <= ((mode == 3'd2) || (mode == 3'd5)) && !id_enable && !output_mute;
       anc_marker_a2 <= anc_marker_a1;
     end
   end
@@ -418,6 +419,14 @@ module kr260_axil_dma_top (
   wire core_start_id;
   wire signed [23:0] core_probe_in, core_mic_in;
   wire core_idle, core_id_done;
+  wire fxlms_idle, fxlms_y_valid;
+  wire signed [23:0] fxlms_y_out;
+  wire aurras_idle, aurras_y_valid;
+  wire signed [23:0] aurras_y_out;
+  wire aurras_mode = (mode == 3'd5);
+  // Retain the alternative core's response while a mode-5 sample drains.
+  wire aurras_response = aurras_mode || !aurras_idle || aurras_y_valid;
+  assign core_idle = aurras_response ? aurras_idle : fxlms_idle;
   wire signed [23:0] core_y_out;
   wire core_y_valid;
 
@@ -438,8 +447,19 @@ module kr260_axil_dma_top (
     .p3_err_valid(1'b1), .p4_err_valid(p4_err_valid_w), .p5_err_valid(core_err_valid),
     .p5_start_id(core_start_id), .p5_probe_in(core_probe_in), .p5_mic_in(core_mic_in),
     .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .id_done(core_id_done),
-    .idle(core_idle), .y_out(core_y_out), .y_valid(core_y_valid)
+    .idle(fxlms_idle), .y_out(fxlms_y_out), .y_valid(fxlms_y_valid)
   );
+
+  aurras_fixed_fir_core #(.DW(24), .TAPS(750)) aurras_i (
+    .clk(pl_clk), .rst_n(dma_resetn),
+    .start_anc(core_start_anc && aurras_mode),
+    .sample_tick(core_sample_tick && aurras_mode),
+    .load_coef(load_shat), .coef_addr(shat_load_addr), .coef_data(shat_load_data),
+    .x_in(core_x_in), .idle(aurras_idle),
+    .y_out(aurras_y_out), .y_valid(aurras_y_valid)
+  );
+  assign core_y_out = aurras_response ? aurras_y_out : fxlms_y_out;
+  assign core_y_valid = aurras_response ? aurras_y_valid : fxlms_y_valid;
 
   //-------------------------------------------------------------------------
   // Phase 4: digital closed loop. fxlms_closed_loop_stream.sv and
@@ -493,7 +513,7 @@ module kr260_axil_dma_top (
     // (mode==2'd2) pattern): required now that MODE is genuinely
     // switchable, so this wrapper doesn't misinterpret the shared core's
     // Phase-4 activity (or idle-while-WAV) as its own live-ANC result.
-    .clk(pl_clk), .rst_n(dma_resetn), .enable(audio_enable && (arbiter_mode == 2'd2)),
+    .clk(pl_clk), .rst_n(dma_resetn), .enable(audio_enable && ((arbiter_mode == 2'd2) || aurras_mode)),
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .adc_left_q23(adc_ref_q23), .adc_right_q23(adc_err_q23), .adc_frame_valid(adc_frame_valid),
     .y_out_audio(y_out_audio), .y_out_audio_valid(y_out_audio_valid),

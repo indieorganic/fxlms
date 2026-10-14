@@ -17,6 +17,7 @@ xrun.key
 
 ## log files
 *.log
+!lab/results/2026-10-14_aurras_port/*.log
 *.jou
 *.rpt
 *.vdi
@@ -24,6 +25,7 @@ xrun.key
 ## bitstream
 *.bit
 *.bin
+!kr260_dma/fpga/app_axil_dma_aurras/kr260_axil_dma_top.bit.bin
 *.mcs
 *.svf
 *.image

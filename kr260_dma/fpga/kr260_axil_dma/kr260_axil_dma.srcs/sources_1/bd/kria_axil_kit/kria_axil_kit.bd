@@ -2243,6 +2243,11 @@
         "xci_name": "kria_axil_kit_kr260_axil_regs_0_0",
         "xci_path": "ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0.xci",
         "inst_hier_path": "kr260_axil_regs_0",
+        "parameters": {
+          "VERSION_VALUE": {
+            "value": "0x46584131"
+          }
+        },
         "interface_ports": {
           "interface_aximm": {
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",

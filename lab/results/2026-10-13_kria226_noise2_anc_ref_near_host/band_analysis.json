@@ -1,0 +1,50 @@
+{
+  "windows": {
+    "off_before": [
+      12003,
+      60003
+    ],
+    "on_late": [
+      588010,
+      636010
+    ],
+    "off_after": [
+      660010,
+      708010
+    ]
+  },
+  "channels": {
+    "reference": {
+      "off_before": {
+        "injected_180_1000_rms": 0.05397727696014376,
+        "injected_nontone_rms": 0.0186645517711008
+      },
+      "on_late": {
+        "injected_180_1000_rms": 0.0546152961871095,
+        "injected_nontone_rms": 0.017420269271614927
+      },
+      "off_after": {
+        "injected_180_1000_rms": 0.05372475154743051,
+        "injected_nontone_rms": 0.017763856860047555
+      }
+    },
+    "error": {
+      "off_before": {
+        "injected_180_1000_rms": 0.014105499736305767,
+        "injected_nontone_rms": 0.0045535522236475594
+      },
+      "on_late": {
+        "injected_180_1000_rms": 0.017692607381766468,
+        "injected_nontone_rms": 0.016725812760019512
+      },
+      "off_after": {
+        "injected_180_1000_rms": 0.014609734437736908,
+        "injected_nontone_rms": 0.004307651301204144
+      }
+    }
+  },
+  "error_injected_180_1000_rms_reduction_db": -1.9680672599090192,
+  "error_injected_180_1000_rms_off_after_vs_before_db": 0.30507689296003154,
+  "error_injected_nontone_rms_reduction_db": -11.300738178550521,
+  "error_injected_nontone_rms_off_after_vs_before_db": -0.4821956258329577
+}

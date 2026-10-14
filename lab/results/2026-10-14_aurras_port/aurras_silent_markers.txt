@@ -1,0 +1,5 @@
+sample_rate=24000
+frames=168000
+algorithm=aurras_fixed_fir
+anc_first_frame=72003
+anc_last_frame=96004

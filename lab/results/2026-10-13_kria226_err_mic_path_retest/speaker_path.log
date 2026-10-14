@@ -1,0 +1,3 @@
+Loopback captured 247200 frames to /home/ubuntu/kr260_axil_dma/2026-10-13_kria226_err_mic_path_retest/speaker_path_left, /home/ubuntu/kr260_axil_dma/2026-10-13_kria226_err_mic_path_retest/speaker_path_right
+left: min=-1008455 max=883549 rms=217228.8
+right: min=-7610660 max=7156485 rms=2915981.1

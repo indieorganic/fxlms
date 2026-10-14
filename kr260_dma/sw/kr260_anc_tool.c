@@ -100,11 +100,14 @@ static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 #define SW_CORE_IDLE          0x90u
 
 #define VERSION_EXPECT 0x46584C31u /* "FXL1" */
+#define VERSION_AURRAS 0x46584131u /* "FXA1": MODE=5 fixed FIR */
+static int version_ok(uint32_t v) { return v == VERSION_EXPECT || v == VERSION_AURRAS; }
 
 #define MODE_PHASE4 1u
 #define MODE_LIVE   2u
 #define MODE_IDLE   3u
 #define MODE_WAV    4u
+#define MODE_AURRAS 5u /* fixed impulse-response convolution in the new combined image */
 
 #define WAV_BIT_REPLAY_ENABLE 0u
 #define WAV_BIT_RECORD_ENABLE 1u
@@ -141,6 +144,12 @@ static volatile uint32_t *regs; // kr260_axil_regs
 static volatile uint32_t *dma;  // axi_dma control
 
 static inline uint32_t reg_r(unsigned o) { return regs[o / 4]; }
+static int require_aurras_image(void) {
+    uint32_t version = reg_r(SW_VERSION);
+    if (version == VERSION_AURRAS) return 0;
+    fprintf(stderr, "Aurras mode requires FXA1 combined bitstream; current version=0x%08x\n", version);
+    return 1;
+}
 static inline void reg_w(unsigned o, uint32_t v) { regs[o / 4] = v; __sync_synchronize(); }
 static inline uint32_t dr(unsigned o) { return dma[o / 4]; }
 static inline void dw(unsigned o, uint32_t v) { dma[o / 4] = v; __sync_synchronize(); }
@@ -265,7 +274,7 @@ static int wait_clk_locked(unsigned timeout_ms) {
 static void print_status(void) {
     uint32_t ver = reg_r(SW_VERSION);
     uint32_t st = reg_r(SW_AUDIO_STATUS);
-    printf("version=0x%08x (%s)\n", ver, ver == VERSION_EXPECT ? "ok" : "MISMATCH");
+    printf("version=0x%08x (%s)\n", ver, version_ok(ver) ? "ok" : "MISMATCH");
     printf("audio_clk_locked=%u adc_ovf=%u adc_udf=%u dac_ovf=%u dac_udf=%u\n",
            st & 1u, (st >> 1) & 1u, (st >> 2) & 1u, (st >> 3) & 1u, (st >> 4) & 1u);
     printf("wav_playback_ovf=%u wav_playback_udf=%u wav_record_ovf=%u wav_record_udf=%u\n",
@@ -431,8 +440,8 @@ static int cmd_selftest(void) {
     got = reg_r(SW_SCRATCH_ECHO);
     printf("scratch echo: wrote=0xdeadbeef got=0x%08x %s\n", got, got == 0xDEADBEEFu ? "OK" : "FAIL");
     if (got != 0xDEADBEEFu) errors++;
-    printf("version: 0x%08x (%s)\n", reg_r(SW_VERSION), reg_r(SW_VERSION) == VERSION_EXPECT ? "OK" : "FAIL");
-    if (reg_r(SW_VERSION) != VERSION_EXPECT) errors++;
+    printf("version: 0x%08x (%s)\n", reg_r(SW_VERSION), version_ok(reg_r(SW_VERSION)) ? "OK" : "FAIL");
+    if (!version_ok(reg_r(SW_VERSION))) errors++;
     for (uint32_t i = 1; i <= 5; i++) {
         reg_w(CW_SCRATCH, i * 0x01010101u);
         got = reg_r(SW_SCRATCH_ECHO);
@@ -448,7 +457,7 @@ static int cmd_version_loop(int n) {
     int bad = 0, first_bad = -1;
     for (int i = 0; i < n; i++) {
         uint32_t v = reg_r(SW_VERSION);
-        if (v != VERSION_EXPECT) {
+        if (!version_ok(v)) {
             bad++;
             if (first_bad < 0) first_bad = i;
             if (bad <= 5) printf("iter %d: version=0x%08x\n", i, v);
@@ -525,7 +534,9 @@ static int cmd_loopback(int err_select, int32_t gain_q23, uint32_t limiter, uint
 }
 
 static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds,
-                     const char *shat_path) {
+                     const char *shat_path, int aurras) {
+    if (aurras && !shat_path) { fprintf(stderr, "aurras-live requires -s with 750 Q1.23 FIR taps\n"); return 2; }
+    if (aurras && require_aurras_image()) return 1;
     safe_init();
     // Load shat AFTER safe_init(), not before: safe_init() pulses
     // CW_DMA_RESET, which resets the whole shared FxLMS core (a walking-
@@ -547,18 +558,22 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
     if (shat_path) {
         int32_t *coefs; size_t n2;
         if (read_hex24_lines(shat_path, &coefs, &n2)) { fprintf(stderr, "failed to read %s\n", shat_path); return 1; }
+        if (aurras && n2 != 750) { fprintf(stderr, "Aurras IR must contain exactly 750 taps\n"); free(coefs); return 2; }
         load_shat(coefs, n2); free(coefs);
     }
+    if (aurras) reg_w(CW_MODE, MODE_AURRAS);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
     reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
     reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
     reg_w(CW_AUDIO_ENABLE, 1);
     if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
-    printf("live ANC running for %us (Ctrl-C to stop early is not handled -- runs exactly this long)\n", seconds);
+    printf("%s running for %us (Ctrl-C to stop early is not handled -- runs exactly this long)\n",
+           aurras ? "Aurras fixed FIR" : "live ANC", seconds);
     for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
     reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute before disabling
     delay_ms(50);
     reg_w(CW_AUDIO_ENABLE, 0);
+    if (aurras) reg_w(CW_MODE, MODE_LIVE);
     return 0;
 }
 
@@ -800,7 +815,8 @@ static void print_stats(const char *label, const int32_t *s, size_t n) {
 // sample-accurate probe-start frame. Both raw ADC channels remain synchronized.
 static int cmd_live_record(const char *out, const char *shat_path, unsigned live_seconds,
                            int32_t gain_q23, uint32_t limiter, uint8_t ramp_step,
-                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su, int identification) {
+                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su, int identification, int aurras) {
+    if (aurras && require_aurras_image()) return 1;
     const unsigned baseline_seconds = 3, after_seconds = 3;
     if (!out || (!identification && !shat_path) || live_seconds == 0 || live_seconds > 24) {
         fprintf(stderr, "capture requires -o, live-record also -s, with -t in 1..24 (30s total)\n");
@@ -829,6 +845,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     int32_t *coefs = NULL; size_t ncoefs = 0;
     if (!identification) {
         if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
+        if (aurras && ncoefs != 750) { fprintf(stderr, "Aurras IR must contain exactly 750 taps\n"); free(coefs); goto done; }
         load_shat(coefs, ncoefs);
     }
     free(coefs);
@@ -853,7 +870,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     delay_ms(baseline_seconds * 1000u);
     reg_w(CW_ID_ENABLE, identification ? 1 : 0);
     reg_w(CW_OUTPUT_CTRL, (uint32_t)ramp_step << 8);
-    reg_w(CW_MODE, MODE_LIVE);
+    reg_w(CW_MODE, aurras ? MODE_AURRAS : MODE_LIVE);
     delay_ms(live_seconds * 1000u);
     reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_MODE, MODE_IDLE);
@@ -889,8 +906,11 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     if (write_wav(lp, left, frames, 24) || write_wav(rp, right, frames, 24)) goto done;
     FILE *mf = fopen(mp, "w");
     if (!mf) { perror(mp); goto done; }
-    if (!identification) fprintf(mf, "sample_rate=24000\nframes=%zu\nanc_first_frame=%zu\nanc_last_frame=%zu\n",
-            frames, first_on, last_on);
+    if (!identification) {
+        fprintf(mf, "sample_rate=24000\nframes=%zu\n", frames);
+        if (aurras) fprintf(mf, "algorithm=aurras_fixed_fir\n");
+        fprintf(mf, "anc_first_frame=%zu\nanc_last_frame=%zu\n", first_on, last_on);
+    }
     if (identification) {
         uint32_t completed = reg_r(SW_ID_COMPLETED);
         int peak = sext24(reg_r(SW_DAC_PEAK));
@@ -995,7 +1015,9 @@ static void usage(const char *p) {
         "       %s monitor -t seconds\n"
         "       %s identify -t seconds [-o shat.hex] [-g gain-q23]\n"
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
+        "       %s aurras-live -t seconds -s ir_q23.hex [-g gain-q23]\n"
         "       %s live-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
+        "       %s aurras-record -t 1..24 -s ir_q23.hex -o output [-g gain-q23]\n"
         "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
         "       %s load-shat -s shat.hex\n"
         "       %s phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt\n"
@@ -1023,7 +1045,7 @@ static void usage(const char *p) {
         "(default), e.g. -V 50 for half volume (no RTL gain stage in the WAV path).\n"
         "-w overrides the axi_dma per-transfer timeout (default 2000ms, an internal\n"
         "safety net, rarely needs changing).\n",
-        p, p, p, p, p, p, p, p, p, p, p, p, p, p);
+        p, p, p, p, p, p, p, p, p, p, p, p, p, p, p, p);
 }
 
 int main(int argc, char **argv) {
@@ -1105,12 +1127,12 @@ int main(int argc, char **argv) {
             if (read_hex24_lines(shat_path, &coefs, &n2)) rc = 1;
             else { load_shat(coefs, n2); free(coefs); printf("loaded %zu coefficients\n", n2); rc = 0; }
         }
-    } else if (!strcmp(cmd, "live")) {
-        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path);
-    } else if (!strcmp(cmd, "live-record") || !strcmp(cmd, "identify-record")) {
+    } else if (!strcmp(cmd, "live") || !strcmp(cmd, "aurras-live")) {
+        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path, !strcmp(cmd, "aurras-live"));
+    } else if (!strcmp(cmd, "live-record") || !strcmp(cmd, "identify-record") || !strcmp(cmd, "aurras-record")) {
         rc = cmd_live_record(out_path, shat_path, seconds, gain_q23, limiter,
                              (uint8_t)ramp_step, dma_timeout_ms,
-                             dma_dev, udmabuf_dev, udmabuf_sysfs, !strcmp(cmd, "identify-record"));
+                             dma_dev, udmabuf_dev, udmabuf_sysfs, !strcmp(cmd, "identify-record"), !strcmp(cmd, "aurras-record"));
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
     else if (!strcmp(cmd, "phase4")) {
         if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }

@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-14",
+  "vivado": "2024.2",
+  "top": "kr260_axil_dma_top",
+  "version_register": "0x46584131",
+  "bitstream_sha256": "b3c4d401694d2a2f002770eb06d3924802a603103ae9457fd77458bb1b24c927",
+  "xsa_sha256": "b73b17d9838503dcd01172d260f0dfe9fdd1d6f2a4b85c1d701367c1ab7f2fcb",
+  "timing_setup_wns_ns": 1.139,
+  "timing_hold_whs_ns": 0.011,
+  "aurras_source_revision": "d92ab9c65ff81fd01b80be4e50821253ddd69e09",
+  "aurras_port_taps": 750,
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_aurras"
+}

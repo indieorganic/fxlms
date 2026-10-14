@@ -1,0 +1,142 @@
+{
+  "board": "192.168.2.226",
+  "sample_rate_hz": 24000,
+  "tone_hz": 440,
+  "steady_windows_seconds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "phase_convention": "arg(error / reference) of complex positive-frequency 440 Hz projections; negative means error lags reference modulo one tone period",
+  "windows": [
+    {
+      "second": 0,
+      "reference_tone_peak_fs": 0.08315417177291524,
+      "error_tone_peak_fs": 0.04026434669369253,
+      "error_over_reference_db": -6.299267708192001,
+      "error_minus_reference_phase_deg": -63.283244185022546,
+      "reference_raw_peak_fs": 0.15600430965423584,
+      "error_raw_peak_fs": 0.12917160987854004
+    },
+    {
+      "second": 1,
+      "reference_tone_peak_fs": 0.08671678316173438,
+      "error_tone_peak_fs": 0.04206052937323942,
+      "error_over_reference_db": -6.284568490673379,
+      "error_minus_reference_phase_deg": -64.23701376052342,
+      "reference_raw_peak_fs": 0.15116596221923828,
+      "error_raw_peak_fs": 0.09917020797729492
+    },
+    {
+      "second": 2,
+      "reference_tone_peak_fs": 0.08664550721866357,
+      "error_tone_peak_fs": 0.04175990794010815,
+      "error_over_reference_db": -6.339730316241322,
+      "error_minus_reference_phase_deg": -64.13093198097128,
+      "reference_raw_peak_fs": 0.1428825855255127,
+      "error_raw_peak_fs": 0.10718035697937012
+    },
+    {
+      "second": 3,
+      "reference_tone_peak_fs": 0.0865965674814636,
+      "error_tone_peak_fs": 0.0418344656703229,
+      "error_over_reference_db": -6.319329028663457,
+      "error_minus_reference_phase_deg": -63.84286856217274,
+      "reference_raw_peak_fs": 0.1481541395187378,
+      "error_raw_peak_fs": 0.10462069511413574
+    },
+    {
+      "second": 4,
+      "reference_tone_peak_fs": 0.08632752645589609,
+      "error_tone_peak_fs": 0.04178643619332418,
+      "error_over_reference_db": -6.302279276970556,
+      "error_minus_reference_phase_deg": -64.09440910891051,
+      "reference_raw_peak_fs": 0.14135229587554932,
+      "error_raw_peak_fs": 0.09934139251708984
+    },
+    {
+      "second": 5,
+      "reference_tone_peak_fs": 0.08638389326238174,
+      "error_tone_peak_fs": 0.04177260550907103,
+      "error_over_reference_db": -6.310824177423696,
+      "error_minus_reference_phase_deg": -63.96742127845083,
+      "reference_raw_peak_fs": 0.14071404933929443,
+      "error_raw_peak_fs": 0.10743188858032227
+    },
+    {
+      "second": 6,
+      "reference_tone_peak_fs": 0.08640366134409905,
+      "error_tone_peak_fs": 0.041712699099533464,
+      "error_over_reference_db": -6.325277068727974,
+      "error_minus_reference_phase_deg": -63.86195608784021,
+      "reference_raw_peak_fs": 0.145766019821167,
+      "error_raw_peak_fs": 0.08807909488677979
+    },
+    {
+      "second": 7,
+      "reference_tone_peak_fs": 0.08646860393893088,
+      "error_tone_peak_fs": 0.0419410368298947,
+      "error_over_reference_db": -6.284385694136709,
+      "error_minus_reference_phase_deg": -63.93950642776352,
+      "reference_raw_peak_fs": 0.14204943180084229,
+      "error_raw_peak_fs": 0.09788680076599121
+    },
+    {
+      "second": 8,
+      "reference_tone_peak_fs": 0.08645655922647927,
+      "error_tone_peak_fs": 0.0418988319413796,
+      "error_over_reference_db": -6.291920635417776,
+      "error_minus_reference_phase_deg": -63.92614778925525,
+      "reference_raw_peak_fs": 0.15775799751281738,
+      "error_raw_peak_fs": 0.1033170223236084
+    },
+    {
+      "second": 9,
+      "reference_tone_peak_fs": 0.06199999034150074,
+      "error_tone_peak_fs": 0.03129616644312442,
+      "error_over_reference_db": -5.938009580217224,
+      "error_minus_reference_phase_deg": -62.09392143842864,
+      "reference_raw_peak_fs": 0.13550293445587158,
+      "error_raw_peak_fs": 0.09044313430786133
+    },
+    {
+      "second": 10,
+      "reference_tone_peak_fs": 7.962185891220731e-05,
+      "error_tone_peak_fs": 2.70003704875324e-05,
+      "error_over_reference_db": -9.3932517866262,
+      "error_minus_reference_phase_deg": 55.52841141827415,
+      "reference_raw_peak_fs": 0.05897641181945801,
+      "error_raw_peak_fs": 0.05497539043426514
+    },
+    {
+      "second": 11,
+      "reference_tone_peak_fs": 0.00011673948935386333,
+      "error_tone_peak_fs": 8.636928503704175e-05,
+      "error_over_reference_db": -2.617169294772814,
+      "error_minus_reference_phase_deg": -57.363513277940065,
+      "reference_raw_peak_fs": 0.0746997594833374,
+      "error_raw_peak_fs": 0.055559635162353516
+    }
+  ],
+  "steady": {
+    "reference_tone_peak_fs_mean": 0.08649988776120607,
+    "error_tone_peak_fs_mean": 0.04184581406960918,
+    "error_over_reference_tone_db_mean": -6.307289336031859,
+    "error_over_reference_tone_db_sd": 0.02012651521555843,
+    "error_minus_reference_phase_deg_mean": -64.0000318159837,
+    "error_minus_reference_phase_deg_sd": 0.1394648869713758,
+    "phase_equivalent_lag_ms_modulo_period": 0.40404060526821955,
+    "tone_period_ms": 2.272727272727273,
+    "reference_raw_peak_fs": 0.15775799751281738,
+    "error_raw_peak_fs": 0.10743188858032227,
+    "reference_raw_rms_fs": 0.06327784059635302,
+    "error_raw_rms_fs": 0.03300752119082901,
+    "reference_clipped_samples": 0,
+    "error_clipped_samples": 0
+  }
+}

@@ -37,10 +37,10 @@ module i2s_record_stream #(
   logic [31:0] limit_a1, limit_a2, frames_seen;
   localparam int PACKET_W = (PACKET_FRAMES > 1) ? $clog2(PACKET_FRAMES) : 1;
   logic [PACKET_W-1:0] packet_index;
+  logic enable_a1, enable_a2;
   wire capture_open = enable_a2 && (!FINITE_CAPTURE || frames_seen < limit_a2);
   wire capture_last = FINITE_CAPTURE && (frames_seen == limit_a2 - 1);
   wire packet_last = (packet_index == PACKET_FRAMES - 1) || capture_last;
-  logic enable_a1, enable_a2;
   always_ff @(posedge audio_clk or negedge audio_rst_n) begin
     if (!audio_rst_n) begin
       enable_a1 <= 1'b0;

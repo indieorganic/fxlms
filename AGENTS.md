@@ -38,6 +38,22 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
+**Aurras fixed-filter comparison (2026-10-14):** The combined design now
+also supports `CW_MODE=5`, a second live core implementing an adapted
+Aurras delayed/inverted fixed FIR with 750 Q1.23 taps. It is not adaptive
+FxLMS and does not use the error mic for coefficient updates. Use the
+`kr260_anc_tool` commands `aurras-live` or `aurras-record` with a 750-line
+IR file; do not feed it an FxLMS `shat` as its FIR. The new image identifies
+as `FXA1` (`0x46584131`) and is deployed separately on 192.168.2.226 as
+`kr260_axil_dma_aurras`, tool at
+`~/kr260_axil_dma/aurras_test/kr260_anc_tool`. The tool rejects Aurras
+commands on older `FXL1` images. Build and use notes:
+`lab/guides/AURRAS_COMPARISON.md`; board evidence and initial acoustic
+comparison: `lab/results/2026-10-14_aurras_port/`. FxLMS Phase4 remains
+bit-exact on the new image. The initial Aurras fixed-delay trials raised
+overall error-mic RMS at both output polarities, so treat it as a comparison
+baseline, not a proven ANC improvement.
+
 **Live-mode shutdown fix (built 2026-10-05; deployed 2026-10-06):**
 `kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin` has SHA-256
 `d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03`.

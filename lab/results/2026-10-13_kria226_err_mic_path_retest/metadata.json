@@ -1,0 +1,29 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_drain",
+  "uio": {
+    "axi-pmon": "/dev/uio3",
+    "dma": "/dev/uio4",
+    "kr260_axil_regs": "/dev/uio5",
+    "fabric": "/dev/uio6"
+  },
+  "speaker_probe_amp_fs": 0.0625,
+  "speaker_probe_frequencies_hz": [
+    200,
+    300,
+    440,
+    500,
+    600,
+    700,
+    800,
+    1000
+  ],
+  "speaker_probe_seconds_each": 1,
+  "id_gain_q23": 2097152,
+  "input_gains": {
+    "ref": 0.5,
+    "err": 0.5
+  },
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-13_kria226_err_mic_path_retest",
+  "timestamp_local": "2026-10-13 22:06:01"
+}

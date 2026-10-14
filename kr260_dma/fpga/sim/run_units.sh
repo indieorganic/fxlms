@@ -7,6 +7,16 @@ out="$root/sim/results"
 mkdir -p "$out"
 cd "$out"
 
+xrun -64bit -sv -top tb_aurras_fixed_fir_core \
+  "$root/tb/tb_aurras_fixed_fir_core.sv" \
+  "$root/rtl/aurras_fixed_fir_core.sv" -l aurras_fixed_fir.log
+rg -q '^AURRAS_FIXED_FIR_PASS' aurras_fixed_fir.log
+
+xrun -64bit -sv -top tb_aurras_deadline \
+  "$root/tb/tb_aurras_deadline.sv" \
+  "$root/rtl/aurras_fixed_fir_core.sv" -l aurras_deadline.log
+rg -q '^AURRAS_DEADLINE_PASS' aurras_deadline.log
+
 # i2s2_axis_engine: the earlier axi_mcdma-based design's TX engine. Kept and
 # still tested even though kr260_top.sv no longer instantiates it (see
 # fpga/audio_dma-ported redesign's header comments), in case it's reused
