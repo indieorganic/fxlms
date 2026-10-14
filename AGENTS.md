@@ -81,6 +81,16 @@ deployed adaptation objective is unchanged; fresh calibration and microphone
 setup prevent attributing differences from earlier sessions to algorithm changes.
 ANC and host playback were stopped after testing.
 
+The subsequent matched FxLMS repeat is saved under
+`lab/results/2026-10-14_fxlms_fxe3_comparison/`: three repetitions each, all nine
+valid, using the same WAVs and error SHAT, input gains 0.5/0.5, native FxLMS
+output gain −0.015625 and limiter 65536. Median reductions: 200 Hz 35.79 dB,
+500 Hz 22.98 dB, mixed-noise total RMS 4.60 dB. The mixed-noise non-tone band
+grew 0.97 dB; no broadband benefit is established. This was a later session,
+not an interleaved three-core comparison. FxLMS uses the external DAC guard;
+the shared raw-error hardware guard applies only to Aurras/engine. Playback
+and ANC were stopped afterward.
+
 **Retained anc-engine baseline, FXE2 (2026-10-14):** The separate app
 `kr260_axil_dma_engine2` remains available on **192.168.2.226**, with tool
 `~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,

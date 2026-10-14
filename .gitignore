@@ -144,3 +144,5 @@ kr260_dma/fpga/sim/results/*.history
 !lab/results/2026-10-14_shared_anc/**/*.log
 !lab/results/2026-10-14_shared_anc/**/*.rpt
 !lab/results/2026-10-14_shared_anc/**/*_markers.bin
+
+!lab/results/2026-10-14_fxlms_fxe3_comparison/**/*_markers.bin

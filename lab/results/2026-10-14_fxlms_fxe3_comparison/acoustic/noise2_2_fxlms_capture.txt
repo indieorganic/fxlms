@@ -1,0 +1,4 @@
+output_gain_requested_q23=-131072 output_gain_interpreted_q23=-131072
+recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/fxlms_fxe3_20261014_184250/noise2_2_fxlms_left.wav /home/ubuntu/kr260_axil_dma/fxlms_fxe3_20261014_184250/noise2_2_fxlms_right.wav /home/ubuntu/kr260_axil_dma/fxlms_fxe3_20261014_184250/noise2_2_fxlms_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 19820, "max_ref_peak_q23": 484627, "exit_code": 0, "elapsed_seconds": 30.219059916998958}
