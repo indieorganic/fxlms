@@ -1,0 +1,1563 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600",
+  "host_tone_peak_fs": 0.06,
+  "sample_rate": 24000,
+  "anc_seconds": 12,
+  "baseline_seconds_each": 3,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "trials": [
+    {
+      "name": "200hz_fxlms",
+      "frequency_hz": 200,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.033607041203813665,
+          "peak": 0.10107886791229248,
+          "clipped": 0,
+          "tone_rms": 0.03024811451323743,
+          "dominant_hz": 200.0
+        },
+        "right": {
+          "rms": 0.04471991773928634,
+          "peak": 0.1803222894668579,
+          "clipped": 0,
+          "tone_rms": 0.04281561812606109,
+          "dominant_hz": 200.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "256536"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 61111,
+        "max_ref_peak_q23": 381486,
+        "trip_seconds": 10.696764635002182,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.137238241004525
+      },
+      "channels": {
+        "left": {
+          "rms": 0.03287542755460332,
+          "peak": 0.09095335006713867,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.03476073857648538,
+          "peak": 0.2652597427368164,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "200hz_aurras",
+      "frequency_hz": 200,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.03232591475228824,
+          "peak": 0.07676529884338379,
+          "clipped": 0,
+          "tone_rms": 0.03033473855754978,
+          "dominant_hz": 200.0
+        },
+        "right": {
+          "rms": 0.045162687570867756,
+          "peak": 0.25967907905578613,
+          "clipped": 0,
+          "tone_rms": 0.042533769139421945,
+          "dominant_hz": 200.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 16550,
+        "max_ref_peak_q23": 384435,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134666114994616
+      },
+      "channels": {
+        "left": {
+          "rms": 0.032672314909652465,
+          "peak": 0.09165656566619873,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.061302626057545065,
+          "peak": 0.25565803050994873,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "200hz_engine",
+      "frequency_hz": 200,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.03389070911930344,
+          "peak": 0.09315681457519531,
+          "clipped": 0,
+          "tone_rms": 0.030582802973712214,
+          "dominant_hz": 200.0
+        },
+        "right": {
+          "rms": 0.04333660483515485,
+          "peak": 0.19373607635498047,
+          "clipped": 0,
+          "tone_rms": 0.04084034631535368,
+          "dominant_hz": 200.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "516",
+        "engine_x_pow": "265258",
+        "engine_e_pow": "512418",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288005",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 369027,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134724045994517
+      },
+      "channels": {
+        "left": {
+          "rms": 0.03284274182506086,
+          "peak": 0.0879828929901123,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.04341166094248718,
+          "peak": 0.1649155616760254,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "300hz_fxlms",
+      "frequency_hz": 300,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.031743058857241976,
+          "peak": 0.08771705627441406,
+          "clipped": 0,
+          "tone_rms": 0.028687306428112846,
+          "dominant_hz": 300.0
+        },
+        "right": {
+          "rms": 0.05181397365165133,
+          "peak": 0.18141388893127441,
+          "clipped": 0,
+          "tone_rms": 0.049585449585795874,
+          "dominant_hz": 300.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "200559"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 61103,
+        "max_ref_peak_q23": 353742,
+        "trip_seconds": 8.364348656999937,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.136162950002472
+      },
+      "channels": {
+        "left": {
+          "rms": 0.030634592843846696,
+          "peak": 0.08433878421783447,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.043806376713730555,
+          "peak": 0.2534893751144409,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "300hz_aurras",
+      "frequency_hz": 300,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.029680001631759007,
+          "peak": 0.07185661792755127,
+          "clipped": 0,
+          "tone_rms": 0.02762226686874803,
+          "dominant_hz": 300.0
+        },
+        "right": {
+          "rms": 0.051167195782252456,
+          "peak": 0.20178115367889404,
+          "clipped": 0,
+          "tone_rms": 0.04966759556487866,
+          "dominant_hz": 300.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 15293,
+        "max_ref_peak_q23": 344805,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135483354002645
+      },
+      "channels": {
+        "left": {
+          "rms": 0.030581734871348725,
+          "peak": 0.08220803737640381,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.04455378502738206,
+          "peak": 0.28651559352874756,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "300hz_engine",
+      "frequency_hz": 300,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.03241467385904532,
+          "peak": 0.09944617748260498,
+          "clipped": 0,
+          "tone_rms": 0.02827661983696201,
+          "dominant_hz": 300.0
+        },
+        "right": {
+          "rms": 0.05073876852491476,
+          "peak": 0.19960033893585205,
+          "clipped": 0,
+          "tone_rms": 0.049493934152170634,
+          "dominant_hz": 300.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "807",
+        "engine_x_pow": "257055",
+        "engine_e_pow": "517276",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "10",
+        "engine_y_pow": "0",
+        "engine_samples": "288006",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360009"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 328112,
+        "exit_code": 0,
+        "elapsed_seconds": 18.13327669100545
+      },
+      "channels": {
+        "left": {
+          "rms": 0.030378611574564136,
+          "peak": 0.07822799682617188,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.05115377456656342,
+          "peak": 0.1971362829208374,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "400hz_fxlms",
+      "frequency_hz": 400,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.043337652344985704,
+          "peak": 0.1068108081817627,
+          "clipped": 0,
+          "tone_rms": 0.041675554766457755,
+          "dominant_hz": 400.0
+        },
+        "right": {
+          "rms": 0.029738052199921476,
+          "peak": 0.24227309226989746,
+          "clipped": 0,
+          "tone_rms": 0.02547580794546795,
+          "dominant_hz": 400.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "313457"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 60806,
+        "max_ref_peak_q23": 454474,
+        "trip_seconds": 13.068446675002633,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.13628378100111
+      },
+      "channels": {
+        "left": {
+          "rms": 0.04340423486905653,
+          "peak": 0.10835504531860352,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.01989320065886831,
+          "peak": 0.2085254192352295,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "400hz_aurras",
+      "frequency_hz": 400,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.04316192681921216,
+          "peak": 0.09862971305847168,
+          "clipped": 0,
+          "tone_rms": 0.042001528337472324,
+          "dominant_hz": 400.0
+        },
+        "right": {
+          "rms": 0.028613436408772737,
+          "peak": 0.22677767276763916,
+          "clipped": 0,
+          "tone_rms": 0.025272768292635583,
+          "dominant_hz": 400.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 19259,
+        "max_ref_peak_q23": 418327,
+        "exit_code": 0,
+        "elapsed_seconds": 18.13354867399903
+      },
+      "channels": {
+        "left": {
+          "rms": 0.04337435231384001,
+          "peak": 0.09973692893981934,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.020209311121000023,
+          "peak": 0.24113142490386963,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "400hz_engine",
+      "frequency_hz": 400,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.0430535059747066,
+          "peak": 0.09579181671142578,
+          "clipped": 0,
+          "tone_rms": 0.041977907265940514,
+          "dominant_hz": 400.0
+        },
+        "right": {
+          "rms": 0.029055399144673734,
+          "peak": 0.18313050270080566,
+          "clipped": 0,
+          "tone_rms": 0.02476596230587102,
+          "dominant_hz": 400.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "1855",
+        "engine_x_pow": "480253",
+        "engine_e_pow": "195976",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288006",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 495227,
+        "exit_code": 0,
+        "elapsed_seconds": 18.13398690900067
+      },
+      "channels": {
+        "left": {
+          "rms": 0.043669142188685964,
+          "peak": 0.11807143688201904,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.027493232674200258,
+          "peak": 0.23249733448028564,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "500hz_fxlms",
+      "frequency_hz": 500,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02716905706407945,
+          "peak": 0.07098817825317383,
+          "clipped": 0,
+          "tone_rms": 0.024689228317271977,
+          "dominant_hz": 500.0
+        },
+        "right": {
+          "rms": 0.01576438950035412,
+          "peak": 0.2344067096710205,
+          "clipped": 0,
+          "tone_rms": 0.004361943437931671,
+          "dominant_hz": 261.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360009"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 53140,
+        "max_ref_peak_q23": 297350,
+        "exit_code": 0,
+        "elapsed_seconds": 18.13447259300301
+      },
+      "channels": {
+        "left": {
+          "rms": 0.027386397556353536,
+          "peak": 0.07089376449584961,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.01135777129625223,
+          "peak": 0.1997443437576294,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "500hz_aurras",
+      "frequency_hz": 500,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.028689438722012208,
+          "peak": 0.0845109224319458,
+          "clipped": 0,
+          "tone_rms": 0.02479699777849168,
+          "dominant_hz": 500.0
+        },
+        "right": {
+          "rms": 0.015751206017295596,
+          "peak": 0.2270817756652832,
+          "clipped": 0,
+          "tone_rms": 0.004869263857103408,
+          "dominant_hz": 1.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 14547,
+        "max_ref_peak_q23": 319786,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134126798999205
+      },
+      "channels": {
+        "left": {
+          "rms": 0.027433776724936933,
+          "peak": 0.07624292373657227,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.014863809093216015,
+          "peak": 0.2404557466506958,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "500hz_engine",
+      "frequency_hz": 500,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02736948052714082,
+          "peak": 0.06865859031677246,
+          "clipped": 0,
+          "tone_rms": 0.02484704058399536,
+          "dominant_hz": 500.0
+        },
+        "right": {
+          "rms": 0.016128810494168727,
+          "peak": 0.23977065086364746,
+          "clipped": 0,
+          "tone_rms": 0.004581988801345871,
+          "dominant_hz": 1.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "929",
+        "engine_x_pow": "151021",
+        "engine_e_pow": "51751",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288005",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 367810,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135673015000066
+      },
+      "channels": {
+        "left": {
+          "rms": 0.027664446332877197,
+          "peak": 0.0876927375793457,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.012401886893197205,
+          "peak": 0.23808538913726807,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "600hz_fxlms",
+      "frequency_hz": 600,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.0211933673153414,
+          "peak": 0.07522833347320557,
+          "clipped": 0,
+          "tone_rms": 0.014823184804702167,
+          "dominant_hz": 600.0
+        },
+        "right": {
+          "rms": 0.01686406853944558,
+          "peak": 0.2178506851196289,
+          "clipped": 0,
+          "tone_rms": 0.0045794664228105565,
+          "dominant_hz": 261.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 57673,
+        "max_ref_peak_q23": 289475,
+        "exit_code": 0,
+        "elapsed_seconds": 18.133862916998623
+      },
+      "channels": {
+        "left": {
+          "rms": 0.018892138975330115,
+          "peak": 0.0690162181854248,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.011390124402370432,
+          "peak": 0.21169555187225342,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "600hz_aurras",
+      "frequency_hz": 600,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.01913570854077127,
+          "peak": 0.0587695837020874,
+          "clipped": 0,
+          "tone_rms": 0.014759523743879531,
+          "dominant_hz": 600.0
+        },
+        "right": {
+          "rms": 0.015601930795954783,
+          "peak": 0.21261489391326904,
+          "clipped": 0,
+          "tone_rms": 0.0042859664233031785,
+          "dominant_hz": 262.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 11172,
+        "max_ref_peak_q23": 233654,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134826587003772
+      },
+      "channels": {
+        "left": {
+          "rms": 0.018674787021735837,
+          "peak": 0.055707335472106934,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.012678780284442304,
+          "peak": 0.20268666744232178,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "600hz_engine",
+      "frequency_hz": 600,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.021521988742368648,
+          "peak": 0.0750739574432373,
+          "clipped": 0,
+          "tone_rms": 0.01457454802838585,
+          "dominant_hz": 600.0
+        },
+        "right": {
+          "rms": 0.01710390676865885,
+          "peak": 0.22426354885101318,
+          "clipped": 0,
+          "tone_rms": 0.004370229087535567,
+          "dominant_hz": 1.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "517",
+        "engine_x_pow": "76259",
+        "engine_e_pow": "21067",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288006",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 256206,
+        "exit_code": 0,
+        "elapsed_seconds": 18.154766396000923
+      },
+      "channels": {
+        "left": {
+          "rms": 0.01865049783318502,
+          "peak": 0.06108427047729492,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.012019695264968608,
+          "peak": 0.2348729372024536,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "700hz_fxlms",
+      "frequency_hz": 700,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02294494673225166,
+          "peak": 0.07097351551055908,
+          "clipped": 0,
+          "tone_rms": 0.017751380994766947,
+          "dominant_hz": 700.0
+        },
+        "right": {
+          "rms": 0.04105964270556705,
+          "peak": 0.2863593101501465,
+          "clipped": 0,
+          "tone_rms": 0.03887475644106002,
+          "dominant_hz": 700.0
+        }
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 59455,
+        "max_ref_peak_q23": 276625,
+        "trip_seconds": 8.283624600000621,
+        "reason": "DAC peak",
+        "exit_code": 1,
+        "elapsed_seconds": 18.015696835995186
+      },
+      "valid_transport": false,
+      "valid_anc": false,
+      "capture_error": "700hz_fxlms_capture exit=1: recording baseline 3s, ANC 12s, baseline 3s\nGUARD {\"dac_limit_q23\": 58982, \"tripped\": true, \"max_dac_peak_q23\": 59455, \"max_ref_peak_q23\": 276625, \"trip_seconds\": 8.283624600000621, \"reason\": \"DAC peak\", \"exit_code\": 1, \"elapsed_seconds\": 18.015696835995186}\nlive-record marker missing, fragmented, or lacks baseline\n"
+    },
+    {
+      "name": "700hz_aurras",
+      "frequency_hz": 700,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.021466694945887634,
+          "peak": 0.06031668186187744,
+          "clipped": 0,
+          "tone_rms": 0.017802053716712687,
+          "dominant_hz": 700.0
+        },
+        "right": {
+          "rms": 0.04056780090386808,
+          "peak": 0.24115490913391113,
+          "clipped": 0,
+          "tone_rms": 0.038413170105547206,
+          "dominant_hz": 700.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 11807,
+        "max_ref_peak_q23": 261180,
+        "exit_code": 0,
+        "elapsed_seconds": 18.15475623599923
+      },
+      "channels": {
+        "left": {
+          "rms": 0.02125570510813388,
+          "peak": 0.062270283699035645,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.0345439532249124,
+          "peak": 0.2750849723815918,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "700hz_engine",
+      "frequency_hz": 700,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02218907380525641,
+          "peak": 0.06491076946258545,
+          "clipped": 0,
+          "tone_rms": 0.017987446886746496,
+          "dominant_hz": 700.0
+        },
+        "right": {
+          "rms": 0.04072358582768039,
+          "peak": 0.22471272945404053,
+          "clipped": 0,
+          "tone_rms": 0.038303104369956806,
+          "dominant_hz": 700.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "877",
+        "engine_x_pow": "125565",
+        "engine_e_pow": "495774",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "11",
+        "engine_y_pow": "0",
+        "engine_samples": "288005",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 277822,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134663464996265
+      },
+      "channels": {
+        "left": {
+          "rms": 0.021385152460233082,
+          "peak": 0.06623804569244385,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.039983217692901064,
+          "peak": 0.28549468517303467,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "800hz_fxlms",
+      "frequency_hz": 800,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02466832613850474,
+          "peak": 0.07495462894439697,
+          "clipped": 0,
+          "tone_rms": 0.020538152967409986,
+          "dominant_hz": 800.0
+        },
+        "right": {
+          "rms": 0.023632598007731726,
+          "peak": 0.23223400115966797,
+          "clipped": 0,
+          "tone_rms": 0.01722320364907601,
+          "dominant_hz": 800.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "331795"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 59240,
+        "max_ref_peak_q23": 335283,
+        "trip_seconds": 13.832527607002703,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.13583315700089
+      },
+      "channels": {
+        "left": {
+          "rms": 0.023631442549552274,
+          "peak": 0.07993781566619873,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.015792649982716588,
+          "peak": 0.2505227327346802,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "800hz_aurras",
+      "frequency_hz": 800,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.024539955604644142,
+          "peak": 0.07092690467834473,
+          "clipped": 0,
+          "tone_rms": 0.020619562221815498,
+          "dominant_hz": 800.0
+        },
+        "right": {
+          "rms": 0.023002546009806276,
+          "peak": 0.204132080078125,
+          "clipped": 0,
+          "tone_rms": 0.017150201503970775,
+          "dominant_hz": 800.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 13779,
+        "max_ref_peak_q23": 297010,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135568083998805
+      },
+      "channels": {
+        "left": {
+          "rms": 0.02368658403477048,
+          "peak": 0.07081270217895508,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.017605184772354683,
+          "peak": 0.18015766143798828,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "800hz_engine",
+      "frequency_hz": 800,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02526583282267703,
+          "peak": 0.0797121524810791,
+          "clipped": 0,
+          "tone_rms": 0.020713385991350766,
+          "dominant_hz": 800.0
+        },
+        "right": {
+          "rms": 0.022686858316362045,
+          "peak": 0.19792568683624268,
+          "clipped": 0,
+          "tone_rms": 0.016760496874255713,
+          "dominant_hz": 800.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "1051",
+        "engine_x_pow": "179593",
+        "engine_e_pow": "112616",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288006",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 282831,
+        "exit_code": 0,
+        "elapsed_seconds": 18.13317100000131
+      },
+      "channels": {
+        "left": {
+          "rms": 0.023667687988114795,
+          "peak": 0.06743216514587402,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.02075420719047726,
+          "peak": 0.257670521736145,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "900hz_fxlms",
+      "frequency_hz": 900,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.021599410912936195,
+          "peak": 0.07017040252685547,
+          "clipped": 0,
+          "tone_rms": 0.015861698758766203,
+          "dominant_hz": 900.0
+        },
+        "right": {
+          "rms": 0.028361611966024675,
+          "peak": 0.1876767873764038,
+          "clipped": 0,
+          "tone_rms": 0.024422714132116018,
+          "dominant_hz": 900.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "297518"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 60405,
+        "max_ref_peak_q23": 257314,
+        "trip_seconds": 12.404290581995156,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.13528858099744
+      },
+      "channels": {
+        "left": {
+          "rms": 0.019653100486625375,
+          "peak": 0.06134843826293945,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.020776149000380183,
+          "peak": 0.18557405471801758,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "900hz_aurras",
+      "frequency_hz": 900,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.020857349108345243,
+          "peak": 0.0665360689163208,
+          "clipped": 0,
+          "tone_rms": 0.01593664051957,
+          "dominant_hz": 900.0
+        },
+        "right": {
+          "rms": 0.02884274335452372,
+          "peak": 0.23824620246887207,
+          "clipped": 0,
+          "tone_rms": 0.02471842018118716,
+          "dominant_hz": 900.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 12475,
+        "max_ref_peak_q23": 352116,
+        "exit_code": 0,
+        "elapsed_seconds": 18.133858727000188
+      },
+      "channels": {
+        "left": {
+          "rms": 0.019967999998656918,
+          "peak": 0.08395111560821533,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.023380483159445846,
+          "peak": 0.24262607097625732,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "900hz_engine",
+      "frequency_hz": 900,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.02159903040807668,
+          "peak": 0.07346034049987793,
+          "clipped": 0,
+          "tone_rms": 0.015502712552605973,
+          "dominant_hz": 900.0
+        },
+        "right": {
+          "rms": 0.02846666767321105,
+          "peak": 0.26493728160858154,
+          "clipped": 0,
+          "tone_rms": 0.024516172226886263,
+          "dominant_hz": 900.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "697",
+        "engine_x_pow": "107821",
+        "engine_e_pow": "184787",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "2",
+        "engine_y_pow": "0",
+        "engine_samples": "288005",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 298070,
+        "exit_code": 0,
+        "elapsed_seconds": 18.133887686999515
+      },
+      "channels": {
+        "left": {
+          "rms": 0.01968265926911612,
+          "peak": 0.07106554508209229,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.026963144735836317,
+          "peak": 0.18251526355743408,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "1000hz_fxlms",
+      "frequency_hz": 1000,
+      "core": "fxlms",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.032220057607566126,
+          "peak": 0.07401180267333984,
+          "clipped": 0,
+          "tone_rms": 0.03052075857297772,
+          "dominant_hz": 1000.0
+        },
+        "right": {
+          "rms": 0.02045360876311682,
+          "peak": 0.20559561252593994,
+          "clipped": 0,
+          "tone_rms": 0.014432590496876254,
+          "dominant_hz": 1000.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "354958"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 60077,
+        "max_ref_peak_q23": 357854,
+        "trip_seconds": 14.797673269997176,
+        "reason": "DAC peak",
+        "exit_code": 0,
+        "elapsed_seconds": 18.1359368179983
+      },
+      "channels": {
+        "left": {
+          "rms": 0.03266410276778571,
+          "peak": 0.08531904220581055,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.014391929947441748,
+          "peak": 0.2123621702194214,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": false
+    },
+    {
+      "name": "1000hz_aurras",
+      "frequency_hz": 1000,
+      "core": "aurras",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.033348543269524425,
+          "peak": 0.09178328514099121,
+          "clipped": 0,
+          "tone_rms": 0.03043340247176743,
+          "dominant_hz": 1000.0
+        },
+        "right": {
+          "rms": 0.022156000691637097,
+          "peak": 0.2182021141052246,
+          "clipped": 0,
+          "tone_rms": 0.014431068654995273,
+          "dominant_hz": 1000.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360007"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 16727,
+        "max_ref_peak_q23": 352147,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135382431995822
+      },
+      "channels": {
+        "left": {
+          "rms": 0.03253379119340694,
+          "peak": 0.08395850658416748,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.02161305994482989,
+          "peak": 0.21097230911254883,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    },
+    {
+      "name": "1000hz_engine",
+      "frequency_hz": 1000,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.033114889263266924,
+          "peak": 0.08570563793182373,
+          "clipped": 0,
+          "tone_rms": 0.030532193650045704,
+          "dominant_hz": 1000.0
+        },
+        "right": {
+          "rms": 0.02146249972003498,
+          "peak": 0.23820555210113525,
+          "clipped": 0,
+          "tone_rms": 0.014762706279336589,
+          "dominant_hz": 1000.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "2944",
+        "engine_x_pow": "296647",
+        "engine_e_pow": "86280",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "0",
+        "engine_samples": "288006",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 20,
+        "max_ref_peak_q23": 354715,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134893566995743
+      },
+      "channels": {
+        "left": {
+          "rms": 0.032602553767237814,
+          "peak": 0.08457064628601074,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.018845816436921525,
+          "peak": 0.26300740242004395,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true
+    }
+  ],
+  "plan": [
+    {
+      "core": "fxlms",
+      "command": "live-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": -2097152,
+      "limiter_q23": 65536
+    },
+    {
+      "core": "aurras",
+      "command": "aurras-record",
+      "coefficients": "delay_ir.hex",
+      "gain_q23": 4194304,
+      "limiter_q23": 65536
+    },
+    {
+      "core": "engine",
+      "command": "engine-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": 131072,
+      "limiter_q23": 65536
+    }
+  ],
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "identification_gain_q23": 262144,
+  "identification": {
+    "left": {
+      "rms": 0.011781990328417287,
+      "peak": 0.04712533950805664,
+      "clipped": 0
+    },
+    "right": {
+      "rms": 0.03497438386390013,
+      "peak": 0.25062453746795654,
+      "clipped": 0
+    }
+  },
+  "shat_sha256": "6645b5b295fa494ae0cda1a53941d30ffbf67953337b5d6ee4af98e39198bf63",
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "host_sink_after": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "failed_attempts": [
+    {
+      "name": "600hz_fxlms",
+      "reason": "First attempt hit DAC guard and tool rejected marker contract; retry once."
+    }
+  ],
+  "complete": true
+}

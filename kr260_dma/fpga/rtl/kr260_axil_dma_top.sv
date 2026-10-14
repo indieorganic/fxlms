@@ -432,7 +432,17 @@ module kr260_axil_dma_top (
   // Retain the alternative core's response while a mode-5 sample drains.
   wire aurras_response = aurras_mode || !aurras_idle || aurras_y_valid;
   assign core_idle = engine_response ? engine_idle : aurras_response ? aurras_idle : fxlms_idle;
-  assign shat_read_data = (shat_read_addr >= 750) ? engine_debug_data : fxlms_shat_read_data;
+  logic [255:0] engine_guard_sync1, engine_guard_sync2;
+  wire [255:0] engine_guard_telemetry;
+  wire [31:0] engine_guard_word = engine_guard_sync2 >> (((shat_read_addr-800)>>1)*32);
+  wire [23:0] engine_guard_data = shat_read_addr[0] ? {16'b0,engine_guard_word[31:24]} : engine_guard_word[23:0];
+  assign shat_read_data = (shat_read_addr>=800 && shat_read_addr<816) ? engine_guard_data :
+                         (shat_read_addr >= 750) ? engine_debug_data : fxlms_shat_read_data;
+  // Split diagnostic words are only coherent when software stops the run.
+  always_ff @(posedge pl_clk) begin
+    engine_guard_sync1<=engine_guard_telemetry;
+    engine_guard_sync2<=engine_guard_sync1;
+  end
   wire signed [23:0] core_y_out;
   wire core_y_valid;
 
@@ -445,7 +455,7 @@ module kr260_axil_dma_top (
 
   fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) core_arb_i (
     .clk(pl_clk), .rst_n(dma_resetn), .mode(arbiter_mode),
-    .load_shat(load_shat), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
+    .load_shat(load_shat && shat_load_addr<750), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .p3_sample_tick(1'b0), .p4_sample_tick(p4_sample_tick_w), .p5_sample_tick(core_sample_tick),
     .p3_start_anc(1'b0), .p4_start_anc(p4_start_anc_w), .p5_start_anc(core_start_anc),
     .p3_x_in('0), .p4_x_in(p4_x_in_w), .p5_x_in(core_x_in),
@@ -460,7 +470,7 @@ module kr260_axil_dma_top (
     .clk(pl_clk), .rst_n(dma_resetn),
     .start_anc(core_start_anc && aurras_mode),
     .sample_tick(core_sample_tick && aurras_mode),
-    .load_coef(load_shat), .coef_addr(shat_load_addr), .coef_data(shat_load_data),
+    .load_coef(load_shat && shat_load_addr<750), .coef_addr(shat_load_addr), .coef_data(shat_load_data),
     .x_in(core_x_in), .idle(aurras_idle),
     .y_out(aurras_y_out), .y_valid(aurras_y_valid)
   );
@@ -615,11 +625,23 @@ module kr260_axil_dma_top (
 
   wire signed [23:0] dac_left_q23, dac_right_q23;
   wire saturated;
+  logic engine_a1, engine_a2, guard_reset1, guard_reset2;
+  wire engine_trip;
+  always_ff @(posedge audio_clk or negedge dma_resetn) begin
+    if(!dma_resetn) begin engine_a1<=0;engine_a2<=0;guard_reset1<=0;guard_reset2<=0;end
+    else begin engine_a1<=engine_mode;engine_a2<=engine_a1;guard_reset1<=1;guard_reset2<=guard_reset1;end
+  end
+  anc_engine_guard engine_guard_i (
+    .clk(audio_clk),.rst_n(guard_reset2),.enabled(audio_enable_sync2),
+    .active(engine_a2),.frame(adc_frame_valid),
+    .ref_raw(adc_ref_raw),.err_raw(adc_err_raw),.dac(dac_left_q23),
+    .tripped(engine_trip),.telemetry(engine_guard_telemetry)
+  );
   audio_output_stage #(.DW(24)) audio_output_stage_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
     .y_in(y_in_selected), .y_in_valid(y_in_selected_valid),
     .gain_q23(output_gain_q23_a2), .limiter_threshold_q23(limiter_threshold_q23_a2),
-    .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || fault_a2),
+    .mute(output_mute_a2), .force_mute(!audio_mmcm_locked || fault_a2 || (engine_a2 && engine_trip)),
     .gain_ramp_step(output_gain_ramp_step_a2),
     .dac_left_q23(dac_left_q23), .dac_right_q23(dac_right_q23), .saturated(saturated)
   );

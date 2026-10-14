@@ -1,0 +1,2215 @@
+{
+  "analysis": "Equal 2-second pre/late/post windows, excluding 0.5 s next to transitions. Tone RMS: Welch PSD +/-5 Hz, 1 Hz bins. Positive reduction means quieter. Invalid/guarded captures omitted from summary curves.",
+  "results": [
+    {
+      "frequency_hz": 200,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": 0.008376419724174257,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 200.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007284998893737793,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.04403211200162135,
+          "tone_rms": 0.04159352465688785,
+          "above_2khz_rms": 0.0049551728455873925,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.11350870132446289
+        },
+        "early": {
+          "ac_rms": 0.011964508430173737,
+          "tone_rms": 0.0014144619146926512,
+          "above_2khz_rms": 0.004938052676858924,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.052919626235961914
+        },
+        "late": {
+          "ac_rms": 0.044104465502597716,
+          "tone_rms": 0.04171056016542605,
+          "above_2khz_rms": 0.005010429340867101,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.11001956462860107
+        },
+        "post": {
+          "ac_rms": 0.04532418013698267,
+          "tone_rms": 0.041633655591613083,
+          "above_2khz_rms": 0.005163608093978576,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.1170799732208252
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03276180409209908,
+          "tone_rms": 0.030262195417513963,
+          "above_2khz_rms": 0.0019122338010352413,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.08245265483856201
+        },
+        "early": {
+          "ac_rms": 0.032730769684686654,
+          "tone_rms": 0.030622355773577723,
+          "above_2khz_rms": 0.0019195215173616852,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07522547245025635
+        },
+        "late": {
+          "ac_rms": 0.0325727213666157,
+          "tone_rms": 0.03030188210596762,
+          "above_2khz_rms": 0.0019236585302756285,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07465136051177979
+        },
+        "post": {
+          "ac_rms": 0.03299348437732082,
+          "tone_rms": 0.030249972841645507,
+          "above_2khz_rms": 0.0019295091569931939,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07857096195220947
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 200,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": -4.142563597645393,
+      "error_ac_rms_reduction_db": -4.011771018333663,
+      "early_tone_reduction_db": -4.153661659182184,
+      "error_off_post_pre_db": -0.07588409315736369,
+      "ref_on_off_change_db": -0.013633285918469507,
+      "above_2khz_change_db": -0.00308062435565793,
+      "late_dominant_hz": 200.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0019729137420654297,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.043153326307624945,
+          "tone_rms": 0.04167951493180109,
+          "above_2khz_rms": 0.00474841063899294,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.10642850399017334
+        },
+        "early": {
+          "ac_rms": 0.06821508136260272,
+          "tone_rms": 0.0672365992087114,
+          "above_2khz_rms": 0.004850845642506987,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.13905572891235352
+        },
+        "late": {
+          "ac_rms": 0.06848616190037451,
+          "tone_rms": 0.06715074508921255,
+          "above_2khz_rms": 0.004746726818876333,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.14439678192138672
+        },
+        "post": {
+          "ac_rms": 0.04470691816744447,
+          "tone_rms": 0.041316968716017526,
+          "above_2khz_rms": 0.004938347669732247,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.12257909774780273
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03257104878166046,
+          "tone_rms": 0.030397520871269755,
+          "above_2khz_rms": 0.0018941553849475543,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.08103668689727783
+        },
+        "early": {
+          "ac_rms": 0.03225562546182553,
+          "tone_rms": 0.03012578618176,
+          "above_2khz_rms": 0.001908424527911281,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07613635063171387
+        },
+        "late": {
+          "ac_rms": 0.0325299066921676,
+          "tone_rms": 0.03034984664936011,
+          "above_2khz_rms": 0.0018910103646057562,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07747912406921387
+        },
+        "post": {
+          "ac_rms": 0.03299555371441463,
+          "tone_rms": 0.03060596374533632,
+          "above_2khz_rms": 0.0019100789914657916,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.08202385902404785
+        }
+      },
+      "reference_normalized_tone_reduction_db": -4.1561968835638625
+    },
+    {
+      "frequency_hz": 200,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.08726351028277585,
+      "error_ac_rms_reduction_db": 0.10896126585933563,
+      "early_tone_reduction_db": 0.1317342173831757,
+      "error_off_post_pre_db": -0.018856462476989834,
+      "ref_on_off_change_db": 0.046440979582697335,
+      "above_2khz_change_db": -0.15743126226305176,
+      "late_dominant_hz": 200.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 516,
+        "engine_x_pow": 265258,
+        "engine_e_pow": 512418,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288005
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.043435520232418104,
+          "tone_rms": 0.04175187586422687,
+          "above_2khz_rms": 0.005086345048032009,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.11009025573730469
+        },
+        "early": {
+          "ac_rms": 0.04302213789041742,
+          "tone_rms": 0.041123425346595965,
+          "above_2khz_rms": 0.005193448415004872,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.1060718297958374
+        },
+        "late": {
+          "ac_rms": 0.04289404115965692,
+          "tone_rms": 0.041334512231921056,
+          "above_2khz_rms": 0.004994985771398385,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.0949164628982544
+        },
+        "post": {
+          "ac_rms": 0.04307343619019381,
+          "tone_rms": 0.04166133376058656,
+          "above_2khz_rms": 0.0049950866489805274,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.09579229354858398
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03277721609326254,
+          "tone_rms": 0.03061212310933674,
+          "above_2khz_rms": 0.0019264731430128283,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.08103632926940918
+        },
+        "early": {
+          "ac_rms": 0.03254486350907528,
+          "tone_rms": 0.03037215573457729,
+          "above_2khz_rms": 0.0019439652601095983,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07837903499603271
+        },
+        "late": {
+          "ac_rms": 0.03280209949044764,
+          "tone_rms": 0.03077623575915816,
+          "above_2khz_rms": 0.0019372859194221215,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07239818572998047
+        },
+        "post": {
+          "ac_rms": 0.03277995654064378,
+          "tone_rms": 0.030721477506663424,
+          "above_2khz_rms": 0.0019159749252224158,
+          "dominant_hz": 200.0,
+          "peak_fs": 0.07304048538208008
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.13370448986547318
+    },
+    {
+      "frequency_hz": 300,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": -0.02982207498933432,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 300.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007284045219421387,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.05146830414137866,
+          "tone_rms": 0.05025685319789374,
+          "above_2khz_rms": 0.004848688220193831,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11553394794464111
+        },
+        "early": {
+          "ac_rms": 0.012076514641394663,
+          "tone_rms": 0.0026224327686983754,
+          "above_2khz_rms": 0.004742859063887639,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05979001522064209
+        },
+        "late": {
+          "ac_rms": 0.05119701732154942,
+          "tone_rms": 0.04986071751909609,
+          "above_2khz_rms": 0.005055112958251296,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11292886734008789
+        },
+        "post": {
+          "ac_rms": 0.051308977062967685,
+          "tone_rms": 0.050084597536501414,
+          "above_2khz_rms": 0.005082447473034352,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.10780596733093262
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.030188230312666625,
+          "tone_rms": 0.02782007475801103,
+          "above_2khz_rms": 0.0019033376330360378,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07688617706298828
+        },
+        "early": {
+          "ac_rms": 0.030225412491377647,
+          "tone_rms": 0.0279489671870628,
+          "above_2khz_rms": 0.001892608529479637,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07174742221832275
+        },
+        "late": {
+          "ac_rms": 0.030760029240990975,
+          "tone_rms": 0.028562388665928837,
+          "above_2khz_rms": 0.0019335925959891838,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.070029616355896
+        },
+        "post": {
+          "ac_rms": 0.03056659940652866,
+          "tone_rms": 0.028354457686950243,
+          "above_2khz_rms": 0.0019237356912858465,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.0705418586730957
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 300,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": 2.12415247640642,
+      "error_ac_rms_reduction_db": 1.9632914017225966,
+      "early_tone_reduction_db": 2.0945309555662552,
+      "error_off_post_pre_db": -0.010284086347260137,
+      "ref_on_off_change_db": 0.2913572546445412,
+      "above_2khz_change_db": -0.3340269548988384,
+      "late_dominant_hz": 300.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0018230676651000977,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.05099824654617269,
+          "tone_rms": 0.049910340354098526,
+          "above_2khz_rms": 0.005150174448786116,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11211287975311279
+        },
+        "early": {
+          "ac_rms": 0.04080857873456638,
+          "tone_rms": 0.039216062285812474,
+          "above_2khz_rms": 0.005239635417940242,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.09751689434051514
+        },
+        "late": {
+          "ac_rms": 0.04068091139536238,
+          "tone_rms": 0.039082551392534304,
+          "above_2khz_rms": 0.004955877833802889,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.09138977527618408
+        },
+        "post": {
+          "ac_rms": 0.050986467236153826,
+          "tone_rms": 0.04985128152095632,
+          "above_2khz_rms": 0.005011039969017871,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11131954193115234
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.029931632417028488,
+          "tone_rms": 0.02763024434176859,
+          "above_2khz_rms": 0.0019170050269063685,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07159626483917236
+        },
+        "early": {
+          "ac_rms": 0.030900913653614224,
+          "tone_rms": 0.028787989529706556,
+          "above_2khz_rms": 0.00190910766700878,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07074081897735596
+        },
+        "late": {
+          "ac_rms": 0.03071724936934441,
+          "tone_rms": 0.02857278598418114,
+          "above_2khz_rms": 0.0018824997568118714,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.06886088848114014
+        },
+        "post": {
+          "ac_rms": 0.030523880153208678,
+          "tone_rms": 0.028302370926018536,
+          "above_2khz_rms": 0.001901275603632876,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07202434539794922
+        }
+      },
+      "reference_normalized_tone_reduction_db": 2.4155097310509612
+    },
+    {
+      "frequency_hz": 300,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.047624970133040595,
+      "error_ac_rms_reduction_db": -0.020598591065073016,
+      "early_tone_reduction_db": 0.04648021344317557,
+      "error_off_post_pre_db": -0.025677408259340853,
+      "ref_on_off_change_db": 0.18448658881129365,
+      "above_2khz_change_db": 0.23499514426490525,
+      "late_dominant_hz": 300.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 807,
+        "engine_x_pow": 257055,
+        "engine_e_pow": 517276,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 10,
+        "engine_y_pow": 0,
+        "engine_samples": 288006
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.051137847928274374,
+          "tone_rms": 0.04998531285548972,
+          "above_2khz_rms": 0.004930380158972203,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11910450458526611
+        },
+        "early": {
+          "ac_rms": 0.050850178209561406,
+          "tone_rms": 0.04971854424033922,
+          "above_2khz_rms": 0.004843799598349845,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11016702651977539
+        },
+        "late": {
+          "ac_rms": 0.05125926527067618,
+          "tone_rms": 0.04971199201735826,
+          "above_2khz_rms": 0.005065591497580004,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.11052811145782471
+        },
+        "post": {
+          "ac_rms": 0.05076745277318979,
+          "tone_rms": 0.04983776343201985,
+          "above_2khz_rms": 0.004917321940255181,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.105338454246521
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.030125896570179774,
+          "tone_rms": 0.027823083694869948,
+          "above_2khz_rms": 0.0018896331048806252,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07133758068084717
+        },
+        "early": {
+          "ac_rms": 0.030919832376237313,
+          "tone_rms": 0.028838241651045912,
+          "above_2khz_rms": 0.0018959774630791912,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07228827476501465
+        },
+        "late": {
+          "ac_rms": 0.030590114109146423,
+          "tone_rms": 0.028420361097659386,
+          "above_2khz_rms": 0.001891348749150629,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.07110023498535156
+        },
+        "post": {
+          "ac_rms": 0.029900062294775338,
+          "tone_rms": 0.0276244351719027,
+          "above_2khz_rms": 0.0018908898401680551,
+          "dominant_hz": 300.0,
+          "peak_fs": 0.064872145652771
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.23211155894433425
+    },
+    {
+      "frequency_hz": 400,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": 0.047849109601976886,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 400.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007248640060424805,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.027163829678780938,
+          "tone_rms": 0.02501484316736941,
+          "above_2khz_rms": 0.004893061034903533,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08290612697601318
+        },
+        "early": {
+          "ac_rms": 0.01004079013947907,
+          "tone_rms": 0.0008516224952764548,
+          "above_2khz_rms": 0.004959994068196857,
+          "dominant_hz": 262.0,
+          "peak_fs": 0.04483675956726074
+        },
+        "late": {
+          "ac_rms": 0.023593160620966974,
+          "tone_rms": 0.021917331766708993,
+          "above_2khz_rms": 0.004864246435135828,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.0952996015548706
+        },
+        "post": {
+          "ac_rms": 0.027221741759671413,
+          "tone_rms": 0.025153026007585802,
+          "above_2khz_rms": 0.00493926422920349,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.07759344577789307
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.04338845749582538,
+          "tone_rms": 0.04179634912414356,
+          "above_2khz_rms": 0.0019084701029266295,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09300613403320312
+        },
+        "early": {
+          "ac_rms": 0.04326860194907863,
+          "tone_rms": 0.041751934324600594,
+          "above_2khz_rms": 0.0018856215107472432,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09061145782470703
+        },
+        "late": {
+          "ac_rms": 0.043307337260302774,
+          "tone_rms": 0.041788105327724784,
+          "above_2khz_rms": 0.0018625024204902399,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08857357501983643
+        },
+        "post": {
+          "ac_rms": 0.04339588769660608,
+          "tone_rms": 0.041925731068374716,
+          "above_2khz_rms": 0.0018962730865257826,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08745026588439941
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 400,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": 8.196336833110148,
+      "error_ac_rms_reduction_db": 5.31886225929303,
+      "early_tone_reduction_db": 8.214429015704708,
+      "error_off_post_pre_db": -0.024959033923741773,
+      "ref_on_off_change_db": -0.027630564689366567,
+      "above_2khz_change_db": 0.3858226877991147,
+      "late_dominant_hz": 400.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.002295851707458496,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.02713958934660083,
+          "tone_rms": 0.025130648652291747,
+          "above_2khz_rms": 0.0049927971270177,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.07652163505554199
+        },
+        "early": {
+          "ac_rms": 0.014311020245190582,
+          "tone_rms": 0.00976072883292325,
+          "above_2khz_rms": 0.005002830974529179,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.05542945861816406
+        },
+        "late": {
+          "ac_rms": 0.014711608497776097,
+          "tone_rms": 0.009781081029368324,
+          "above_2khz_rms": 0.005219573939018579,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.05292916297912598
+        },
+        "post": {
+          "ac_rms": 0.027399851907459943,
+          "tone_rms": 0.02505853901080803,
+          "above_2khz_rms": 0.005266618779523251,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.07551610469818115
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.04346675170956292,
+          "tone_rms": 0.04190840156884391,
+          "above_2khz_rms": 0.0019090390608188267,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09436380863189697
+        },
+        "early": {
+          "ac_rms": 0.04330371810320622,
+          "tone_rms": 0.04179249333110474,
+          "above_2khz_rms": 0.001924672540273795,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09183406829833984
+        },
+        "late": {
+          "ac_rms": 0.04329834761137061,
+          "tone_rms": 0.04177529914338838,
+          "above_2khz_rms": 0.0019199805171406124,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08683812618255615
+        },
+        "post": {
+          "ac_rms": 0.043410045079791806,
+          "tone_rms": 0.04187796546975959,
+          "above_2khz_rms": 0.0019534211195700924,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08556795120239258
+        }
+      },
+      "reference_normalized_tone_reduction_db": 8.168706268420783
+    },
+    {
+      "frequency_hz": 400,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.08937318154154386,
+      "error_ac_rms_reduction_db": 0.0870848544860809,
+      "early_tone_reduction_db": 0.11316202829368378,
+      "error_off_post_pre_db": -0.09716376672093585,
+      "ref_on_off_change_db": -0.031754511089332,
+      "above_2khz_change_db": -0.17077128215621154,
+      "late_dominant_hz": 400.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 1855,
+        "engine_x_pow": 480253,
+        "engine_e_pow": 195976,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288006
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.027611764314792953,
+          "tone_rms": 0.025154409191178007,
+          "above_2khz_rms": 0.005345950735635121,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08134663105010986
+        },
+        "early": {
+          "ac_rms": 0.027014419179453637,
+          "tone_rms": 0.02482881656684229,
+          "above_2khz_rms": 0.005923637117708068,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08078837394714355
+        },
+        "late": {
+          "ac_rms": 0.027336311522710436,
+          "tone_rms": 0.024896910741212527,
+          "above_2khz_rms": 0.005241871714944978,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.07398533821105957
+        },
+        "post": {
+          "ac_rms": 0.02706484543254049,
+          "tone_rms": 0.024874590109300033,
+          "above_2khz_rms": 0.005193932545390492,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.0745781660079956
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.0436713960192612,
+          "tone_rms": 0.042062220821434015,
+          "above_2khz_rms": 0.00194209457181023,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09319329261779785
+        },
+        "early": {
+          "ac_rms": 0.043354977019086686,
+          "tone_rms": 0.041782036456129164,
+          "above_2khz_rms": 0.0019322394838270317,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.09099698066711426
+        },
+        "late": {
+          "ac_rms": 0.04346720013894082,
+          "tone_rms": 0.041908727423033434,
+          "above_2khz_rms": 0.0019336618839606832,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.08935511112213135
+        },
+        "post": {
+          "ac_rms": 0.0435285266580323,
+          "tone_rms": 0.042001583603944306,
+          "above_2khz_rms": 0.0019361682448139788,
+          "dominant_hz": 400.0,
+          "peak_fs": 0.089080810546875
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.05761867045221186
+    },
+    {
+      "frequency_hz": 500,
+      "core": "fxlms",
+      "valid_anc": true,
+      "error_tone_reduction_db": 19.598003838658972,
+      "error_ac_rms_reduction_db": 0.8043184263647524,
+      "early_tone_reduction_db": 18.49421600786432,
+      "error_off_post_pre_db": -0.21507239464815933,
+      "ref_on_off_change_db": 0.003835230743983869,
+      "above_2khz_change_db": -0.20615677511849873,
+      "late_dominant_hz": 261.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.006334781646728516,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.011719161267951857,
+          "tone_rms": 0.004391373401708923,
+          "above_2khz_rms": 0.0051882435909193945,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05691647529602051
+        },
+        "early": {
+          "ac_rms": 0.009938849771274846,
+          "tone_rms": 0.000522263369854463,
+          "above_2khz_rms": 0.0053617361726704706,
+          "dominant_hz": 262.0,
+          "peak_fs": 0.04417753219604492
+        },
+        "late": {
+          "ac_rms": 0.010682689594218794,
+          "tone_rms": 0.00045993893485022226,
+          "above_2khz_rms": 0.005066552176835819,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04512941837310791
+        },
+        "post": {
+          "ac_rms": 0.011841947597554036,
+          "tone_rms": 0.004283973220170106,
+          "above_2khz_rms": 0.005070415648261598,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04531240463256836
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.027309516221013137,
+          "tone_rms": 0.024784671337953153,
+          "above_2khz_rms": 0.0019237501792174379,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06935751438140869
+        },
+        "early": {
+          "ac_rms": 0.02724070544742172,
+          "tone_rms": 0.02473792301055931,
+          "above_2khz_rms": 0.00192080576808678,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06739413738250732
+        },
+        "late": {
+          "ac_rms": 0.02727908984932078,
+          "tone_rms": 0.024795617358011918,
+          "above_2khz_rms": 0.0018971609593457877,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.062169671058654785
+        },
+        "post": {
+          "ac_rms": 0.027304217282291876,
+          "tone_rms": 0.02483055542192294,
+          "above_2khz_rms": 0.0018932102513361398,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.062284231185913086
+        }
+      },
+      "reference_normalized_tone_reduction_db": 19.601839069402956
+    },
+    {
+      "frequency_hz": 500,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": -7.637683974854318,
+      "error_ac_rms_reduction_db": -2.5301632176150934,
+      "early_tone_reduction_db": -7.715353936404929,
+      "error_off_post_pre_db": 0.15568711160473495,
+      "ref_on_off_change_db": 0.014939159367428092,
+      "above_2khz_change_db": 1.262218145655063,
+      "late_dominant_hz": 500.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0017341375350952148,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.011379913796791524,
+          "tone_rms": 0.004276867785764562,
+          "above_2khz_rms": 0.005078886649229078,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04923748970031738
+        },
+        "early": {
+          "ac_rms": 0.014875857574630473,
+          "tone_rms": 0.010396652340360123,
+          "above_2khz_rms": 0.005038645864869462,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.05321919918060303
+        },
+        "late": {
+          "ac_rms": 0.015228149548236912,
+          "tone_rms": 0.010304099020221077,
+          "above_2khz_rms": 0.005873262715779424,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.060141682624816895
+        },
+        "post": {
+          "ac_rms": 0.012476550984811208,
+          "tone_rms": 0.0043542181157311234,
+          "above_2khz_rms": 0.005887017535488521,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05076110363006592
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.027372128976525065,
+          "tone_rms": 0.024760586522968128,
+          "above_2khz_rms": 0.00190663248038981,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06778812408447266
+        },
+        "early": {
+          "ac_rms": 0.02730196973327379,
+          "tone_rms": 0.024817389420122113,
+          "above_2khz_rms": 0.0019234512884283648,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06711244583129883
+        },
+        "late": {
+          "ac_rms": 0.027325197666262194,
+          "tone_rms": 0.024803209748664106,
+          "above_2khz_rms": 0.001959406599083393,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.0659404993057251
+        },
+        "post": {
+          "ac_rms": 0.027155556356723978,
+          "tone_rms": 0.024644963287464974,
+          "above_2khz_rms": 0.0019478038529535436,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.061724305152893066
+        }
+      },
+      "reference_normalized_tone_reduction_db": -7.62274481548689
+    },
+    {
+      "frequency_hz": 500,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.11444220477708258,
+      "error_ac_rms_reduction_db": 0.2793773859767396,
+      "early_tone_reduction_db": 0.2401431055210103,
+      "error_off_post_pre_db": 0.10017790933876018,
+      "ref_on_off_change_db": -0.05484265156217041,
+      "above_2khz_change_db": -0.0715028257159841,
+      "late_dominant_hz": 261.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 929,
+        "engine_x_pow": 151021,
+        "engine_e_pow": 51751,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288005
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.011864818558456662,
+          "tone_rms": 0.004295861489812936,
+          "above_2khz_rms": 0.0052271454032746184,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.053856492042541504
+        },
+        "early": {
+          "ac_rms": 0.01146464275988184,
+          "tone_rms": 0.004178718490350804,
+          "above_2khz_rms": 0.005236877863138557,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04826009273529053
+        },
+        "late": {
+          "ac_rms": 0.01148926461218755,
+          "tone_rms": 0.004239631984153642,
+          "above_2khz_rms": 0.005184291820725527,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04963815212249756
+        },
+        "post": {
+          "ac_rms": 0.011281802253212946,
+          "tone_rms": 0.004345694231513916,
+          "above_2khz_rms": 0.005317823676666667,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04591941833496094
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.027659110773189492,
+          "tone_rms": 0.024917020341623075,
+          "above_2khz_rms": 0.0019400750703402717,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06982886791229248
+        },
+        "early": {
+          "ac_rms": 0.027245532698161046,
+          "tone_rms": 0.024770852197122176,
+          "above_2khz_rms": 0.0019284546906634765,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06695473194122314
+        },
+        "late": {
+          "ac_rms": 0.027227560043136614,
+          "tone_rms": 0.02476019006841378,
+          "above_2khz_rms": 0.0019317189907490748,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.0632181167602539
+        },
+        "post": {
+          "ac_rms": 0.02728668710453068,
+          "tone_rms": 0.024758952793526585,
+          "above_2khz_rms": 0.0019325670777718266,
+          "dominant_hz": 500.0,
+          "peak_fs": 0.06348633766174316
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.05959955321491218
+    },
+    {
+      "frequency_hz": 600,
+      "core": "fxlms",
+      "valid_anc": true,
+      "error_tone_reduction_db": 20.236087176390882,
+      "error_ac_rms_reduction_db": 1.691699490497711,
+      "early_tone_reduction_db": 17.150983919027155,
+      "error_off_post_pre_db": -0.2511156755392733,
+      "ref_on_off_change_db": 0.018534781024101957,
+      "above_2khz_change_db": 0.30048147841341466,
+      "late_dominant_hz": 261.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.006875157356262207,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.012189823060457666,
+          "tone_rms": 0.004499241414135411,
+          "above_2khz_rms": 0.004936306501358995,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05059194564819336
+        },
+        "early": {
+          "ac_rms": 0.00919228664511833,
+          "tone_rms": 0.0006245829155223316,
+          "above_2khz_rms": 0.0047144991705399064,
+          "dominant_hz": 262.0,
+          "peak_fs": 0.04282224178314209
+        },
+        "late": {
+          "ac_rms": 0.010032575280729194,
+          "tone_rms": 0.00043785966227348597,
+          "above_2khz_rms": 0.005110062261612523,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.039914846420288086
+        },
+        "post": {
+          "ac_rms": 0.011925606649165482,
+          "tone_rms": 0.004371027237938703,
+          "above_2khz_rms": 0.005162477306591647,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04704868793487549
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.018879708316299343,
+          "tone_rms": 0.014727060735112794,
+          "above_2khz_rms": 0.0018684269705368634,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.05428445339202881
+        },
+        "early": {
+          "ac_rms": 0.018525758313905478,
+          "tone_rms": 0.014746885774269903,
+          "above_2khz_rms": 0.0018550700293329815,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.052050113677978516
+        },
+        "late": {
+          "ac_rms": 0.01855215747503201,
+          "tone_rms": 0.014758520297875492,
+          "above_2khz_rms": 0.001906539390304179,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.052373290061950684
+        },
+        "post": {
+          "ac_rms": 0.018634942321972468,
+          "tone_rms": 0.01486548873318757,
+          "above_2khz_rms": 0.001901911976295954,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04783928394317627
+        }
+      },
+      "reference_normalized_tone_reduction_db": 20.254621957414983
+    },
+    {
+      "frequency_hz": 600,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": -1.790868975258717,
+      "error_ac_rms_reduction_db": 0.46853559872466416,
+      "early_tone_reduction_db": -1.6055843850847298,
+      "error_off_post_pre_db": -0.3972234839060473,
+      "ref_on_off_change_db": 0.02652143448152066,
+      "above_2khz_change_db": -0.23810175824871066,
+      "late_dominant_hz": 600.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0013318061828613281,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.012496753880644753,
+          "tone_rms": 0.004398512868523141,
+          "above_2khz_rms": 0.0054305002614626575,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05244326591491699
+        },
+        "early": {
+          "ac_rms": 0.012793224427047866,
+          "tone_rms": 0.005291576586277344,
+          "above_2khz_rms": 0.005675486289237403,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05296599864959717
+        },
+        "late": {
+          "ac_rms": 0.011840510756894344,
+          "tone_rms": 0.005405667334784036,
+          "above_2khz_rms": 0.005283658634333956,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04577779769897461
+        },
+        "post": {
+          "ac_rms": 0.011428099142230592,
+          "tone_rms": 0.004201890133060827,
+          "above_2khz_rms": 0.005314009652217643,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04596245288848877
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.01859166454964675,
+          "tone_rms": 0.014683689298703138,
+          "above_2khz_rms": 0.0019235045304589304,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.055707335472106934
+        },
+        "early": {
+          "ac_rms": 0.01855626497998443,
+          "tone_rms": 0.01470396048473827,
+          "above_2khz_rms": 0.0019121390245545712,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.05245327949523926
+        },
+        "late": {
+          "ac_rms": 0.0185279628814426,
+          "tone_rms": 0.014728592891859507,
+          "above_2khz_rms": 0.0019193348509590673,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04769742488861084
+        },
+        "post": {
+          "ac_rms": 0.018524638823347112,
+          "tone_rms": 0.014693060885780073,
+          "above_2khz_rms": 0.0019273323007142453,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04928326606750488
+        }
+      },
+      "reference_normalized_tone_reduction_db": -1.7643475407771965
+    },
+    {
+      "frequency_hz": 600,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": -0.1198497578609811,
+      "error_ac_rms_reduction_db": -0.10690690433919109,
+      "early_tone_reduction_db": -0.11135422548580409,
+      "error_off_post_pre_db": 0.4611855694732546,
+      "ref_on_off_change_db": -0.04175776956115158,
+      "above_2khz_change_db": -0.07929202379039882,
+      "late_dominant_hz": 261.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 517,
+        "engine_x_pow": 76259,
+        "engine_e_pow": 21067,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288006
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.011271596367115024,
+          "tone_rms": 0.00408372011602895,
+          "above_2khz_rms": 0.005222103165701007,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05565357208251953
+        },
+        "early": {
+          "ac_rms": 0.011144628094220047,
+          "tone_rms": 0.004136410964713954,
+          "above_2khz_rms": 0.005253664136512927,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04897189140319824
+        },
+        "late": {
+          "ac_rms": 0.01141118571853662,
+          "tone_rms": 0.004140458702570863,
+          "above_2khz_rms": 0.005174648398156622,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.0468214750289917
+        },
+        "post": {
+          "ac_rms": 0.011847107902388273,
+          "tone_rms": 0.004306408736547242,
+          "above_2khz_rms": 0.0051574320099699745,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.04412424564361572
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.018545824303409206,
+          "tone_rms": 0.014641043940180615,
+          "above_2khz_rms": 0.0019195449783010272,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.053774476051330566
+        },
+        "early": {
+          "ac_rms": 0.018470095316648685,
+          "tone_rms": 0.014602256998893937,
+          "above_2khz_rms": 0.0019038829979657352,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.05311405658721924
+        },
+        "late": {
+          "ac_rms": 0.01842085377962104,
+          "tone_rms": 0.01457082544721444,
+          "above_2khz_rms": 0.0019036766430830172,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04885756969451904
+        },
+        "post": {
+          "ac_rms": 0.01842006486733671,
+          "tone_rms": 0.014529143903690827,
+          "above_2khz_rms": 0.0018951072705021424,
+          "dominant_hz": 600.0,
+          "peak_fs": 0.04852437973022461
+        }
+      },
+      "reference_normalized_tone_reduction_db": -0.16160752742213266
+    },
+    {
+      "frequency_hz": 700,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "error_off_post_pre_db": null,
+      "above_2khz_change_db": null,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "capture_error": "700hz_fxlms_capture exit=1: recording baseline 3s, ANC 12s, baseline 3s\nGUARD {\"dac_limit_q23\": 58982, \"tripped\": true, \"max_dac_peak_q23\": 59455, \"max_ref_peak_q23\": 276625, \"trip_seconds\": 8.283624600000621, \"reason\": \"DAC peak\", \"exit_code\": 1, \"elapsed_seconds\": 18.015696835995186}\nlive-record marker missing, fragmented, or lacks baseline\n"
+    },
+    {
+      "frequency_hz": 700,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": 2.303373486167615,
+      "error_ac_rms_reduction_db": 2.081066282609662,
+      "early_tone_reduction_db": 2.288135921694114,
+      "error_off_post_pre_db": 0.017499720461510444,
+      "ref_on_off_change_db": 0.02704414548636184,
+      "above_2khz_change_db": 1.2267682610304023,
+      "late_dominant_hz": 700.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0014075040817260742,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.03976261969791963,
+          "tone_rms": 0.03826826027663495,
+          "above_2khz_rms": 0.0051727785158655415,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.1008298397064209
+        },
+        "early": {
+          "ac_rms": 0.03129610098539822,
+          "tone_rms": 0.02940572713866085,
+          "above_2khz_rms": 0.005344683054159836,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.07844436168670654
+        },
+        "late": {
+          "ac_rms": 0.0312911608717176,
+          "tone_rms": 0.02935418620412779,
+          "above_2khz_rms": 0.00595747593306386,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.07781374454498291
+        },
+        "post": {
+          "ac_rms": 0.039809914772353995,
+          "tone_rms": 0.038345438200211066,
+          "above_2khz_rms": 0.005748643047789325,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.08987927436828613
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.0211207147970101,
+          "tone_rms": 0.01777123164348391,
+          "above_2khz_rms": 0.0019022222893124022,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.06043064594268799
+        },
+        "early": {
+          "ac_rms": 0.02108252204282272,
+          "tone_rms": 0.01781813335650656,
+          "above_2khz_rms": 0.001915994205771519,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.0562976598739624
+        },
+        "late": {
+          "ac_rms": 0.0211448776994036,
+          "tone_rms": 0.01782664988787322,
+          "above_2khz_rms": 0.001954394503076942,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05248057842254639
+        },
+        "post": {
+          "ac_rms": 0.021153255363374895,
+          "tone_rms": 0.017886938163099397,
+          "above_2khz_rms": 0.0019318051806988786,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05327439308166504
+        }
+      },
+      "reference_normalized_tone_reduction_db": 2.330417631653977
+    },
+    {
+      "frequency_hz": 700,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.03167230703467407,
+      "error_ac_rms_reduction_db": 0.038478190037920204,
+      "early_tone_reduction_db": 0.0020092530270772184,
+      "error_off_post_pre_db": -0.02426572374807471,
+      "ref_on_off_change_db": -0.009721050313191714,
+      "above_2khz_change_db": -0.07137397096908449,
+      "late_dominant_hz": 700.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 877,
+        "engine_x_pow": 125565,
+        "engine_e_pow": 495774,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 11,
+        "engine_y_pow": 0,
+        "engine_samples": 288005
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.03978863835242273,
+          "tone_rms": 0.03831774505942956,
+          "above_2khz_rms": 0.0055989947030147995,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.0985264778137207
+        },
+        "early": {
+          "ac_rms": 0.039836899330179164,
+          "tone_rms": 0.03830888227802999,
+          "above_2khz_rms": 0.005374594309707679,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.09710156917572021
+        },
+        "late": {
+          "ac_rms": 0.03961276590566246,
+          "tone_rms": 0.038178277317833985,
+          "above_2khz_rms": 0.005553174977612529,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.09005320072174072
+        },
+        "post": {
+          "ac_rms": 0.039680640972284124,
+          "tone_rms": 0.03821084636925369,
+          "above_2khz_rms": 0.005905380682940949,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.08924365043640137
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.02120732044684488,
+          "tone_rms": 0.01794127728162384,
+          "above_2khz_rms": 0.001918681817166559,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05933845043182373
+        },
+        "early": {
+          "ac_rms": 0.021168142533058425,
+          "tone_rms": 0.017894304973643946,
+          "above_2khz_rms": 0.0019223559461547255,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05995297431945801
+        },
+        "late": {
+          "ac_rms": 0.02120241103823828,
+          "tone_rms": 0.017921209043823015,
+          "above_2khz_rms": 0.0019241903594216486,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05040740966796875
+        },
+        "post": {
+          "ac_rms": 0.02118953178082344,
+          "tone_rms": 0.017972462488040117,
+          "above_2khz_rms": 0.0019218333724061462,
+          "dominant_hz": 700.0,
+          "peak_fs": 0.05243563652038574
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.02195125672148236
+    },
+    {
+      "frequency_hz": 800,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": -0.007064622261702723,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 800.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007061958312988281,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.020641458590775853,
+          "tone_rms": 0.017339064513246866,
+          "above_2khz_rms": 0.005684428951322183,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06944835186004639
+        },
+        "early": {
+          "ac_rms": 0.01081656368820481,
+          "tone_rms": 0.001923987814219752,
+          "above_2khz_rms": 0.005958092781644259,
+          "dominant_hz": 262.0,
+          "peak_fs": 0.05227673053741455
+        },
+        "late": {
+          "ac_rms": 0.014609871764566762,
+          "tone_rms": 0.009441581801086157,
+          "above_2khz_rms": 0.005106739373429165,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.07249224185943604
+        },
+        "post": {
+          "ac_rms": 0.02026614401832628,
+          "tone_rms": 0.017324967610699894,
+          "above_2khz_rms": 0.005154546636525868,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.057273268699645996
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.02347168087018058,
+          "tone_rms": 0.02047476773111897,
+          "above_2khz_rms": 0.0019150503724886688,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06471121311187744
+        },
+        "early": {
+          "ac_rms": 0.023329174456565634,
+          "tone_rms": 0.02040684384986777,
+          "above_2khz_rms": 0.0019515148566028484,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.059404969215393066
+        },
+        "late": {
+          "ac_rms": 0.023476806277396293,
+          "tone_rms": 0.020597661244021993,
+          "above_2khz_rms": 0.001913914476910661,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.056214094161987305
+        },
+        "post": {
+          "ac_rms": 0.023414697535458988,
+          "tone_rms": 0.020508862907233364,
+          "above_2khz_rms": 0.0019012750160026153,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.05647313594818115
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 800,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": 4.9187094562032545,
+      "error_ac_rms_reduction_db": 2.4327747644098356,
+      "early_tone_reduction_db": 4.869412504634798,
+      "error_off_post_pre_db": -0.2099688255314628,
+      "ref_on_off_change_db": -0.05423342294054198,
+      "above_2khz_change_db": 1.3294969145469537,
+      "late_dominant_hz": 800.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.0016425848007202148,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.020852287381815587,
+          "tone_rms": 0.017476076601221805,
+          "above_2khz_rms": 0.00513213007927653,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06881725788116455
+        },
+        "early": {
+          "ac_rms": 0.015488178676660582,
+          "tone_rms": 0.009976387611894148,
+          "above_2khz_rms": 0.005096536855952915,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.05879676342010498
+        },
+        "late": {
+          "ac_rms": 0.01575850317056636,
+          "tone_rms": 0.009919926785468448,
+          "above_2khz_rms": 0.005980982080370575,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.056214332580566406
+        },
+        "post": {
+          "ac_rms": 0.02075126930421878,
+          "tone_rms": 0.017058682982277536,
+          "above_2khz_rms": 0.005841800612542938,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06752920150756836
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.02361398740021473,
+          "tone_rms": 0.02070425754903041,
+          "above_2khz_rms": 0.0019023051137040115,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06789553165435791
+        },
+        "early": {
+          "ac_rms": 0.023557477270748937,
+          "tone_rms": 0.020576473034252907,
+          "above_2khz_rms": 0.0018932529186888594,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06570470333099365
+        },
+        "late": {
+          "ac_rms": 0.023526675732979684,
+          "tone_rms": 0.020575385943216975,
+          "above_2khz_rms": 0.0019380165448131786,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.0625077486038208
+        },
+        "post": {
+          "ac_rms": 0.02364388217079206,
+          "tone_rms": 0.020706835238142308,
+          "above_2khz_rms": 0.0019346386080087488,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06121695041656494
+        }
+      },
+      "reference_normalized_tone_reduction_db": 4.864476033262712
+    },
+    {
+      "frequency_hz": 800,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": -0.13257411685729487,
+      "error_ac_rms_reduction_db": -0.046949080068321644,
+      "early_tone_reduction_db": -0.03708393940969953,
+      "error_off_post_pre_db": 0.2006957445424682,
+      "ref_on_off_change_db": -0.013240151205951841,
+      "above_2khz_change_db": -1.5929327306930732,
+      "late_dominant_hz": 800.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 1051,
+        "engine_x_pow": 179593,
+        "engine_e_pow": 112616,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288006
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.020481896301401393,
+          "tone_rms": 0.016916448615895616,
+          "above_2khz_rms": 0.005624849529169719,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.07117080688476562
+        },
+        "early": {
+          "ac_rms": 0.020625773183071114,
+          "tone_rms": 0.016988826882528594,
+          "above_2khz_rms": 0.005458181218454234,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.07705104351043701
+        },
+        "late": {
+          "ac_rms": 0.020592905047919444,
+          "tone_rms": 0.017176627590783172,
+          "above_2khz_rms": 0.004682354301760405,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06293642520904541
+        },
+        "post": {
+          "ac_rms": 0.020464710328102136,
+          "tone_rms": 0.017311869957703147,
+          "above_2khz_rms": 0.004781146124118243,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06073176860809326
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.02357123337983394,
+          "tone_rms": 0.020589584178471242,
+          "above_2khz_rms": 0.0019274410760062618,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06628048419952393
+        },
+        "early": {
+          "ac_rms": 0.023628706324642153,
+          "tone_rms": 0.020579440569791243,
+          "above_2khz_rms": 0.0019317732919959618,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.06337833404541016
+        },
+        "late": {
+          "ac_rms": 0.023551816811252423,
+          "tone_rms": 0.02055822279217144,
+          "above_2khz_rms": 0.0018503487344617008,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.05745339393615723
+        },
+        "post": {
+          "ac_rms": 0.023595187352136587,
+          "tone_rms": 0.020650210881781053,
+          "above_2khz_rms": 0.001884252900047603,
+          "dominant_hz": 800.0,
+          "peak_fs": 0.05924689769744873
+        }
+      },
+      "reference_normalized_tone_reduction_db": -0.1458142680632467
+    },
+    {
+      "frequency_hz": 900,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": -0.12120126923899815,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 900.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007200837135314941,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.026908344085368744,
+          "tone_rms": 0.02441668623194101,
+          "above_2khz_rms": 0.004748972071212807,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.08321177959442139
+        },
+        "early": {
+          "ac_rms": 0.014081925476018848,
+          "tone_rms": 0.00624745870989147,
+          "above_2khz_rms": 0.004755033786837876,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.06328177452087402
+        },
+        "late": {
+          "ac_rms": 0.02649308879478575,
+          "tone_rms": 0.023986254088727853,
+          "above_2khz_rms": 0.005238391964729626,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.0804600715637207
+        },
+        "post": {
+          "ac_rms": 0.026633493664853927,
+          "tone_rms": 0.024078346442390396,
+          "above_2khz_rms": 0.0052024933365211355,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.07789933681488037
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.019440521472677965,
+          "tone_rms": 0.01573356049609427,
+          "above_2khz_rms": 0.0018608255322951717,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05671656131744385
+        },
+        "early": {
+          "ac_rms": 0.01955149306826794,
+          "tone_rms": 0.015903231226246272,
+          "above_2khz_rms": 0.0018489237142827414,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.058496832847595215
+        },
+        "late": {
+          "ac_rms": 0.019291747393186447,
+          "tone_rms": 0.015508869434698078,
+          "above_2khz_rms": 0.0019232029316926095,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05221116542816162
+        },
+        "post": {
+          "ac_rms": 0.019347367839068277,
+          "tone_rms": 0.01570102352873178,
+          "above_2khz_rms": 0.0019159916673811442,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05348992347717285
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 900,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": 3.0882047638015027,
+      "error_ac_rms_reduction_db": 2.2873662436340982,
+      "early_tone_reduction_db": 3.230709048742802,
+      "error_off_post_pre_db": 0.08360764276075223,
+      "ref_on_off_change_db": 0.14497380091911016,
+      "above_2khz_change_db": 0.30465179874393783,
+      "late_dominant_hz": 900.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.001487135887145996,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.027355861833941942,
+          "tone_rms": 0.024200485913728215,
+          "above_2khz_rms": 0.005696515384718214,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.08372437953948975
+        },
+        "early": {
+          "ac_rms": 0.020809750067080343,
+          "tone_rms": 0.016683556393924267,
+          "above_2khz_rms": 0.005832705767381341,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.0749439001083374
+        },
+        "late": {
+          "ac_rms": 0.02102239003348785,
+          "tone_rms": 0.016959531384966087,
+          "above_2khz_rms": 0.005899862150998492,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.06781959533691406
+        },
+        "post": {
+          "ac_rms": 0.027197912982263053,
+          "tone_rms": 0.024434556922028602,
+          "above_2khz_rms": 0.005798248388230443,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.07716608047485352
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.01982267223344456,
+          "tone_rms": 0.01572616148777916,
+          "above_2khz_rms": 0.0019252819574311587,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.06734108924865723
+        },
+        "early": {
+          "ac_rms": 0.019536290069036497,
+          "tone_rms": 0.01584257103650566,
+          "above_2khz_rms": 0.0019336272299039189,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05587422847747803
+        },
+        "late": {
+          "ac_rms": 0.01961013319104691,
+          "tone_rms": 0.015990845272199253,
+          "above_2khz_rms": 0.0019734901502125738,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05250072479248047
+        },
+        "post": {
+          "ac_rms": 0.019478567581856083,
+          "tone_rms": 0.015635769113866486,
+          "above_2khz_rms": 0.0019269513352084217,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.055117011070251465
+        }
+      },
+      "reference_normalized_tone_reduction_db": 3.233178564720613
+    },
+    {
+      "frequency_hz": 900,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.07971449730311901,
+      "error_ac_rms_reduction_db": 0.36597556146855365,
+      "early_tone_reduction_db": 0.023813645483673398,
+      "error_off_post_pre_db": -0.07918283775917784,
+      "ref_on_off_change_db": 0.17293544383423895,
+      "above_2khz_change_db": -0.8869808415262128,
+      "late_dominant_hz": 900.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": false,
+      "observed_dac_peak_fs": 0.0,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 697,
+        "engine_x_pow": 107821,
+        "engine_e_pow": 184787,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 2,
+        "engine_y_pow": 0,
+        "engine_samples": 288005
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.027520330903967476,
+          "tone_rms": 0.02431174681599467,
+          "above_2khz_rms": 0.00578949780909383,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.08634912967681885
+        },
+        "early": {
+          "ac_rms": 0.026984099243942006,
+          "tone_rms": 0.02424518386982508,
+          "above_2khz_rms": 0.0058400269514004574,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.08108735084533691
+        },
+        "late": {
+          "ac_rms": 0.0263848648207583,
+          "tone_rms": 0.024089647188201183,
+          "above_2khz_rms": 0.005227473643787525,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.07333874702453613
+        },
+        "post": {
+          "ac_rms": 0.026237084021420096,
+          "tone_rms": 0.024091121750203462,
+          "above_2khz_rms": 0.0051154905893036,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.06798660755157471
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.019497806946142223,
+          "tone_rms": 0.015481458300582422,
+          "above_2khz_rms": 0.0019325586165202541,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05907154083251953
+        },
+        "early": {
+          "ac_rms": 0.01966212545517744,
+          "tone_rms": 0.015986830725036406,
+          "above_2khz_rms": 0.0019419624182427616,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05820167064666748
+        },
+        "late": {
+          "ac_rms": 0.019410802650601907,
+          "tone_rms": 0.015792781964164223,
+          "above_2khz_rms": 0.0019028361094050577,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05034506320953369
+        },
+        "post": {
+          "ac_rms": 0.01936252820042946,
+          "tone_rms": 0.0158405416384518,
+          "above_2khz_rms": 0.0019069190669687922,
+          "dominant_hz": 900.0,
+          "peak_fs": 0.05305922031402588
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.25264994113735795
+    },
+    {
+      "frequency_hz": 1000,
+      "core": "fxlms",
+      "valid_anc": false,
+      "error_tone_reduction_db": null,
+      "error_ac_rms_reduction_db": null,
+      "early_tone_reduction_db": null,
+      "error_off_post_pre_db": -0.0644983574335895,
+      "ref_on_off_change_db": null,
+      "above_2khz_change_db": null,
+      "late_dominant_hz": 261.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": true,
+      "output_gain_q23": -2097152,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.007161736488342285,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.01792203882624453,
+          "tone_rms": 0.014455867973329633,
+          "above_2khz_rms": 0.005234371467718501,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06438851356506348
+        },
+        "early": {
+          "ac_rms": 0.011532384061236866,
+          "tone_rms": 0.0006998757745850005,
+          "above_2khz_rms": 0.005049412581449956,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05419778823852539
+        },
+        "late": {
+          "ac_rms": 0.010687211552616338,
+          "tone_rms": 0.00038734659449711473,
+          "above_2khz_rms": 0.005138995333335542,
+          "dominant_hz": 261.0,
+          "peak_fs": 0.05936765670776367
+        },
+        "post": {
+          "ac_rms": 0.018487117942665447,
+          "tone_rms": 0.014348921354249727,
+          "above_2khz_rms": 0.005174690539771204,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06269991397857666
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03255602399151347,
+          "tone_rms": 0.030502302271537694,
+          "above_2khz_rms": 0.0019017625835403278,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.0773857831954956
+        },
+        "early": {
+          "ac_rms": 0.03261746622422874,
+          "tone_rms": 0.03051016706472249,
+          "above_2khz_rms": 0.0019053738159524678,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.0776374340057373
+        },
+        "late": {
+          "ac_rms": 0.03256720769692937,
+          "tone_rms": 0.030513785748780928,
+          "above_2khz_rms": 0.0019048474485399184,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07521331310272217
+        },
+        "post": {
+          "ac_rms": 0.03266379064791093,
+          "tone_rms": 0.030580714824970708,
+          "above_2khz_rms": 0.0019024379744719063,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07301616668701172
+        }
+      },
+      "reference_normalized_tone_reduction_db": null
+    },
+    {
+      "frequency_hz": 1000,
+      "core": "aurras",
+      "valid_anc": true,
+      "error_tone_reduction_db": -2.319268062383294,
+      "error_ac_rms_reduction_db": -1.4253552514553331,
+      "early_tone_reduction_db": -2.362423936805346,
+      "error_off_post_pre_db": -0.05285415983520023,
+      "ref_on_off_change_db": -0.08738550179665688,
+      "above_2khz_change_db": -0.09834906629499417,
+      "late_dominant_hz": 1000.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 4194304,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 0.001994013786315918,
+      "engine_telemetry": {},
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.01878449347616162,
+          "tone_rms": 0.01470319576866393,
+          "above_2khz_rms": 0.005333362265649857,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06583249568939209
+        },
+        "early": {
+          "ac_rms": 0.02284863993091589,
+          "tone_rms": 0.019298916923769328,
+          "above_2khz_rms": 0.005375018459387615,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.0728996992111206
+        },
+        "late": {
+          "ac_rms": 0.022134374383385544,
+          "tone_rms": 0.019203267997263823,
+          "above_2khz_rms": 0.00527331398021901,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06762635707855225
+        },
+        "post": {
+          "ac_rms": 0.01863455964109402,
+          "tone_rms": 0.01461399760315444,
+          "above_2khz_rms": 0.0052250319655219556,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06496250629425049
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03258688380089162,
+          "tone_rms": 0.030470417866028145,
+          "above_2khz_rms": 0.0018811502703282971,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07788896560668945
+        },
+        "early": {
+          "ac_rms": 0.03247159607367171,
+          "tone_rms": 0.030356790714613762,
+          "above_2khz_rms": 0.0019181942043384106,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07976114749908447
+        },
+        "late": {
+          "ac_rms": 0.032258484074784426,
+          "tone_rms": 0.03016540322840131,
+          "above_2khz_rms": 0.001892727644432088,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07090973854064941
+        },
+        "post": {
+          "ac_rms": 0.03243866142314154,
+          "tone_rms": 0.030334070319002492,
+          "above_2khz_rms": 0.001910194053282949,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.0726250410079956
+        }
+      },
+      "reference_normalized_tone_reduction_db": -2.406653564179951
+    },
+    {
+      "frequency_hz": 1000,
+      "core": "engine",
+      "valid_anc": true,
+      "error_tone_reduction_db": 0.1528319420560909,
+      "error_ac_rms_reduction_db": 0.22885650255261844,
+      "early_tone_reduction_db": 0.011520913932514877,
+      "error_off_post_pre_db": -0.1453398979428508,
+      "ref_on_off_change_db": -0.031751844488528476,
+      "above_2khz_change_db": 1.1771702954990417,
+      "late_dominant_hz": 1000.0,
+      "error_clipped_samples": 0,
+      "ref_clipped_samples": 0,
+      "guard_tripped": false,
+      "output_gain_q23": 131072,
+      "dac_output_observed": true,
+      "observed_dac_peak_fs": 2.384185791015625e-06,
+      "engine_telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 2944,
+        "engine_x_pow": 296647,
+        "engine_e_pow": 86280,
+        "engine_norm_shift": -3,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 0,
+        "engine_samples": 288006
+      },
+      "error_windows": {
+        "off": {
+          "ac_rms": 0.018657661048624992,
+          "tone_rms": 0.014858913033148296,
+          "above_2khz_rms": 0.005027029918577698,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06682538986206055
+        },
+        "early": {
+          "ac_rms": 0.01838852387542647,
+          "tone_rms": 0.014839217321605308,
+          "above_2khz_rms": 0.005040294024349539,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06740570068359375
+        },
+        "late": {
+          "ac_rms": 0.01817248729547593,
+          "tone_rms": 0.01459975082627272,
+          "above_2khz_rms": 0.005756652110929502,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.05684387683868408
+        },
+        "post": {
+          "ac_rms": 0.01865304197949157,
+          "tone_rms": 0.01461234932444159,
+          "above_2khz_rms": 0.005768806687499367,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.06792306900024414
+        }
+      },
+      "reference_windows": {
+        "off": {
+          "ac_rms": 0.03253209259371716,
+          "tone_rms": 0.0304458627223733,
+          "above_2khz_rms": 0.001877084879560116,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.0792313814163208
+        },
+        "early": {
+          "ac_rms": 0.03249968956297045,
+          "tone_rms": 0.030402274885006058,
+          "above_2khz_rms": 0.0019045489576675772,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07690548896789551
+        },
+        "late": {
+          "ac_rms": 0.03239642049591858,
+          "tone_rms": 0.030334769034866153,
+          "above_2khz_rms": 0.0019450265039926379,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07061970233917236
+        },
+        "post": {
+          "ac_rms": 0.03242275550633285,
+          "tone_rms": 0.030312423110944883,
+          "above_2khz_rms": 0.0019417605583842126,
+          "dominant_hz": 1000.0,
+          "peak_fs": 0.07372069358825684
+        }
+      },
+      "reference_normalized_tone_reduction_db": 0.12108009756756244
+    }
+  ]
+}

@@ -5,6 +5,13 @@ module tb_anc_engine_core;
 `define ENGINE_SHAT 750
 `define ENGINE_FS 24000
 `endif
+`ifndef ENGINE_Q
+`define ENGINE_Q 14
+`define ENGINE_LEGACY 1
+`endif
+`ifndef ENGINE_CASES
+`define ENGINE_CASES 5
+`endif
   localparam TAPS=`ENGINE_TAPS, SHAT=`ENGINE_SHAT, FS=`ENGINE_FS;
   logic clk=0; always #5 clk=~clk;
   logic rst_n=0,start_anc=0,sample_tick=0,load_shat=0;
@@ -12,7 +19,7 @@ module tb_anc_engine_core;
   logic signed [23:0] shat_data=0,x_in=0,err_in=0,y_out;
   wire [23:0] debug_data;
   wire idle,y_valid;
-  anc_engine_core #(.TAPS(TAPS),.SHAT_TAPS(SHAT),.FS_HZ(FS)) dut(.*);
+  anc_engine_core #(.WEIGHT_Q(`ENGINE_Q),.LEGACY_PROTECTION(`ENGINE_LEGACY),.TAPS(TAPS),.SHAT_TAPS(SHAT),.FS_HZ(FS)) dut(.*);
   string path;
   integer f,rc,case_id,n,x,e,y,v,cycles,max_cycles=0,tm[0:11],got;
   logic [31:0] lowword;
@@ -24,7 +31,7 @@ module tb_anc_engine_core;
     f=$fopen(path,"r"); if(!f) $fatal(1,"open vectors");
     repeat(4) @(negedge clk); rst_n=1;
     wait(idle); @(negedge clk);
-    for(integer c=0;c<5;c++) begin
+    for(integer c=0;c<`ENGINE_CASES;c++) begin
       rc=$fscanf(f,"%d %d",case_id,n); expect_read(2);
       for(integer k=0;k<SHAT;k++) begin
         rc=$fscanf(f,"%d",v); expect_read(1);

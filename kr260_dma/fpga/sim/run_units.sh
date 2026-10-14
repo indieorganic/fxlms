@@ -7,6 +7,17 @@ out="$root/sim/results"
 mkdir -p "$out"
 cd "$out"
 
+python3 "$root/sim/anc_engine/run_reference.py" --q24 --generate-only
+xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_Q=24 +define+ENGINE_LEGACY=0 \
+  "$root/tb/tb_anc_engine_core.sv" "$root/rtl/anc_engine_core.sv" \
+  +vectors="$out/engine_q24/vectors.txt" -l anc_engine_q24.log
+rg -q '^ANC_ENGINE_BITEXACT_PASS' anc_engine_q24.log
+for test in guard precision; do
+  xrun -64bit -sv -top "tb_anc_engine_$test" \
+    "$root/tb/tb_anc_engine_$test.sv" "$root/rtl/anc_engine_core.sv" "$root/rtl/audio_output_stage.sv" -l "anc_engine_$test.log"
+  rg -q 'ANC_ENGINE_.*_PASS' "anc_engine_$test.log"
+done
+
 python3 "$root/sim/anc_engine/run_reference.py" --small --generate-only
 xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_TAPS=32 +define+ENGINE_SHAT=16 +define+ENGINE_FS=16000 \
   "$root/tb/tb_anc_engine_core.sv" "$root/rtl/anc_engine_core.sv" \

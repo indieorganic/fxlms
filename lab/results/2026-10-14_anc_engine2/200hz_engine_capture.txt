@@ -1,0 +1,35 @@
+engine_shat_scale=0.5 engine_mu_q15=24576 effective_nonzero_taps=734
+recording baseline 3s, ANC 12s, baseline 3s
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=535
+engine_x_pow=39059
+engine_e_pow=35646
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=109
+engine_samples=288006
+engine_nonzero_updates=275463686
+engine_max_update=457
+engine_weight_peak=115123
+engine_weight_q=24
+engine_mu_q15=24576
+engine_guard_trip=0
+engine_guard_raw_error_peak=450686
+engine_guard_dac_active=257284
+engine_guard_physical_dac_peak=160
+engine_guard_baseline_frames=72003
+engine_guard_baseline_ref_power=414437
+engine_guard_baseline_err_power=183726
+engine_guard_baseline_hf_power=30302
+engine_source_fnv1a32=501cbc2e
+engine_effective_fnv1a32=b820dccf
+engine_id_gain=0.03125
+engine_id_err_gain=0.5
+engine_shat_scale=0.5
+engine_requested_mu_q15=24576
+Captured 432000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416/200hz_engine_left.wav /home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416/200hz_engine_right.wav /home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416/200hz_engine_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 160, "max_ref_peak_q23": 205709, "exit_code": 0, "elapsed_seconds": 18.135511354004848}

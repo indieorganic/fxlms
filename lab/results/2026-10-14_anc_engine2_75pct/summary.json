@@ -1,0 +1,253 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_114357",
+  "host_tone_peak_fs": 0.06,
+  "sample_rate": 24000,
+  "anc_seconds": 12,
+  "baseline_seconds_each": 3,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "trials": [
+    {
+      "host_volume_during": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+      "name": "200hz_engine",
+      "frequency_hz": 200,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.0356415989742721,
+          "peak": 0.0985567569732666,
+          "clipped": 0,
+          "tone_rms": 0.03329297270724508,
+          "dominant_hz": 200.0
+        },
+        "right": {
+          "rms": 0.04242916781790211,
+          "peak": 0.1859222650527954,
+          "clipped": 0,
+          "tone_rms": 0.04082540475503816,
+          "dominant_hz": 200.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "shat_source": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_114357/fresh_id_shat.hex",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "907",
+        "engine_x_pow": "288102",
+        "engine_e_pow": "38397",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "5224550",
+        "engine_samples": "288006",
+        "engine_nonzero_updates": "277909830",
+        "engine_max_update": "545",
+        "engine_weight_peak": "236390",
+        "engine_weight_q": "24",
+        "engine_mu_q15": "24576",
+        "engine_guard_trip": "0",
+        "engine_guard_raw_error_peak": "846153",
+        "engine_guard_dac_active": "287682",
+        "engine_guard_physical_dac_peak": "14388",
+        "engine_guard_baseline_frames": "72003",
+        "engine_guard_baseline_ref_power": "1919747",
+        "engine_guard_baseline_err_power": "1350331",
+        "engine_guard_baseline_hf_power": "23294",
+        "engine_source_fnv1a32": "b478bc8e",
+        "engine_effective_fnv1a32": "63aa77ae",
+        "engine_id_gain": "0.03125",
+        "engine_id_err_gain": "0.5",
+        "engine_shat_scale": "0.5",
+        "engine_requested_mu_q15": "24576",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 14388,
+        "max_ref_peak_q23": 421051,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135244371005683
+      },
+      "channels": {
+        "left": {
+          "rms": 0.03594789744107719,
+          "peak": 0.10038650035858154,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.028367382459318052,
+          "peak": 0.22933804988861084,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true,
+      "error_before": {
+        "rms": 0.04275951115532954,
+        "peak": 0.10331213474273682,
+        "clipped": 0,
+        "tone_rms": 0.041007130502965124,
+        "dominant_hz": 200.0
+      },
+      "error_tail": {
+        "rms": 0.011656260250510881,
+        "peak": 0.04849851131439209,
+        "clipped": 0,
+        "tone_rms": 0.0009929993219388753,
+        "dominant_hz": 262.0
+      },
+      "tone_reduction_db": 32.31820856817469,
+      "rms_reduction_db": 11.289469922421013
+    },
+    {
+      "host_volume_during": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+      "name": "500hz_engine",
+      "frequency_hz": 500,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.0268161525758889,
+          "peak": 0.08442342281341553,
+          "clipped": 0,
+          "tone_rms": 0.02269776649407116,
+          "dominant_hz": 500.0
+        },
+        "right": {
+          "rms": 0.01882967499401924,
+          "peak": 0.22994756698608398,
+          "clipped": 0,
+          "tone_rms": 0.00960405653944359,
+          "dominant_hz": 500.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "shat_source": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_114357/fresh_id_shat.hex",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "1548",
+        "engine_x_pow": "176994",
+        "engine_e_pow": "39007",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "773673",
+        "engine_samples": "288006",
+        "engine_nonzero_updates": "278078554",
+        "engine_max_update": "606",
+        "engine_weight_peak": "154759",
+        "engine_weight_q": "24",
+        "engine_mu_q15": "24576",
+        "engine_guard_trip": "0",
+        "engine_guard_raw_error_peak": "534767",
+        "engine_guard_dac_active": "287525",
+        "engine_guard_physical_dac_peak": "5336",
+        "engine_guard_baseline_frames": "72003",
+        "engine_guard_baseline_ref_power": "560453",
+        "engine_guard_baseline_err_power": "281747",
+        "engine_guard_baseline_hf_power": "21361",
+        "engine_source_fnv1a32": "b478bc8e",
+        "engine_effective_fnv1a32": "63aa77ae",
+        "engine_id_gain": "0.03125",
+        "engine_id_err_gain": "0.5",
+        "engine_shat_scale": "0.5",
+        "engine_requested_mu_q15": "24576",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 5336,
+        "max_ref_peak_q23": 375973,
+        "exit_code": 0,
+        "elapsed_seconds": 18.134499583000434
+      },
+      "channels": {
+        "left": {
+          "rms": 0.026049439535309676,
+          "peak": 0.08963894844055176,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.014520648243385876,
+          "peak": 0.22168660163879395,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true,
+      "error_before": {
+        "rms": 0.016291714783882576,
+        "peak": 0.07219648361206055,
+        "clipped": 0,
+        "tone_rms": 0.009496493224688618,
+        "dominant_hz": 500.0
+      },
+      "error_tail": {
+        "rms": 0.012974620143505979,
+        "peak": 0.05121719837188721,
+        "clipped": 0,
+        "tone_rms": 0.0005162663557891503,
+        "dominant_hz": 261.0
+      },
+      "tone_reduction_db": 25.293788780006082,
+      "rms_reduction_db": 1.9774429289854911
+    }
+  ],
+  "plan": [
+    {
+      "core": "engine",
+      "command": "engine-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": 131072,
+      "limiter_q23": 65536
+    }
+  ],
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 62 /   0% / -181.45 dB,   front-right: 62 /   0% / -181.45 dB\n        balance 0.00",
+  "volume_after_set": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "identification_gain_q23": 262144,
+  "identification": {
+    "left": {
+      "rms": 0.012444072564781446,
+      "peak": 0.06604325771331787,
+      "clipped": 0
+    },
+    "right": {
+      "rms": 0.03456092316289937,
+      "peak": 0.21854078769683838,
+      "clipped": 0
+    }
+  },
+  "shat_sha256": "1c9cc74bddadcbf69e4fd4600d28fe0227420eb7d657de9260cdf5ee6604e380",
+  "complete": true,
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "host_sink_after": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00"
+}

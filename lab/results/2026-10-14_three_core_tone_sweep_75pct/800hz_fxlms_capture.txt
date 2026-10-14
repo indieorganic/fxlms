@@ -1,0 +1,3 @@
+recording baseline 3s, ANC 12s, baseline 3s
+Captured 432000 stereo frames; files /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/800hz_fxlms_left.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/800hz_fxlms_right.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/800hz_fxlms_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": true, "max_dac_peak_q23": 59240, "max_ref_peak_q23": 335283, "trip_seconds": 13.832527607002703, "reason": "DAC peak", "exit_code": 0, "elapsed_seconds": 18.13583315700089}

@@ -1,0 +1,47 @@
+[
+  {
+    "frequency_hz": 200,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 300,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 400,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 500,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 600,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 700,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 800,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 900,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  },
+  {
+    "frequency_hz": 1000,
+    "final_telemetry_differences": {},
+    "sample_count_difference": 0
+  }
+]

@@ -2,13 +2,15 @@
 // Derivative of anc-engine dccd0f13, Copyright 2026 Shahir Ahmed.
 // SPDX-License-Identifier: Apache-2.0
 // License/NOTICE and unmodified C reference: third_party/anc-engine/.
-// Q15 audio, Q14 weights, upstream normalization/differencing/watchdogs.
+// Q15 audio, configurable weight precision. FXE2 uses physical-error protection.
 // Port changes: configurable long filters, 64-bit filtered-x accumulator,
 // Q23 boundary conversion, serial/pipelined BRAM processing and debug reads.
 module anc_engine_core #(
   parameter integer TAPS=1024, SHAT_TAPS=750, FS_HZ=24000,
   // Long correlated histories need a smaller step than the 32-tap default.
-  parameter integer GRAD_SHIFT=(TAPS>32 ? 34 : 29)
+  parameter integer WEIGHT_Q=24,
+  parameter integer GRAD_SHIFT=(TAPS>32 ? 34 : 29)-(WEIGHT_Q-14),
+  parameter bit LEGACY_PROTECTION=0
 ) (
   input logic clk, rst_n, start_anc, sample_tick,
   input logic load_shat,
@@ -19,6 +21,14 @@ module anc_engine_core #(
   output logic idle, y_valid,
   output logic signed [23:0] y_out
 );
+  logic [15:0] mu_q15;
+  logic [31:0] nonzero_updates, max_update, weight_peak;
+  // Reserved coefficient address 1000 sets mu; reset/start retain a deliberate
+  // distinction: hardware reset restores default, start preserves configuration.
+  always_ff @(posedge clk) begin
+    if(!rst_n) mu_q15<=24576;
+    else if(load_shat && idle && shat_addr==1000) mu_q15<=shat_data[15:0];
+  end
   localparam integer AW=$clog2(TAPS);
   typedef enum logic [4:0] {CLEAR, READY, FIR, ROUND_FX, DIFF_FX,
     POWER, NORM, OUT_POWER, WATCH, UPDATE, CLEAR_W, DONE} state_t;
@@ -46,14 +56,14 @@ module anc_engine_core #(
   integer lg, norm_next;
   assign idle = state == READY;
   assign rounded_s = (acc_s + 64'sd16384) >>> 15;
-  assign rounded_y = (acc_y + 64'sd8192) >>> 14;
+  assign rounded_y = (acc_y + (64'sd1 << (WEIGHT_Q-1))) >>> WEIGHT_Q;
   assign fx_diff = $signed(fx) - $signed(fx_prev);
   assign err_diff = $signed(err_q) - $signed(err_prev);
   assign sq_fx = $signed(fxd)*$signed(fxd);
   assign sq_x = $signed(ref_q)*$signed(ref_q);
   assign sq_e = $signed(err_q)*$signed(err_q);
   assign sq_y = $signed(y16)*$signed(y16);
-  assign grad = $signed(prod) * 64'sd24576;
+  assign grad = $signed(prod) * $signed({1'b0,mu_q15});
   assign rounded_grad = (grad + (64'sd1 << (GRAD_SHIFT-1+norm_shift))) >>> (GRAD_SHIFT+norm_shift);
   assign weight_next = $signed(uw2) - $signed(dw_q);
 
@@ -72,7 +82,7 @@ module anc_engine_core #(
     if(norm_next< -3) norm_next=-3;
     if(norm_next>8) norm_next=8;
     fast_next=0; slow_next=0; sup_next=0;
-    if(x_pow>65536) begin
+    if(LEGACY_PROTECTION && x_pow>65536) begin
       if(e_pow>x_pow) sup_next=sup_over+1;
       if(({1'b0,y_pow}<<1)>{1'b0,e_pow}) begin
         if((e_pow>>>3)>x_pow) fast_next=fast_over+1;
@@ -94,6 +104,11 @@ module anc_engine_core #(
       9: debug_word=$signed(sup_trips);
       10: debug_word=y_pow;
       11: debug_word=$signed(sample_count);
+      12: debug_word=$signed(nonzero_updates);
+      13: debug_word=$signed(max_update);
+      14: debug_word=$signed(weight_peak);
+      15: debug_word=WEIGHT_Q;
+      16: debug_word={16'b0,mu_q15};
       default: debug_word=0;
     endcase
     debug_data=debug_addr[0] ? {16'b0,debug_word[31:24]} : debug_word[23:0];
@@ -113,6 +128,7 @@ module anc_engine_core #(
       acc_s<=0; acc_y<=0; fx<=0; fxd<=0; ed<=0; ref_q<=0; err_q<=0; y16<=0;
       fx_prev<=0; err_prev<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
       norm_shift<=0; fast_over<=0; slow_over<=0; sup_over<=0; wd_mute<=0;
+      nonzero_updates<=0; max_update<=0; weight_peak<=0;
       sat_out<=0; sat_aux<=0; w_clamps<=0; wd_trips<=0; sup_trips<=0; sample_count<=0;
     end else begin
       y_valid<=0;
@@ -127,7 +143,8 @@ module anc_engine_core #(
             state<=CLEAR; clear_idx<=0; ptr<=0;
             fx_prev<=0; err_prev<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
             norm_shift<=0; fast_over<=0; slow_over<=0; sup_over<=0; wd_mute<=0;
-            sat_out<=0; sat_aux<=0; w_clamps<=0; wd_trips<=0; sup_trips<=0; sample_count<=0;
+            nonzero_updates<=0; max_update<=0; weight_peak<=0;
+      sat_out<=0; sat_aux<=0; w_clamps<=0; wd_trips<=0; sup_trips<=0; sample_count<=0;
             y_out<=0;
           end else if(sample_tick) begin
             ptr<=ptr+1'b1;
@@ -191,8 +208,13 @@ module anc_engine_core #(
           if(uv[0]) begin prod<=$signed(ed)*$signed(f_q); uw1<=w_q; ua1<=ua0; end
           if(uv[1]) begin dw_q<=rounded_grad[31:0]; uw2<=uw1; ua2<=ua1; end
           if(uv[2]) begin
-            if(weight_next>65536) begin weights[ua2]<=65536; w_clamps<=w_clamps+1; end
-            else if(weight_next< -65536) begin weights[ua2]<=-65536; w_clamps<=w_clamps+1; end
+            if(dw_q!=0) nonzero_updates<=nonzero_updates+1;
+            if((dw_q<0 ? -dw_q : dw_q)>max_update)
+              max_update<=dw_q<0 ? -dw_q : dw_q;
+            if((weight_next<0 ? -weight_next : weight_next)>weight_peak)
+              weight_peak<=32'((weight_next<0 ? -weight_next : weight_next)>(64'sd4<<WEIGHT_Q) ? (64'sd4<<WEIGHT_Q) : (weight_next<0 ? -weight_next : weight_next));
+            if(weight_next>(64'sd4<<WEIGHT_Q)) begin weights[ua2]<=32'(64'sd4<<WEIGHT_Q); w_clamps<=w_clamps+1; end
+            else if(weight_next< -(64'sd4<<WEIGHT_Q)) begin weights[ua2]<=-32'(64'sd4<<WEIGHT_Q); w_clamps<=w_clamps+1; end
             else weights[ua2]<=weight_next[31:0];
             if(ua2==TAPS-1) state<=DONE;
           end
@@ -207,6 +229,71 @@ module anc_engine_core #(
         end
         default: state<=CLEAR;
       endcase
+    end
+  end
+endmodule
+
+// Audio-domain physical monitor. Baseline is collected with the DAC muted,
+// before entering mode 6. A trip latches until DMA reset, independently of the
+// algorithm's input gains or adaptation state. Telemetry freezes after mode 6.
+module anc_engine_guard #(parameter integer FS_HZ=24000)(
+  input logic clk, rst_n, enabled, active, frame,
+  input logic signed [23:0] ref_raw, err_raw, dac,
+  output logic tripped,
+  output logic [255:0] telemetry
+);
+  logic [31:0] xp, ep, hp, bx, be, bh, baseline_frames;
+  logic [31:0] reason, peak_error, dac_active, peak_dac;
+  logic [31:0] growth_count, hf_count, active_frames;
+  logic was_active, seen_active;
+  logic signed [15:0] prev_err;
+  wire signed [15:0] x=ref_raw[23:8], e=err_raw[23:8];
+  wire signed [16:0] delta=$signed(e)-$signed(prev_err);
+  wire signed [15:0] h=delta>>>1;
+  wire [31:0] xx=$signed(x)*$signed(x), ee=$signed(e)*$signed(e), hh=$signed(h)*$signed(h);
+  wire [23:0] ae=err_raw[23] ? -err_raw : err_raw;
+  wire [23:0] ad=dac[23] ? -dac : dac;
+  wire [63:0] relative_error=ep*bx, relative_ref=be*xp;
+  // Absolute growth AND a worsening baseline-normalized e/x ratio. A common
+  // external noise burst should not look like controller instability.
+  wire growth=({2'b0,ep}>{2'b0,be}*4) &&
+              ({2'b0,relative_error}>({2'b0,relative_ref}<<2));
+  wire hf_growth=({3'b0,hp}>({3'b0,bh}<<3)) && hp>1024 && hp>(ep>>2);
+  assign tripped=|reason;
+  assign telemetry={bh,be,bx,baseline_frames,peak_dac,dac_active,peak_error,reason};
+  function automatic [31:0] ema(input [31:0] a,b);
+    ema=b>a ? a+((b-a)>>6) : a-((a-b)>>6);
+  endfunction
+  always_ff @(posedge clk) begin
+    if(!rst_n) begin
+      xp<=0;ep<=0;hp<=0;bx<=1;be<=1;bh<=1;baseline_frames<=0;
+      reason<=0;peak_error<=0;dac_active<=0;peak_dac<=0;
+      growth_count<=0;hf_count<=0;active_frames<=0;
+      was_active<=0;seen_active<=0;prev_err<=0;
+    end else if(enabled && frame) begin
+      was_active<=active;
+      if(!active && !seen_active) begin
+        xp<=ema(xp,xx);ep<=ema(ep,ee);hp<=ema(hp,hh);prev_err<=e;
+        if(baseline_frames<FS_HZ*4) baseline_frames<=baseline_frames+1;
+        bx<=xp>64 ? xp : 64;be<=ep>64 ? ep : 64;bh<=hp>64 ? hp : 64;
+      end
+      if(active) begin
+        seen_active<=1; active_frames<=active_frames+1;
+        xp<=ema(xp,xx);ep<=ema(ep,ee);hp<=ema(hp,hh);prev_err<=e;
+        if(!was_active && baseline_frames<FS_HZ) reason<=reason|8;
+        if(ae>peak_error) peak_error<={8'b0,ae};
+        if(ad>peak_dac) peak_dac<={8'b0,ad};
+        if(ad!=0) dac_active<=dac_active+1;
+        // Raw near-clipping is always protected, even if DAC activity is zero.
+        if(ae>=24'd7549747) reason<=reason|1;
+        // Allow 100 ms settling, require actual output before growth tests.
+        if(active_frames>FS_HZ/10 && dac_active!=0) begin
+          growth_count<=growth ? growth_count+1 : 0;
+          hf_count<=hf_growth ? hf_count+1 : 0;
+          if(growth_count>=FS_HZ/50) reason<=reason|2;
+          if(hf_count>=FS_HZ/250) reason<=reason|4;
+        end
+      end
     end
   end
 endmodule

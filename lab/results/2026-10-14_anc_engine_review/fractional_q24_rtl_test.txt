@@ -1,0 +1,3 @@
+ENGINE_CASE_PASS case=0 samples=24000
+ANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059
+- /tmp/anc-engine-rtl-review-jntxdq4b/fractional_q24/tb.sv:62: Verilog $finish

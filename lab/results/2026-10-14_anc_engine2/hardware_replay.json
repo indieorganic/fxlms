@@ -1,0 +1,50 @@
+[
+  {
+    "hz": 200,
+    "differences": {},
+    "model": {
+      "samples": 288006,
+      "peak_y": 40,
+      "nonzero_updates": 275463686,
+      "max_update": 457,
+      "weight_peak": 115123,
+      "telemetry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        535,
+        39059,
+        35646,
+        -3,
+        0,
+        109
+      ]
+    }
+  },
+  {
+    "hz": 500,
+    "differences": {},
+    "model": {
+      "samples": 288006,
+      "peak_y": 35,
+      "nonzero_updates": 275145229,
+      "max_update": 475,
+      "weight_peak": 83548,
+      "telemetry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        571,
+        39735,
+        22786,
+        -3,
+        0,
+        221
+      ]
+    }
+  }
+]

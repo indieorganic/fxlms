@@ -15,7 +15,7 @@ module tb_anc_engine_live;
   integer xs[0:299],es[0:299],ys[0:299];
   integer f,rc,v,c,n,accepted=0,received=0,audio_received=0,cycles=0;
   string path;
-  anc_engine_core dut(.clk(clk),.rst_n(rst_n),.start_anc(start_anc),.sample_tick(tick),
+  anc_engine_core #(.WEIGHT_Q(14),.LEGACY_PROTECTION(1)) dut(.clk(clk),.rst_n(rst_n),.start_anc(start_anc),.sample_tick(tick),
     .load_shat(load_shat),.shat_addr(shat_addr),.shat_data(shat_data),.x_in(x),.err_in(err),
     .debug_addr(10'd0),.debug_data(),.idle(idle),.y_valid(y_valid),.y_out(y));
   fxlms_live_stream live_i(.clk(clk),.rst_n(rst_n),.enable(enable),

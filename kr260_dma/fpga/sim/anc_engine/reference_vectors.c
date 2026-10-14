@@ -19,7 +19,7 @@ int main(void) {
         if(c==2 || c==3) for(unsigned k=0;k<ANC_SHAT_TAPS;k++) sh[k]=0;
         if(c==4) for(unsigned k=0;k<ANC_SHAT_TAPS;k++) sh[k]=32767; // wide accumulator / saturation
         anc_set_shat(sh,ANC_SHAT_TAPS); anc_init();
-        for(unsigned k=0;k<ANC_NUM_TAPS;k++) w[k]=c==2?65536:0;
+        for(unsigned k=0;k<ANC_NUM_TAPS;k++) w[k]=c==2?(4<<ANC_WEIGHT_Q):0;
         anc_set_weights(w,ANC_NUM_TAPS);
         printf("%d %d\n",c,n);
         for(unsigned k=0;k<ANC_SHAT_TAPS;k++) printf("%d\n",sh[k]);
@@ -41,5 +41,9 @@ int main(void) {
         total_wd+=tm[ANC_TM_WD_TRIPS];total_sup+=tm[ANC_TM_SUP_TRIPS];total_sat+=anc_get_sat_count();
     }
     fprintf(stderr,"C_ORACLE coverage watchdog=%u supervisor=%u saturations=%u\n",total_wd,total_sup,total_sat);
+    #ifdef ENGINE_Q24
+    return !total_sat || total_wd || total_sup;
+#else
     return !(total_wd && total_sup && total_sat);
+#endif
 }

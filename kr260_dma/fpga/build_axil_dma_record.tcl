@@ -1,5 +1,5 @@
 # Rebuild the current combined design with the REC2 record interface and
-# FXE1 three-core comparison modes. Optional first argument is an isolated fpga/
+# FXE2 three-core comparison modes. Optional first argument is an isolated fpga/
 # tree containing project, RTL and ip_repo.
 set root [file dirname [file normalize [info script]]]
 if {[llength $argv]} { set root [file normalize [lindex $argv 0]] }
@@ -14,8 +14,8 @@ update_ip_catalog -rebuild
 open_bd_design [get_files kria_axil_kit.bd]
 report_ip_status -file $root/ip_status_before.rpt
 upgrade_bd_cells [get_bd_cells -filter {TYPE == ip}]
-# FXE1 includes MODE=5 (Aurras) and MODE=6 (anc-engine).
-set_property CONFIG.VERSION_VALUE 0x46584531 [get_bd_cells kr260_axil_regs_0]
+# FXE2 includes MODE=5 (Aurras) and MODE=6 (anc-engine).
+set_property CONFIG.VERSION_VALUE 0x46584532 [get_bd_cells kr260_axil_regs_0]
 report_ip_status -file $root/ip_status_after.rpt
 if {![llength [get_bd_ports -quiet wav_record_frames]]} {
     make_bd_pins_external -name wav_record_frames [get_bd_pins kr260_axil_regs_0/wav_record_frames]
@@ -45,6 +45,6 @@ foreach delay {min max} {
     set paths [get_timing_paths -delay_type $delay -max_paths 1]
     if {![llength $paths] || [get_property SLACK $paths] < 0} { error "TIMING_FAILED ($delay)" }
 }
-write_hw_platform -fixed -include_bit -force $root/kr260_axil_dma_engine_top.xsa
+write_hw_platform -fixed -include_bit -force $root/kr260_axil_dma_engine2_top.xsa
 puts "BUILD_RECORD_DONE"
 close_project

@@ -1,0 +1,259 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416",
+  "host_tone_peak_fs": 0.06,
+  "sample_rate": 24000,
+  "anc_seconds": 12,
+  "baseline_seconds_each": 3,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "trials": [
+    {
+      "name": "200hz_engine",
+      "frequency_hz": 200,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.014410478860976033,
+          "peak": 0.05332350730895996,
+          "clipped": 0,
+          "tone_rms": 0.0004449103308384699,
+          "dominant_hz": 60.0
+        },
+        "right": {
+          "rms": 0.017300899078566447,
+          "peak": 0.24172675609588623,
+          "clipped": 0,
+          "tone_rms": 0.002922028719876926,
+          "dominant_hz": 1.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "shat_source": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416/fresh_id_shat.hex",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "535",
+        "engine_x_pow": "39059",
+        "engine_e_pow": "35646",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "109",
+        "engine_samples": "288006",
+        "engine_nonzero_updates": "275463686",
+        "engine_max_update": "457",
+        "engine_weight_peak": "115123",
+        "engine_weight_q": "24",
+        "engine_mu_q15": "24576",
+        "engine_guard_trip": "0",
+        "engine_guard_raw_error_peak": "450686",
+        "engine_guard_dac_active": "257284",
+        "engine_guard_physical_dac_peak": "160",
+        "engine_guard_baseline_frames": "72003",
+        "engine_guard_baseline_ref_power": "414437",
+        "engine_guard_baseline_err_power": "183726",
+        "engine_guard_baseline_hf_power": "30302",
+        "engine_source_fnv1a32": "501cbc2e",
+        "engine_effective_fnv1a32": "b820dccf",
+        "engine_id_gain": "0.03125",
+        "engine_id_err_gain": "0.5",
+        "engine_shat_scale": "0.5",
+        "engine_requested_mu_q15": "24576",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 160,
+        "max_ref_peak_q23": 205709,
+        "exit_code": 0,
+        "elapsed_seconds": 18.135511354004848
+      },
+      "channels": {
+        "left": {
+          "rms": 0.012310849682958631,
+          "peak": 0.04904496669769287,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.012324370471890266,
+          "peak": 0.2121126651763916,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true,
+      "error_before": {
+        "rms": 0.012760031141552098,
+        "peak": 0.06382322311401367,
+        "clipped": 0,
+        "tone_rms": 0.0006270652342444013,
+        "dominant_hz": 261.0
+      },
+      "error_tail": {
+        "rms": 0.013443445119852775,
+        "peak": 0.0537259578704834,
+        "clipped": 0,
+        "tone_rms": 0.0008977912227610657,
+        "dominant_hz": 260.0
+      },
+      "tone_reduction_db": -3.1172526385967796,
+      "rms_reduction_db": -0.453176885876502,
+      "attenuation_accepted": false,
+      "error_baseline_tone_fraction": 0.049142923499803204
+    },
+    {
+      "name": "500hz_engine",
+      "frequency_hz": 500,
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.014986446291085392,
+          "peak": 0.0628974437713623,
+          "clipped": 0,
+          "tone_rms": 0.00042022911494621215,
+          "dominant_hz": 60.0
+        },
+        "right": {
+          "rms": 0.015871681486805456,
+          "peak": 0.21163082122802734,
+          "clipped": 0,
+          "tone_rms": 0.001016221654265183,
+          "dominant_hz": 261.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "432000",
+        "algorithm": "anc_engine",
+        "shat_source": "/home/ubuntu/kr260_axil_dma/engine2_bounded_20261014_112416/fresh_id_shat.hex",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "571",
+        "engine_x_pow": "39735",
+        "engine_e_pow": "22786",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "221",
+        "engine_samples": "288006",
+        "engine_nonzero_updates": "275145229",
+        "engine_max_update": "475",
+        "engine_weight_peak": "83548",
+        "engine_weight_q": "24",
+        "engine_mu_q15": "24576",
+        "engine_guard_trip": "0",
+        "engine_guard_raw_error_peak": "446853",
+        "engine_guard_dac_active": "255110",
+        "engine_guard_physical_dac_peak": "140",
+        "engine_guard_baseline_frames": "72003",
+        "engine_guard_baseline_ref_power": "99468",
+        "engine_guard_baseline_err_power": "192583",
+        "engine_guard_baseline_hf_power": "23894",
+        "engine_source_fnv1a32": "501cbc2e",
+        "engine_effective_fnv1a32": "b820dccf",
+        "engine_id_gain": "0.03125",
+        "engine_id_err_gain": "0.5",
+        "engine_shat_scale": "0.5",
+        "engine_requested_mu_q15": "24576",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "360008"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 140,
+        "max_ref_peak_q23": 203625,
+        "exit_code": 0,
+        "elapsed_seconds": 18.15527784099686
+      },
+      "channels": {
+        "left": {
+          "rms": 0.012373683941207273,
+          "peak": 0.048547983169555664,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.01246770690167262,
+          "peak": 0.20515131950378418,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true,
+      "error_before": {
+        "rms": 0.012166310844014589,
+        "peak": 0.05629885196685791,
+        "clipped": 0,
+        "tone_rms": 0.00048347314584738825,
+        "dominant_hz": 261.0
+      },
+      "error_tail": {
+        "rms": 0.012050353088309219,
+        "peak": 0.04754519462585449,
+        "clipped": 0,
+        "tone_rms": 0.0005674367793872424,
+        "dominant_hz": 261.0
+      },
+      "tone_reduction_db": -1.390902507699399,
+      "rms_reduction_db": 0.08318271826421778,
+      "attenuation_accepted": false,
+      "error_baseline_tone_fraction": 0.039738681022213125
+    }
+  ],
+  "plan": [
+    {
+      "core": "engine",
+      "command": "engine-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": 131072,
+      "limiter_q23": 65536
+    }
+  ],
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "identification_gain_q23": 262144,
+  "identification": {
+    "left": {
+      "rms": 0.012398354353667304,
+      "peak": 0.056821346282958984,
+      "clipped": 0
+    },
+    "right": {
+      "rms": 0.03455748025351347,
+      "peak": 0.1993809938430786,
+      "clipped": 0
+    }
+  },
+  "shat_sha256": "56e7712eb4c2cc4fb03af1faf74dbea8bde968db00fd2405a84b060c079f24f6",
+  "complete": true,
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "host_sink_after": "Volume: front-left: 62 /   0% / -181.45 dB,   front-right: 62 /   0% / -181.45 dB\n        balance 0.00",
+  "interpretation": "Initial trials invalid for acoustic comparison: host master was raw 62/65536 (displayed 0%), not 75%. Functional checks and C replay passed; corrected-volume repeat is in ../2026-10-14_anc_engine2_75pct.",
+  "host_volume_error": {
+    "raw": 62,
+    "expected_raw": 49152,
+    "expected_percent": 75
+  }
+}

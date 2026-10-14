@@ -83,6 +83,10 @@
 #define CW_REF_INPUT_GAIN      0x98u
 #define CW_ERR_INPUT_GAIN      0x9Cu
 // Input gains are unsigned Q16.16 (unity=65536, maximum=16x).
+static double engine_id_gain = 0.0, engine_id_err_gain = 0.0;
+static unsigned engine_mu = 24576;
+static double engine_shat_scale;
+static uint32_t engine_source_hash, engine_effective_hash;
 static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 
 #define SW_VERSION            0x40u
@@ -102,7 +106,8 @@ static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 #define VERSION_EXPECT 0x46584C31u /* "FXL1" */
 #define VERSION_AURRAS 0x46584131u /* "FXA1": MODE=5 fixed FIR */
 #define VERSION_ENGINE 0x46584531u /* "FXE1": MODE=6 anc-engine */
-static int version_ok(uint32_t v) { return v == VERSION_EXPECT || v == VERSION_AURRAS || v == VERSION_ENGINE; }
+#define VERSION_ENGINE2 0x46584532u /* FXE2: Q24 and physical guard */
+static int version_ok(uint32_t v) { return v == VERSION_EXPECT || v == VERSION_AURRAS || v == VERSION_ENGINE || v == VERSION_ENGINE2; }
 enum { CORE_FXLMS, CORE_AURRAS, CORE_ENGINE };
 
 #define MODE_PHASE4 1u
@@ -149,13 +154,13 @@ static volatile uint32_t *dma;  // axi_dma control
 static inline uint32_t reg_r(unsigned o) { return regs[o / 4]; }
 static int require_aurras_image(void) {
     uint32_t version = reg_r(SW_VERSION);
-    if (version == VERSION_AURRAS || version == VERSION_ENGINE) return 0;
+    if (version == VERSION_AURRAS || version == VERSION_ENGINE || version == VERSION_ENGINE2) return 0;
     fprintf(stderr, "Aurras mode requires FXA1 combined bitstream; current version=0x%08x\n", version);
     return 1;
 }
 static int require_engine_image(void) {
-    if (reg_r(SW_VERSION) == VERSION_ENGINE) return 0;
-    fprintf(stderr, "anc-engine requires FXE1 combined bitstream\n");
+    if (reg_r(SW_VERSION) == VERSION_ENGINE2) return 0;
+    fprintf(stderr, "anc-engine requires FXE2 combined bitstream (use the old tool for FXE1)\n");
     return 1;
 }
 static inline void reg_w(unsigned o, uint32_t v) { regs[o / 4] = v; __sync_synchronize(); }
@@ -321,16 +326,68 @@ static int32_t read_shat(unsigned addr) {
     return sext24(reg_r(SW_SHAT_READ_DATA));
 }
 
+// SHAT identified using probe before output gain, and mic after input gain.
+// Rescale to the actual controller-output -> gained-error path; reject clipping.
+static int engine_prepare(int32_t *coefs, size_t n, int32_t gain) {
+    if (gain < -8388608 || gain > 8388607) { fprintf(stderr,"engine output gain must be signed Q1.23\n");return -1; }
+    if (!isfinite(engine_id_gain) || engine_id_gain == 0 ||
+        !isfinite(engine_id_err_gain) || engine_id_err_gain <= 0) {
+        fprintf(stderr, "FXE2 requires --engine-id-gain and --engine-id-err-gain from identification metadata\n");
+        return -1;
+    }
+    engine_shat_scale = ((double)gain / 8388608.0 / engine_id_gain) *
+                        ((double)err_input_gain_q16 / 65536.0 / engine_id_err_gain);
+    unsigned nonzero=0;
+    engine_source_hash=engine_effective_hash=2166136261u;
+    for (size_t i=0;i<n;i++) {
+        for(unsigned b=0;b<3;b++) engine_source_hash=(engine_source_hash^(((uint32_t)coefs[i]>>(b*8))&255))*16777619u;
+        double c=round(coefs[i]*engine_shat_scale);
+        if (!isfinite(c) || c < -8388608 || c > 8388607) {
+            fprintf(stderr,"effective SHAT clips at tap %zu; reduce gain or re-identify\n",i); return -1;
+        }
+        coefs[i]=(int32_t)c;
+        for(unsigned b=0;b<3;b++) engine_effective_hash=(engine_effective_hash^(((uint32_t)coefs[i]>>(b*8))&255))*16777619u;
+        if ((coefs[i] >> 8)!=0) nonzero++;
+    }
+    if (gain && !nonzero) { fprintf(stderr,"effective SHAT quantized to zero\n");return -1; }
+    reg_w(CW_COEF_ADDR,1000);reg_w(CW_COEF_DATA,engine_mu);
+    reg_w(CW_COEF_COMMIT,next_doorbell());
+    printf("engine_shat_scale=%.12g engine_mu_q15=%u effective_nonzero_taps=%u\n",engine_shat_scale,engine_mu,nonzero);
+    return 0;
+}
+static int engine_verify(const int32_t *coefs,size_t n) {
+    for(size_t i=0;i<n;i++) if(read_shat((unsigned)i)!=coefs[i]) {
+        fprintf(stderr,"effective SHAT readback mismatch at tap %zu\n",i);return -1;
+    }
+    if((unsigned)read_shat(782)!=engine_mu) {
+        fprintf(stderr,"engine mu readback mismatch\n");return -1;
+    }
+    return 0;
+}
+static void engine_provenance(FILE *f) {
+    fprintf(f,"engine_source_fnv1a32=%08x\nengine_effective_fnv1a32=%08x\n",engine_source_hash,engine_effective_hash);
+    fprintf(f,"engine_id_gain=%.12g\nengine_id_err_gain=%.12g\nengine_shat_scale=%.12g\nengine_requested_mu_q15=%u\n",
+            engine_id_gain,engine_id_err_gain,engine_shat_scale,engine_mu);
+}
+
 // Read after stopping the core: split 24/8-bit reads then form one signed word.
 static void engine_telemetry(FILE *f) {
     static const char *names[] = {"sat_out", "sat_aux", "w_clamps", "wd_trips",
         "wd_muted", "fxd_pow", "x_pow", "e_pow", "norm_shift", "sup_trips",
-        "y_pow", "samples"};
-    for (unsigned k=0; k<12; k++) {
+        "y_pow", "samples", "nonzero_updates", "max_update", "weight_peak", "weight_q", "mu_q15"};
+    for (unsigned k=0; k<17; k++) {
         uint32_t lo=(uint32_t)read_shat(750+2*k)&0xffffffu;
         uint32_t hi=(uint32_t)read_shat(751+2*k)&0xffu;
         fprintf(f, "engine_%s=%d\n", names[k], (int32_t)(lo|(hi<<24)));
     }
+    static const char *guard[] = {"trip", "raw_error_peak", "dac_active", "physical_dac_peak",
+        "baseline_frames", "baseline_ref_power", "baseline_err_power", "baseline_hf_power"};
+    for(unsigned k=0;k<8;k++) {
+        uint32_t lo=(uint32_t)read_shat(800+2*k)&0xffffffu;
+        uint32_t hi=(uint32_t)read_shat(801+2*k)&0xffu;
+        fprintf(f,"engine_guard_%s=%u\n",guard[k],lo|(hi<<24));
+    }
+    engine_provenance(f);
 }
 
 // Plain decimal signed integers, one per line (MATLAB's *_q23_int.txt
@@ -580,12 +637,22 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
         int32_t *coefs; size_t n2;
         if (read_hex24_lines(shat_path, &coefs, &n2)) { fprintf(stderr, "failed to read %s\n", shat_path); return 1; }
         if (algorithm != CORE_FXLMS && n2 != 750) { fprintf(stderr, "alternative core requires exactly 750 taps\n"); free(coefs); return 2; }
-        load_shat(coefs, n2); free(coefs);
+        if (algorithm == CORE_ENGINE && engine_prepare(coefs,n2,gain_q23)) { free(coefs); return 2; }
+        load_shat(coefs, n2);
+        if (algorithm == CORE_ENGINE && engine_verify(coefs,n2)) { free(coefs); return 1; }
+        free(coefs);
     }
     reg_w(CW_MODE, algorithm == CORE_ENGINE ? MODE_ENGINE : algorithm == CORE_AURRAS ? MODE_AURRAS : MODE_LIVE);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
     if (algorithm == CORE_ENGINE) printf("anc-engine output_gain_q23=%d\n", sext24(reg_r(CW_OUTPUT_GAIN)));
     reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
+    if (algorithm == CORE_ENGINE) {
+        reg_w(CW_MODE, MODE_IDLE); reg_w(CW_OUTPUT_CTRL,1);
+        reg_w(CW_AUDIO_ENABLE,1);
+        if(wait_clk_locked(2000)) { reg_w(CW_AUDIO_ENABLE,0); return 1; }
+        delay_ms(1500);
+        reg_w(CW_MODE,MODE_ENGINE);
+    }
     reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
     reg_w(CW_AUDIO_ENABLE, 1);
     if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
@@ -598,7 +665,7 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
     delay_ms(1);
     if (algorithm == CORE_ENGINE) engine_telemetry(stdout);
     reg_w(CW_MODE, MODE_LIVE);
-    return 0;
+    return (algorithm == CORE_ENGINE && read_shat(800)) ? 3 : 0;
 }
 
 // ---------------------------------------------------------------------
@@ -871,7 +938,9 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     if (!identification) {
         if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
         if (algorithm != CORE_FXLMS && ncoefs != 750) { fprintf(stderr, "alternative core requires exactly 750 taps\n"); free(coefs); goto done; }
+        if (algorithm == CORE_ENGINE && engine_prepare(coefs,ncoefs,gain_q23)) { free(coefs); goto done; }
         load_shat(coefs, ncoefs);
+        if (algorithm == CORE_ENGINE && engine_verify(coefs,ncoefs)) { free(coefs); goto done; }
     }
     free(coefs);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xffffffu);
@@ -935,7 +1004,8 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
         fprintf(mf, "sample_rate=24000\nframes=%zu\n", frames);
         if (algorithm == CORE_AURRAS) fprintf(mf, "algorithm=aurras_fixed_fir\n");
         if (algorithm == CORE_ENGINE) {
-            fprintf(mf, "algorithm=anc_engine\n");
+            fprintf(mf, "algorithm=anc_engine\nshat_source=%s\noutput_gain_q23=%d\nref_gain_q16=%u\nerr_gain_q16=%u\n",
+                    shat_path,gain_q23,ref_input_gain_q16,err_input_gain_q16);
             engine_telemetry(mf); engine_telemetry(stdout);
         }
         fprintf(mf, "anc_first_frame=%zu\nanc_last_frame=%zu\n", first_on, last_on);
@@ -958,7 +1028,8 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     }
     if (fclose(mf)) goto done;
     printf("Captured %zu stereo frames; files %s %s %s\n", frames, lp, rp, mp);
-    rc = 0;
+    rc = (algorithm == CORE_ENGINE && !identification && read_shat(800)) ? 3 : 0;
+    if (rc) fprintf(stderr,"engine physical guard tripped; capture saved, ANC result invalid\n");
 done:
     reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_MODE, MODE_IDLE);
@@ -1057,6 +1128,8 @@ static void usage(const char *p) {
         "       engine-live -t seconds -s shat.hex [-g gain-q23]\n"
         "       engine-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
         "       engine commands default to -g 0 (silent); initial acoustic trial diverged.\n"
+        "FXE2 engine requires --engine-id-gain G --engine-id-err-gain E\n"
+        "from identify-record metadata; --engine-mu 0..32767 (default 24576).\n"
         "Options: -r reg-uio (default /dev/uio5, kr260_axil_regs), -u dma-uio\n"
         "(default /dev/uio6, axi_dma -- verify actual numbers on the board with\n"
         "ls /sys/class/uio/*/name), -b udmabuf-dev (default /dev/udmabuf0),\n"
@@ -1096,11 +1169,27 @@ int main(int argc, char **argv) {
     static const struct option long_opts[] = {
         {"ref-gain", required_argument, NULL, 1000},
         {"err-gain", required_argument, NULL, 1001},
+        {"engine-id-gain", required_argument, NULL, 1002},
+        {"engine-id-err-gain", required_argument, NULL, 1003},
+        {"engine-mu", required_argument, NULL, 1004},
         {NULL, 0, NULL, 0}
     };
     int opt; optind = 2;
     while ((opt = getopt_long(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:i:n:B:T:u:b:U:V:w:", long_opts, NULL)) != -1) {
         switch (opt) {
+            case 1002: case 1003: case 1004: {
+                char *end; double v=strtod(optarg,&end);
+                if (*end || end==optarg || !isfinite(v) ||
+                    (opt==1002 && (v==0 || fabs(v)>1)) ||
+                    (opt==1003 && (v<=0 || v>16)) ||
+                    (opt==1004 && (v<0 || v>32767 || v!=floor(v)))) {
+                    fprintf(stderr,"invalid engine option value\n"); return 2;
+                }
+                if(opt==1002) engine_id_gain=v;
+                if(opt==1003) engine_id_err_gain=v;
+                if(opt==1004) engine_mu=(unsigned)v;
+                break;
+            }
             case 1000:
             case 1001: {
                 char *end;

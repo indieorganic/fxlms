@@ -1,0 +1,22 @@
+{
+  "checks": "RTL/C, FPGA timing, aarch64 compile, Phase4, three cores, 30s DDR, mu readback, two bounded tones, off recovery, hardware replay: PASS",
+  "bitstream_sha256": "7fa9cb52bebb7cd50a44423271d001799deb0cd2ffc4fd75ca52fb3d15f52711",
+  "sha256": {
+    "lab/results/2026-10-14_anc_engine2_75pct/500hz_engine_markers.txt": "efe08e848270e2bbbf268abf0ef410c8a5a0bb99652bb01eea2344bd0608193d",
+    "lab/results/2026-10-14_anc_engine2_75pct/fresh_id_markers.txt": "00d27dc8b6fba5d668dafc1b4496d78a7d2a64e4aaf08389c23df65608eba545",
+    "lab/results/2026-10-14_anc_engine2_75pct/200hz_engine_markers.txt": "d031ed88108dd75dab1c5d5766c3a2a7dc965624a87890065f9e6e2bc1010794",
+    "lab/results/2026-10-14_anc_engine2_75pct/fresh_id_left.wav": "1c2917ec56b2adde2f3acf2fdf8b7acccafc09e299140b7c7ca4867042a04710",
+    "lab/results/2026-10-14_anc_engine2_75pct/200hz_engine_preflight_left.wav": "1a6c8620e532651a3decb3d41c45f08c116260b3598bcda244d21a36a11d962d",
+    "lab/results/2026-10-14_anc_engine2_75pct/500hz_engine_preflight_left.wav": "af5bc9d81bafe79ecd3204e0d962bd5ec86f5388b54fe8a09356b9cfbef711b3",
+    "lab/results/2026-10-14_anc_engine2_75pct/500hz_engine_left.wav": "71c3b2e5b3725be3b4583f947eac0425f312306d28e23d7ff2384be3b2923340",
+    "lab/results/2026-10-14_anc_engine2_75pct/200hz_engine_left.wav": "8d744b0caf3392de397c754715cb14c69c2e9e96f9b70e09055008cb2e467935",
+    "lab/results/2026-10-14_anc_engine2_75pct/200hz_engine_preflight_right.wav": "bd5a5290898f43dd435c508bbaec43d6dc9aa673829c4d3ecb2178629559c840",
+    "lab/results/2026-10-14_anc_engine2_75pct/200hz_engine_right.wav": "eea9c3cd3661ecc0d5cad51930b24b011419294478f47ae326320fb1236f11a5",
+    "lab/results/2026-10-14_anc_engine2_75pct/500hz_engine_preflight_right.wav": "0f7b76d89d6c98c62f83b7ef6d066fbf567bf5b9a6a03673989066f75239b446",
+    "lab/results/2026-10-14_anc_engine2_75pct/500hz_engine_right.wav": "4de23c2d4b898ebb1529a8a5ad4f788a7a46a6ce78b6c42260b632bbff229a54",
+    "lab/results/2026-10-14_anc_engine2_75pct/fresh_id_right.wav": "e14485f06765bd038434ce2a2be801391b33657227030252f87a5a8573c71c21",
+    "lab/results/2026-10-14_anc_engine2_75pct/analysis.json": "886f60853752451fec8b25659623574c543923de8c96d85bd1fd1ad6ba3e50df",
+    "lab/results/2026-10-14_anc_engine2_75pct/hardware_replay.json": "1546da685d6631d516ac444f2453ab181ec5679529bdb6f247a33094a0f44521",
+    "lab/results/2026-10-14_anc_engine2_75pct/summary.json": "3fe608641749e94d2f151bf90c4183e041f75e8995d823ec22cce60aa2b2fdeb"
+  }
+}

@@ -1,0 +1,10 @@
+C_ORACLE coverage watchdog=1 supervisor=1 saturations=8072
+RECORDED_ACTIVITY q=14 nonzero_outputs=0
+ENGINE_CASE_PASS case=0 samples=24000
+ANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059
+- /data/fxlms/kr260_dma/fpga/tb/tb_anc_engine_core.sv:69: Verilog $finish
+C_ORACLE coverage watchdog=0 supervisor=0 saturations=14786
+RECORDED_ACTIVITY q=24 nonzero_outputs=23744
+ENGINE_CASE_PASS case=0 samples=24000
+ANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059
+- /data/fxlms/kr260_dma/fpga/tb/tb_anc_engine_core.sv:69: Verilog $finish

@@ -38,7 +38,38 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
-**Third core, anc-engine (2026-10-14):** The latest combined image is **FXE1**
+**Current anc-engine improvement, FXE2 (2026-10-14):** The separate app
+`kr260_axil_dma_engine2` is loaded on **192.168.2.226**, with tool
+`~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
+rediscover after reload). It uses Q24 weights, runtime mu, gain/polarity-aware
+SHAT loading/readback, and independent raw-error growth/peak/high-frequency
+protection with a latched DAC mute. Modes remain FxLMS=2, Aurras=5, engine=6.
+Engine commands now require FXE2 plus `--engine-id-gain` and
+`--engine-id-err-gain`; defaults remain silent (`-g 0`). Use the old tool with
+the retained FXE1 app. Full interface, examples and limits:
+`docs/anc_engine_fxe2.md`. Evidence: `lab/results/2026-10-14_anc_engine2/`.
+Bundle: `kr260_dma/fpga/app_axil_dma_engine2/`; XSA:
+`kr260_dma/fpga/kr260_axil_dma_engine2_top.xsa`. Bitstream SHA-256:
+`7fa9cb52bebb7cd50a44423271d001799deb0cd2ffc4fd75ca52fb3d15f52711`.
+Vivado timing passed (setup 1.687 ns, hold 0.011 ns); full unit suite,
+recorded-input C/RTL replay, on-device compile, bit-exact Phase4, silent
+three-core captures and 30-second engine capture passed. The first candidate
+failed Phase4 because a coefficient-address filter was accidentally placed
+on the register-block output; the corrected image above passed. The build
+script now writes the engine2 XSA; copy its implementation `.bin` into the
+separate engine2 bundle and verify hashes. Do not overwrite the FXE1 bundle.
+Corrected-volume bounded trials at verified 75% host master achieved **32.32 dB
+at 200 Hz and 25.29 dB at 500 Hz** tone reduction (total error RMS reductions
+11.29/1.98 dB), without clipping, guard trips or transport faults. Tone levels
+recovered within 0.04 dB when ANC stopped. Evidence and repeat scripts:
+`lab/results/2026-10-14_anc_engine2_75pct/`. Recorded-input C replay matched all
+final core/update/weight diagnostics exactly. Earlier FXE2 acoustic trials had
+host master raw 62/65536 (displayed 0%) and are invalid for acoustic comparison;
+these are retained in the parent FXE2 evidence directory. Explicitly check
+`pactl get-sink-volume`: raw 62 is not 62%. Do not generalize these two-tone
+results to broadband. Board/host playback are off; host master remains 75%.
+
+**Previous third-core image, anc-engine (2026-10-14):** The previous combined image is **FXE1**
 (`0x46584531`), adding `CW_MODE=6` beside FxLMS (2) and Aurras (5). It ports
 anc-engine's normalized/differenced Q15 FxLMS with Q14 weights, watchdog and
 supervisor to RTL, extended to 1024/750 taps at 24 kHz. The filtered-x accumulator
@@ -69,6 +100,18 @@ it by 1.61 dB. The board was left muted with ANC/host playback stopped.
 Build/usage, deliberate port differences and comparison limitations:
 `lab/guides/ANC_ENGINE_COMPARISON.md`. Do not infer acoustic performance from
 the upstream synthetic benchmarks or the port's synthetic tuning test.
+
+**anc-engine review (2026-10-14, after the 75% host-volume tone sweep):**
+Recorded-input C replay exactly matches final board telemetry/sample counts
+at all nine tones. Q14 per-update rounding creates an adaptation dead zone:
+at 200 Hz all ~295 million candidate updates round to zero. Supervisor resets
+also occurred at 300/700/900 Hz (10/11/2), despite zero DAC output. An isolated
+Q24-weight prototype preserves nominal mu and passes a 24,000-frame RTL/C
+comparison at the same 2059 clocks/sample. Modeled cancellation improves,
+but this is **not a built/deployed or acoustically accepted change**. Production
+RTL/tool/image remain unchanged. Review, protection/path-model findings and
+next steps: `docs/anc_engine_port_review.md`; reproduction and prototype:
+`lab/results/2026-10-14_anc_engine_review/`.
 
 **Aurras fixed-filter comparison (2026-10-14):** The combined design now
 also supports `CW_MODE=5`, a second live core implementing an adapted
