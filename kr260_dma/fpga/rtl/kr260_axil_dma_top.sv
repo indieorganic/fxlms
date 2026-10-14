@@ -32,6 +32,7 @@ module kr260_axil_dma_top (
   input  wire i2s_adc_sdata
 );
   wire pl_clk, pl_resetn;
+  wire core_idle, audio_rx_frame_tick;
 
   // axi_dma's AXI-stream ports, added to the AXI-Lite BD by
   // extend_bd_axil_dma.tcl (M_AXI_HPM1_FPD for its own control regs,
@@ -335,10 +336,24 @@ module kr260_axil_dma_top (
       anc_marker_a2 <= anc_marker_a1;
     end
   end
+  // FXE3 bounded debug layout: same REC2 packet format and bandwidth, but
+  // channel 0/1 are held pre-output-stage y and physical DAC at ADC frame edge.
+  // This replaces raw mic channels, never silently interleaves them.
+  logic trace_pl, trace_a1, trace_a2;
+  logic signed [23:0] trace_y;
+  wire signed [23:0] trace_dac;
+  always_ff @(posedge pl_clk) begin
+    if(!dma_resetn) trace_pl<=0;
+    else if(load_shat && shat_load_addr==1002) trace_pl<=shat_load_data[0];
+  end
+  always_ff @(posedge audio_clk or negedge audio_rst_n) begin
+    if(!audio_rst_n) begin trace_a1<=0;trace_a2<=0;end
+    else begin trace_a1<=trace_pl;trace_a2<=trace_a1;end
+  end
   i2s_record_stream #(.DW(24), .PACKET_FRAMES(256),
     .FIFO_DEPTH_LOG2(12), .FINITE_CAPTURE(1)) record_stream_i (
     .audio_clk(audio_clk), .audio_rst_n(audio_active_rst_n),
-    .sample_left(adc_left_q23), .sample_right(adc_right_q23),
+    .sample_left(trace_a2 ? trace_y : adc_left_q23), .sample_right(trace_a2 ? trace_dac : adc_right_q23),
     .sample_valid(adc_frame_valid), .anc_active(anc_marker_a2),
     .clk(pl_clk), .rst_n(wav_resetn),
     .enable(wav_record_enable), .frame_limit(wav_record_frames), .m_tdata(dma_s2mm_tdata),
@@ -418,7 +433,7 @@ module kr260_axil_dma_top (
   wire core_err_valid;
   wire core_start_id;
   wire signed [23:0] core_probe_in, core_mic_in;
-  wire core_idle, core_id_done;
+  wire core_id_done;
   wire fxlms_idle, fxlms_y_valid;
   wire signed [23:0] fxlms_y_out;
   wire aurras_idle, aurras_y_valid;
@@ -427,17 +442,28 @@ module kr260_axil_dma_top (
   wire engine_mode = (mode == 3'd6);
   wire engine_idle, engine_y_valid;
   wire signed [23:0] engine_y_out, fxlms_shat_read_data;
-  wire [23:0] engine_debug_data;
-  wire engine_response = engine_mode || !engine_idle || engine_y_valid;
+  wire [23:0] engine_debug_data, engine_path_data, aurras_path_data;
+  logic [1:0] coefficient_read_bank;
+  // Reserved upload 1001 selects readback only. It never changes coefficients.
+  always_ff @(posedge pl_clk) begin
+    if(!dma_resetn) coefficient_read_bank<=0;
+    else if(load_shat && shat_load_addr==1001 && core_idle)
+      coefficient_read_bank<=shat_load_data[1:0];
+  end
+  wire engine_response = !engine_idle || engine_y_valid ||
+    (engine_mode && aurras_idle && !aurras_y_valid && fxlms_idle && !fxlms_y_valid);
   // Retain the alternative core's response while a mode-5 sample drains.
-  wire aurras_response = aurras_mode || !aurras_idle || aurras_y_valid;
+  wire aurras_response = !aurras_idle || aurras_y_valid ||
+    (aurras_mode && fxlms_idle && !fxlms_y_valid);
   assign core_idle = engine_response ? engine_idle : aurras_response ? aurras_idle : fxlms_idle;
-  logic [255:0] engine_guard_sync1, engine_guard_sync2;
-  wire [255:0] engine_guard_telemetry;
+  logic [319:0] engine_guard_sync1, engine_guard_sync2;
+  wire [319:0] engine_guard_telemetry;
   wire [31:0] engine_guard_word = engine_guard_sync2 >> (((shat_read_addr-800)>>1)*32);
   wire [23:0] engine_guard_data = shat_read_addr[0] ? {16'b0,engine_guard_word[31:24]} : engine_guard_word[23:0];
-  assign shat_read_data = (shat_read_addr>=800 && shat_read_addr<816) ? engine_guard_data :
-                         (shat_read_addr >= 750) ? engine_debug_data : fxlms_shat_read_data;
+  assign shat_read_data = (shat_read_addr>=800 && shat_read_addr<820) ? engine_guard_data :
+                         (shat_read_addr >= 750) ? engine_debug_data :
+                         coefficient_read_bank==1 ? aurras_path_data :
+                         coefficient_read_bank==2 ? engine_path_data : fxlms_shat_read_data;
   // Split diagnostic words are only coherent when software stops the run.
   always_ff @(posedge pl_clk) begin
     engine_guard_sync1<=engine_guard_telemetry;
@@ -471,6 +497,7 @@ module kr260_axil_dma_top (
     .start_anc(core_start_anc && aurras_mode),
     .sample_tick(core_sample_tick && aurras_mode),
     .load_coef(load_shat && shat_load_addr<750), .coef_addr(shat_load_addr), .coef_data(shat_load_data),
+    .read_addr(shat_read_addr), .read_data(aurras_path_data),
     .x_in(core_x_in), .idle(aurras_idle),
     .y_out(aurras_y_out), .y_valid(aurras_y_valid)
   );
@@ -479,7 +506,7 @@ module kr260_axil_dma_top (
     .start_anc(core_start_anc && engine_mode), .sample_tick(core_sample_tick && engine_mode),
     .load_shat(load_shat), .shat_addr(shat_load_addr), .shat_data(shat_load_data),
     .x_in(core_x_in), .err_in(core_err_in),
-    .debug_addr(shat_read_addr), .debug_data(engine_debug_data),
+    .debug_addr(shat_read_addr), .debug_data(engine_debug_data), .path_read_data(engine_path_data),
     .idle(engine_idle), .y_out(engine_y_out), .y_valid(engine_y_valid)
   );
   assign core_y_out = engine_response ? engine_y_out : aurras_response ? aurras_y_out : fxlms_y_out;
@@ -623,17 +650,24 @@ module kr260_axil_dma_top (
   wire signed [23:0] y_in_selected = loopback_enable_a2 ? loopback_sample : y_out_audio;
   wire y_in_selected_valid = loopback_enable_a2 ? adc_frame_valid : y_out_audio_valid;
 
+  always_ff @(posedge audio_clk or negedge audio_active_rst_n) begin
+    if(!audio_active_rst_n) trace_y<=0;
+    else if(y_in_selected_valid) trace_y<=y_in_selected;
+  end
   wire signed [23:0] dac_left_q23, dac_right_q23;
+  assign trace_dac=dac_left_q23;
   wire saturated;
   logic engine_a1, engine_a2, guard_reset1, guard_reset2;
   wire engine_trip;
   always_ff @(posedge audio_clk or negedge dma_resetn) begin
     if(!dma_resetn) begin engine_a1<=0;engine_a2<=0;guard_reset1<=0;guard_reset2<=0;end
-    else begin engine_a1<=engine_mode;engine_a2<=engine_a1;guard_reset1<=1;guard_reset2<=guard_reset1;end
+    else begin engine_a1<=(engine_mode || aurras_mode);engine_a2<=engine_a1;guard_reset1<=1;guard_reset2<=guard_reset1;end
   end
+  // One session starts at DMA reset. Muted idle frames collect baseline;
+  // modes 5/6 share a latched trip across switches, until the next DMA reset.
   anc_engine_guard engine_guard_i (
     .clk(audio_clk),.rst_n(guard_reset2),.enabled(audio_enable_sync2),
-    .active(engine_a2),.frame(adc_frame_valid),
+    .active(engine_a2),.frame(adc_frame_valid),.limiter_active(saturated),
     .ref_raw(adc_ref_raw),.err_raw(adc_err_raw),.dac(dac_left_q23),
     .tripped(engine_trip),.telemetry(engine_guard_telemetry)
   );
@@ -670,7 +704,7 @@ module kr260_axil_dma_top (
   assign dac_peak_q23 = dac_peak_q23_sync2;
 
   wire dac_tx_frame_tick = audio_active_rst_n_tx && bclk_fall_en_tx && !lrclk_tx && bit_pos_tx == 0;
-  wire audio_rx_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
+  assign audio_rx_frame_tick = audio_active_rst_n && bclk_fall_en && !lrclk && bit_pos == 0;
   wire signed [23:0] dac_tx_left_q23, dac_tx_right_q23;
 
   // DAC source mux (Stage C addition, fixed from the first draft): WAV

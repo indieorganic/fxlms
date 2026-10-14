@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 module tb_anc_engine_precision;
+  wire [23:0] path_read_data;
   logic clk=0;always #5 clk=~clk;
   logic rst_n=0,start_anc=0,sample_tick=0,load_shat=0;
   logic [9:0] shat_addr=0,debug_addr=0;

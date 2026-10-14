@@ -1,5 +1,19 @@
 # Aurras fixed-filter comparison on KR260
 
+## Current workflow: FXE3
+
+The current candidate is **FXE3**, built as `kr260_axil_dma_engine3_top.xsa`
+and packaged separately in `app_axil_dma_engine3/`. Use the matching tool.
+Current commands, gain/manifest requirements, protection, and build instructions:
+[FXE3 operator reference](../../docs/shared_anc_fxe3.md).
+The FXE2 bundle remains available as the established engine comparison baseline.
+
+## Historical workflow below
+
+The following records the original port and experiments. Its FXA1/FXE1 build
+destinations, old fitter signatures, and command examples are historical; do not
+run them with the current tool.
+
 The combined design now assigns `CW_MODE=5` to a second live processing core.
 It implements the **delayed, inverted reference plus measured-impulse-response
 convolution** used by [Aurras](https://github.com/matthewcaren/aurras), adapted

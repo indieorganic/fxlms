@@ -1,0 +1,4 @@
+Aurras coefficient manifest mismatch
+Aurras coefficient manifest mismatch
+Aurras commands require FXE3 shared-guard bitstream; current version=0x46584532
+SHARED_CONFIG_PASS

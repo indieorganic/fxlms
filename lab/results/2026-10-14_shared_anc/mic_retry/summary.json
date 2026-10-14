@@ -1,0 +1,43 @@
+{
+  "board": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/mic_retry_20261014_161356",
+  "captures": {
+    "quiet": {
+      "left": {
+        "rms": 0.010666298735132957,
+        "peak": 0.04508328437805176,
+        "clipped": 0,
+        "injected_band_rms": 0.004196897914440449,
+        "dominant_hz": 1.0
+      },
+      "right": {
+        "rms": 0.013171673999105564,
+        "peak": 0.10097622871398926,
+        "clipped": 0,
+        "injected_band_rms": 0.00737821473280802,
+        "dominant_hz": 261.0
+      }
+    },
+    "noise": {
+      "left": {
+        "rms": 0.030644928780789636,
+        "peak": 0.10365796089172363,
+        "clipped": 0,
+        "injected_band_rms": 0.02986330785954723,
+        "dominant_hz": 300.0
+      },
+      "right": {
+        "rms": 0.02144758021378825,
+        "peak": 0.12227272987365723,
+        "clipped": 0,
+        "injected_band_rms": 0.01932850029194014,
+        "dominant_hz": 300.0
+      }
+    }
+  },
+  "volume_before": "Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n        balance 0.00\n",
+  "host_volume": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "stimulus_source": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "stimulus_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "pass": true
+}

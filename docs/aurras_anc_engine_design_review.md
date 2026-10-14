@@ -8,6 +8,13 @@ This document proposes changes; it does not implement RTL, rebuild firmware,
 change board configuration, or establish additional acoustic results. Priorities
 below describe implementation order, not permission to perform lab playback.
 
+## Implementation follow-up
+
+Implementation, interfaces, experimental limits and validation evidence are tracked
+in [shared_anc_fxe3.md](shared_anc_fxe3.md). Subsequent FXE2 noise testing achieved
+2.59 dB total RMS reduction but only 0.23 dB between tones. FxLMS guard trips exposed
+the need to preserve invalid captures before further acoustic comparison.
+
 ## 1. Decision and current evidence
 
 Keep Aurras as a fixed feed-forward comparison controller. Improve its coefficient

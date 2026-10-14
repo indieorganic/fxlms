@@ -1,0 +1,31 @@
+{
+  "sample_rate": 24000,
+  "sample_boundary": "controller output before DAC gain -> raw error; include converter/transport delay in measured S",
+  "id_gain": 0.25,
+  "id_err_gain": 0.5,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "output_gain": 0.5,
+  "limiter_q23": 65536,
+  "ramp_step": 0,
+  "band_hz": [
+    180,
+    1000
+  ],
+  "core_peak_limit": 0.01,
+  "reference_peak_bound": 0.02,
+  "dac_rms_limit_fs": 0.002,
+  "out_of_band_gain_limit": 2.0,
+  "feedback_loop_bound": 0.5,
+  "feedback_uncertainty": 2.0,
+  "feedback_measurement": "synthetic unit-gain FIR for regression only",
+  "feedback_fir": [
+    0.01
+  ],
+  "train_ref": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/train_left.wav",
+  "train_err": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/train_right.wav",
+  "validation_ref": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/validation_left.wav",
+  "validation_err": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/validation_right.wav",
+  "shat_file": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/shat.hex",
+  "minimum_model_reduction_db": 1.0
+}

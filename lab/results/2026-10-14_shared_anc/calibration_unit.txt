@@ -1,0 +1,1 @@
+CALIBRATION_PASS {'weighted_coherence': 1.0, 'coefficient_l1': 0.31833624839782715, 'feedback_loop_l1_bound': 0.0015916812419891357, 'post_fit_scale': 1.0, 'ridge': 0.001, 'taps': 16, 'solver': 'ADMM causal box/L1/frequency-grid', 'iterations': 1500, 'primal_residual': 0.0, 'dual_residual': 1.3953399633601282e-05}

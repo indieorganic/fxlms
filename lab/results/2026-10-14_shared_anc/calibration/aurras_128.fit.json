@@ -1,0 +1,120 @@
+{
+  "accepted": true,
+  "reasons": [],
+  "selected": {
+    "weighted_coherence": 0.9429517725394271,
+    "coefficient_l1": 2.077382802963257,
+    "feedback_loop_l1_bound": 0.4782250214020678,
+    "post_fit_scale": 0.9670781849962096,
+    "ridge": 1.0,
+    "taps": 128,
+    "solver": "ADMM causal box/L1/frequency-grid",
+    "iterations": 1500,
+    "primal_residual": 0.0003952965080083565,
+    "dual_residual": 7.644124771711135e-06,
+    "validation": {
+      "model_reduction_db": 1.0622742589784697,
+      "core_saturation_count": 0,
+      "limiter_count": 0,
+      "dac_peak_q23": 8594,
+      "dac_rms_fs": 0.0003322559339649804,
+      "model_only": true
+    },
+    "input_sha256": {
+      "train_ref": "06910e0b1570ee1a450f8bda193cff2e15810747d842168eb45a2f35909c7e77",
+      "train_err": "db519bb71f2836466103487f6c4cd25e26a46d10c92816e205920d65d2942d98",
+      "validation_ref": "eac164700f1281611381222257fd833d1a02771bd425124c8daa6364f11a53a0",
+      "validation_err": "7313934d0790e152ab4e2c6213956848d75c68fe878ac613d9e8ff2038927e00",
+      "shat_file": "dfba9d9db71f9d5130d507793f0a357c4ddee4bf153699a531292bcea4bed192"
+    }
+  },
+  "candidates": [
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.0779742002487183,
+      "feedback_loop_l1_bound": 0.47836116433109055,
+      "post_fit_scale": 0.9673535509960259,
+      "ridge": 0.001,
+      "taps": 128,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 0.00040344598823642823,
+      "dual_residual": 2.5880714954246355e-05,
+      "validation": {
+        "model_reduction_db": 1.0589533865897442,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 8766,
+        "dac_rms_fs": 0.0003332207175181107,
+        "model_only": true
+      }
+    },
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.0777790546417236,
+      "feedback_loop_l1_bound": 0.47831624073205603,
+      "post_fit_scale": 0.9672626914034474,
+      "ridge": 0.01,
+      "taps": 128,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 0.00040326567425724794,
+      "dual_residual": 2.6534662439590365e-05,
+      "validation": {
+        "model_reduction_db": 1.0589105927623759,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 8763,
+        "dac_rms_fs": 0.00033318166763437307,
+        "model_only": true
+      }
+    },
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.077399253845215,
+      "feedback_loop_l1_bound": 0.4782288084861648,
+      "post_fit_scale": 0.9670859548069854,
+      "ridge": 0.1,
+      "taps": 128,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 0.0004015787504662797,
+      "dual_residual": 2.222187901521991e-05,
+      "validation": {
+        "model_reduction_db": 1.0591139014018567,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 8745,
+        "dac_rms_fs": 0.00033298196073556737,
+        "model_only": true
+      }
+    },
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.077382802963257,
+      "feedback_loop_l1_bound": 0.4782250214020678,
+      "post_fit_scale": 0.9670781849962096,
+      "ridge": 1.0,
+      "taps": 128,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 0.0003952965080083565,
+      "dual_residual": 7.644124771711135e-06,
+      "validation": {
+        "model_reduction_db": 1.0622742589784697,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 8594,
+        "dac_rms_fs": 0.0003322559339649804,
+        "model_only": true
+      },
+      "input_sha256": {
+        "train_ref": "06910e0b1570ee1a450f8bda193cff2e15810747d842168eb45a2f35909c7e77",
+        "train_err": "db519bb71f2836466103487f6c4cd25e26a46d10c92816e205920d65d2942d98",
+        "validation_ref": "eac164700f1281611381222257fd833d1a02771bd425124c8daa6364f11a53a0",
+        "validation_err": "7313934d0790e152ab4e2c6213956848d75c68fe878ac613d9e8ff2038927e00",
+        "shat_file": "dfba9d9db71f9d5130d507793f0a357c4ddee4bf153699a531292bcea4bed192"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+output_gain_requested_q23=131072 output_gain_interpreted_q23=131072
+recording baseline 3s, ANC 12s, baseline 3s
+Captured 432000 stereo frames; files /home/ubuntu/kr260_axil_dma/shared_acoustic_20261014_164003/500_1_aurras_left.wav /home/ubuntu/kr260_axil_dma/shared_acoustic_20261014_164003/500_1_aurras_right.wav /home/ubuntu/kr260_axil_dma/shared_acoustic_20261014_164003/500_1_aurras_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 7371, "max_ref_peak_q23": 525175, "exit_code": 0, "elapsed_seconds": 18.136610755012953}

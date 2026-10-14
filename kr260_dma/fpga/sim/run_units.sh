@@ -33,7 +33,7 @@ rg -q '^ANC_ENGINE_LIVE_PASS' anc_engine_live.log
 
 xrun -64bit -sv -top tb_aurras_fixed_fir_core \
   "$root/tb/tb_aurras_fixed_fir_core.sv" \
-  "$root/rtl/aurras_fixed_fir_core.sv" -l aurras_fixed_fir.log
+  "$root/rtl/aurras_fixed_fir_core.sv" "$root/rtl/audio_output_stage.sv" -l aurras_fixed_fir.log
 rg -q '^AURRAS_FIXED_FIR_PASS' aurras_fixed_fir.log
 
 xrun -64bit -sv -top tb_aurras_deadline \
@@ -97,5 +97,21 @@ xrun -64bit -sv -top tb_live_shat_persistence \
   "$root/rtl/audio_cdc_fifo.sv" "$root/rtl/audio_output_stage.sv" "$root/rtl/peak_meter.sv" \
   +vectors="$root/../../matlab/matlab_out_bittrue_fixed_v2_24k" -l live_shat_persistence.log
 rg -q 'LIVE_SHAT_PERSISTENCE_PASS' live_shat_persistence.log
+
+# Real combined top with only PS/DMA and clock wizard stubbed.
+files=()
+for f in "$root"/rtl/*.sv; do
+  case "$f" in *kr260_top.sv|*kr260_axil_top.sv|*kr260_fxlms_top.sv) ;; *) files+=("$f");; esac
+done
+xrun -64bit -sv -top tb_shared_anc_top "$root/tb/tb_shared_anc_top.sv" \
+  "$root/tb/shared_anc_stubs.sv" "${files[@]}" -l shared_anc_top.log
+rg -q '^SHARED_ANC_TOP_PASS' shared_anc_top.log
+for objective in 1 2; do
+  python3 "$root/sim/anc_engine/run_reference.py" --q24 --objective "$objective" --generate-only
+  xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_Q=24 +define+ENGINE_LEGACY=0 \
+    +define+ENGINE_OBJECTIVE=$objective "$root/tb/tb_anc_engine_core.sv" "$root/rtl/anc_engine_core.sv" \
+    +vectors="$out/engine_q24_objective$objective/vectors.txt" -l "objective$objective.log"
+  rg -q '^ANC_ENGINE_BITEXACT_PASS' "objective$objective.log"
+done
 
 echo "PASS"

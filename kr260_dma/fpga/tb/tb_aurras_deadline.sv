@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 module tb_aurras_deadline;
+  wire [9:0] read_addr=0; wire signed [23:0] read_data;
   logic clk=0;
   always #5 clk=~clk;
   logic rst_n=0, start_anc=0, sample_tick=0, load_coef=0;

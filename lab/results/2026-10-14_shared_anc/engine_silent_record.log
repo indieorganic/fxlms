@@ -1,0 +1,37 @@
+output_gain_requested_q23=0 output_gain_interpreted_q23=0
+engine_shat_scale=0 engine_mu_q15=24576 effective_nonzero_taps=0
+recording baseline 3s, ANC 1s, baseline 3s
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=127
+engine_x_pow=12363
+engine_e_pow=37166
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=0
+engine_samples=24003
+engine_nonzero_updates=0
+engine_max_update=0
+engine_weight_peak=0
+engine_weight_q=24
+engine_mu_q15=24576
+engine_guard_trip=0
+engine_guard_raw_error_peak=344097
+engine_guard_dac_active=0
+engine_guard_physical_dac_peak=0
+engine_guard_baseline_frames=72002
+engine_guard_baseline_ref_power=96225
+engine_guard_baseline_err_power=119834
+engine_guard_baseline_hf_power=9372
+engine_guard_trip_frame=0
+engine_guard_limiter_count=0
+engine_source_fnv1a32=9cbf80be
+engine_effective_fnv1a32=893f636d
+engine_id_gain=0.03125
+engine_id_err_gain=0.5
+engine_shat_scale=0
+engine_requested_mu_q15=24576
+Captured 168000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine3_test/engine_silent_left.wav /home/ubuntu/kr260_axil_dma/engine3_test/engine_silent_right.wav /home/ubuntu/kr260_axil_dma/engine3_test/engine_silent_markers.txt

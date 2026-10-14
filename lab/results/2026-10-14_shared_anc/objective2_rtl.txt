@@ -1,0 +1,8 @@
+C_ORACLE coverage watchdog=0 supervisor=0 saturations=14650
+ENGINE_CASE_PASS case=0 samples=4000
+ENGINE_CASE_PASS case=1 samples=4000
+ENGINE_CASE_PASS case=2 samples=6500
+ENGINE_CASE_PASS case=3 samples=24100
+ENGINE_CASE_PASS case=4 samples=4000
+ANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059
+- /data/fxlms/kr260_dma/fpga/tb/tb_anc_engine_core.sv:73: Verilog $finish

@@ -1,0 +1,69 @@
+{
+  "board": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/shared_calibration_20261014_163029",
+  "paths": {
+    "error": {
+      "left": {
+        "rms": 0.010263330812243203,
+        "peak": 0.12955892086029053,
+        "clipped": 0
+      },
+      "right": {
+        "rms": 0.02215607376655125,
+        "peak": 0.16477978229522705,
+        "clipped": 0
+      }
+    },
+    "reference": {
+      "left": {
+        "rms": 0.00817576896022533,
+        "peak": 0.0539625883102417,
+        "clipped": 0
+      },
+      "right": {
+        "rms": 0.021648509784950143,
+        "peak": 0.11366701126098633,
+        "clipped": 0
+      }
+    }
+  },
+  "captures": {
+    "train": {
+      "left": {
+        "rms": 0.03373984304069543,
+        "peak": 0.11603474617004395,
+        "clipped": 0,
+        "injected_band_rms": 0.03337685041131296,
+        "dominant_hz": 300.0
+      },
+      "right": {
+        "rms": 0.026668103825185894,
+        "peak": 0.09436690807342529,
+        "clipped": 0,
+        "injected_band_rms": 0.025759815164922224,
+        "dominant_hz": 300.0
+      }
+    },
+    "validation": {
+      "left": {
+        "rms": 0.03367657386899096,
+        "peak": 0.11302423477172852,
+        "clipped": 0,
+        "injected_band_rms": 0.03338737064267202,
+        "dominant_hz": 300.0
+      },
+      "right": {
+        "rms": 0.02674081834133964,
+        "peak": 0.09885907173156738,
+        "clipped": 0,
+        "injected_band_rms": 0.025790979001785255,
+        "dominant_hz": 300.0
+      }
+    }
+  },
+  "volume_before": "Volume: front-left: 62 /   0% / -181.45 dB,   front-right: 62 /   0% / -181.45 dB\n        balance 0.00\n",
+  "host_volume": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "stimulus_source": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "stimulus_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "complete": true
+}

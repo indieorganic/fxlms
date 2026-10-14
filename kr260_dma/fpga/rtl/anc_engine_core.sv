@@ -10,6 +10,7 @@ module anc_engine_core #(
   // Long correlated histories need a smaller step than the 32-tap default.
   parameter integer WEIGHT_Q=24,
   parameter integer GRAD_SHIFT=(TAPS>32 ? 34 : 29)-(WEIGHT_Q-14),
+  parameter integer UPDATE_OBJECTIVE=0, // 0: FXE2 difference, 1: DC block + LP, 2: DC block
   parameter bit LEGACY_PROTECTION=0
 ) (
   input logic clk, rst_n, start_anc, sample_tick,
@@ -18,6 +19,7 @@ module anc_engine_core #(
   input logic signed [23:0] shat_data, x_in, err_in,
   input logic [9:0] debug_addr,
   output logic [23:0] debug_data,
+  output logic [23:0] path_read_data,
   output logic idle, y_valid,
   output logic signed [23:0] y_out
 );
@@ -51,14 +53,19 @@ module anc_engine_core #(
   logic signed [31:0] uw1, uw2, prod, dw_q;
   logic signed [63:0] rounded_s, rounded_y, grad, rounded_grad, weight_next;
   logic signed [31:0] fx_diff, err_diff, sq_fx, sq_x, sq_e, sq_y;
+  logic signed [31:0] dc_fx,dc_err,lp_fx,lp_err,hp_fx,hp_err,next_lp_fx,next_lp_err;
   logic [31:0] fast_next, slow_next, sup_next;
   logic signed [31:0] debug_word;
   integer lg, norm_next;
   assign idle = state == READY;
   assign rounded_s = (acc_s + 64'sd16384) >>> 15;
   assign rounded_y = (acc_y + (64'sd1 << (WEIGHT_Q-1))) >>> WEIGHT_Q;
-  assign fx_diff = $signed(fx) - $signed(fx_prev);
-  assign err_diff = $signed(err_q) - $signed(err_prev);
+  assign hp_fx=$signed(fx)-dc_fx;
+  assign hp_err=$signed(err_q)-dc_err;
+  assign next_lp_fx=lp_fx+((hp_fx-lp_fx)>>>2);
+  assign next_lp_err=lp_err+((hp_err-lp_err)>>>2);
+  assign fx_diff = UPDATE_OBJECTIVE==0 ? $signed(fx)-$signed(fx_prev) : UPDATE_OBJECTIVE==1 ? next_lp_fx : hp_fx;
+  assign err_diff = UPDATE_OBJECTIVE==0 ? $signed(err_q)-$signed(err_prev) : UPDATE_OBJECTIVE==1 ? next_lp_err : hp_err;
   assign sq_fx = $signed(fxd)*$signed(fxd);
   assign sq_x = $signed(ref_q)*$signed(ref_q);
   assign sq_e = $signed(err_q)*$signed(err_q);
@@ -114,6 +121,10 @@ module anc_engine_core #(
     debug_data=debug_addr[0] ? {16'b0,debug_word[31:24]} : debug_word[23:0];
   end
 
+  // True Q15 bank readback, expanded to its Q23 boundary representation.
+  always_ff @(posedge clk) if(idle && debug_addr<SHAT_TAPS)
+    path_read_data <= {shat[debug_addr],8'b0};
+
   // One explicit RAM write port; clear and host upload are mutually exclusive.
   always_ff @(posedge clk) begin
     if(rst_n && state==CLEAR && clear_path && clear_idx<SHAT_TAPS)
@@ -126,7 +137,7 @@ module anc_engine_core #(
       state<=CLEAR; clear_idx<=0; clear_path<=1;
       y_valid<=0; y_out<=0; ptr<=0; issue<=0; consumed<=0; rd_valid<=0; uv<=0;
       acc_s<=0; acc_y<=0; fx<=0; fxd<=0; ed<=0; ref_q<=0; err_q<=0; y16<=0;
-      fx_prev<=0; err_prev<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
+      fx_prev<=0; err_prev<=0; dc_fx<=0;dc_err<=0;lp_fx<=0;lp_err<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
       norm_shift<=0; fast_over<=0; slow_over<=0; sup_over<=0; wd_mute<=0;
       nonzero_updates<=0; max_update<=0; weight_peak<=0;
       sat_out<=0; sat_aux<=0; w_clamps<=0; wd_trips<=0; sup_trips<=0; sample_count<=0;
@@ -141,7 +152,7 @@ module anc_engine_core #(
         READY: begin
           if(start_anc) begin
             state<=CLEAR; clear_idx<=0; ptr<=0;
-            fx_prev<=0; err_prev<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
+            fx_prev<=0; err_prev<=0; dc_fx<=0;dc_err<=0;lp_fx<=0;lp_err<=0; fxd_pow<=2097152; x_pow<=0; e_pow<=0; y_pow<=0;
             norm_shift<=0; fast_over<=0; slow_over<=0; sup_over<=0; wd_mute<=0;
             nonzero_updates<=0; max_update<=0; weight_peak<=0;
       sat_out<=0; sat_aux<=0; w_clamps<=0; wd_trips<=0; sup_trips<=0; sample_count<=0;
@@ -172,6 +183,7 @@ module anc_engine_core #(
           state<=DIFF_FX;
         end
         DIFF_FX: begin
+          dc_fx<=dc_fx+(hp_fx>>>8);lp_fx<=next_lp_fx;
           fxd<=sat16(64'(fx_diff)); fxd_hist[ptr]<=sat16(64'(fx_diff));
           fx_prev<=fx; sat_aux<=sat_aux+32'(clipped(64'(fx_diff))); state<=POWER;
         end
@@ -193,6 +205,7 @@ module anc_engine_core #(
             end else if(sup_next>=FS_HZ) begin
               sup_trips<=sup_trips+1; sup_over<=0; clear_idx<=0; state<=CLEAR_W;
             end else begin
+              dc_err<=dc_err+(hp_err>>>8);lp_err<=next_lp_err;
               ed<=sat16(64'(err_diff)); sat_aux<=sat_aux+32'(clipped(64'(err_diff)));
               issue<=0; uv<=0; state<=UPDATE;
             end
@@ -238,12 +251,15 @@ endmodule
 // algorithm's input gains or adaptation state. Telemetry freezes after mode 6.
 module anc_engine_guard #(parameter integer FS_HZ=24000)(
   input logic clk, rst_n, enabled, active, frame,
+  input logic limiter_active,
   input logic signed [23:0] ref_raw, err_raw, dac,
   output logic tripped,
-  output logic [255:0] telemetry
+  output logic [319:0] telemetry
 );
   logic [31:0] xp, ep, hp, bx, be, bh, baseline_frames;
   logic [31:0] reason, peak_error, dac_active, peak_dac;
+  logic [31:0] trip_frame, limiter_count;
+  logic [31:0] frame_reason;
   logic [31:0] growth_count, hf_count, active_frames;
   logic was_active, seen_active;
   logic signed [15:0] prev_err;
@@ -259,18 +275,29 @@ module anc_engine_guard #(parameter integer FS_HZ=24000)(
   wire growth=({2'b0,ep}>{2'b0,be}*4) &&
               ({2'b0,relative_error}>({2'b0,relative_ref}<<2));
   wire hf_growth=({3'b0,hp}>({3'b0,bh}<<3)) && hp>1024 && hp>(ep>>2);
+  always_comb begin
+    frame_reason=0;
+    if(!was_active && baseline_frames<FS_HZ) frame_reason[3]=1;
+    if(ae>=24'd7549747) frame_reason[0]=1;
+    if(active_frames>FS_HZ/10 && dac_active!=0) begin
+      if(growth_count>=FS_HZ/50) frame_reason[1]=1;
+      if(hf_count>=FS_HZ/250) frame_reason[2]=1;
+    end
+  end
   assign tripped=|reason;
-  assign telemetry={bh,be,bx,baseline_frames,peak_dac,dac_active,peak_error,reason};
+  assign telemetry={limiter_count,trip_frame,bh,be,bx,baseline_frames,peak_dac,dac_active,peak_error,reason};
   function automatic [31:0] ema(input [31:0] a,b);
     ema=b>a ? a+((b-a)>>6) : a-((a-b)>>6);
   endfunction
   always_ff @(posedge clk) begin
     if(!rst_n) begin
       xp<=0;ep<=0;hp<=0;bx<=1;be<=1;bh<=1;baseline_frames<=0;
-      reason<=0;peak_error<=0;dac_active<=0;peak_dac<=0;
+      reason<=0;trip_frame<=0;limiter_count<=0;peak_error<=0;dac_active<=0;peak_dac<=0;
       growth_count<=0;hf_count<=0;active_frames<=0;
       was_active<=0;seen_active<=0;prev_err<=0;
-    end else if(enabled && frame) begin
+    end else begin
+      if(enabled && active && limiter_active) limiter_count<=limiter_count+1;
+      if(enabled && frame) begin
       was_active<=active;
       if(!active && !seen_active) begin
         xp<=ema(xp,xx);ep<=ema(ep,ee);hp<=ema(hp,hh);prev_err<=e;
@@ -280,19 +307,21 @@ module anc_engine_guard #(parameter integer FS_HZ=24000)(
       if(active) begin
         seen_active<=1; active_frames<=active_frames+1;
         xp<=ema(xp,xx);ep<=ema(ep,ee);hp<=ema(hp,hh);prev_err<=e;
-        if(!was_active && baseline_frames<FS_HZ) reason<=reason|8;
+        reason<=reason|frame_reason;
+        if(reason==0 && frame_reason!=0) trip_frame<=active_frames;
         if(ae>peak_error) peak_error<={8'b0,ae};
         if(ad>peak_dac) peak_dac<={8'b0,ad};
         if(ad!=0) dac_active<=dac_active+1;
         // Raw near-clipping is always protected, even if DAC activity is zero.
-        if(ae>=24'd7549747) reason<=reason|1;
+
         // Allow 100 ms settling, require actual output before growth tests.
         if(active_frames>FS_HZ/10 && dac_active!=0) begin
           growth_count<=growth ? growth_count+1 : 0;
           hf_count<=hf_growth ? hf_count+1 : 0;
-          if(growth_count>=FS_HZ/50) reason<=reason|2;
-          if(hf_count>=FS_HZ/250) reason<=reason|4;
+
+
         end
+      end
       end
     end
   end

@@ -1,0 +1,13 @@
+aarch64
+SHARED_CONFIG_PASS
+engine_shat_scale=0.5 engine_mu_q15=24576 effective_nonzero_taps=2
+engine_shat_scale=-0.5 engine_mu_q15=24576 effective_nonzero_taps=2
+engine_shat_scale=1 engine_mu_q15=24576 effective_nonzero_taps=1
+ENGINE_CONFIG_PASS
+Aurras coefficient manifest mismatch
+Aurras coefficient manifest mismatch
+Aurras commands require FXE3 shared-guard bitstream; current version=0x46584532
+effective SHAT clips at tap 0; reduce gain or re-identify
+FXE2 requires --engine-id-gain and --engine-id-err-gain from identification metadata
+anc-engine requires FXE2 combined bitstream (use the old tool for FXE1)
+gain must be an integer in -8388608..8388607

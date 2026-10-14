@@ -1,5 +1,9 @@
+`ifndef ENGINE_OBJECTIVE
+`define ENGINE_OBJECTIVE 0
+`endif
 `timescale 1ns/1ps
 module tb_anc_engine_core;
+  wire [23:0] path_read_data;
 `ifndef ENGINE_TAPS
 `define ENGINE_TAPS 1024
 `define ENGINE_SHAT 750
@@ -19,7 +23,7 @@ module tb_anc_engine_core;
   logic signed [23:0] shat_data=0,x_in=0,err_in=0,y_out;
   wire [23:0] debug_data;
   wire idle,y_valid;
-  anc_engine_core #(.WEIGHT_Q(`ENGINE_Q),.LEGACY_PROTECTION(`ENGINE_LEGACY),.TAPS(TAPS),.SHAT_TAPS(SHAT),.FS_HZ(FS)) dut(.*);
+  anc_engine_core #(.UPDATE_OBJECTIVE(`ENGINE_OBJECTIVE), .WEIGHT_Q(`ENGINE_Q),.LEGACY_PROTECTION(`ENGINE_LEGACY),.TAPS(TAPS),.SHAT_TAPS(SHAT),.FS_HZ(FS)) dut(.*);
   string path;
   integer f,rc,case_id,n,x,e,y,v,cycles,max_cycles=0,tm[0:11],got;
   logic [31:0] lowword;

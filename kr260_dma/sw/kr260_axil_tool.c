@@ -443,7 +443,13 @@ int main(int argc, char **argv) {
     while ((opt = getopt(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:")) != -1) {
         switch (opt) {
             case 't': seconds = (unsigned)strtoul(optarg, NULL, 0); break;
-            case 'g': gain_q23 = (int32_t)strtol(optarg, NULL, 0); have_gain = 1; break;
+            case 'g': {
+                char *end;errno=0;long long v=strtoll(optarg,&end,0);
+                if(errno || end==optarg || *end || v < -8388608 || v > 8388607) {
+                    fprintf(stderr,"gain must be an integer in -8388608..8388607\n");return 2;
+                }
+                gain_q23=(int32_t)v;have_gain=1;break;
+            }
             case 'l': limiter = (uint32_t)strtoul(optarg, NULL, 0); break;
             case 'R': ramp_step = (unsigned)strtoul(optarg, NULL, 0); break;
             case 's': shat_path = optarg; break;
@@ -459,7 +465,7 @@ int main(int argc, char **argv) {
             default: usage(argv[0]); return 2;
         }
     }
-    if (!have_gain) gain_q23 = !strcmp(cmd, "identify") ? 4194304 : 1 << 23;
+    if (!have_gain) gain_q23 = !strcmp(cmd, "identify") ? 4194304 : 8388607;
     if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
 
     if (map_regs(dev)) return 1;

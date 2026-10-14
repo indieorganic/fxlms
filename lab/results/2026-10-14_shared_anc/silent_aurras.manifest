@@ -1,0 +1,10 @@
+format=anc-coeff-v1
+type=aurras_fir
+sample_rate=24000
+taps=750
+fnv1a32=cc7e4400
+output_gain_q23=0
+ref_gain_q16=32768
+err_gain_q16=32768
+limiter_q23=8388607
+ramp_step=0

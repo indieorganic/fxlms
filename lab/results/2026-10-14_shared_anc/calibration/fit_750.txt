@@ -1,0 +1,89 @@
+{
+  "weighted_coherence": 0.9429517725394271,
+  "coefficient_l1": 2.145127534866333,
+  "feedback_loop_l1_bound": 0.49382023371344985,
+  "post_fit_scale": 0.9986155121729887,
+  "ridge": 1.0,
+  "taps": 750,
+  "solver": "ADMM causal box/L1/frequency-grid",
+  "iterations": 1500,
+  "primal_residual": 2.721747675248173e-05,
+  "dual_residual": 2.982838625506951e-05,
+  "validation": {
+    "model_reduction_db": 1.5851264207729865,
+    "core_saturation_count": 0,
+    "limiter_count": 0,
+    "dac_peak_q23": 10811,
+    "dac_rms_fs": 0.00041591821677821526,
+    "model_only": true
+  },
+  "input_sha256": {
+    "train_ref": "06910e0b1570ee1a450f8bda193cff2e15810747d842168eb45a2f35909c7e77",
+    "train_err": "db519bb71f2836466103487f6c4cd25e26a46d10c92816e205920d65d2942d98",
+    "validation_ref": "eac164700f1281611381222257fd833d1a02771bd425124c8daa6364f11a53a0",
+    "validation_err": "7313934d0790e152ab4e2c6213956848d75c68fe878ac613d9e8ff2038927e00",
+    "shat_file": "dfba9d9db71f9d5130d507793f0a357c4ddee4bf153699a531292bcea4bed192"
+  },
+  "candidates": [
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.1450573205947876,
+      "feedback_loop_l1_bound": 0.4938040699994417,
+      "post_fit_scale": 0.9985825490862853,
+      "ridge": 0.001,
+      "taps": 750,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 3.385729978825248e-05,
+      "dual_residual": 0.0002243823263462648,
+      "validation": {
+        "model_reduction_db": 1.5837691493755637,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 10862,
+        "dac_rms_fs": 0.00041659514274407445,
+        "model_only": true
+      }
+    },
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.1438636779785156,
+      "feedback_loop_l1_bound": 0.49352928686130326,
+      "post_fit_scale": 0.998026743027945,
+      "ridge": 0.01,
+      "taps": 750,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 3.378807373642996e-05,
+      "dual_residual": 0.00022093314301190956,
+      "validation": {
+        "model_reduction_db": 1.5828890096963963,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 10856,
+        "dac_rms_fs": 0.0004163514939483492,
+        "model_only": true
+      }
+    },
+    {
+      "weighted_coherence": 0.9429517725394271,
+      "coefficient_l1": 2.1448421478271484,
+      "feedback_loop_l1_bound": 0.4937545360371587,
+      "post_fit_scale": 0.9984825850039813,
+      "ridge": 0.1,
+      "taps": 750,
+      "solver": "ADMM causal box/L1/frequency-grid",
+      "iterations": 1500,
+      "primal_residual": 2.5252610950380372e-05,
+      "dual_residual": 0.0001822633469691557,
+      "validation": {
+        "model_reduction_db": 1.5837216719072555,
+        "core_saturation_count": 0,
+        "limiter_count": 0,
+        "dac_peak_q23": 10856,
+        "dac_rms_fs": 0.00041646829339295975,
+        "model_only": true
+      }
+    }
+  ]
+}

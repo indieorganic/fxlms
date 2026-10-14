@@ -2255,7 +2255,7 @@
         "inst_hier_path": "kr260_axil_regs_0",
         "parameters": {
           "VERSION_VALUE": {
-            "value": "0x46584532"
+            "value": "0x46584533"
           }
         },
         "interface_ports": {

@@ -1,0 +1,123 @@
+{
+  "calibration": {
+    "sample_rate": 24000,
+    "sample_boundary": "controller output before DAC gain -> raw error; include converter/transport delay in measured S",
+    "id_gain": 0.25,
+    "id_err_gain": 0.5,
+    "ref_gain": 0.5,
+    "err_gain": 0.5,
+    "output_gain": 0.5,
+    "limiter_q23": 65536,
+    "ramp_step": 0,
+    "band_hz": [
+      180,
+      1000
+    ],
+    "core_peak_limit": 0.01,
+    "reference_peak_bound": 0.02,
+    "dac_rms_limit_fs": 0.002,
+    "out_of_band_gain_limit": 2.0,
+    "feedback_loop_bound": 0.5,
+    "feedback_uncertainty": 2.0,
+    "feedback_measurement": "synthetic unit-gain FIR for regression only",
+    "feedback_fir": [
+      0.01
+    ],
+    "train_ref": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/train_left.wav",
+    "train_err": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/train_right.wav",
+    "validation_ref": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/validation_left.wav",
+    "validation_err": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/validation_right.wav",
+    "shat_file": "/data/fxlms/lab/results/2026-10-14_shared_anc/synthetic_fit/shat.hex",
+    "minimum_model_reduction_db": 1.0
+  },
+  "report": {
+    "weighted_coherence": 0.9999999999901241,
+    "coefficient_l1": 0.31882500648498535,
+    "feedback_loop_l1_bound": 0.0015941250324249267,
+    "post_fit_scale": 1.0,
+    "ridge": 0.001,
+    "taps": 16,
+    "solver": "ADMM causal box/L1/frequency-grid",
+    "iterations": 1500,
+    "primal_residual": 0.0,
+    "dual_residual": 1.3712872208298397e-05,
+    "validation": {
+      "model_reduction_db": 31.04501817727907,
+      "core_saturation_count": 0,
+      "limiter_count": 0,
+      "dac_peak_q23": 340,
+      "dac_rms_fs": 1.0697493245478383e-05,
+      "model_only": true
+    },
+    "input_sha256": {
+      "train_ref": "8ae30c31f303204030ea8453d2ea22d5f219d5da843c31315bb857137f7880c2",
+      "train_err": "0370e6e83abae42a95d2e4e61278c2dc8e2662826276a979134e8b8e28301a40",
+      "validation_ref": "bb7430530c825ce544efe5211bacb8414ee12efce365ec1938624deb78211d0b",
+      "validation_err": "5fd387c90cac71168636955c977494d9aba1eeeb4684b7bbdc0288d7dd0298ac",
+      "shat_file": "6faaac28e73f7b649c1d4876116c902d0ed19eef85740610cc5d37f24ea2c630"
+    },
+    "candidates": [
+      {
+        "weighted_coherence": 0.9999999999901241,
+        "coefficient_l1": 0.31069326400756836,
+        "feedback_loop_l1_bound": 0.0015534663200378418,
+        "post_fit_scale": 1.0,
+        "ridge": 0.01,
+        "taps": 16,
+        "solver": "ADMM causal box/L1/frequency-grid",
+        "iterations": 1500,
+        "primal_residual": 0.0,
+        "dual_residual": 8.074940768867472e-06,
+        "validation": {
+          "model_reduction_db": 29.704457555456486,
+          "core_saturation_count": 0,
+          "limiter_count": 0,
+          "dac_peak_q23": 339,
+          "dac_rms_fs": 1.0662243466526542e-05,
+          "model_only": true
+        }
+      },
+      {
+        "weighted_coherence": 0.9999999999901241,
+        "coefficient_l1": 0.2729250192642212,
+        "feedback_loop_l1_bound": 0.001364625096321106,
+        "post_fit_scale": 1.0,
+        "ridge": 0.1,
+        "taps": 16,
+        "solver": "ADMM causal box/L1/frequency-grid",
+        "iterations": 1500,
+        "primal_residual": 0.0,
+        "dual_residual": 4.259882536739925e-08,
+        "validation": {
+          "model_reduction_db": 21.64210273662444,
+          "core_saturation_count": 0,
+          "limiter_count": 0,
+          "dac_peak_q23": 327,
+          "dac_rms_fs": 1.0397201837305005e-05,
+          "model_only": true
+        }
+      },
+      {
+        "weighted_coherence": 0.9999999999901241,
+        "coefficient_l1": 0.22492706775665283,
+        "feedback_loop_l1_bound": 0.0011246353387832642,
+        "post_fit_scale": 1.0,
+        "ridge": 1.0,
+        "taps": 16,
+        "solver": "ADMM causal box/L1/frequency-grid",
+        "iterations": 312,
+        "primal_residual": 0.0,
+        "dual_residual": 9.59566510248301e-10,
+        "validation": {
+          "model_reduction_db": 12.628316239739533,
+          "core_saturation_count": 0,
+          "limiter_count": 0,
+          "dac_peak_q23": 277,
+          "dac_rms_fs": 8.973506091137536e-06,
+          "model_only": true
+        }
+      }
+    ]
+  },
+  "sha256": "6a1910bd18df5c7267d76ac13468ae9be0707579998aeb9099946cdcb7d4373f"
+}

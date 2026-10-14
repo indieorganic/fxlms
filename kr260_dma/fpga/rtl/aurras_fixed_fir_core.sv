@@ -16,6 +16,8 @@ module aurras_fixed_fir_core #(
   input  logic [$clog2(TAPS)-1:0] coef_addr,
   input  logic signed [DW-1:0] coef_data,
   input  logic signed [DW-1:0] x_in,
+  input logic [$clog2(TAPS)-1:0] read_addr,
+  output logic signed [DW-1:0] read_data,
   output logic idle,
   output logic signed [DW-1:0] y_out,
   output logic y_valid
@@ -46,6 +48,8 @@ module aurras_fixed_fir_core #(
       else sat_neg = scaled[DW-1:0];
     end
   endfunction
+
+  always_ff @(posedge clk) if (idle && read_addr<TAPS) read_data <= coef[read_addr];
 
   always_ff @(posedge clk) begin
     if (load_coef && idle && {1'b0,coef_addr} < TAPS_COUNT) coef[coef_addr] <= coef_data;

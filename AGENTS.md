@@ -38,8 +38,51 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
-**Current anc-engine improvement, FXE2 (2026-10-14):** The separate app
-`kr260_axil_dma_engine2` is loaded on **192.168.2.226**, with tool
+**Current shared-controller candidate, FXE3 (2026-10-14):** Loaded as
+`kr260_axil_dma_engine3` on **192.168.2.226**, tool
+`~/kr260_axil_dma/engine3_test/kr260_anc_tool` (currently registers `/dev/uio5`,
+DMA `/dev/uio4`; rediscover after reload). FXE3 (`0x46584533`) adds shared
+Aurras/engine raw-error protection, simultaneous trip reasons, actual alternative
+coefficient-bank readback, typed Aurras manifests, diagnostic capture preservation,
+and optional output snapshots. It retains the FXE2 engine objective by default;
+two alternative objectives remain simulation parameters, not promoted defaults.
+Aurras commands default silent and require `--coef-manifest`; explicit signed
+Q1.23 gains must be in −8388608..8388607. Positive unity must never be encoded
+as 8388608. The same gain-range/default correction is mirrored in the standalone
+AXI-Lite tool. Failed records retain completed samples plus per-frame markers,
+with explicit validity and exit status; never analyze them as accepted attenuation.
+`--trace-output` replaces both raw mic channels with held controller/DAC snapshots;
+check `capture_layout` before analysis. `identify-record --id-reference` measures
+the speaker-to-reference path; the raw WAV channel order is unchanged.
+
+Bundle: `kr260_dma/fpga/app_axil_dma_engine3/`; matching XSA:
+`kr260_dma/fpga/kr260_axil_dma_engine3_top.xsa`. Binary SHA-256:
+`ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab`.
+Build with `build_axil_dma_record.tcl`, package with `package_engine3.py`; keep
+FXE2 and earlier bundles intact. The candidate bitstream is intentionally retained
+with its deployment manifest. Timing: setup 1.351 ns, hold 0.012 ns. Unit tests,
+combined-top ownership/guard/readback tests, Q24 C/RTL objective comparisons,
+aarch64 tool builds, bit-exact 48,000-frame Phase4, three-core silent captures,
+720,000-frame capture and deliberate invalid-marker preservation passed.
+Operational contract, current MATLAB/Python workflow and experimental limits:
+`docs/shared_anc_fxe3.md`. Evidence: `lab/results/2026-10-14_shared_anc/`.
+The final acoustic status is in that directory's README; do not infer acoustic
+acceptance from these implementation and transport checks. After the microphone
+repair, both inputs again detected host noise without clipping. Host volume can
+change when streams open: apply 75% after opening playback and verify it during
+recording, not only before launching `paplay`.
+
+The completed comparison has 18 valid runs (three repetitions per core/stimulus),
+with no clipping, guard trips or transport faults. Median reductions for engine
+versus calibrated Aurras: 200 Hz 29.28/1.31 dB; 500 Hz 32.04/−2.28 dB;
+mixed-noise total RMS 6.19/1.64 dB. Neither demonstrated reliable broadband
+non-tone reduction. Aurras remains experimental because 500 Hz grew. Engine's
+deployed adaptation objective is unchanged; fresh calibration and microphone
+setup prevent attributing differences from earlier sessions to algorithm changes.
+ANC and host playback were stopped after testing.
+
+**Retained anc-engine baseline, FXE2 (2026-10-14):** The separate app
+`kr260_axil_dma_engine2` remains available on **192.168.2.226**, with tool
 `~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
 rediscover after reload). It uses Q24 weights, runtime mu, gain/polarity-aware
 SHAT loading/readback, and independent raw-error growth/peak/high-frequency

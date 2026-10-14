@@ -1,0 +1,13 @@
+{
+  "calibration": {
+    "output_gain": 0,
+    "ref_gain": 0.5,
+    "err_gain": 0.5,
+    "limiter_q23": 8388607,
+    "ramp_step": 0
+  },
+  "report": {
+    "purpose": "silent transport and bank readback only"
+  },
+  "sha256": "80261f52eaa90f4fdbb710617d0a30fa8ded226287587edb5a326ab598419773"
+}

@@ -1,0 +1,6 @@
+output_gain_requested_q23=0 output_gain_interpreted_q23=0
+recording baseline 3s, ANC 3s, baseline 3s
+Captured 216000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine3_test/fragmented_left.wav /home/ubuntu/kr260_axil_dma/engine3_test/fragmented_right.wav /home/ubuntu/kr260_axil_dma/engine3_test/fragmented_markers.txt
+INVALID_CAPTURE_PRESERVED
+Invalid capture: preserving completed raw samples and per-frame markers
+Capture saved for diagnosis; ANC result invalid (exit 4)
