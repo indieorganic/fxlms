@@ -1,0 +1,3 @@
+recording baseline 3s, identification 20s, baseline 3s
+ID_RECORD_PASS id_completed=480007 dac_peak_q23=32768 live_faults=0x0 record_overflow=0
+Captured 624000 stereo frames; files /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_091052/fresh_id_left.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_091052/fresh_id_right.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_091052/fresh_id_markers.txt

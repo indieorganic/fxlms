@@ -1,0 +1,56 @@
+[
+  {
+    "hz": 200,
+    "stats": {
+      "before": {
+        "rms": 0.04275951115532954,
+        "tone_rms": 0.041007130502965124
+      },
+      "anc_tail": {
+        "rms": 0.011656260250510881,
+        "tone_rms": 0.0009929993219388753
+      },
+      "after": {
+        "rms": 0.04249628100488502,
+        "tone_rms": 0.04094932220248509
+      }
+    },
+    "tone_reduction_db": 32.31820856817469,
+    "rms_reduction_db": 11.289469922421013,
+    "off_recovery_db": -0.012253253644590716,
+    "tone_reduction_vs_after_db": 32.305955314530095,
+    "guard": 0,
+    "dac_peak_q23": 14388,
+    "raw_clipped": {
+      "left": 0,
+      "right": 0
+    }
+  },
+  {
+    "hz": 500,
+    "stats": {
+      "before": {
+        "rms": 0.016291714783882576,
+        "tone_rms": 0.009496493224688618
+      },
+      "anc_tail": {
+        "rms": 0.012974620143505979,
+        "tone_rms": 0.0005162663557891503
+      },
+      "after": {
+        "rms": 0.015900286067453646,
+        "tone_rms": 0.009459485400450347
+      }
+    },
+    "tone_reduction_db": 25.293788780006082,
+    "rms_reduction_db": 1.9774429289854911,
+    "off_recovery_db": -0.03391502932473173,
+    "tone_reduction_vs_after_db": 25.25987375068135,
+    "guard": 0,
+    "dac_peak_q23": 5336,
+    "raw_clipped": {
+      "left": 0,
+      "right": 0
+    }
+  }
+]

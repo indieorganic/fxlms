@@ -1,0 +1,17 @@
+sample_rate=24000
+frames=432000
+algorithm=anc_engine
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=2944
+engine_x_pow=296647
+engine_e_pow=86280
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=0
+engine_samples=288006
+anc_first_frame=72003
+anc_last_frame=360008

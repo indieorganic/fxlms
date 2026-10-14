@@ -1,0 +1,4 @@
+sample_rate=24000
+frames=432000
+anc_first_frame=72003
+anc_last_frame=256536

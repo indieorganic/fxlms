@@ -1,0 +1,354 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/mic_capture_2026-10-13_204336",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "tone_hz": 440,
+  "tone_duration_s": 30,
+  "tone_peak_fraction": 0.06,
+  "record_requested_s": 30,
+  "record_ssh_start_unix": 1791895420.5131745,
+  "playback_launch_unix": 1791895420.5159335,
+  "timing_note": "Independent host/board starts; no sample-accurate synchronization.",
+  "channels": {
+    "ref_mic": {
+      "frames": 720000,
+      "sample_rate": 24000,
+      "bits": 24,
+      "peak_fraction": 0.13828861713409424,
+      "rms_fraction": 0.04857904395997944,
+      "peak_dbfs": -17.184271324683177,
+      "rms_dbfs": -26.271020728036866,
+      "clipped_samples": 0,
+      "tone_440hz_amplitude_fraction_5_to_25s": 0.05543732066759954,
+      "one_second_windows": [
+        {
+          "start_s": 2,
+          "peak_fraction": 0.1315922737121582,
+          "rms_fraction": 0.0496839674368709,
+          "tone_amplitude_fraction": 0.058861996925831515
+        },
+        {
+          "start_s": 3,
+          "peak_fraction": 0.13828861713409424,
+          "rms_fraction": 0.049754718792763504,
+          "tone_amplitude_fraction": 0.059033965391506134
+        },
+        {
+          "start_s": 4,
+          "peak_fraction": 0.13248896598815918,
+          "rms_fraction": 0.04982628368492853,
+          "tone_amplitude_fraction": 0.0592061723281553
+        },
+        {
+          "start_s": 5,
+          "peak_fraction": 0.13735389709472656,
+          "rms_fraction": 0.04986986752774838,
+          "tone_amplitude_fraction": 0.05938322851538876
+        },
+        {
+          "start_s": 6,
+          "peak_fraction": 0.13256216049194336,
+          "rms_fraction": 0.0497012702351184,
+          "tone_amplitude_fraction": 0.059453107127190284
+        },
+        {
+          "start_s": 7,
+          "peak_fraction": 0.1283777952194214,
+          "rms_fraction": 0.04983665931447218,
+          "tone_amplitude_fraction": 0.05969977994812809
+        },
+        {
+          "start_s": 8,
+          "peak_fraction": 0.13139736652374268,
+          "rms_fraction": 0.04961676413333113,
+          "tone_amplitude_fraction": 0.0594678953221584
+        },
+        {
+          "start_s": 9,
+          "peak_fraction": 0.13232004642486572,
+          "rms_fraction": 0.04934577073957954,
+          "tone_amplitude_fraction": 0.05906171796005066
+        },
+        {
+          "start_s": 10,
+          "peak_fraction": 0.127679705619812,
+          "rms_fraction": 0.04906432030250825,
+          "tone_amplitude_fraction": 0.0588655039299554
+        },
+        {
+          "start_s": 11,
+          "peak_fraction": 0.1276559829711914,
+          "rms_fraction": 0.04883451792797921,
+          "tone_amplitude_fraction": 0.058562363590335044
+        },
+        {
+          "start_s": 12,
+          "peak_fraction": 0.13519513607025146,
+          "rms_fraction": 0.048704151054863566,
+          "tone_amplitude_fraction": 0.05849771827793736
+        },
+        {
+          "start_s": 13,
+          "peak_fraction": 0.12663984298706055,
+          "rms_fraction": 0.048580487988306824,
+          "tone_amplitude_fraction": 0.05847080566293963
+        },
+        {
+          "start_s": 14,
+          "peak_fraction": 0.12548398971557617,
+          "rms_fraction": 0.04842341392261752,
+          "tone_amplitude_fraction": 0.058113725820775695
+        },
+        {
+          "start_s": 15,
+          "peak_fraction": 0.12475526332855225,
+          "rms_fraction": 0.0483057225325444,
+          "tone_amplitude_fraction": 0.058028951282485905
+        },
+        {
+          "start_s": 16,
+          "peak_fraction": 0.1278223991394043,
+          "rms_fraction": 0.048546273096216806,
+          "tone_amplitude_fraction": 0.058155155934044446
+        },
+        {
+          "start_s": 17,
+          "peak_fraction": 0.11924803256988525,
+          "rms_fraction": 0.04837433375783791,
+          "tone_amplitude_fraction": 0.0580169413355444
+        },
+        {
+          "start_s": 18,
+          "peak_fraction": 0.12161219120025635,
+          "rms_fraction": 0.04836962984884673,
+          "tone_amplitude_fraction": 0.0580430086248492
+        },
+        {
+          "start_s": 19,
+          "peak_fraction": 0.12290465831756592,
+          "rms_fraction": 0.0484496795442004,
+          "tone_amplitude_fraction": 0.05804420796338499
+        },
+        {
+          "start_s": 20,
+          "peak_fraction": 0.12293791770935059,
+          "rms_fraction": 0.048273865203536555,
+          "tone_amplitude_fraction": 0.05791330460717393
+        },
+        {
+          "start_s": 21,
+          "peak_fraction": 0.12196564674377441,
+          "rms_fraction": 0.0483463698042868,
+          "tone_amplitude_fraction": 0.05799977286783626
+        },
+        {
+          "start_s": 22,
+          "peak_fraction": 0.12385404109954834,
+          "rms_fraction": 0.04827139792994316,
+          "tone_amplitude_fraction": 0.057804397045523384
+        },
+        {
+          "start_s": 23,
+          "peak_fraction": 0.12372517585754395,
+          "rms_fraction": 0.047942264753574694,
+          "tone_amplitude_fraction": 0.05750007982376621
+        },
+        {
+          "start_s": 24,
+          "peak_fraction": 0.12141144275665283,
+          "rms_fraction": 0.04796480772614007,
+          "tone_amplitude_fraction": 0.057493769681942516
+        },
+        {
+          "start_s": 25,
+          "peak_fraction": 0.12197709083557129,
+          "rms_fraction": 0.04792660102530277,
+          "tone_amplitude_fraction": 0.05724131309935053
+        },
+        {
+          "start_s": 26,
+          "peak_fraction": 0.12527036666870117,
+          "rms_fraction": 0.04772444604996063,
+          "tone_amplitude_fraction": 0.05689166118390385
+        },
+        {
+          "start_s": 27,
+          "peak_fraction": 0.13560020923614502,
+          "rms_fraction": 0.04779610802889335,
+          "tone_amplitude_fraction": 0.057120853201612184
+        }
+      ]
+    },
+    "err_mic": {
+      "frames": 720000,
+      "sample_rate": 24000,
+      "bits": 24,
+      "peak_fraction": 0.13918495178222656,
+      "rms_fraction": 0.048565630832644986,
+      "peak_dbfs": -17.12815433347744,
+      "rms_dbfs": -26.273419314366325,
+      "clipped_samples": 0,
+      "tone_440hz_amplitude_fraction_5_to_25s": 0.05543283804524891,
+      "one_second_windows": [
+        {
+          "start_s": 2,
+          "peak_fraction": 0.13273179531097412,
+          "rms_fraction": 0.04984652904772335,
+          "tone_amplitude_fraction": 0.05885880325877087
+        },
+        {
+          "start_s": 3,
+          "peak_fraction": 0.13918495178222656,
+          "rms_fraction": 0.04986518253494314,
+          "tone_amplitude_fraction": 0.05903064886611791
+        },
+        {
+          "start_s": 4,
+          "peak_fraction": 0.13328135013580322,
+          "rms_fraction": 0.0498922986035152,
+          "tone_amplitude_fraction": 0.05920258329091148
+        },
+        {
+          "start_s": 5,
+          "peak_fraction": 0.13788819313049316,
+          "rms_fraction": 0.04990426223424135,
+          "tone_amplitude_fraction": 0.05937922221984153
+        },
+        {
+          "start_s": 6,
+          "peak_fraction": 0.1330040693283081,
+          "rms_fraction": 0.049712146991802784,
+          "tone_amplitude_fraction": 0.059448382318709934
+        },
+        {
+          "start_s": 7,
+          "peak_fraction": 0.12867486476898193,
+          "rms_fraction": 0.04982911838092162,
+          "tone_amplitude_fraction": 0.05969402372657014
+        },
+        {
+          "start_s": 8,
+          "peak_fraction": 0.13166046142578125,
+          "rms_fraction": 0.04959908416748649,
+          "tone_amplitude_fraction": 0.05946222511818822
+        },
+        {
+          "start_s": 9,
+          "peak_fraction": 0.1324470043182373,
+          "rms_fraction": 0.04932039722871444,
+          "tone_amplitude_fraction": 0.059057120183657344
+        },
+        {
+          "start_s": 10,
+          "peak_fraction": 0.12771785259246826,
+          "rms_fraction": 0.04903324690920731,
+          "tone_amplitude_fraction": 0.05886023886766503
+        },
+        {
+          "start_s": 11,
+          "peak_fraction": 0.12764859199523926,
+          "rms_fraction": 0.04880043611704034,
+          "tone_amplitude_fraction": 0.05855807827477558
+        },
+        {
+          "start_s": 12,
+          "peak_fraction": 0.13516056537628174,
+          "rms_fraction": 0.04866696697645074,
+          "tone_amplitude_fraction": 0.05849315844326796
+        },
+        {
+          "start_s": 13,
+          "peak_fraction": 0.1265503168106079,
+          "rms_fraction": 0.04854040826987534,
+          "tone_amplitude_fraction": 0.058464975836674066
+        },
+        {
+          "start_s": 14,
+          "peak_fraction": 0.12537097930908203,
+          "rms_fraction": 0.04838216914517216,
+          "tone_amplitude_fraction": 0.05810929079314062
+        },
+        {
+          "start_s": 15,
+          "peak_fraction": 0.12459671497344971,
+          "rms_fraction": 0.04826431841351741,
+          "tone_amplitude_fraction": 0.05802492380231615
+        },
+        {
+          "start_s": 16,
+          "peak_fraction": 0.12764596939086914,
+          "rms_fraction": 0.04850361184997315,
+          "tone_amplitude_fraction": 0.05815142823714775
+        },
+        {
+          "start_s": 17,
+          "peak_fraction": 0.11912727355957031,
+          "rms_fraction": 0.04833172909553649,
+          "tone_amplitude_fraction": 0.058013297768393556
+        },
+        {
+          "start_s": 18,
+          "peak_fraction": 0.12143945693969727,
+          "rms_fraction": 0.04832610317997086,
+          "tone_amplitude_fraction": 0.05803894023231919
+        },
+        {
+          "start_s": 19,
+          "peak_fraction": 0.12270021438598633,
+          "rms_fraction": 0.04840491459031416,
+          "tone_amplitude_fraction": 0.05803976259639025
+        },
+        {
+          "start_s": 20,
+          "peak_fraction": 0.12276327610015869,
+          "rms_fraction": 0.04823035721001583,
+          "tone_amplitude_fraction": 0.05790967937535695
+        },
+        {
+          "start_s": 21,
+          "peak_fraction": 0.12174832820892334,
+          "rms_fraction": 0.04830210416638973,
+          "tone_amplitude_fraction": 0.05799567718176303
+        },
+        {
+          "start_s": 22,
+          "peak_fraction": 0.12365245819091797,
+          "rms_fraction": 0.04822714401315185,
+          "tone_amplitude_fraction": 0.05780054918222675
+        },
+        {
+          "start_s": 23,
+          "peak_fraction": 0.12358033657073975,
+          "rms_fraction": 0.04789877763461876,
+          "tone_amplitude_fraction": 0.0574964437247112
+        },
+        {
+          "start_s": 24,
+          "peak_fraction": 0.12114131450653076,
+          "rms_fraction": 0.04792088121512013,
+          "tone_amplitude_fraction": 0.057490526032537966
+        },
+        {
+          "start_s": 25,
+          "peak_fraction": 0.12174522876739502,
+          "rms_fraction": 0.047882897031244584,
+          "tone_amplitude_fraction": 0.05723919474442034
+        },
+        {
+          "start_s": 26,
+          "peak_fraction": 0.1250927448272705,
+          "rms_fraction": 0.047680672036703314,
+          "tone_amplitude_fraction": 0.05689021990331598
+        },
+        {
+          "start_s": 27,
+          "peak_fraction": 0.13530170917510986,
+          "rms_fraction": 0.047752838753868834,
+          "tone_amplitude_fraction": 0.0571191190239098
+        }
+      ]
+    }
+  },
+  "anc_enabled": false,
+  "raw_recording_note": "Raw ADC samples before digital microphone gain. Host amplitude 6%, stream unity; sink configuration saved separately."
+}

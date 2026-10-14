@@ -1,0 +1,28 @@
+loading 750 shat coefficients...
+loading 750 digital-plant (s_test) coefficients...
+running 48000 samples...
+Y MISMATCH i=4 got=0 expect=1
+Y MISMATCH i=5 got=0 expect=3
+Y MISMATCH i=6 got=0 expect=11
+E MISMATCH i=6 got=2759935 expect=2759934
+Y MISMATCH i=7 got=0 expect=20
+E MISMATCH i=7 got=3170368 expect=3170365
+Y MISMATCH i=8 got=0 expect=34
+E MISMATCH i=8 got=3484820 expect=3484814
+Y MISMATCH i=9 got=0 expect=59
+E MISMATCH i=9 got=3870639 expect=3870626
+Y MISMATCH i=10 got=0 expect=105
+E MISMATCH i=10 got=4443699 expect=4443673
+Y MISMATCH i=11 got=0 expect=181
+E MISMATCH i=11 got=5077561 expect=5077513
+Y MISMATCH i=12 got=0 expect=250
+E MISMATCH i=12 got=5380928 expect=5380847
+Y MISMATCH i=13 got=0 expect=389
+E MISMATCH i=13 got=5972852 expect=5972719
+E MISMATCH i=14 got=6417350 expect=6417143
+E MISMATCH i=15 got=6772258 expect=6771947
+Y_COMPARE total=48000 mismatches=47996
+E_COMPARE total=48000 mismatches=47988
+PHASE4_CLOSED_LOOP: FAIL
+ANC_PERFORMANCE: disturbance_rms=4671636.8 residual_rms(hw)=4671636.8 residual_rms(matlab_ref)=914232.7 output_rms(hw)=0.0
+ANC_PERFORMANCE: attenuation(hw)=0.00 dB  attenuation(matlab_ref)=14.17 dB

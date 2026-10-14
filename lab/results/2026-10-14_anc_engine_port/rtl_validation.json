@@ -1,0 +1,37 @@
+{
+  "upstream_revision": "dccd0f13ee2a3b462628ede64b141d3099c7cda2",
+  "small": {
+    "taps": 32,
+    "shat_taps": 16,
+    "sample_rate": 16000,
+    "samples": 32600,
+    "max_cycles": 75,
+    "result": "bit-exact outputs, 12 telemetry fields and final weights",
+    "gradient_shift": 29
+  },
+  "kr260": {
+    "taps": 1024,
+    "shat_taps": 750,
+    "sample_rate": 24000,
+    "samples": 42600,
+    "max_cycles": 2059,
+    "result": "bit-exact outputs, 12 telemetry fields and final weights",
+    "gradient_shift": 34
+  },
+  "live_wrapper": {
+    "samples": 600,
+    "restart": "PASS",
+    "busy_shutdown": "PASS",
+    "adc_dac_cdc": "PASS"
+  },
+  "unit_suite": "PASS",
+  "oracle_port_changes": [
+    "filter lengths and sample rate",
+    "64-bit filtered-reference accumulator",
+    "gradient shift 34 for 1024-tap filter"
+  ],
+  "upstream_file_sha256": {
+    "anc_core.c": "889c7256bd361e2642934530474e7d10a8aa69be532bc34829f5c571b2096843",
+    "anc_core.h": "2b93ac670fc1763267d4ab67e0275905391c3eee941449119d9f7ca88792d8eb"
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "probe": {
+    "left": {
+      "whole_capture": {
+        "peak_fs": 0.1202172040939331,
+        "rms_fs": 0.025895685677144942,
+        "clipped_samples": 0
+      },
+      "tones": {
+        "200": {
+          "raw_mic_amplitude_fs": 0.04522397558106451,
+          "silence_amplitude_fs": 0.00012611325771862028,
+          "raw_dac_to_mic_gain": 0.7235836092970321,
+          "equivalent_id_to_scaled_err_gain": 0.09044795116212902,
+          "tone_to_silence_db": 51.092159871141824,
+          "window": {
+            "peak_fs": 0.11742830276489258,
+            "rms_fs": 0.03695713325803201,
+            "clipped_samples": 0
+          }
+        },
+        "300": {
+          "raw_mic_amplitude_fs": 0.03540888312337335,
+          "silence_amplitude_fs": 0.00039004037144078587,
+          "raw_dac_to_mic_gain": 0.5665421299739736,
+          "equivalent_id_to_scaled_err_gain": 0.0708177662467467,
+          "tone_to_silence_db": 39.16005333976928,
+          "window": {
+            "peak_fs": 0.09334802627563477,
+            "rms_fs": 0.030595899265031663,
+            "clipped_samples": 0
+          }
+        },
+        "440": {
+          "raw_mic_amplitude_fs": 0.048393398504219094,
+          "silence_amplitude_fs": 0.0001455828754473981,
+          "raw_dac_to_mic_gain": 0.7742943760675055,
+          "equivalent_id_to_scaled_err_gain": 0.09678679700843819,
+          "tone_to_silence_db": 50.43351658418929,
+          "window": {
+            "peak_fs": 0.11097979545593262,
+            "rms_fs": 0.03828071342823524,
+            "clipped_samples": 0
+          }
+        },
+        "500": {
+          "raw_mic_amplitude_fs": 0.03167265482174187,
+          "silence_amplitude_fs": 0.00015856232513736953,
+          "raw_dac_to_mic_gain": 0.5067624771478699,
+          "equivalent_id_to_scaled_err_gain": 0.06334530964348374,
+          "tone_to_silence_db": 46.009689242139544,
+          "window": {
+            "peak_fs": 0.09526848793029785,
+            "rms_fs": 0.028222594119717958,
+            "clipped_samples": 0
+          }
+        },
+        "600": {
+          "raw_mic_amplitude_fs": 0.020626166487513968,
+          "silence_amplitude_fs": 0.00039081523060559406,
+          "raw_dac_to_mic_gain": 0.3300186638002235,
+          "equivalent_id_to_scaled_err_gain": 0.041252332975027936,
+          "tone_to_silence_db": 34.44894076958707,
+          "window": {
+            "peak_fs": 0.08062434196472168,
+            "rms_fs": 0.02164666935208558,
+            "clipped_samples": 0
+          }
+        },
+        "700": {
+          "raw_mic_amplitude_fs": 0.021840905512594613,
+          "silence_amplitude_fs": 0.0001548620186037321,
+          "raw_dac_to_mic_gain": 0.3494544882015138,
+          "equivalent_id_to_scaled_err_gain": 0.04368181102518923,
+          "tone_to_silence_db": 42.98651448200319,
+          "window": {
+            "peak_fs": 0.0738058090209961,
+            "rms_fs": 0.022681098689799953,
+            "clipped_samples": 0
+          }
+        },
+        "800": {
+          "raw_mic_amplitude_fs": 0.027498611681180517,
+          "silence_amplitude_fs": 1.343565121622986e-05,
+          "raw_dac_to_mic_gain": 0.4399777868988883,
+          "equivalent_id_to_scaled_err_gain": 0.054997223362361035,
+          "tone_to_silence_db": 66.221040939966,
+          "window": {
+            "peak_fs": 0.08244848251342773,
+            "rms_fs": 0.025241557546686666,
+            "clipped_samples": 0
+          }
+        },
+        "1000": {
+          "raw_mic_amplitude_fs": 0.008048598951881383,
+          "silence_amplitude_fs": 0.00021433588876950898,
+          "raw_dac_to_mic_gain": 0.12877758323010213,
+          "equivalent_id_to_scaled_err_gain": 0.016097197903762767,
+          "tone_to_silence_db": 31.492507832477244,
+          "window": {
+            "peak_fs": 0.06539618968963623,
+            "rms_fs": 0.01714397387869791,
+            "clipped_samples": 0
+          }
+        }
+      }
+    },
+    "right": {
+      "whole_capture": {
+        "peak_fs": 0.9072613716125488,
+        "rms_fs": 0.34761203707262767,
+        "clipped_samples": 0
+      },
+      "tones": {
+        "200": {
+          "raw_mic_amplitude_fs": 0.8528405697914639,
+          "silence_amplitude_fs": 0.000774124118188674,
+          "raw_dac_to_mic_gain": 13.645449116663423,
+          "equivalent_id_to_scaled_err_gain": 1.7056811395829279,
+          "tone_to_silence_db": 60.841145066746364,
+          "window": {
+            "peak_fs": 0.9072613716125488,
+            "rms_fs": 0.6033093510370748,
+            "clipped_samples": 0
+          }
+        },
+        "300": {
+          "raw_mic_amplitude_fs": 0.6989534336264749,
+          "silence_amplitude_fs": 0.0004448345484979361,
+          "raw_dac_to_mic_gain": 11.183254938023598,
+          "equivalent_id_to_scaled_err_gain": 1.3979068672529498,
+          "tone_to_silence_db": 63.9249946586266,
+          "window": {
+            "peak_fs": 0.7473529577255249,
+            "rms_fs": 0.49448391502757916,
+            "clipped_samples": 0
+          }
+        },
+        "440": {
+          "raw_mic_amplitude_fs": 0.539918840214999,
+          "silence_amplitude_fs": 0.0003268193289295659,
+          "raw_dac_to_mic_gain": 8.638701443439984,
+          "equivalent_id_to_scaled_err_gain": 1.079837680429998,
+          "tone_to_silence_db": 64.36041496667342,
+          "window": {
+            "peak_fs": 0.583281397819519,
+            "rms_fs": 0.38206949371044624,
+            "clipped_samples": 0
+          }
+        },
+        "500": {
+          "raw_mic_amplitude_fs": 0.5181758861345888,
+          "silence_amplitude_fs": 5.226504984396113e-05,
+          "raw_dac_to_mic_gain": 8.29081417815342,
+          "equivalent_id_to_scaled_err_gain": 1.0363517722691775,
+          "tone_to_silence_db": 79.925316597126,
+          "window": {
+            "peak_fs": 0.5614109039306641,
+            "rms_fs": 0.36668658043609936,
+            "clipped_samples": 0
+          }
+        },
+        "600": {
+          "raw_mic_amplitude_fs": 0.4902707657797683,
+          "silence_amplitude_fs": 0.00029334474275373576,
+          "raw_dac_to_mic_gain": 7.844332252476293,
+          "equivalent_id_to_scaled_err_gain": 0.9805415315595366,
+          "tone_to_silence_db": 64.46115376560404,
+          "window": {
+            "peak_fs": 0.537407636642456,
+            "rms_fs": 0.34695897074258697,
+            "clipped_samples": 0
+          }
+        },
+        "700": {
+          "raw_mic_amplitude_fs": 0.47465016295602336,
+          "silence_amplitude_fs": 0.0001096726304415301,
+          "raw_dac_to_mic_gain": 7.594402607296374,
+          "equivalent_id_to_scaled_err_gain": 0.9493003259120467,
+          "tone_to_silence_db": 72.72550748772994,
+          "window": {
+            "peak_fs": 0.5464134216308594,
+            "rms_fs": 0.33604394816628574,
+            "clipped_samples": 0
+          }
+        },
+        "800": {
+          "raw_mic_amplitude_fs": 0.48102350424026413,
+          "silence_amplitude_fs": 7.936455816397055e-05,
+          "raw_dac_to_mic_gain": 7.696376067844226,
+          "equivalent_id_to_scaled_err_gain": 0.9620470084805283,
+          "tone_to_silence_db": 75.65079390020833,
+          "window": {
+            "peak_fs": 0.5238387584686279,
+            "rms_fs": 0.34040436198707447,
+            "clipped_samples": 0
+          }
+        },
+        "1000": {
+          "raw_mic_amplitude_fs": 0.43414247188968497,
+          "silence_amplitude_fs": 0.0001610633011517723,
+          "raw_dac_to_mic_gain": 6.9462795502349595,
+          "equivalent_id_to_scaled_err_gain": 0.8682849437793699,
+          "tone_to_silence_db": 68.61271357069812,
+          "window": {
+            "peak_fs": 0.4791839122772217,
+            "rms_fs": 0.3072889629076696,
+            "clipped_samples": 0
+          }
+        }
+      }
+    }
+  },
+  "identifications": {
+    "id_1": {
+      "taps": 750,
+      "max_abs_tap": 0.6419390439987183,
+      "saturated_taps": 0,
+      "response_magnitude": {
+        "200": 1.693821674638463,
+        "300": 1.462151857048431,
+        "440": 1.0672217871777703,
+        "500": 1.0342189984160026,
+        "600": 0.9682906345835947,
+        "700": 0.9784588191978498,
+        "800": 0.9423393107904828,
+        "1000": 0.8581412216259602
+      },
+      "left": {
+        "whole_capture": {
+          "peak_fs": 0.39821934700012207,
+          "rms_fs": 0.01783778966470934,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.39821934700012207,
+          "rms_fs": 0.017877821878618673,
+          "clipped_samples": 0
+        }
+      },
+      "right": {
+        "whole_capture": {
+          "peak_fs": 0.6040389537811279,
+          "rms_fs": 0.13103747111536715,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.6040389537811279,
+          "rms_fs": 0.14916932493770718,
+          "clipped_samples": 0
+        }
+      }
+    },
+    "id_2": {
+      "taps": 750,
+      "max_abs_tap": 0.6431939601898193,
+      "saturated_taps": 0,
+      "response_magnitude": {
+        "200": 1.6991512864766605,
+        "300": 1.4340682578875628,
+        "440": 1.0991302058912045,
+        "500": 1.0457474390324388,
+        "600": 0.985500066584161,
+        "700": 0.9652491367284859,
+        "800": 0.9405234646622923,
+        "1000": 0.8671339222759329
+      },
+      "left": {
+        "whole_capture": {
+          "peak_fs": 0.08959901332855225,
+          "rms_fs": 0.017588930698125914,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.08959901332855225,
+          "rms_fs": 0.017477181717733953,
+          "clipped_samples": 0
+        }
+      },
+      "right": {
+        "whole_capture": {
+          "peak_fs": 0.6097882986068726,
+          "rms_fs": 0.1310196254387875,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.6097882986068726,
+          "rms_fs": 0.14914568334518027,
+          "clipped_samples": 0
+        }
+      }
+    },
+    "id_3": {
+      "taps": 750,
+      "max_abs_tap": 0.6431125402450562,
+      "saturated_taps": 0,
+      "response_magnitude": {
+        "200": 1.7272858338217232,
+        "300": 1.4281709694559535,
+        "440": 1.0837582191620987,
+        "500": 1.0367592675573643,
+        "600": 0.9733857808074343,
+        "700": 0.9604947265370497,
+        "800": 0.9449921163680521,
+        "1000": 0.8515239465100712
+      },
+      "left": {
+        "whole_capture": {
+          "peak_fs": 0.22060394287109375,
+          "rms_fs": 0.018191076810728755,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.22060394287109375,
+          "rms_fs": 0.018238068458632573,
+          "clipped_samples": 0
+        }
+      },
+      "right": {
+        "whole_capture": {
+          "peak_fs": 0.6295288801193237,
+          "rms_fs": 0.13107160093476125,
+          "clipped_samples": 0
+        },
+        "identification_window": {
+          "peak_fs": 0.6295288801193237,
+          "rms_fs": 0.14919700363299251,
+          "clipped_samples": 0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "pairwise_tap_correlation": {
+      "id_1_id_2": 0.9995794244259267,
+      "id_1_id_3": 0.9995746150371286,
+      "id_2_id_3": 0.9995342922303934
+    },
+    "200": {
+      "measured_effective_gain": 1.7056811395829279,
+      "shat_median_magnitude": 1.6991512864766605,
+      "shat_min_magnitude": 1.693821674638463,
+      "shat_max_magnitude": 1.7272858338217232,
+      "measured_over_shat_median_db": 0.03331597322452833
+    },
+    "300": {
+      "measured_effective_gain": 1.3979068672529498,
+      "shat_median_magnitude": 1.4340682578875628,
+      "shat_min_magnitude": 1.4281709694559535,
+      "shat_max_magnitude": 1.462151857048431,
+      "measured_over_shat_median_db": -0.2218316945816998
+    },
+    "440": {
+      "measured_effective_gain": 1.079837680429998,
+      "shat_median_magnitude": 1.0837582191620987,
+      "shat_min_magnitude": 1.0672217871777703,
+      "shat_max_magnitude": 1.0991302058912045,
+      "measured_over_shat_median_db": -0.03147852519675792
+    },
+    "500": {
+      "measured_effective_gain": 1.0363517722691775,
+      "shat_median_magnitude": 1.0367592675573643,
+      "shat_min_magnitude": 1.0342189984160026,
+      "shat_max_magnitude": 1.0457474390324388,
+      "measured_over_shat_median_db": -0.0034146353753459723
+    },
+    "600": {
+      "measured_effective_gain": 0.9805415315595366,
+      "shat_median_magnitude": 0.9733857808074343,
+      "shat_min_magnitude": 0.9682906345835947,
+      "shat_max_magnitude": 0.985500066584161,
+      "measured_over_shat_median_db": 0.06361990928652499
+    },
+    "700": {
+      "measured_effective_gain": 0.9493003259120467,
+      "shat_median_magnitude": 0.9652491367284859,
+      "shat_min_magnitude": 0.9604947265370497,
+      "shat_max_magnitude": 0.9784588191978498,
+      "measured_over_shat_median_db": -0.14471583819837008
+    },
+    "800": {
+      "measured_effective_gain": 0.9620470084805283,
+      "shat_median_magnitude": 0.9423393107904828,
+      "shat_min_magnitude": 0.9405234646622923,
+      "shat_max_magnitude": 0.9449921163680521,
+      "measured_over_shat_median_db": 0.17977969754528286
+    },
+    "1000": {
+      "measured_effective_gain": 0.8682849437793699,
+      "shat_median_magnitude": 0.8581412216259602,
+      "shat_min_magnitude": 0.8515239465100712,
+      "shat_max_magnitude": 0.8671339222759329,
+      "measured_over_shat_median_db": 0.1020701224484647
+    }
+  },
+  "background": {
+    "left": {
+      "peak_fs": 0.07058155536651611,
+      "rms_fs": 0.018723719878965834,
+      "clipped_samples": 0
+    },
+    "right": {
+      "peak_fs": 0.09300076961517334,
+      "rms_fs": 0.016600994119252567,
+      "clipped_samples": 0
+    }
+  }
+}

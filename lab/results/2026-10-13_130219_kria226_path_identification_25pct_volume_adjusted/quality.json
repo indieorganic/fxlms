@@ -1,0 +1,74 @@
+{
+  "channels": {
+    "left": {
+      "background": {
+        "frames": 72000,
+        "peak_fraction": 0.11652779579162598,
+        "rms_fraction": 0.017225366391011566,
+        "clipped_samples": 0
+      },
+      "capture": {
+        "frames": 624000,
+        "peak_fraction": 0.6659731864929199,
+        "rms_fraction": 0.11744455718992271,
+        "clipped_samples": 0
+      },
+      "before": {
+        "frames": 72000,
+        "peak_fraction": 0.12898790836334229,
+        "rms_fraction": 0.017421901224671577,
+        "clipped_samples": 0
+      },
+      "identification": {
+        "frames": 480000,
+        "peak_fraction": 0.6659731864929199,
+        "rms_fraction": 0.1335960041076903,
+        "clipped_samples": 0
+      },
+      "after": {
+        "frames": 72000,
+        "peak_fraction": 0.3761523962020874,
+        "rms_fraction": 0.01586831385997494,
+        "clipped_samples": 0
+      }
+    },
+    "right": {
+      "background": {
+        "frames": 72000,
+        "peak_fraction": 0.11764037609100342,
+        "rms_fraction": 0.01780705022767648,
+        "clipped_samples": 0
+      },
+      "capture": {
+        "frames": 624000,
+        "peak_fraction": 0.6655153036117554,
+        "rms_fraction": 0.11739348607833827,
+        "clipped_samples": 0
+      },
+      "before": {
+        "frames": 72000,
+        "peak_fraction": 0.12997114658355713,
+        "rms_fraction": 0.017991812385695048,
+        "clipped_samples": 0
+      },
+      "identification": {
+        "frames": 480000,
+        "peak_fraction": 0.6655153036117554,
+        "rms_fraction": 0.13352723458723298,
+        "clipped_samples": 0
+      },
+      "after": {
+        "frames": 72000,
+        "peak_fraction": 0.3753538131713867,
+        "rms_fraction": 0.015815935478761322,
+        "clipped_samples": 0
+      }
+    }
+  },
+  "shat": {
+    "taps": 750,
+    "nonzero_taps": 750
+  },
+  "transport_ok": true,
+  "unclipped": true
+}

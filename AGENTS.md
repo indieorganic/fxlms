@@ -38,6 +38,97 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
+**Current anc-engine improvement, FXE2 (2026-10-14):** The separate app
+`kr260_axil_dma_engine2` is loaded on **192.168.2.226**, with tool
+`~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
+rediscover after reload). It uses Q24 weights, runtime mu, gain/polarity-aware
+SHAT loading/readback, and independent raw-error growth/peak/high-frequency
+protection with a latched DAC mute. Modes remain FxLMS=2, Aurras=5, engine=6.
+Engine commands now require FXE2 plus `--engine-id-gain` and
+`--engine-id-err-gain`; defaults remain silent (`-g 0`). Use the old tool with
+the retained FXE1 app. Full interface, examples and limits:
+`docs/anc_engine_fxe2.md`. Evidence: `lab/results/2026-10-14_anc_engine2/`.
+Bundle: `kr260_dma/fpga/app_axil_dma_engine2/`; XSA:
+`kr260_dma/fpga/kr260_axil_dma_engine2_top.xsa`. Bitstream SHA-256:
+`7fa9cb52bebb7cd50a44423271d001799deb0cd2ffc4fd75ca52fb3d15f52711`.
+Vivado timing passed (setup 1.687 ns, hold 0.011 ns); full unit suite,
+recorded-input C/RTL replay, on-device compile, bit-exact Phase4, silent
+three-core captures and 30-second engine capture passed. The first candidate
+failed Phase4 because a coefficient-address filter was accidentally placed
+on the register-block output; the corrected image above passed. The build
+script now writes the engine2 XSA; copy its implementation `.bin` into the
+separate engine2 bundle and verify hashes. Do not overwrite the FXE1 bundle.
+Corrected-volume bounded trials at verified 75% host master achieved **32.32 dB
+at 200 Hz and 25.29 dB at 500 Hz** tone reduction (total error RMS reductions
+11.29/1.98 dB), without clipping, guard trips or transport faults. Tone levels
+recovered within 0.04 dB when ANC stopped. Evidence and repeat scripts:
+`lab/results/2026-10-14_anc_engine2_75pct/`. Recorded-input C replay matched all
+final core/update/weight diagnostics exactly. Earlier FXE2 acoustic trials had
+host master raw 62/65536 (displayed 0%) and are invalid for acoustic comparison;
+these are retained in the parent FXE2 evidence directory. Explicitly check
+`pactl get-sink-volume`: raw 62 is not 62%. Do not generalize these two-tone
+results to broadband. Board/host playback are off; host master remains 75%.
+
+**Previous third-core image, anc-engine (2026-10-14):** The previous combined image is **FXE1**
+(`0x46584531`), adding `CW_MODE=6` beside FxLMS (2) and Aurras (5). It ports
+anc-engine's normalized/differenced Q15 FxLMS with Q14 weights, watchdog and
+supervisor to RTL, extended to 1024/750 taps at 24 kHz. The filtered-x accumulator
+is 64-bit and gradient shift is 34 (step divided by 32 for the longer filter).
+Use `engine-live` / `engine-record` with a measured 750-word Q1.23 SHAT file;
+input/path words are truncated to Q15 internally. Both require FXE1. Diagnostics
+are appended as `engine_*` marker fields. The engine subtracts the gradient,
+so check its physical output polarity separately from legacy FxLMS.
+The app `kr260_axil_dma_engine` is deployed on **192.168.2.226**, with tool
+`~/kr260_axil_dma/engine_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
+rediscover after reload). Bundle: `kr260_dma/fpga/app_axil_dma_engine/`;
+XSA: `kr260_dma/fpga/kr260_axil_dma_engine_top.xsa`. Bitstream SHA-256:
+`af9a6ed91cac9429ca2b5aa36d0c84110490c7b0cc7c995dc833b7368a782b80`.
+Vivado 2024.2 timing passed (setup 1.417 ns, hold 0.010 ns), independent
+configured-C/RTL comparisons and all Xcelium units passed. On-device compile,
+selftest, clock-check, bit-exact 48,000-sample Phase4, all three live-record
+modes, and 30-second engine DDR capture passed with zero live faults/overflow.
+The 24-second engine interval processed 576009 samples with zero saturation,
+weight clamps, watchdog trips or supervisor resets at zero speaker gain.
+Acoustic validation status is recorded in `lab/results/2026-10-14_anc_engine_port/`.
+The initial physical engine trial at +0.25 output gain **failed**: error AC
+RMS rose 31.10 dB, dominated near 11.2 kHz, with 24846 clipped raw error samples.
+The upstream watchdog did not trip; zero internal saturation does not mean
+the physical error ADC is unclipped. Final engine commands default to zero
+output gain. Do not treat the failed +0.25 configuration as an accepted ANC
+setting. Same-session FxLMS reduced AC RMS by 1.12 dB; Aurras delay-only raised
+it by 1.61 dB. The board was left muted with ANC/host playback stopped.
+Build/usage, deliberate port differences and comparison limitations:
+`lab/guides/ANC_ENGINE_COMPARISON.md`. Do not infer acoustic performance from
+the upstream synthetic benchmarks or the port's synthetic tuning test.
+
+**anc-engine review (2026-10-14, after the 75% host-volume tone sweep):**
+Recorded-input C replay exactly matches final board telemetry/sample counts
+at all nine tones. Q14 per-update rounding creates an adaptation dead zone:
+at 200 Hz all ~295 million candidate updates round to zero. Supervisor resets
+also occurred at 300/700/900 Hz (10/11/2), despite zero DAC output. An isolated
+Q24-weight prototype preserves nominal mu and passes a 24,000-frame RTL/C
+comparison at the same 2059 clocks/sample. Modeled cancellation improves,
+but this is **not a built/deployed or acoustically accepted change**. Production
+RTL/tool/image remain unchanged. Review, protection/path-model findings and
+next steps: `docs/anc_engine_port_review.md`; reproduction and prototype:
+`lab/results/2026-10-14_anc_engine_review/`.
+
+**Aurras fixed-filter comparison (2026-10-14):** The combined design now
+also supports `CW_MODE=5`, a second live core implementing an adapted
+Aurras delayed/inverted fixed FIR with 750 Q1.23 taps. It is not adaptive
+FxLMS and does not use the error mic for coefficient updates. Use the
+`kr260_anc_tool` commands `aurras-live` or `aurras-record` with a 750-line
+IR file; do not feed it an FxLMS `shat` as its FIR. The new image identifies
+as `FXA1` (`0x46584131`) and is deployed separately on 192.168.2.226 as
+`kr260_axil_dma_aurras`, tool at
+`~/kr260_axil_dma/aurras_test/kr260_anc_tool`. The tool rejects Aurras
+commands on older `FXL1` images. Build and use notes:
+`lab/guides/AURRAS_COMPARISON.md`; board evidence and initial acoustic
+comparison: `lab/results/2026-10-14_aurras_port/`. FxLMS Phase4 remains
+bit-exact on the new image. The initial Aurras fixed-delay trials raised
+overall error-mic RMS at both output polarities, so treat it as a comparison
+baseline, not a proven ANC improvement.
+
 **Live-mode shutdown fix (built 2026-10-05; deployed 2026-10-06):**
 `kr260_dma/fpga/app_axil_dma_drain/kr260_axil_dma_top.bit.bin` has SHA-256
 `d8a4d7ed9f76cecffa1e1303a97af0e1acda950513ea54d779d5a1d175f2ca03`.

@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "core": "aurras",
+      "error_ac_rms_reduction_db": -1.6104151655724785,
+      "early_reduction_db": -1.8181892169123224,
+      "reference_change_db": -0.04115187068502655,
+      "error_reference_normalized_reduction_db": -1.651567036257505,
+      "band_180_1000_reduction_db": -0.16816959656682962,
+      "raw_error_clipped_samples": 0,
+      "late_error_dominant_hz": 263.671875,
+      "anc_error_clipped_fraction": 0.0,
+      "output_gain_q23": 4194304,
+      "telemetry": {}
+    },
+    {
+      "core": "fxlms",
+      "error_ac_rms_reduction_db": 1.1226916725556182,
+      "early_reduction_db": 0.4319995243779581,
+      "reference_change_db": -0.08370327356833557,
+      "error_reference_normalized_reduction_db": 1.0389883989872826,
+      "band_180_1000_reduction_db": 3.382218669728071,
+      "raw_error_clipped_samples": 0,
+      "late_error_dominant_hz": 263.671875,
+      "anc_error_clipped_fraction": 0.0,
+      "output_gain_q23": -2097152,
+      "telemetry": {}
+    },
+    {
+      "core": "engine",
+      "error_ac_rms_reduction_db": -31.096818388469096,
+      "early_reduction_db": -30.057341880765094,
+      "reference_change_db": 0.025515902031046388,
+      "error_reference_normalized_reduction_db": -31.07130248643805,
+      "band_180_1000_reduction_db": -6.353595962447044,
+      "raw_error_clipped_samples": 24846,
+      "late_error_dominant_hz": 11197.265625,
+      "anc_error_clipped_fraction": 0.07394510812306923,
+      "output_gain_q23": 2097152,
+      "telemetry": {
+        "engine_sat_out": 0,
+        "engine_sat_aux": 0,
+        "engine_w_clamps": 0,
+        "engine_wd_trips": 0,
+        "engine_wd_muted": 0,
+        "engine_fxd_pow": 4233691,
+        "engine_x_pow": 100260,
+        "engine_e_pow": 65585815,
+        "engine_norm_shift": 1,
+        "engine_sup_trips": 0,
+        "engine_y_pow": 3347401,
+        "engine_samples": 336006
+      }
+    }
+  ],
+  "note": "Sequential exploratory trials, different output gains/polarities as listed. Same source file and mic gains; no repeated-trial confidence interval. Aurras uses the simple fixed-delay filter. The initial engine trial clipped the error ADC and is a failed acoustic test, not a valid attenuation benchmark."
+}

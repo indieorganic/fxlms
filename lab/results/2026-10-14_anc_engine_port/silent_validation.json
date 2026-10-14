@@ -1,0 +1,17 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_engine",
+  "frames": 168000,
+  "anc_first_frame": 72003,
+  "anc_last_frame": 96004,
+  "output_gain_q23": 0,
+  "live_faults": 0,
+  "record_overflow": 0,
+  "phase4": "bit-exact PASS",
+  "fxlms_marker_compatibility": "PASS",
+  "aurras_capture": "PASS",
+  "engine_30s_frames": 720000,
+  "engine_30s_samples": 576009,
+  "engine_live": "PASS",
+  "status": "silent mode-6 transport check passed; no acoustic attenuation measured"
+}

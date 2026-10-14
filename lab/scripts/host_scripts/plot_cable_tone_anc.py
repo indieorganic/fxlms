@@ -42,11 +42,13 @@ def load_wav(path):
 
 def load_markers(path, rate, length):
     values = {}
+    required = ("sample_rate", "frames", "anc_first_frame", "anc_last_frame")
     for line in path.read_text().splitlines():
         if "=" in line:
             key, value = line.split("=", 1)
-            values[key.strip()] = int(value.strip())
-    required = ("sample_rate", "frames", "anc_first_frame", "anc_last_frame")
+            # Alternative cores add algorithm names and diagnostic counters.
+            if key.strip() in required:
+                values[key.strip()] = int(value.strip())
     if any(key not in values for key in required):
         raise ValueError(f"missing required marker fields in {path}")
     start, stop = values["anc_first_frame"], values["anc_last_frame"]

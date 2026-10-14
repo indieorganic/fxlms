@@ -1,0 +1,26 @@
+{
+  "app": "kr260_axil_dma_engine",
+  "version": "FXE1",
+  "vivado": "2024.2",
+  "bitstream_sha256": "af9a6ed91cac9429ca2b5aa36d0c84110490c7b0cc7c995dc833b7368a782b80",
+  "xsa_sha256": "2e4b7c2076ec995b74b1a516acfa4f3c6666f92b2fef9216b2c52e9df2b7c663",
+  "setup_wns_ns": 1.417,
+  "hold_whs_ns": 0.01,
+  "controller_taps": 1024,
+  "secondary_taps": 750,
+  "sample_rate": 24000,
+  "gradient_shift": 34,
+  "sources_sha256": {
+    "kr260_dma/fpga/rtl/anc_engine_core.sv": "a617da9d14d667a5362e930c8e110f51e5df632efa9d042a5a59ed1cc7ebab88",
+    "kr260_dma/fpga/rtl/kr260_axil_dma_top.sv": "ff8cdf9d5177e77d0d70c8ec6e88597142df36eba603d43a331966607b5d1bac",
+    "kr260_dma/fpga/rtl/kr260_axil_regs.sv": "f35f46ec2738576eccd6a45816b9301898863186edc5614cee19c4e38411cb2a",
+    "kr260_dma/sw/kr260_anc_tool.c": "2e4ba3513e42d6248cedb3345753c7c98b84e32091b0e9b7441a9b5b8cf47162",
+    "kr260_dma/fpga/build_axil_dma_record.tcl": "9f7f5c66d886bdfb411b7e40e84849c2a46b553c85ee56a72c5c4d6b68919afe"
+  },
+  "utilization": {
+    "clb_luts": 16450,
+    "block_ram_tiles": 16,
+    "dsps": 34
+  },
+  "tool_note": "Final on-board tool defaults engine-live/engine-record to zero output after the failed acoustic trial; RTL image unchanged."
+}

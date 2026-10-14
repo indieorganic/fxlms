@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "nine-tone final board telemetry and sample counts match C replay",
+    "200 Hz Q14 increments all zero",
+    "two RTL/C 24000-frame comparisons pass outputs, telemetry and weights at 2059 clocks",
+    "four recorded-background models reduce error without modeled clipping/limiting or watchdog/supervisor trips",
+    "Python syntax"
+  ],
+  "source_sha256": {
+    "kr260_dma/fpga/rtl/anc_engine_core.sv": "a617da9d14d667a5362e930c8e110f51e5df632efa9d042a5a59ed1cc7ebab88",
+    "third_party/anc-engine/anc_core.c": "889c7256bd361e2642934530474e7d10a8aa69be532bc34829f5c571b2096843",
+    "third_party/anc-engine/anc_core.h": "2b93ac670fc1763267d4ab67e0275905391c3eee941449119d9f7ca88792d8eb",
+    "lab/results/2026-10-14_three_core_tone_sweep_75pct/fresh_id_shat.hex": "6645b5b295fa494ae0cda1a53941d30ffbf67953337b5d6ee4af98e39198bf63",
+    "lab/results/2026-10-14_anc_engine_review/anc_engine_q24_prototype.sv": "98b489ef54d1f8447d36b8227778e5200b2b7b58c3250eb4004d448155b30af8",
+    "lab/results/2026-10-14_anc_engine_review/replay.c": "69c2e22fc0f738ca4e5459838b68c20fb15bc7c1087e186360320ec815bab4b5",
+    "lab/results/2026-10-14_anc_engine_review/review.py": "3a36850dc1a812c9d6e34b5d038f2d7410ecfa3b5ec4be6a2a4865029a9938e8",
+    "lab/results/2026-10-14_anc_engine_review/closed_loop.py": "a87a52374bce130cbb0a0d29c42ef41ab74096f1de2ffc10bd6e2cf77991313d",
+    "lab/results/2026-10-14_anc_engine_review/rtl_replay.py": "e597dfa658b68b0817ec8c227521f4f5058fb9b64df0b5bb29c93e63ac059c71"
+  },
+  "hardware_acceptance": false,
+  "production_rtl_modified": false,
+  "prototype_synthesized": false,
+  "limitations": "Model results are not acoustic attenuation. RTL replay covers 1 s at 200 Hz, not a full candidate safety regression."
+}

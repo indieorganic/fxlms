@@ -1,0 +1,82 @@
+{
+  "host": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/ref_check_20261014_093821",
+  "tone_hz": 440,
+  "host_peak_fs": 0.06,
+  "speaker_volume_changed": true,
+  "requested_host_volume": "75%",
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "mute_before": "Mute: no",
+  "volume_during": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "controls_after": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "measurements": {
+    "left": {
+      "quiet_before": {
+        "ac_rms_fs": 0.00998378090648275,
+        "peak_fs": 0.03704345226287842,
+        "tone_rms_fs": 0.00013539329584699735,
+        "hum_60hz_rms_fs": 0.005124915114539588,
+        "dominant_hz": 60.0,
+        "clipped_samples": 0
+      },
+      "tone_440hz": {
+        "ac_rms_fs": 0.01402353016991284,
+        "peak_fs": 0.04577291011810303,
+        "tone_rms_fs": 0.01203109163346414,
+        "hum_60hz_rms_fs": 0.005108397051863095,
+        "dominant_hz": 440.0,
+        "clipped_samples": 0
+      },
+      "quiet_after": {
+        "ac_rms_fs": 0.00844000991283496,
+        "peak_fs": 0.03083038330078125,
+        "tone_rms_fs": 0.00014162191838246933,
+        "hum_60hz_rms_fs": 0.0051259539049,
+        "dominant_hz": 60.0,
+        "clipped_samples": 0
+      },
+      "tone_on_vs_before_db": 38.97415748530931
+    },
+    "right": {
+      "quiet_before": {
+        "ac_rms_fs": 0.012947658200030238,
+        "peak_fs": 0.2112342119216919,
+        "tone_rms_fs": 0.000592538871441583,
+        "hum_60hz_rms_fs": 0.001422787186509884,
+        "dominant_hz": 261.0,
+        "clipped_samples": 0
+      },
+      "tone_440hz": {
+        "ac_rms_fs": 0.07048634314396303,
+        "peak_fs": 0.27797794342041016,
+        "tone_rms_fs": 0.07010059501333946,
+        "hum_60hz_rms_fs": 0.001470836473988169,
+        "dominant_hz": 440.0,
+        "clipped_samples": 0
+      },
+      "quiet_after": {
+        "ac_rms_fs": 0.012772437229371844,
+        "peak_fs": 0.1929110288619995,
+        "tone_rms_fs": 0.0007386041249443809,
+        "hum_60hz_rms_fs": 0.0015505540102065242,
+        "dominant_hz": 261.0,
+        "clipped_samples": 0
+      },
+      "tone_on_vs_before_db": 41.46009716564998
+    }
+  },
+  "host_monitor": {
+    "ac_rms_fs": 0.04244095596599712,
+    "peak_fs": 0.060028076171875,
+    "tone_rms_fs": 0.04244093680879165,
+    "hum_60hz_rms_fs": 2.916377838996821e-07,
+    "dominant_hz": 440.0,
+    "clipped_samples": 0
+  },
+  "volume_after": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00"
+}

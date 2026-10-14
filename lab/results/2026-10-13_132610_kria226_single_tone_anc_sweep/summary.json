@@ -1,0 +1,596 @@
+{
+  "board": "192.168.2.226",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "host_tone_peak_fraction": 0.06,
+  "host_tone_duration_s": 30,
+  "anc_seconds": 12,
+  "capture_seconds": 18,
+  "output_gain_q23": -2097152,
+  "input_gains": {
+    "ref": 0.5,
+    "err": 0.5
+  },
+  "shat_source": "/data/fxlms/lab/results/2026-10-13_130219_kria226_path_identification_25pct_volume_adjusted/id_1_shat.hex",
+  "shat_sha256": "724be2f8424f835e1b71bbd3ffdd4046cadc647bede54bd57caaa1a9fc38849d",
+  "frequencies_hz": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+  ],
+  "trials": [
+    {
+      "frequency_hz": 200,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72004,
+        "anc_last_frame": 360008
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.025495539127479636,
+          "tone_amplitude_fs": 0.023239556812998847,
+          "peak_fs": 0.09495508670806885,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.023710803030938903,
+          "tone_amplitude_fs": 0.02427103040813569,
+          "peak_fs": 0.1833890676498413,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.02498454873725735,
+            "tone_amplitude_fs": 0.024715309273640497
+          },
+          "on_late": {
+            "ac_rms_fs": 0.02434394054511809,
+            "tone_amplitude_fs": 0.024650510812393
+          },
+          "off_after": {
+            "ac_rms_fs": 0.024304299538583082,
+            "tone_amplitude_fs": 0.0245285285219401
+          },
+          "peak_fs": 0.10505664348602295,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.02146647626444726,
+            "tone_amplitude_fs": 0.023931572132039298
+          },
+          "on_late": {
+            "ac_rms_fs": 0.01234975475240033,
+            "tone_amplitude_fs": 0.001516964157429353
+          },
+          "off_after": {
+            "ac_rms_fs": 0.02140563676550624,
+            "tone_amplitude_fs": 0.024690665949692443
+          },
+          "peak_fs": 0.12987709045410156,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 23.959918202004754,
+      "error_ac_rms_reduction_db": 4.802048546608143,
+      "error_post_vs_pre_tone_db": 0.27123148372518757,
+      "reference_tone_change_db": 0.022802522286820563,
+      "off_window_channel_correlation": 0.5987291301158927,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 300,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360008
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.030760229837982843,
+          "tone_amplitude_fs": 0.03339895312185943,
+          "peak_fs": 0.10734057426452637,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.082682811798907,
+          "tone_amplitude_fs": 0.11134042336347633,
+          "peak_fs": 0.17548072338104248,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.030247165668453223,
+            "tone_amplitude_fs": 0.03508222576135655
+          },
+          "on_late": {
+            "ac_rms_fs": 0.029484011463000465,
+            "tone_amplitude_fs": 0.034246539419300344
+          },
+          "off_after": {
+            "ac_rms_fs": 0.030661635691052846,
+            "tone_amplitude_fs": 0.03604947499826368
+          },
+          "peak_fs": 0.11518669128417969,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.08301774279074947,
+            "tone_amplitude_fs": 0.11598117228875025
+          },
+          "on_late": {
+            "ac_rms_fs": 0.01376877510092306,
+            "tone_amplitude_fs": 0.0028476630486388523
+          },
+          "off_after": {
+            "ac_rms_fs": 0.08036729709846427,
+            "tone_amplitude_fs": 0.11215483666705155
+          },
+          "peak_fs": 0.2256450653076172,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 32.19797788476413,
+      "error_ac_rms_reduction_db": 15.605512294669172,
+      "error_post_vs_pre_tone_db": -0.2913897373436896,
+      "reference_tone_change_db": 0.20940892018213683,
+      "off_window_channel_correlation": 0.22056907314935356,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 400,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360008
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.03805095599241812,
+          "tone_amplitude_fs": 0.043877959564912465,
+          "peak_fs": 0.13396811485290527,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.0723725400618817,
+          "tone_amplitude_fs": 0.09636865223852527,
+          "peak_fs": 0.20101964473724365,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.03599783618281086,
+            "tone_amplitude_fs": 0.04430414609223569
+          },
+          "on_late": {
+            "ac_rms_fs": 0.03615561745830154,
+            "tone_amplitude_fs": 0.04494721362826527
+          },
+          "off_after": {
+            "ac_rms_fs": 0.035812476340039714,
+            "tone_amplitude_fs": 0.04429298829960259
+          },
+          "peak_fs": 0.12958228588104248,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.06701327630434062,
+            "tone_amplitude_fs": 0.09289280873036491
+          },
+          "on_late": {
+            "ac_rms_fs": 0.012749479474061711,
+            "tone_amplitude_fs": 0.0015252885899269056
+          },
+          "off_after": {
+            "ac_rms_fs": 0.06692161831152078,
+            "tone_amplitude_fs": 0.09291356996521533
+          },
+          "peak_fs": 0.18635070323944092,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 35.69260146050008,
+      "error_ac_rms_reduction_db": 14.413367943698868,
+      "error_post_vs_pre_tone_db": 0.0019410506429003854,
+      "reference_tone_change_db": -0.12516807195402407,
+      "off_window_channel_correlation": -0.0311705066587419,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 500,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360007
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.02242720351713057,
+          "tone_amplitude_fs": 0.014821541915815284,
+          "peak_fs": 0.09260284900665283,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.038710955510838696,
+          "tone_amplitude_fs": 0.04874078919982511,
+          "peak_fs": 0.20098412036895752,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.020732849143981054,
+            "tone_amplitude_fs": 0.015839516736558014
+          },
+          "on_late": {
+            "ac_rms_fs": 0.02013479510494377,
+            "tone_amplitude_fs": 0.01575933114282635
+          },
+          "off_after": {
+            "ac_rms_fs": 0.020665567288923013,
+            "tone_amplitude_fs": 0.016745762469143166
+          },
+          "peak_fs": 0.10595834255218506,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.038914694232031366,
+            "tone_amplitude_fs": 0.05193588438582807
+          },
+          "on_late": {
+            "ac_rms_fs": 0.013999358945295946,
+            "tone_amplitude_fs": 0.009572166071877317
+          },
+          "off_after": {
+            "ac_rms_fs": 0.03870011614303742,
+            "tone_amplitude_fs": 0.051829400688120045
+          },
+          "peak_fs": 0.12810564041137695,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 14.689146131737301,
+      "error_ac_rms_reduction_db": 8.880109466674899,
+      "error_post_vs_pre_tone_db": -0.017826886333963857,
+      "reference_tone_change_db": 0.04408291817314386,
+      "off_window_channel_correlation": -0.09878744466454611,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 600,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360007
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.02263175833593336,
+          "tone_amplitude_fs": 0.0172812948357346,
+          "peak_fs": 0.0827704668045044,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.031080150309133373,
+          "tone_amplitude_fs": 0.03667932678947719,
+          "peak_fs": 0.16324758529663086,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.02032866623659955,
+            "tone_amplitude_fs": 0.01593787289022626
+          },
+          "on_late": {
+            "ac_rms_fs": 0.02264983058988576,
+            "tone_amplitude_fs": 0.020984574928310393
+          },
+          "off_after": {
+            "ac_rms_fs": 0.022947785552302896,
+            "tone_amplitude_fs": 0.021260294764964386
+          },
+          "peak_fs": 0.09301948547363281,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.029492191580049957,
+            "tone_amplitude_fs": 0.037535198941328535
+          },
+          "on_late": {
+            "ac_rms_fs": 0.012514182914390954,
+            "tone_amplitude_fs": 0.0016609073792542856
+          },
+          "off_after": {
+            "ac_rms_fs": 0.027522114623690565,
+            "tone_amplitude_fs": 0.034524812598027574
+          },
+          "peak_fs": 0.14521849155426025,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 27.081866147877705,
+      "error_ac_rms_reduction_db": 7.446090956338013,
+      "error_post_vs_pre_tone_db": -0.7261478426820106,
+      "reference_tone_change_db": -2.3893963507457054,
+      "off_window_channel_correlation": -0.08347720994952695,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 700,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360007
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.034401369056924765,
+          "tone_amplitude_fs": 0.03829300833858892,
+          "peak_fs": 0.12369883060455322,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.047141196582958886,
+          "tone_amplitude_fs": 0.06083762792359045,
+          "peak_fs": 0.16450822353363037,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.03331007973779632,
+            "tone_amplitude_fs": 0.03996591245951934
+          },
+          "on_late": {
+            "ac_rms_fs": 0.03286638249879429,
+            "tone_amplitude_fs": 0.039698293302876636
+          },
+          "off_after": {
+            "ac_rms_fs": 0.03308247514727694,
+            "tone_amplitude_fs": 0.03962316197586294
+          },
+          "peak_fs": 0.11548364162445068,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.04698195132300973,
+            "tone_amplitude_fs": 0.06379134225931248
+          },
+          "on_late": {
+            "ac_rms_fs": 0.012412395342611614,
+            "tone_amplitude_fs": 0.00040759996723238416
+          },
+          "off_after": {
+            "ac_rms_fs": 0.0468630741316461,
+            "tone_amplitude_fs": 0.06362486641085877
+          },
+          "peak_fs": 0.191778302192688,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 43.89055199981733,
+      "error_ac_rms_reduction_db": 11.561509017670444,
+      "error_post_vs_pre_tone_db": -0.022697138534736733,
+      "reference_tone_change_db": 0.058357933317871875,
+      "off_window_channel_correlation": -0.6750762137237046,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 800,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72004,
+        "anc_last_frame": 360008
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.03448000796773819,
+          "tone_amplitude_fs": 0.039924785122679635,
+          "peak_fs": 0.10496950149536133,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.03565467477312153,
+          "tone_amplitude_fs": 0.04357150691265,
+          "peak_fs": 0.19089603424072266,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.03342557933634066,
+            "tone_amplitude_fs": 0.04033060921789079
+          },
+          "on_late": {
+            "ac_rms_fs": 0.03476445887952886,
+            "tone_amplitude_fs": 0.0425280544618354
+          },
+          "off_after": {
+            "ac_rms_fs": 0.034090639056656304,
+            "tone_amplitude_fs": 0.04108416954014006
+          },
+          "peak_fs": 0.12250065803527832,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.028035292624451667,
+            "tone_amplitude_fs": 0.03447856692633711
+          },
+          "on_late": {
+            "ac_rms_fs": 0.012685342488733545,
+            "tone_amplitude_fs": 0.0009118811422575759
+          },
+          "off_after": {
+            "ac_rms_fs": 0.03410125780388137,
+            "tone_amplitude_fs": 0.044472587959237635
+          },
+          "peak_fs": 0.20348632335662842,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 31.552219437155166,
+      "error_ac_rms_reduction_db": 6.888057927303225,
+      "error_post_vs_pre_tone_db": 2.2108639264069114,
+      "reference_tone_change_db": -0.46081466181020575,
+      "off_window_channel_correlation": -0.5447651006442024,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 900,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72004,
+        "anc_last_frame": 360008
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.027041881049082058,
+          "tone_amplitude_fs": 0.026088001899256308,
+          "peak_fs": 0.10030066967010498,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.018334423417033556,
+          "tone_amplitude_fs": 0.008476508818050092,
+          "peak_fs": 0.1331932544708252,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.026014319608008457,
+            "tone_amplitude_fs": 0.026847377714742354
+          },
+          "on_late": {
+            "ac_rms_fs": 0.028622618941443623,
+            "tone_amplitude_fs": 0.031777744724987254
+          },
+          "off_after": {
+            "ac_rms_fs": 0.028248652584295146,
+            "tone_amplitude_fs": 0.03096251743830026
+          },
+          "peak_fs": 0.10209822654724121,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.015203848510973185,
+            "tone_amplitude_fs": 0.010794400175789453
+          },
+          "on_late": {
+            "ac_rms_fs": 0.012958263991873331,
+            "tone_amplitude_fs": 0.0020844004936092027
+          },
+          "off_after": {
+            "ac_rms_fs": 0.015469282445904991,
+            "tone_amplitude_fs": 0.01152612996841499
+          },
+          "peak_fs": 0.15192639827728271,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 14.28434694169953,
+      "error_ac_rms_reduction_db": 1.3881342070250136,
+      "error_post_vs_pre_tone_db": 0.5696999588703483,
+      "reference_tone_change_db": -1.4644239810575856,
+      "off_window_channel_correlation": 0.18626713071620457,
+      "valid_transport": true
+    },
+    {
+      "frequency_hz": 1000,
+      "markers": {
+        "sample_rate": 24000,
+        "frames": 432000,
+        "anc_first_frame": 72003,
+        "anc_last_frame": 360007
+      },
+      "preflight": {
+        "left": {
+          "ac_rms_fs": 0.027252706912796496,
+          "tone_amplitude_fs": 0.026317928268686164,
+          "peak_fs": 0.10526072978973389,
+          "clipped_samples": 0
+        },
+        "right": {
+          "ac_rms_fs": 0.03605689515613031,
+          "tone_amplitude_fs": 0.044236544758482606,
+          "peak_fs": 0.1666569709777832,
+          "clipped_samples": 0
+        }
+      },
+      "channels": {
+        "left": {
+          "off_before": {
+            "ac_rms_fs": 0.026553867214731672,
+            "tone_amplitude_fs": 0.02791275356831056
+          },
+          "on_late": {
+            "ac_rms_fs": 0.028827904496102782,
+            "tone_amplitude_fs": 0.030955101088323028
+          },
+          "off_after": {
+            "ac_rms_fs": 0.026821383413962934,
+            "tone_amplitude_fs": 0.02831970077797837
+          },
+          "peak_fs": 0.12044453620910645,
+          "clipped_samples": 0
+        },
+        "right": {
+          "off_before": {
+            "ac_rms_fs": 0.0363758851819167,
+            "tone_amplitude_fs": 0.0476427387165647
+          },
+          "on_late": {
+            "ac_rms_fs": 0.021191817023246653,
+            "tone_amplitude_fs": 0.005738357972205575
+          },
+          "off_after": {
+            "ac_rms_fs": 0.030291438022209096,
+            "tone_amplitude_fs": 0.03842482329018627
+          },
+          "peak_fs": 0.18726670742034912,
+          "clipped_samples": 0
+        }
+      },
+      "error_tone_reduction_db": 18.384181632909765,
+      "error_ac_rms_reduction_db": 4.692907498117458,
+      "error_post_vs_pre_tone_db": -1.8676967956771193,
+      "reference_tone_change_db": -0.8985909047174407,
+      "off_window_channel_correlation": -0.4111916903725107,
+      "valid_transport": true
+    }
+  ],
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/single_tone_sweep_2026-10-13_212639"
+}

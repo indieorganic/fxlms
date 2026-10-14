@@ -1,0 +1,1 @@
+Recorded 24000 frames to /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_091052/200hz_engine_preflight_left, /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_091052/200hz_engine_preflight_right

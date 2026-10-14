@@ -1,0 +1,70 @@
+[
+  {
+    "profile": "deployed_q14",
+    "c_model": {
+      "samples": 24000,
+      "nonzero_outputs": 0,
+      "peak_y_q15": 0,
+      "active_weights": 0,
+      "peak_weight_int": 0,
+      "weight_q": 14,
+      "updates": 24576000,
+      "nonzero_updates": 0,
+      "max_ed_fxd_product": 30340,
+      "tail_y_rms_q15": 0,
+      "tail_error_rms_q15": 720.116238,
+      "plant_limited_samples": 0,
+      "error_clipped_samples": 0,
+      "model_reduction_db": 0,
+      "quantized_zero_error": false,
+      "telemetry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        511,
+        227619,
+        478988,
+        -3,
+        0,
+        0
+      ]
+    },
+    "rtl_result": "ENGINE_CASE_PASS case=0 samples=24000\nANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059\n- /tmp/anc-engine-rtl-review-jntxdq4b/deployed_q14/tb.sv:62: Verilog $finish\n"
+  },
+  {
+    "profile": "fractional_q24",
+    "c_model": {
+      "samples": 24000,
+      "nonzero_outputs": 23744,
+      "peak_y_q15": 2501,
+      "active_weights": 1024,
+      "peak_weight_int": 142541,
+      "weight_q": 24,
+      "updates": 24576000,
+      "nonzero_updates": 22473884,
+      "max_ed_fxd_product": 30340,
+      "tail_y_rms_q15": 1030.96296,
+      "tail_error_rms_q15": 720.116238,
+      "plant_limited_samples": 0,
+      "error_clipped_samples": 0,
+      "model_reduction_db": 0,
+      "quantized_zero_error": false,
+      "telemetry": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        511,
+        227619,
+        478988,
+        -3,
+        0,
+        3032542
+      ]
+    },
+    "rtl_result": "ENGINE_CASE_PASS case=0 samples=24000\nANC_ENGINE_BITEXACT_PASS taps=1024 shat=750 fs=24000 max_cycles=2059\n- /tmp/anc-engine-rtl-review-jntxdq4b/fractional_q24/tb.sv:62: Verilog $finish\n"
+  }
+]

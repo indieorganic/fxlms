@@ -1,0 +1,91 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_engine",
+  "stimulus": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "ref_input_gain": 0.5,
+  "err_input_gain": 0.5,
+  "identification_gain_q23": 2097152,
+  "runs": [
+    {
+      "name": "aurras",
+      "command": "aurras-record",
+      "output_gain_q23": 4194304,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.09329581260681152,
+          "ac_rms_fs": 0.019012431520500597
+        },
+        "right": {
+          "peak_fs": 0.2676858901977539,
+          "ac_rms_fs": 0.015359955146180233
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "408007"
+      },
+      "status": "valid transport"
+    },
+    {
+      "name": "fxlms",
+      "command": "live-record",
+      "output_gain_q23": -2097152,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.0897897481918335,
+          "ac_rms_fs": 0.01924418034042627
+        },
+        "right": {
+          "peak_fs": 0.298819899559021,
+          "ac_rms_fs": 0.014971166171983461
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "408007"
+      },
+      "status": "valid transport"
+    },
+    {
+      "name": "engine",
+      "command": "engine-record",
+      "output_gain_q23": 2097152,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.09481251239776611,
+          "ac_rms_fs": 0.019549158353211752
+        },
+        "right": {
+          "peak_fs": 0.27805638313293457,
+          "ac_rms_fs": 0.015419625324313296
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "algorithm": "anc_engine",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "4233691",
+        "engine_x_pow": "100260",
+        "engine_e_pow": "65585815",
+        "engine_norm_shift": "1",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "3347401",
+        "engine_samples": "336006",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "408008"
+      },
+      "status": "valid transport"
+    }
+  ]
+}

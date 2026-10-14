@@ -1,0 +1,19 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_drain",
+  "uio": {
+    "axi-pmon": "/dev/uio3",
+    "dma": "/dev/uio4",
+    "kr260_axil_regs": "/dev/uio5",
+    "fabric": "/dev/uio6"
+  },
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "host_tone_hz": 440,
+  "host_amplitude_fs": 0.06,
+  "host_playback_s": 10,
+  "board_capture_s": 12,
+  "host_playback_launch_unix": 1791900746.9452004,
+  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-13_kria226_host_speaker_mic_phase",
+  "anc_enabled": false,
+  "timing": "Host playback and board recording start independently; ADC channels share the same clock."
+}

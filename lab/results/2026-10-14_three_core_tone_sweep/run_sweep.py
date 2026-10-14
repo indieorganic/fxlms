@@ -1,0 +1,180 @@
+"""Run nine separate tones on three deployed cores; preserve all raw evidence.
+
+Run with /usr/bin/python3 from the host, with board/network/audio access.
+Speaker controls and host sink volume are never adjusted. Each tone is 6% PCM
+peak, as in the previous sweep. Existing summary.json prevents overwriting a run.
+"""
+import os
+for key in ('OPENSSL_CONF', 'OPENSSL_ENGINES', 'OPENSSL_MODULES'):
+    os.environ.pop(key, None)
+import hashlib
+import json
+import re
+import shlex
+import subprocess
+import sys
+import time
+import wave
+from pathlib import Path
+import numpy as np
+import paramiko
+from scipy.signal import welch
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+HOST = '192.168.2.226'
+TOOL = '/home/ubuntu/kr260_axil_dma/engine_test/kr260_anc_tool'
+REMOTE = '/home/ubuntu/kr260_axil_dma/three_core_tone_sweep_' + time.strftime('%Y%m%d_%H%M%S')
+FS = 24000
+PLAN = [('fxlms', 'live-record', 'fresh_id_shat.hex', -2097152, 65536),
+        ('aurras', 'aurras-record', 'delay_ir.hex', 4194304, 65536),
+        ('engine', 'engine-record', 'fresh_id_shat.hex', 131072, 65536)]
+resume = '--resume' in sys.argv
+assert resume or not (HERE/'summary.json').exists(), 'Use a fresh result directory or --resume'
+pw = re.search(r'`ubuntu`/`([^`]+)`', (REPO/'AGENTS.md').read_text())[1]
+c = paramiko.SSHClient()
+c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+c.connect(HOST, username='ubuntu', password=pw, look_for_keys=False, allow_agent=False, timeout=15)
+
+def run(cmd, label, root=False, timeout=60):
+    i, o, e = c.exec_command("sudo -S -p '' bash -c " + shlex.quote(cmd) if root else cmd, timeout=timeout)
+    if root:
+        i.write(pw+'\n'); i.flush()
+    data = o.read().decode()+e.read().decode()
+    code = o.channel.recv_exit_status()
+    i.close(); o.close(); e.close()
+    (HERE/(label+'.txt')).write_text(data)
+    if code:
+        raise RuntimeError(f'{label} exit={code}: {data[-1500:]}')
+    return data
+
+def read_wav(path):
+    with wave.open(str(path), 'rb') as w:
+        assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1,3,FS)
+        v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.uint8).reshape(-1,3)
+    n = v[:,0].astype(np.int32) | v[:,1].astype(np.int32)<<8 | v[:,2].astype(np.int32)<<16
+    return ((n ^ 0x800000)-0x800000).astype(float)/8388608
+
+def metrics(v, hz=None):
+    result = {'rms':float(np.std(v)), 'peak':float(np.max(np.abs(v))),
+              'clipped':int(np.count_nonzero(abs(v)>=0.9999))}
+    if hz is not None:
+        f, power = welch(v,FS,nperseg=FS)
+        result['tone_rms'] = float(np.sqrt(power[abs(f-hz)<=5].sum()))
+        result['dominant_hz'] = float(f[np.argmax(power)])
+    return result
+
+def tone(path, hz):
+    t = np.arange(FS*28)/FS
+    fade = np.minimum(1, np.minimum(t/0.05, (t[-1]-t)/0.05))
+    v = np.rint(32767*0.06*fade*np.sin(2*np.pi*hz*t)).astype('<i2')
+    with wave.open(str(path), 'wb') as w:
+        w.setparams((2,2,FS,0,'NONE','not compressed'))
+        w.writeframes(np.repeat(v[:,None],2,axis=1).tobytes())
+
+player = None
+flags = None
+report = {'board':HOST, 'remote_directory':REMOTE, 'host_tone_peak_fs':0.06,
+          'sample_rate':FS, 'anc_seconds':12, 'baseline_seconds_each':3,
+          'ref_gain':0.5, 'err_gain':0.5, 'trials':[],
+          'plan':[dict(zip(('core','command','coefficients','gain_q23','limiter_q23'),x)) for x in PLAN]}
+if resume:
+    report = json.loads((HERE/'summary.json').read_text())
+    REMOTE = report['remote_directory']
+def save():
+    (HERE/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+
+try:
+    assert not run('pgrep -x kr260_anc_tool || true','idle').strip()
+    assert subprocess.run(['pgrep','-x','paplay'], capture_output=True).returncode == 1
+    sink = subprocess.check_output(['pactl','get-default-sink'],text=True).strip()
+    assert sink == 'alsa_output.pci-0000_00_1f.3.analog-stereo'
+    assert subprocess.check_output(['pactl','get-sink-mute',sink],text=True).strip().endswith('no')
+    report['sink'] = sink
+    (HERE/'host_sink_before.txt').write_text(subprocess.check_output(['pactl','list','sinks'],text=True))
+    run('xmutil listapps','apps',True)
+    names = run('for f in /sys/class/uio/uio*/name; do echo "$f $(cat "$f")"; done','uio')
+    devices = {s.split(maxsplit=1)[1]:'/dev/'+s.split('/')[4] for s in names.splitlines()}
+    flags = f" -r {devices['kr260_axil_regs']} -u {devices['dma']}"
+    status = run(TOOL+' status'+flags,'status_before',True)
+    assert 'version=0x46584531 (ok)' in status
+    assert 'SELFTEST_PASS' in run(TOOL+' selftest'+flags,'selftest',True)
+    run('mkdir -p '+REMOTE,'mkdir')
+    sftp = c.open_sftp()
+    sftp.put(str(HERE/'guard_capture.py'),REMOTE+'/guard_capture.py')
+    ir = REPO/'lab/results/2026-10-14_aurras_port/delay12_gain0p1.hex'
+    (HERE/'delay_ir.hex').write_bytes(ir.read_bytes())
+    sftp.put(str(ir),REMOTE+'/delay_ir.hex')
+    if not resume:
+        print('IDENTIFY_START (host tone off, reduced +0.03125 probe gain)',flush=True)
+        report['identification_gain_q23'] = 262144
+        identification = run(TOOL+' identify-record -t 20 -g 262144 -o '+REMOTE+
+                             '/fresh_id --ref-gain 0.5 --err-gain 0.5'+flags,'identification',True)
+        assert 'ID_RECORD_PASS' in identification
+        for suffix in ('shat.hex','left.wav','right.wav','markers.txt'):
+            sftp.get(REMOTE+'/fresh_id_'+suffix,str(HERE/('fresh_id_'+suffix)))
+    report['identification'] = {side:metrics(read_wav(HERE/('fresh_id_'+side+'.wav'))) for side in ('left','right')}
+    assert all(v['clipped']==0 for v in report['identification'].values()), 'ID ADC clipping'
+    report['shat_sha256'] = hashlib.sha256((HERE/'fresh_id_shat.hex').read_bytes()).hexdigest()
+    print('IDENTIFY_PASS',json.dumps(report['identification']),flush=True)
+    save()
+    for hz in range(200,1001,100):
+        stimulus = HERE/f'host_{hz}hz.wav'
+        tone(stimulus,hz)
+        for core, command, coeff, gain, limit in PLAN:
+            name = f'{hz}hz_{core}'
+            if any(t['name']==name for t in report['trials']):
+                continue
+            print('START',name,flush=True)
+            player = subprocess.Popen(['paplay','--device='+sink,'--volume=65536',str(stimulus)])
+            try:
+                time.sleep(0.5)
+                prefix = REMOTE+'/'+name
+                run(TOOL+' record -n 24000 -B 24 -o '+prefix+'_preflight'+flags,name+'_preflight',True)
+                pre = {}
+                for side in ('left','right'):
+                    dest = HERE/(name+'_preflight_'+side+'.wav')
+                    sftp.get(prefix+'_preflight_'+side,str(dest))
+                    pre[side] = metrics(read_wav(dest),hz)
+                (HERE/(name+'_preflight_metrics.json')).write_text(json.dumps(pre,indent=2)+'\n')
+                assert all(x['clipped']==0 and x['tone_rms']>0.0003 and x['peak']<0.8 for x in pre.values()), pre
+                cmd = TOOL+' '+command+' -t 12 -s '+REMOTE+'/'+coeff+' -o '+prefix+f' -g {gain} -l {limit} --ref-gain 0.5 --err-gain 0.5'+flags
+                wrapped = 'python3 '+REMOTE+'/guard_capture.py --uio '+devices['kr260_axil_regs']+' --report '+prefix+'_guard.json --dac-limit '+str(limit*9//10)+' -- '+cmd
+                output = run(wrapped,name+'_capture',True)
+                assert 'Captured 432000 stereo frames' in output
+                assert player.poll() is None,'host tone ended early'
+            finally:
+                if player.poll() is None: player.terminate()
+                player.wait(timeout=5)
+                player = None
+            status = run(TOOL+' status'+flags,name+'_status',True)
+            assert all(s in status for s in ('live_faults=0x0','wav_record_ovf=0','capture_drop_count=0'))
+            for suffix in ('left.wav','right.wav','markers.txt','guard.json'):
+                sftp.get(prefix+'_'+suffix,str(HERE/(name+'_'+suffix)))
+            marks = dict(line.split('=',1) for line in (HERE/(name+'_markers.txt')).read_text().splitlines())
+            assert int(marks['frames'])==432000
+            first,last = int(marks['anc_first_frame']),int(marks['anc_last_frame'])
+            guard = json.loads((HERE/(name+'_guard.json')).read_text())
+            assert 71000<first<74000 and first<last<362000
+            assert guard['tripped'] or last>359000
+            channels = {side:metrics(read_wav(HERE/(name+'_'+side+'.wav'))) for side in ('left','right')}
+            trial = dict(name=name,frequency_hz=hz,core=core,gain_q23=gain,limiter_q23=limit,
+                         preflight=pre,markers=marks,guard=guard,channels=channels,valid_transport=True,
+                         valid_anc=not guard['tripped'] and all(v['clipped']==0 for v in channels.values()))
+            report['trials'].append(trial)
+            save()
+            print('DONE',name,'valid_anc='+str(trial['valid_anc']),json.dumps(guard),flush=True)
+            assert all(v['clipped']==0 for v in channels.values()),'ADC clipping: stop and inspect'
+    report['complete'] = True
+    sftp.close()
+finally:
+    if player is not None and player.poll() is None:
+        player.terminate(); player.wait(timeout=5)
+    if flags is not None:
+        # A bounded, separate command restores the known idle/muted state.
+        code = 'import mmap,struct,json; f=open('+repr(devices['kr260_axil_regs'])+',"r+b",buffering=0); m=mmap.mmap(f.fileno(),4096); struct.pack_into("<I",m,0x10,0); struct.pack_into("<I",m,0x14,1); print(json.dumps({a:struct.unpack_from("<I",m,a)[0] for a in (8,16,20)}))'
+        report['final_controls'] = json.loads(run('python3 -c '+shlex.quote(code),'final_controls',True))
+        report['host_sink_after'] = subprocess.check_output(['pactl','get-sink-volume',sink],text=True).strip()
+    save()
+    c.close()
+print('SWEEP_COMPLETE',flush=True)

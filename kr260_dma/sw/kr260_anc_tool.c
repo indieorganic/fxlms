@@ -83,6 +83,10 @@
 #define CW_REF_INPUT_GAIN      0x98u
 #define CW_ERR_INPUT_GAIN      0x9Cu
 // Input gains are unsigned Q16.16 (unity=65536, maximum=16x).
+static double engine_id_gain = 0.0, engine_id_err_gain = 0.0;
+static unsigned engine_mu = 24576;
+static double engine_shat_scale;
+static uint32_t engine_source_hash, engine_effective_hash;
 static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 
 #define SW_VERSION            0x40u
@@ -100,11 +104,18 @@ static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
 #define SW_CORE_IDLE          0x90u
 
 #define VERSION_EXPECT 0x46584C31u /* "FXL1" */
+#define VERSION_AURRAS 0x46584131u /* "FXA1": MODE=5 fixed FIR */
+#define VERSION_ENGINE 0x46584531u /* "FXE1": MODE=6 anc-engine */
+#define VERSION_ENGINE2 0x46584532u /* FXE2: Q24 and physical guard */
+static int version_ok(uint32_t v) { return v == VERSION_EXPECT || v == VERSION_AURRAS || v == VERSION_ENGINE || v == VERSION_ENGINE2; }
+enum { CORE_FXLMS, CORE_AURRAS, CORE_ENGINE };
 
 #define MODE_PHASE4 1u
 #define MODE_LIVE   2u
 #define MODE_IDLE   3u
 #define MODE_WAV    4u
+#define MODE_ENGINE 6u
+#define MODE_AURRAS 5u /* fixed impulse-response convolution in the new combined image */
 
 #define WAV_BIT_REPLAY_ENABLE 0u
 #define WAV_BIT_RECORD_ENABLE 1u
@@ -141,6 +152,17 @@ static volatile uint32_t *regs; // kr260_axil_regs
 static volatile uint32_t *dma;  // axi_dma control
 
 static inline uint32_t reg_r(unsigned o) { return regs[o / 4]; }
+static int require_aurras_image(void) {
+    uint32_t version = reg_r(SW_VERSION);
+    if (version == VERSION_AURRAS || version == VERSION_ENGINE || version == VERSION_ENGINE2) return 0;
+    fprintf(stderr, "Aurras mode requires FXA1 combined bitstream; current version=0x%08x\n", version);
+    return 1;
+}
+static int require_engine_image(void) {
+    if (reg_r(SW_VERSION) == VERSION_ENGINE2) return 0;
+    fprintf(stderr, "anc-engine requires FXE2 combined bitstream (use the old tool for FXE1)\n");
+    return 1;
+}
 static inline void reg_w(unsigned o, uint32_t v) { regs[o / 4] = v; __sync_synchronize(); }
 static inline uint32_t dr(unsigned o) { return dma[o / 4]; }
 static inline void dw(unsigned o, uint32_t v) { dma[o / 4] = v; __sync_synchronize(); }
@@ -265,7 +287,7 @@ static int wait_clk_locked(unsigned timeout_ms) {
 static void print_status(void) {
     uint32_t ver = reg_r(SW_VERSION);
     uint32_t st = reg_r(SW_AUDIO_STATUS);
-    printf("version=0x%08x (%s)\n", ver, ver == VERSION_EXPECT ? "ok" : "MISMATCH");
+    printf("version=0x%08x (%s)\n", ver, version_ok(ver) ? "ok" : "MISMATCH");
     printf("audio_clk_locked=%u adc_ovf=%u adc_udf=%u dac_ovf=%u dac_udf=%u\n",
            st & 1u, (st >> 1) & 1u, (st >> 2) & 1u, (st >> 3) & 1u, (st >> 4) & 1u);
     printf("wav_playback_ovf=%u wav_playback_udf=%u wav_record_ovf=%u wav_record_udf=%u\n",
@@ -302,6 +324,70 @@ static void load_shat(const int32_t *coefs, size_t count) {
 static int32_t read_shat(unsigned addr) {
     reg_w(CW_SHAT_READ_ADDR, addr);
     return sext24(reg_r(SW_SHAT_READ_DATA));
+}
+
+// SHAT identified using probe before output gain, and mic after input gain.
+// Rescale to the actual controller-output -> gained-error path; reject clipping.
+static int engine_prepare(int32_t *coefs, size_t n, int32_t gain) {
+    if (gain < -8388608 || gain > 8388607) { fprintf(stderr,"engine output gain must be signed Q1.23\n");return -1; }
+    if (!isfinite(engine_id_gain) || engine_id_gain == 0 ||
+        !isfinite(engine_id_err_gain) || engine_id_err_gain <= 0) {
+        fprintf(stderr, "FXE2 requires --engine-id-gain and --engine-id-err-gain from identification metadata\n");
+        return -1;
+    }
+    engine_shat_scale = ((double)gain / 8388608.0 / engine_id_gain) *
+                        ((double)err_input_gain_q16 / 65536.0 / engine_id_err_gain);
+    unsigned nonzero=0;
+    engine_source_hash=engine_effective_hash=2166136261u;
+    for (size_t i=0;i<n;i++) {
+        for(unsigned b=0;b<3;b++) engine_source_hash=(engine_source_hash^(((uint32_t)coefs[i]>>(b*8))&255))*16777619u;
+        double c=round(coefs[i]*engine_shat_scale);
+        if (!isfinite(c) || c < -8388608 || c > 8388607) {
+            fprintf(stderr,"effective SHAT clips at tap %zu; reduce gain or re-identify\n",i); return -1;
+        }
+        coefs[i]=(int32_t)c;
+        for(unsigned b=0;b<3;b++) engine_effective_hash=(engine_effective_hash^(((uint32_t)coefs[i]>>(b*8))&255))*16777619u;
+        if ((coefs[i] >> 8)!=0) nonzero++;
+    }
+    if (gain && !nonzero) { fprintf(stderr,"effective SHAT quantized to zero\n");return -1; }
+    reg_w(CW_COEF_ADDR,1000);reg_w(CW_COEF_DATA,engine_mu);
+    reg_w(CW_COEF_COMMIT,next_doorbell());
+    printf("engine_shat_scale=%.12g engine_mu_q15=%u effective_nonzero_taps=%u\n",engine_shat_scale,engine_mu,nonzero);
+    return 0;
+}
+static int engine_verify(const int32_t *coefs,size_t n) {
+    for(size_t i=0;i<n;i++) if(read_shat((unsigned)i)!=coefs[i]) {
+        fprintf(stderr,"effective SHAT readback mismatch at tap %zu\n",i);return -1;
+    }
+    if((unsigned)read_shat(782)!=engine_mu) {
+        fprintf(stderr,"engine mu readback mismatch\n");return -1;
+    }
+    return 0;
+}
+static void engine_provenance(FILE *f) {
+    fprintf(f,"engine_source_fnv1a32=%08x\nengine_effective_fnv1a32=%08x\n",engine_source_hash,engine_effective_hash);
+    fprintf(f,"engine_id_gain=%.12g\nengine_id_err_gain=%.12g\nengine_shat_scale=%.12g\nengine_requested_mu_q15=%u\n",
+            engine_id_gain,engine_id_err_gain,engine_shat_scale,engine_mu);
+}
+
+// Read after stopping the core: split 24/8-bit reads then form one signed word.
+static void engine_telemetry(FILE *f) {
+    static const char *names[] = {"sat_out", "sat_aux", "w_clamps", "wd_trips",
+        "wd_muted", "fxd_pow", "x_pow", "e_pow", "norm_shift", "sup_trips",
+        "y_pow", "samples", "nonzero_updates", "max_update", "weight_peak", "weight_q", "mu_q15"};
+    for (unsigned k=0; k<17; k++) {
+        uint32_t lo=(uint32_t)read_shat(750+2*k)&0xffffffu;
+        uint32_t hi=(uint32_t)read_shat(751+2*k)&0xffu;
+        fprintf(f, "engine_%s=%d\n", names[k], (int32_t)(lo|(hi<<24)));
+    }
+    static const char *guard[] = {"trip", "raw_error_peak", "dac_active", "physical_dac_peak",
+        "baseline_frames", "baseline_ref_power", "baseline_err_power", "baseline_hf_power"};
+    for(unsigned k=0;k<8;k++) {
+        uint32_t lo=(uint32_t)read_shat(800+2*k)&0xffffffu;
+        uint32_t hi=(uint32_t)read_shat(801+2*k)&0xffu;
+        fprintf(f,"engine_guard_%s=%u\n",guard[k],lo|(hi<<24));
+    }
+    engine_provenance(f);
 }
 
 // Plain decimal signed integers, one per line (MATLAB's *_q23_int.txt
@@ -431,8 +517,8 @@ static int cmd_selftest(void) {
     got = reg_r(SW_SCRATCH_ECHO);
     printf("scratch echo: wrote=0xdeadbeef got=0x%08x %s\n", got, got == 0xDEADBEEFu ? "OK" : "FAIL");
     if (got != 0xDEADBEEFu) errors++;
-    printf("version: 0x%08x (%s)\n", reg_r(SW_VERSION), reg_r(SW_VERSION) == VERSION_EXPECT ? "OK" : "FAIL");
-    if (reg_r(SW_VERSION) != VERSION_EXPECT) errors++;
+    printf("version: 0x%08x (%s)\n", reg_r(SW_VERSION), version_ok(reg_r(SW_VERSION)) ? "OK" : "FAIL");
+    if (!version_ok(reg_r(SW_VERSION))) errors++;
     for (uint32_t i = 1; i <= 5; i++) {
         reg_w(CW_SCRATCH, i * 0x01010101u);
         got = reg_r(SW_SCRATCH_ECHO);
@@ -448,7 +534,7 @@ static int cmd_version_loop(int n) {
     int bad = 0, first_bad = -1;
     for (int i = 0; i < n; i++) {
         uint32_t v = reg_r(SW_VERSION);
-        if (v != VERSION_EXPECT) {
+        if (!version_ok(v)) {
             bad++;
             if (first_bad < 0) first_bad = i;
             if (bad <= 5) printf("iter %d: version=0x%08x\n", i, v);
@@ -525,7 +611,10 @@ static int cmd_loopback(int err_select, int32_t gain_q23, uint32_t limiter, uint
 }
 
 static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsigned seconds,
-                     const char *shat_path) {
+                     const char *shat_path, int algorithm) {
+    if (algorithm != CORE_FXLMS && !shat_path) { fprintf(stderr, "alternative core requires -s with exactly 750 Q1.23 coefficients\n"); return 2; }
+    if (algorithm == CORE_AURRAS && require_aurras_image()) return 1;
+    if (algorithm == CORE_ENGINE && require_engine_image()) return 1;
     safe_init();
     // Load shat AFTER safe_init(), not before: safe_init() pulses
     // CW_DMA_RESET, which resets the whole shared FxLMS core (a walking-
@@ -547,19 +636,36 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
     if (shat_path) {
         int32_t *coefs; size_t n2;
         if (read_hex24_lines(shat_path, &coefs, &n2)) { fprintf(stderr, "failed to read %s\n", shat_path); return 1; }
-        load_shat(coefs, n2); free(coefs);
+        if (algorithm != CORE_FXLMS && n2 != 750) { fprintf(stderr, "alternative core requires exactly 750 taps\n"); free(coefs); return 2; }
+        if (algorithm == CORE_ENGINE && engine_prepare(coefs,n2,gain_q23)) { free(coefs); return 2; }
+        load_shat(coefs, n2);
+        if (algorithm == CORE_ENGINE && engine_verify(coefs,n2)) { free(coefs); return 1; }
+        free(coefs);
     }
+    reg_w(CW_MODE, algorithm == CORE_ENGINE ? MODE_ENGINE : algorithm == CORE_AURRAS ? MODE_AURRAS : MODE_LIVE);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
+    if (algorithm == CORE_ENGINE) printf("anc-engine output_gain_q23=%d\n", sext24(reg_r(CW_OUTPUT_GAIN)));
     reg_w(CW_LIMITER_THRESHOLD, limiter & 0xFFFFFFu);
+    if (algorithm == CORE_ENGINE) {
+        reg_w(CW_MODE, MODE_IDLE); reg_w(CW_OUTPUT_CTRL,1);
+        reg_w(CW_AUDIO_ENABLE,1);
+        if(wait_clk_locked(2000)) { reg_w(CW_AUDIO_ENABLE,0); return 1; }
+        delay_ms(1500);
+        reg_w(CW_MODE,MODE_ENGINE);
+    }
     reg_w(CW_OUTPUT_CTRL, ((uint32_t)ramp_step << 8)); // mute=0
     reg_w(CW_AUDIO_ENABLE, 1);
     if (wait_clk_locked(2000)) { fprintf(stderr, "audio clock did not lock\n"); return 1; }
-    printf("live ANC running for %us (Ctrl-C to stop early is not handled -- runs exactly this long)\n", seconds);
+    printf("%s running for %us (Ctrl-C to stop early is not handled -- runs exactly this long)\n",
+           algorithm == CORE_ENGINE ? "anc-engine" : algorithm == CORE_AURRAS ? "Aurras fixed FIR" : "live ANC", seconds);
     for (unsigned i = 0; i < seconds; i++) { delay_ms(1000); print_status(); }
     reg_w(CW_OUTPUT_CTRL, 0x1); // re-mute before disabling
     delay_ms(50);
     reg_w(CW_AUDIO_ENABLE, 0);
-    return 0;
+    delay_ms(1);
+    if (algorithm == CORE_ENGINE) engine_telemetry(stdout);
+    reg_w(CW_MODE, MODE_LIVE);
+    return (algorithm == CORE_ENGINE && read_shat(800)) ? 3 : 0;
 }
 
 // ---------------------------------------------------------------------
@@ -800,7 +906,9 @@ static void print_stats(const char *label, const int32_t *s, size_t n) {
 // sample-accurate probe-start frame. Both raw ADC channels remain synchronized.
 static int cmd_live_record(const char *out, const char *shat_path, unsigned live_seconds,
                            int32_t gain_q23, uint32_t limiter, uint8_t ramp_step,
-                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su, int identification) {
+                           unsigned dma_timeout_ms, const char *du, const char *bu, const char *su, int identification, int algorithm) {
+    if (algorithm == CORE_AURRAS && require_aurras_image()) return 1;
+    if (algorithm == CORE_ENGINE && require_engine_image()) return 1;
     const unsigned baseline_seconds = 3, after_seconds = 3;
     if (!out || (!identification && !shat_path) || live_seconds == 0 || live_seconds > 24) {
         fprintf(stderr, "capture requires -o, live-record also -s, with -t in 1..24 (30s total)\n");
@@ -829,7 +937,10 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     int32_t *coefs = NULL; size_t ncoefs = 0;
     if (!identification) {
         if (read_hex24_lines(shat_path, &coefs, &ncoefs)) goto done;
+        if (algorithm != CORE_FXLMS && ncoefs != 750) { fprintf(stderr, "alternative core requires exactly 750 taps\n"); free(coefs); goto done; }
+        if (algorithm == CORE_ENGINE && engine_prepare(coefs,ncoefs,gain_q23)) { free(coefs); goto done; }
         load_shat(coefs, ncoefs);
+        if (algorithm == CORE_ENGINE && engine_verify(coefs,ncoefs)) { free(coefs); goto done; }
     }
     free(coefs);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xffffffu);
@@ -853,7 +964,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     delay_ms(baseline_seconds * 1000u);
     reg_w(CW_ID_ENABLE, identification ? 1 : 0);
     reg_w(CW_OUTPUT_CTRL, (uint32_t)ramp_step << 8);
-    reg_w(CW_MODE, MODE_LIVE);
+    reg_w(CW_MODE, algorithm == CORE_ENGINE ? MODE_ENGINE : algorithm == CORE_AURRAS ? MODE_AURRAS : MODE_LIVE);
     delay_ms(live_seconds * 1000u);
     reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_MODE, MODE_IDLE);
@@ -889,8 +1000,16 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     if (write_wav(lp, left, frames, 24) || write_wav(rp, right, frames, 24)) goto done;
     FILE *mf = fopen(mp, "w");
     if (!mf) { perror(mp); goto done; }
-    if (!identification) fprintf(mf, "sample_rate=24000\nframes=%zu\nanc_first_frame=%zu\nanc_last_frame=%zu\n",
-            frames, first_on, last_on);
+    if (!identification) {
+        fprintf(mf, "sample_rate=24000\nframes=%zu\n", frames);
+        if (algorithm == CORE_AURRAS) fprintf(mf, "algorithm=aurras_fixed_fir\n");
+        if (algorithm == CORE_ENGINE) {
+            fprintf(mf, "algorithm=anc_engine\nshat_source=%s\noutput_gain_q23=%d\nref_gain_q16=%u\nerr_gain_q16=%u\n",
+                    shat_path,gain_q23,ref_input_gain_q16,err_input_gain_q16);
+            engine_telemetry(mf); engine_telemetry(stdout);
+        }
+        fprintf(mf, "anc_first_frame=%zu\nanc_last_frame=%zu\n", first_on, last_on);
+    }
     if (identification) {
         uint32_t completed = reg_r(SW_ID_COMPLETED);
         int peak = sext24(reg_r(SW_DAC_PEAK));
@@ -909,7 +1028,8 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
     }
     if (fclose(mf)) goto done;
     printf("Captured %zu stereo frames; files %s %s %s\n", frames, lp, rp, mp);
-    rc = 0;
+    rc = (algorithm == CORE_ENGINE && !identification && read_shat(800)) ? 3 : 0;
+    if (rc) fprintf(stderr,"engine physical guard tripped; capture saved, ANC result invalid\n");
 done:
     reg_w(CW_OUTPUT_CTRL, 1);
     reg_w(CW_MODE, MODE_IDLE);
@@ -995,7 +1115,9 @@ static void usage(const char *p) {
         "       %s monitor -t seconds\n"
         "       %s identify -t seconds [-o shat.hex] [-g gain-q23]\n"
         "       %s live -t seconds [-g gain-q23] [-l limiter-q23] [-R ramp-step] [-s shat.hex]\n"
+        "       %s aurras-live -t seconds -s ir_q23.hex [-g gain-q23]\n"
         "       %s live-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
+        "       %s aurras-record -t 1..24 -s ir_q23.hex -o output [-g gain-q23]\n"
         "       %s loopback -t seconds [-E] [-g gain-q23] [-l limiter-q23] [-R ramp-step]\n"
         "       %s load-shat -s shat.hex\n"
         "       %s phase4 -k shat.hex -p s_true.txt -x x.txt -d d.txt -y y_ref.txt -e e_ref.txt\n"
@@ -1003,6 +1125,11 @@ static void usage(const char *p) {
         "       %s record -o output.wav -n frames [-B 16|24]\n"
         "       %s wav-loopback -i input.wav -o output.wav [-B 16|24] [-T tail-ms]\n"
         "       identify-record -t 1..24 -o prefix [-g gain-q23]: records ADC + saves prefix_shat.hex\n"
+        "       engine-live -t seconds -s shat.hex [-g gain-q23]\n"
+        "       engine-record -t 1..24 -s shat.hex -o output [-g gain-q23]\n"
+        "       engine commands default to -g 0 (silent); initial acoustic trial diverged.\n"
+        "FXE2 engine requires --engine-id-gain G --engine-id-err-gain E\n"
+        "from identify-record metadata; --engine-mu 0..32767 (default 24576).\n"
         "Options: -r reg-uio (default /dev/uio5, kr260_axil_regs), -u dma-uio\n"
         "(default /dev/uio6, axi_dma -- verify actual numbers on the board with\n"
         "ls /sys/class/uio/*/name), -b udmabuf-dev (default /dev/udmabuf0),\n"
@@ -1023,7 +1150,7 @@ static void usage(const char *p) {
         "(default), e.g. -V 50 for half volume (no RTL gain stage in the WAV path).\n"
         "-w overrides the axi_dma per-transfer timeout (default 2000ms, an internal\n"
         "safety net, rarely needs changing).\n",
-        p, p, p, p, p, p, p, p, p, p, p, p, p, p);
+        p, p, p, p, p, p, p, p, p, p, p, p, p, p, p, p);
 }
 
 int main(int argc, char **argv) {
@@ -1042,11 +1169,27 @@ int main(int argc, char **argv) {
     static const struct option long_opts[] = {
         {"ref-gain", required_argument, NULL, 1000},
         {"err-gain", required_argument, NULL, 1001},
+        {"engine-id-gain", required_argument, NULL, 1002},
+        {"engine-id-err-gain", required_argument, NULL, 1003},
+        {"engine-mu", required_argument, NULL, 1004},
         {NULL, 0, NULL, 0}
     };
     int opt; optind = 2;
     while ((opt = getopt_long(argc, argv, "t:g:l:R:s:o:r:Ek:p:x:d:y:e:i:n:B:T:u:b:U:V:w:", long_opts, NULL)) != -1) {
         switch (opt) {
+            case 1002: case 1003: case 1004: {
+                char *end; double v=strtod(optarg,&end);
+                if (*end || end==optarg || !isfinite(v) ||
+                    (opt==1002 && (v==0 || fabs(v)>1)) ||
+                    (opt==1003 && (v<=0 || v>16)) ||
+                    (opt==1004 && (v<0 || v>32767 || v!=floor(v)))) {
+                    fprintf(stderr,"invalid engine option value\n"); return 2;
+                }
+                if(opt==1002) engine_id_gain=v;
+                if(opt==1003) engine_id_err_gain=v;
+                if(opt==1004) engine_mu=(unsigned)v;
+                break;
+            }
             case 1000:
             case 1001: {
                 char *end;
@@ -1086,7 +1229,12 @@ int main(int argc, char **argv) {
             default: usage(argv[0]); return 2;
         }
     }
-    if (!have_gain) gain_q23 = (!strcmp(cmd, "identify") || !strcmp(cmd, "identify-record")) ? 4194304 : 1 << 23;
+    if (!have_gain) {
+        // The initial room trial diverged without an upstream watchdog trip.
+        // New engine commands default to silent transport/replay verification.
+        if (!strcmp(cmd, "engine-live") || !strcmp(cmd, "engine-record")) gain_q23 = 0;
+        else gain_q23 = (!strcmp(cmd, "identify") || !strcmp(cmd, "identify-record")) ? 4194304 : 1 << 23;
+    }
     if (argc > 2 && cmd[0] != 0 && !strcmp(cmd, "version-loop") && argv[2][0] != '-') n = atoi(argv[2]);
 
     if (map_regs(reg_dev)) return 1;
@@ -1105,12 +1253,12 @@ int main(int argc, char **argv) {
             if (read_hex24_lines(shat_path, &coefs, &n2)) rc = 1;
             else { load_shat(coefs, n2); free(coefs); printf("loaded %zu coefficients\n", n2); rc = 0; }
         }
-    } else if (!strcmp(cmd, "live")) {
-        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path);
-    } else if (!strcmp(cmd, "live-record") || !strcmp(cmd, "identify-record")) {
+    } else if (!strcmp(cmd, "live") || !strcmp(cmd, "aurras-live") || !strcmp(cmd, "engine-live")) {
+        rc = cmd_live(gain_q23, limiter, (uint8_t)ramp_step, seconds, shat_path, !strcmp(cmd, "engine-live") ? CORE_ENGINE : !strcmp(cmd, "aurras-live") ? CORE_AURRAS : CORE_FXLMS);
+    } else if (!strcmp(cmd, "live-record") || !strcmp(cmd, "identify-record") || !strcmp(cmd, "aurras-record") || !strcmp(cmd, "engine-record")) {
         rc = cmd_live_record(out_path, shat_path, seconds, gain_q23, limiter,
                              (uint8_t)ramp_step, dma_timeout_ms,
-                             dma_dev, udmabuf_dev, udmabuf_sysfs, !strcmp(cmd, "identify-record"));
+                             dma_dev, udmabuf_dev, udmabuf_sysfs, !strcmp(cmd, "identify-record"), !strcmp(cmd, "engine-record") ? CORE_ENGINE : !strcmp(cmd, "aurras-record") ? CORE_AURRAS : CORE_FXLMS);
     } else if (!strcmp(cmd, "loopback")) rc = cmd_loopback(err_select, gain_q23, limiter, (uint8_t)ramp_step, seconds);
     else if (!strcmp(cmd, "phase4")) {
         if (!shat_path || !splant_path || !x_path || !d_path || !y_ref_path || !e_ref_path) { usage(argv[0]); rc = 2; }

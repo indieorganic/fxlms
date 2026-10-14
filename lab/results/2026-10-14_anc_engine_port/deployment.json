@@ -1,0 +1,16 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_engine",
+  "tool": "/home/ubuntu/kr260_axil_dma/engine_test/kr260_anc_tool",
+  "register_uio": "/dev/uio5",
+  "dma_uio": "/dev/uio4",
+  "bitstream_sha256": "af9a6ed91cac9429ca2b5aa36d0c84110490c7b0cc7c995dc833b7368a782b80",
+  "checks": [
+    "FXE1 version",
+    "aarch64 compile",
+    "selftest",
+    "clock-check",
+    "513-frame DDR record",
+    "zero faults and record overflow"
+  ]
+}

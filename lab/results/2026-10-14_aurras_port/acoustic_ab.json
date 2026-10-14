@@ -1,0 +1,80 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_aurras",
+  "stimulus": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "ref_input_gain": 0.5,
+  "err_input_gain": 0.5,
+  "identification_gain_q23": 2097152,
+  "runs": [
+    {
+      "name": "aurras",
+      "command": "aurras-record",
+      "output_gain_q23": 4194304,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.08852553367614746,
+          "ac_rms_fs": 0.01979728227948636
+        },
+        "right": {
+          "peak_fs": 0.2750970125198364,
+          "ac_rms_fs": 0.01590599236698194
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "408007"
+      },
+      "status": "valid transport"
+    },
+    {
+      "name": "fxlms",
+      "command": "live-record",
+      "output_gain_q23": -2097152,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.08426642417907715,
+          "ac_rms_fs": 0.01976758360737251
+        },
+        "right": {
+          "peak_fs": 0.2743023633956909,
+          "ac_rms_fs": 0.016078220949875755
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "algorithm": "fxlms",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "408008"
+      },
+      "status": "valid transport"
+    },
+    {
+      "name": "aurras_reverse",
+      "command": "aurras-record",
+      "output_gain_q23": -4194304,
+      "preflight": {
+        "left": {
+          "peak_fs": 0.0783921480178833,
+          "ac_rms_fs": 0.01983563994602444
+        },
+        "right": {
+          "peak_fs": 0.28395938873291016,
+          "ac_rms_fs": 0.016253642930846753
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "480000",
+        "algorithm": "aurras_fixed_fir",
+        "anc_first_frame": "72004",
+        "anc_last_frame": "408008"
+      },
+      "status": "valid transport"
+    }
+  ]
+}

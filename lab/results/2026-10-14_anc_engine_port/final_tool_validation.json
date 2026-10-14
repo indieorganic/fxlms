@@ -1,0 +1,7 @@
+{
+  "tool_source_sha256": "2e4ba3513e42d6248cedb3345753c7c98b84e32091b0e9b7441a9b5b8cf47162",
+  "aarch64_compile": "PASS",
+  "engine_live_default_gain": 0,
+  "engine_record_default": "PASS",
+  "controls": "{\"8\": 0, \"16\": 0, \"20\": 1}"
+}

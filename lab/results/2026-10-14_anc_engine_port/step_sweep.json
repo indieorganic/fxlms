@@ -1,0 +1,44 @@
+[
+  {
+    "gradient_shift": 29,
+    "tone_reduction_db": 0.0,
+    "sat_out": 99,
+    "watchdog_trips": 1
+  },
+  {
+    "gradient_shift": 31,
+    "tone_reduction_db": 0.0,
+    "sat_out": 82,
+    "watchdog_trips": 1
+  },
+  {
+    "gradient_shift": 32,
+    "tone_reduction_db": 0.0,
+    "sat_out": 81,
+    "watchdog_trips": 1
+  },
+  {
+    "gradient_shift": 33,
+    "tone_reduction_db": 24.861884032214704,
+    "sat_out": 0,
+    "watchdog_trips": 0
+  },
+  {
+    "gradient_shift": 34,
+    "tone_reduction_db": 19.446011575815355,
+    "sat_out": 0,
+    "watchdog_trips": 0
+  },
+  {
+    "gradient_shift": 35,
+    "tone_reduction_db": 12.690024544212552,
+    "sat_out": 0,
+    "watchdog_trips": 0
+  },
+  {
+    "gradient_shift": 36,
+    "tone_reduction_db": 6.480026248057777,
+    "sat_out": 0,
+    "watchdog_trips": 0
+  }
+]

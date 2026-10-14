@@ -1,0 +1,42 @@
+engine_shat_scale=0 engine_mu_q15=12345 effective_nonzero_taps=0
+anc-engine output_gain_q23=0
+anc-engine running for 1s (Ctrl-C to stop early is not handled -- runs exactly this long)
+version=0x46584532 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=432000
+id_completed=0 live_faults=0x0
+adc_peak_q23=584501 dac_peak_q23=0
+ref_input_gain=1.0000 err_input_gain=1.0000
+capture_drop_count=0
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=127
+engine_x_pow=191658
+engine_e_pow=184143
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=0
+engine_samples=25206
+engine_nonzero_updates=0
+engine_max_update=0
+engine_weight_peak=0
+engine_weight_q=24
+engine_mu_q15=12345
+engine_guard_trip=0
+engine_guard_raw_error_peak=474606
+engine_guard_dac_active=0
+engine_guard_physical_dac_peak=0
+engine_guard_baseline_frames=36002
+engine_guard_baseline_ref_power=237307
+engine_guard_baseline_err_power=213137
+engine_guard_baseline_hf_power=25097
+engine_source_fnv1a32=9cbf80be
+engine_effective_fnv1a32=893f636d
+engine_id_gain=0.03125
+engine_id_err_gain=0.5
+engine_shat_scale=0
+engine_requested_mu_q15=12345

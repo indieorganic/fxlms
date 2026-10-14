@@ -1,0 +1,2 @@
+ANC_ENGINE_GUARD_PASS
+- kr260_dma/fpga/tb/tb_anc_engine_guard.sv:42: Verilog $finish

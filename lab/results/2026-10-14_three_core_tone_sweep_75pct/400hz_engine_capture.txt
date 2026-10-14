@@ -1,0 +1,15 @@
+recording baseline 3s, ANC 12s, baseline 3s
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=1855
+engine_x_pow=480253
+engine_e_pow=195976
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=0
+engine_samples=288006
+Captured 432000 stereo frames; files /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/400hz_engine_left.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/400hz_engine_right.wav /home/ubuntu/kr260_axil_dma/three_core_tone_sweep_20261014_094600/400hz_engine_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 0, "max_ref_peak_q23": 495227, "exit_code": 0, "elapsed_seconds": 18.13398690900067}
