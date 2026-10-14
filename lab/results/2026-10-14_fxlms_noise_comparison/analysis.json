@@ -1,0 +1,20 @@
+{
+  "valid_anc": false,
+  "attenuation_available": false,
+  "reason": "External DAC peak guard tripped; tool rejected marker contract and did not save ANC raw WAVs.",
+  "guard": {
+    "dac_limit_q23": 58982,
+    "tripped": true,
+    "max_dac_peak_q23": 62577,
+    "max_ref_peak_q23": 272151,
+    "trip_seconds": 9.811553890998766,
+    "reason": "DAC peak",
+    "exit_code": 1,
+    "elapsed_seconds": 30.020499882004515
+  },
+  "live_faults": 0,
+  "record_overflow": 0,
+  "capture_drops": 0,
+  "anc_adc_clipping": "unknown: ANC WAV not saved",
+  "retry": "../2026-10-14_fxlms_noise_matched_gain/"
+}

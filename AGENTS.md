@@ -74,6 +74,15 @@ Tone reductions were 10.23/6.20/−0.14 dB; noise excluding those tones changed
 only 0.23 dB, so this is not a broadband cancellation pass. No clipping,
 guard trips or transport faults occurred. Evidence and plots:
 `lab/results/2026-10-14_anc_engine2_noise/`. Board/host playback remain off.
+The subsequent same-pattern FxLMS comparison hit the external DAC guard at
+−0.25 gain, then again at −0.015625 (matching anc-engine's gain magnitude).
+Observed DAC peaks were 62577/65536 Q23 against a 58982 guard and 65536
+limiter. Both captures failed marker validation and saved no ANC WAVs, so no
+FxLMS attenuation result is available. The matched-gain reference peak reached
+scaled full-scale. A transient preflight DMA failure recovered on retry.
+Evidence: `lab/results/2026-10-14_fxlms_noise_comparison/` and
+`lab/results/2026-10-14_fxlms_noise_matched_gain/`. The raw-error hardware
+guard is engine-only; FxLMS used the external DAC guard. Playback/ANC are off.
 
 **Previous third-core image, anc-engine (2026-10-14):** The previous combined image is **FXE1**
 (`0x46584531`), adding `CW_MODE=6` beside FxLMS (2) and Aurras (5). It ports

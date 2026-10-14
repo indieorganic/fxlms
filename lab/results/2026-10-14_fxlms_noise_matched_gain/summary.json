@@ -1,0 +1,86 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/fxlms_noise_matched_20261014_143137",
+  "host_noise_peak_fs": 0.06,
+  "sample_rate": 24000,
+  "anc_seconds": 24,
+  "baseline_seconds_each": 3,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "trials": [
+    {
+      "name": "noise2_fxlms",
+      "pattern": "noise2",
+      "core": "fxlms",
+      "gain_q23": -131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.019583129790957703,
+          "peak": 0.09309899806976318,
+          "clipped": 0,
+          "injected_band_rms": 0.012308149281808978,
+          "dominant_hz": 60.0
+        },
+        "right": {
+          "rms": 0.02381878827447211,
+          "peak": 0.08159816265106201,
+          "clipped": 0,
+          "injected_band_rms": 0.021607784771650485,
+          "dominant_hz": 300.0
+        }
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": true,
+        "max_dac_peak_q23": 65536,
+        "max_ref_peak_q23": 4194304,
+        "trip_seconds": 12.565134140997543,
+        "reason": "DAC peak",
+        "exit_code": 1,
+        "elapsed_seconds": 30.017569812000147
+      },
+      "valid_transport": false,
+      "valid_anc": false,
+      "capture_error": "noise2_fxlms_capture exit=1: recording baseline 3s, ANC 24s, baseline 3s\nGUARD {\"dac_limit_q23\": 58982, \"tripped\": true, \"max_dac_peak_q23\": 65536, \"max_ref_peak_q23\": 4194304, \"trip_seconds\": 12.565134140997543, \"reason\": \"DAC peak\", \"exit_code\": 1, \"elapsed_seconds\": 30.017569812000147}\nlive-record marker missing, fragmented, or lacks baseline\n"
+    }
+  ],
+  "plan": [
+    {
+      "core": "fxlms",
+      "command": "live-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": -131072,
+      "limiter_q23": 65536
+    }
+  ],
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "volume_after_set": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "identification_source": "/data/fxlms/lab/results/2026-10-14_fxlms_noise_comparison",
+  "identification_gain_q23": 262144,
+  "identification": {
+    "left": {
+      "rms": 0.01228863896968458,
+      "peak": 0.058438897132873535,
+      "clipped": 0
+    },
+    "right": {
+      "rms": 0.03467964320347533,
+      "peak": 0.24849045276641846,
+      "clipped": 0
+    }
+  },
+  "shat_sha256": "00db3e3ee2d7899f22edbfe8f5980fc20f51ecf091c90332dffca2ddbdb34ee2",
+  "stimulus_source": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "stimulus_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "host_sink_after": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "complete": true,
+  "protection": "DAC limiter plus external peak/duration guard; FXE2 raw-error guard applies only to engine mode, not FxLMS",
+  "pattern": "300/440/600 Hz tones plus 180-1000 Hz Gaussian noise, saved noise2 pattern"
+}
