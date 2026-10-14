@@ -1,0 +1,152 @@
+{
+  "board": "192.168.2.226",
+  "remote_directory": "/home/ubuntu/kr260_axil_dma/engine2_noise_20261014_142233",
+  "host_noise_peak_fs": 0.06,
+  "sample_rate": 24000,
+  "anc_seconds": 24,
+  "baseline_seconds_each": 3,
+  "ref_gain": 0.5,
+  "err_gain": 0.5,
+  "trials": [
+    {
+      "host_volume_during": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+      "name": "noise2_engine",
+      "core": "engine",
+      "gain_q23": 131072,
+      "limiter_q23": 65536,
+      "preflight": {
+        "left": {
+          "rms": 0.018680207698017485,
+          "peak": 0.07485556602478027,
+          "clipped": 0,
+          "injected_band_rms": 0.011555619492594213,
+          "dominant_hz": 60.0
+        },
+        "right": {
+          "rms": 0.025027374721661475,
+          "peak": 0.24780535697937012,
+          "clipped": 0,
+          "injected_band_rms": 0.022917622121256264,
+          "dominant_hz": 300.0
+        }
+      },
+      "markers": {
+        "sample_rate": "24000",
+        "frames": "720000",
+        "algorithm": "anc_engine",
+        "shat_source": "/home/ubuntu/kr260_axil_dma/engine2_noise_20261014_142233/fresh_id_shat.hex",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "engine_sat_out": "0",
+        "engine_sat_aux": "0",
+        "engine_w_clamps": "0",
+        "engine_wd_trips": "0",
+        "engine_wd_muted": "0",
+        "engine_fxd_pow": "654",
+        "engine_x_pow": "93710",
+        "engine_e_pow": "53425",
+        "engine_norm_shift": "-3",
+        "engine_sup_trips": "0",
+        "engine_y_pow": "438466",
+        "engine_samples": "576009",
+        "engine_nonzero_updates": "552932506",
+        "engine_max_update": "533",
+        "engine_weight_peak": "445606",
+        "engine_weight_q": "24",
+        "engine_mu_q15": "24576",
+        "engine_guard_trip": "0",
+        "engine_guard_raw_error_peak": "685549",
+        "engine_guard_dac_active": "574185",
+        "engine_guard_physical_dac_peak": "6504",
+        "engine_guard_baseline_frames": "72003",
+        "engine_guard_baseline_ref_power": "330753",
+        "engine_guard_baseline_err_power": "434473",
+        "engine_guard_baseline_hf_power": "29323",
+        "engine_source_fnv1a32": "1354881e",
+        "engine_effective_fnv1a32": "e832c160",
+        "engine_id_gain": "0.03125",
+        "engine_id_err_gain": "0.5",
+        "engine_shat_scale": "0.5",
+        "engine_requested_mu_q15": "24576",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "648011"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 6504,
+        "max_ref_peak_q23": 295132,
+        "exit_code": 0,
+        "elapsed_seconds": 30.215412411002035
+      },
+      "channels": {
+        "left": {
+          "rms": 0.016131003208280776,
+          "peak": 0.0703650712966919,
+          "clipped": 0
+        },
+        "right": {
+          "rms": 0.01844092068858318,
+          "peak": 0.23561227321624756,
+          "clipped": 0
+        }
+      },
+      "valid_transport": true,
+      "valid_anc": true,
+      "error_before": {
+        "rms": 0.020944368358251645,
+        "peak": 0.08782458305358887,
+        "clipped": 0,
+        "injected_band_rms": 0.018899483991884944,
+        "dominant_hz": 300.0
+      },
+      "error_tail": {
+        "rms": 0.015536852035656839,
+        "peak": 0.0643235445022583,
+        "clipped": 0,
+        "injected_band_rms": 0.012437547675086978,
+        "dominant_hz": 261.0
+      },
+      "band_reduction_db": 3.6343037683959794,
+      "rms_reduction_db": 2.5940847526582282,
+      "pattern": "noise2"
+    }
+  ],
+  "plan": [
+    {
+      "core": "engine",
+      "command": "engine-record",
+      "coefficients": "fresh_id_shat.hex",
+      "gain_q23": 131072,
+      "limiter_q23": 65536
+    }
+  ],
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 62 /   0% / -181.45 dB,   front-right: 62 /   0% / -181.45 dB\n        balance 0.00",
+  "volume_after_set": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00",
+  "identification_gain_q23": 262144,
+  "identification": {
+    "left": {
+      "rms": 0.012350038842854268,
+      "peak": 0.06190323829650879,
+      "clipped": 0
+    },
+    "right": {
+      "rms": 0.03458302978080871,
+      "peak": 0.20966923236846924,
+      "clipped": 0
+    }
+  },
+  "shat_sha256": "628211cdefd8d9365fa87705347954ed98f3ecc2ad641eb6ca8eb491b08a98b9",
+  "stimulus_source": "/data/fxlms/lab/results/2026-10-13_kria226_noise2_anc_ref_near_host/host_noise2.wav",
+  "stimulus_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "complete": true,
+  "pattern": "300/440/600 Hz tones plus 180-1000 Hz Gaussian noise, saved noise2 pattern",
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  },
+  "host_sink_after": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00"
+}

@@ -68,6 +68,12 @@ host master raw 62/65536 (displayed 0%) and are invalid for acoustic comparison;
 these are retained in the parent FXE2 evidence directory. Explicitly check
 `pactl get-sink-volume`: raw 62 is not 62%. Do not generalize these two-tone
 results to broadband. Board/host playback are off; host master remains 75%.
+A subsequent 24-second mixed-noise trial (300/440/600 Hz plus 180–1000 Hz
+noise) reduced total error RMS by 2.59 dB and injected-band energy by 3.63 dB.
+Tone reductions were 10.23/6.20/−0.14 dB; noise excluding those tones changed
+only 0.23 dB, so this is not a broadband cancellation pass. No clipping,
+guard trips or transport faults occurred. Evidence and plots:
+`lab/results/2026-10-14_anc_engine2_noise/`. Board/host playback remain off.
 
 **Previous third-core image, anc-engine (2026-10-14):** The previous combined image is **FXE1**
 (`0x46584531`), adding `CW_MODE=6` beside FxLMS (2) and Aurras (5). It ports
