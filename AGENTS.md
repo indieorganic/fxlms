@@ -91,6 +91,13 @@ not an interleaved three-core comparison. FxLMS uses the external DAC guard;
 the shared raw-error hardware guard applies only to Aurras/engine. Playback
 and ANC were stopped afterward.
 
+The subsequent rotating-order three-core synthetic-noise repeat is under
+`lab/results/2026-10-14_three_core_noise_repeat/`. All nine runs were valid
+(three per core), reusing the same calibration and noise2 WAV. Median total
+RMS reductions: FxLMS 4.69 dB, engine 5.72 dB, Aurras 1.81 dB. Non-tone
+180–1000 Hz levels grew by 0.77/0.80/0.60 dB respectively; the benefit remains
+tonal. Gains and limiter match the preceding tests. ANC and playback are stopped.
+
 **Retained anc-engine baseline, FXE2 (2026-10-14):** The separate app
 `kr260_axil_dma_engine2` remains available on **192.168.2.226**, with tool
 `~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
