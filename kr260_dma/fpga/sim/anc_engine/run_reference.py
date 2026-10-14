@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Build independent upstream C vectors; compare outputs, telemetry and weights."""
+import argparse
+from pathlib import Path
+import subprocess
+
+REPO = Path(__file__).resolve().parents[4]
+FPGA = REPO / 'kr260_dma/fpga'
+p = argparse.ArgumentParser()
+p.add_argument('--small', action='store_true')
+p.add_argument('--generate-only', action='store_true')
+a = p.parse_args()
+taps, shat, fs = (32, 16, 16000) if a.small else (1024, 750, 24000)
+out = FPGA / 'sim/results' / ('engine_small' if a.small else 'engine_kr260')
+out.mkdir(parents=True, exist_ok=True)
+up = REPO / 'third_party/anc-engine'
+h = (up / 'anc_core.h').read_text()
+for key, old, new in [('ANC_NUM_TAPS', '32u', f'{taps}u'), ('ANC_SHAT_TAPS', '16u', f'{shat}u'), ('ANC_FS_HZ', '16000u', f'{fs}u')]:
+    import re
+    h = re.sub(r'(#define\s+' + key + r'\s+)' + old, lambda m: m[1]+new, h)
+if not a.small:
+    h = re.sub(r'(#define\s+ANC_GRAD_SHIFT\s+)29', lambda m: m[1]+'34', h)
+(out / 'anc_core.h').write_text(h)
+c = (up / 'anc_core.c').read_text()
+# Full-scale long measured FIRs can overflow upstream's signed int32 accumulator.
+# Widen the configured oracle and RTL together; default-size oracle remains exact.
+c = c.replace('int32_t  acc32;', 'int64_t  acc32;')
+(out / 'anc_core.c').write_text(c)
+subprocess.run(['gcc', '-O2', '-Wall', '-Wextra', '-fwrapv', '-I'+str(out),
+                str(Path(__file__).with_name('reference_vectors.c')), str(out/'anc_core.c'),
+                '-lm', '-o', str(out/'oracle')], check=True)
+with (out/'vectors.txt').open('w') as f:
+    subprocess.run([str(out/'oracle')], stdout=f, check=True)
+if not a.generate_only:
+    subprocess.run(['verilator', '--binary', '--timing', '-Wno-fatal', '-j', '2',
+        '--top-module', 'tb_anc_engine_core', '--Mdir', str(out/'obj'),
+        f'+define+ENGINE_TAPS={taps}', f'+define+ENGINE_SHAT={shat}', f'+define+ENGINE_FS={fs}',
+        str(FPGA/'tb/tb_anc_engine_core.sv'), str(FPGA/'rtl/anc_engine_core.sv')], check=True,
+        stdout=(out/'compile.log').open('w'), stderr=subprocess.STDOUT)
+    subprocess.run([str(out/'obj/Vtb_anc_engine_core'), '+vectors='+str(out/'vectors.txt')], check=True)

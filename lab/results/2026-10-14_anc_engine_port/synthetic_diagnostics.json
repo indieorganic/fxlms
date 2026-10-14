@@ -1,0 +1,103 @@
+[
+  {
+    "case": 0,
+    "frames": 4000,
+    "final_telemetry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      271068,
+      16806177,
+      189257,
+      -3,
+      0,
+      18090795,
+      4000
+    ],
+    "output_nonzero": 3989,
+    "max_abs_output": 5871,
+    "synthetic_tail_reduction_db": 19.446011575815355
+  },
+  {
+    "case": 1,
+    "frames": 4000,
+    "final_telemetry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3522883,
+      12585793,
+      15181204,
+      0,
+      0,
+      18793525,
+      4000
+    ],
+    "output_nonzero": 3961,
+    "max_abs_output": 12830
+  },
+  {
+    "case": 2,
+    "frames": 6500,
+    "final_telemetry": [
+      95,
+      0,
+      0,
+      1,
+      0,
+      127,
+      8999937,
+      399999937,
+      -3,
+      0,
+      0,
+      6500
+    ],
+    "output_nonzero": 96,
+    "max_abs_output": 32767
+  },
+  {
+    "case": 3,
+    "frames": 24100,
+    "final_telemetry": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      127,
+      999937,
+      15999937,
+      -3,
+      1,
+      0,
+      24100
+    ],
+    "output_nonzero": 0,
+    "max_abs_output": 0
+  },
+  {
+    "case": 4,
+    "frames": 4000,
+    "final_telemetry": [
+      0,
+      7977,
+      0,
+      0,
+      0,
+      268322117,
+      1073721299,
+      1073708737,
+      6,
+      0,
+      3792877,
+      4000
+    ],
+    "output_nonzero": 3970,
+    "max_abs_output": 4482
+  }
+]

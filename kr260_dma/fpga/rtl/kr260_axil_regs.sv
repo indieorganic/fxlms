@@ -152,7 +152,7 @@ module kr260_axil_regs #(
   localparam int CW_RECORD_SOURCE_RAW   = 8'h38;
   localparam int CW_STATUS_CLEAR_COMMIT = 8'h3C; // doorbell: any write clears sticky FIFO fault bits
   localparam int CW_LOOPBACK_CTRL       = 8'h64; // bit0 enable (direct ADC->DAC, bypasses the FxLMS core), bit1 error_select (0=ref/1=err channel)
-  localparam int CW_MODE                = 8'h68; // [2:0]: 0=Phase3(unused), 1=Phase4, 2=FxLMS live (default), 3=idle, 4=WAV, 5=Aurras fixed FIR (combined top only), 6-7=reserved
+  localparam int CW_MODE                = 8'h68; // [2:0]: 0=Phase3(unused), 1=Phase4, 2=FxLMS live (default), 3=idle, 4=WAV, 5=Aurras fixed FIR, 6=anc-engine (combined top only), 7=reserved
   localparam int CW_DPLANT_COEF_ADDR    = 8'h6C; // doorbell: any write (re)loads the digital-plant load-address counter
   localparam int CW_DPLANT_COEF_DATA    = 8'h70; // plain: staged Q1.23 digital-plant coefficient value
   localparam int CW_DPLANT_COEF_COMMIT  = 8'h74; // doorbell: any write commits DPLANT_COEF_DATA at the active address, then address++

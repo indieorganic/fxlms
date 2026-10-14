@@ -22,11 +22,14 @@ cd kr260_dma/fpga
 /data/tools/Xilinx/Vivado/2024.2/bin/vivado -mode batch -source build_axil_dma_record.tcl
 ```
 
-The build TCL sets the `FXA1` version ID and checks setup/hold timing.
-It writes `kr260_axil_dma_aurras_top.xsa`; copy the implemented
+The current build TCL includes the third anc-engine core, sets the `FXE1`
+version ID and checks setup/hold timing. It writes
+`kr260_axil_dma_engine_top.xsa`; copy the implemented
 `kr260_axil_dma/kr260_axil_dma.runs/impl_1/kr260_axil_dma_top.bin` to
-`app_axil_dma_aurras/kr260_axil_dma_top.bit.bin` and confirm the hashes
-match. The verified app bundle is `kr260_dma/fpga/app_axil_dma_aurras/`.
+`app_axil_dma_engine/kr260_axil_dma_top.bit.bin` and confirm the hashes
+match. The earlier two-core FXA1 bundle remains at
+`kr260_dma/fpga/app_axil_dma_aurras/`. See `ANC_ENGINE_COMPARISON.md`
+for the current build and three-core workflow.
 The existing coefficient upload register feeds both cores; mode 5 interprets
 the 750 loaded words as its FIR `h`, and outputs `-h*x`. Do **not** load an
 FxLMS `shat` file as `h`: `shat` estimates the speaker-to-error path `S`, while

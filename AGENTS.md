@@ -38,6 +38,38 @@ channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
 `lab/guides/ONE_BOARD_LIVE_CAPTURE_TEST_PLAN.md`.
 
+**Third core, anc-engine (2026-10-14):** The latest combined image is **FXE1**
+(`0x46584531`), adding `CW_MODE=6` beside FxLMS (2) and Aurras (5). It ports
+anc-engine's normalized/differenced Q15 FxLMS with Q14 weights, watchdog and
+supervisor to RTL, extended to 1024/750 taps at 24 kHz. The filtered-x accumulator
+is 64-bit and gradient shift is 34 (step divided by 32 for the longer filter).
+Use `engine-live` / `engine-record` with a measured 750-word Q1.23 SHAT file;
+input/path words are truncated to Q15 internally. Both require FXE1. Diagnostics
+are appended as `engine_*` marker fields. The engine subtracts the gradient,
+so check its physical output polarity separately from legacy FxLMS.
+The app `kr260_axil_dma_engine` is deployed on **192.168.2.226**, with tool
+`~/kr260_axil_dma/engine_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,
+rediscover after reload). Bundle: `kr260_dma/fpga/app_axil_dma_engine/`;
+XSA: `kr260_dma/fpga/kr260_axil_dma_engine_top.xsa`. Bitstream SHA-256:
+`af9a6ed91cac9429ca2b5aa36d0c84110490c7b0cc7c995dc833b7368a782b80`.
+Vivado 2024.2 timing passed (setup 1.417 ns, hold 0.010 ns), independent
+configured-C/RTL comparisons and all Xcelium units passed. On-device compile,
+selftest, clock-check, bit-exact 48,000-sample Phase4, all three live-record
+modes, and 30-second engine DDR capture passed with zero live faults/overflow.
+The 24-second engine interval processed 576009 samples with zero saturation,
+weight clamps, watchdog trips or supervisor resets at zero speaker gain.
+Acoustic validation status is recorded in `lab/results/2026-10-14_anc_engine_port/`.
+The initial physical engine trial at +0.25 output gain **failed**: error AC
+RMS rose 31.10 dB, dominated near 11.2 kHz, with 24846 clipped raw error samples.
+The upstream watchdog did not trip; zero internal saturation does not mean
+the physical error ADC is unclipped. Final engine commands default to zero
+output gain. Do not treat the failed +0.25 configuration as an accepted ANC
+setting. Same-session FxLMS reduced AC RMS by 1.12 dB; Aurras delay-only raised
+it by 1.61 dB. The board was left muted with ANC/host playback stopped.
+Build/usage, deliberate port differences and comparison limitations:
+`lab/guides/ANC_ENGINE_COMPARISON.md`. Do not infer acoustic performance from
+the upstream synthetic benchmarks or the port's synthetic tuning test.
+
 **Aurras fixed-filter comparison (2026-10-14):** The combined design now
 also supports `CW_MODE=5`, a second live core implementing an adapted
 Aurras delayed/inverted fixed FIR with 750 Q1.23 taps. It is not adaptive

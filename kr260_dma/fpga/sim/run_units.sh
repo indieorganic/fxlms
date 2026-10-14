@@ -7,6 +7,19 @@ out="$root/sim/results"
 mkdir -p "$out"
 cd "$out"
 
+python3 "$root/sim/anc_engine/run_reference.py" --small --generate-only
+xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_TAPS=32 +define+ENGINE_SHAT=16 +define+ENGINE_FS=16000 \
+  "$root/tb/tb_anc_engine_core.sv" "$root/rtl/anc_engine_core.sv" \
+  +vectors="$out/engine_small/vectors.txt" -l anc_engine_reference.log
+rg -q '^ANC_ENGINE_BITEXACT_PASS' anc_engine_reference.log
+
+python3 "$root/sim/anc_engine/run_reference.py" --generate-only
+xrun -64bit -sv -top tb_anc_engine_live \
+  "$root/tb/tb_anc_engine_live.sv" "$root/rtl/anc_engine_core.sv" \
+  "$root/rtl/fxlms_live_stream.sv" "$root/rtl/audio_cdc_fifo.sv" \
+  +vectors="$out/engine_kr260/vectors.txt" -l anc_engine_live.log
+rg -q '^ANC_ENGINE_LIVE_PASS' anc_engine_live.log
+
 xrun -64bit -sv -top tb_aurras_fixed_fir_core \
   "$root/tb/tb_aurras_fixed_fir_core.sv" \
   "$root/rtl/aurras_fixed_fir_core.sv" -l aurras_fixed_fir.log

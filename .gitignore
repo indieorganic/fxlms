@@ -125,3 +125,10 @@ kr260_dma/fpga/kr260_axil_dma/kr260_axil_dma.ip_user_files/
 
 # kria139 deployment and acoustic/noise-test evidence
 !lab/results/2026-10-07_*kria139*/*.log
+
+# Third ANC core image and validation evidence
+!kr260_dma/fpga/app_axil_dma_engine/kr260_axil_dma_top.bit.bin
+!lab/results/2026-10-14_anc_engine_port/*.log
+!lab/results/2026-10-14_anc_engine_port/*.rpt
+kr260_dma/fpga/sim/results/engine_*/
+kr260_dma/fpga/sim/results/*.history

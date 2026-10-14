@@ -1,0 +1,14 @@
+recording baseline 3s, ANC 14s, baseline 3s
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=4233691
+engine_x_pow=100260
+engine_e_pow=65585815
+engine_norm_shift=1
+engine_sup_trips=0
+engine_y_pow=3347401
+engine_samples=336006
+Captured 480000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine_test/acoustic_ab/engine_left.wav /home/ubuntu/kr260_axil_dma/engine_test/acoustic_ab/engine_right.wav /home/ubuntu/kr260_axil_dma/engine_test/acoustic_ab/engine_markers.txt
