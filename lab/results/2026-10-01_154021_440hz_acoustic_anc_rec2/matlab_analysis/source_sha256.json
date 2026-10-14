@@ -1,8 +1,0 @@
-{
-  "lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/ref_mic.wav": "b280aeee3e1d28375411de06efa2c38dd0b8c7e27d2962561a9b0e59c40514b3",
-  "lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/err_mic.wav": "4f4d997c2d1fb61c965e3abff3546b082da940f2e1fe1688221572865a6fa649",
-  "lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/shat.hex": "c027ccd845e21227497c303220854a62ffcd917310ed4f881da10f01cdca9ba0",
-  "lab/results/2026-10-01_154021_440hz_acoustic_anc_rec2/summary.json": "19c614b8274ecbca8b7f519bd6c5edff41d516046461bc75b64c4f6d6d8e7949",
-  "matlab/analyze_acoustic_anc_trial.m": "5a4cfaba69de913e17167d32383bd96b099d8fdfe5831c504af5c1cd83e833cd",
-  "matlab/phase5_live_reference.m": "d47bd5bedda53de56600244a1d40a1754845828f831700127b65e7c8affe9c06"
-}

@@ -1,3 +1,0 @@
-DELAY run=1 samples=1730 ms=72.083 corr=0.34312 explained_variance=0.8573
-DELAY run=2 samples=1733 ms=72.208 corr=-0.34314 explained_variance=0.8499
-DELAY run=3 samples=1733 ms=72.208 corr=-0.34010 explained_variance=0.8486

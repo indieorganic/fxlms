@@ -1,3 +1,0 @@
-[63070000] %Fatal: tb_live_mode_drain.sv:58: Assertion failed in tb_live_mode_drain.trial: mode switch wedges core: stop=1 id=0 destination=3 faults=4 idle=0
-%Error: kr260_dma/fpga/tb/tb_live_mode_drain.sv:58: Verilog $stop
-Aborting...

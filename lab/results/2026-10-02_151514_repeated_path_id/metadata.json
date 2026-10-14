@@ -1,9 +1,0 @@
-{
-  "board": "192.168.1.138",
-  "remote": "/home/ubuntu/kr260_axil_dma/2026-10-02_151514_repeated_path_id",
-  "id_gain_q23": 7549747,
-  "ref_gain": 0.5,
-  "err_gain": 0.5,
-  "duration": 30,
-  "repetitions": 3
-}

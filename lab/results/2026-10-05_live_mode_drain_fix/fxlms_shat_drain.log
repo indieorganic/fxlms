@@ -1,6 +1,0 @@
-samples fed=2000 accepted(oracle)=2000 final RTL y=4278364 final oracle y=4278364 dac_peak_q23=4220805
-LIVE_SHAT_PERSISTENCE_PASS samples=2000
-- kr260_dma/fpga/tb/tb_live_shat_persistence.sv:217: Verilog $finish
-- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
-- Verilator: $finish at 63ms; walltime 6.954 s; speed 9.206 ms/s
-- Verilator: cpu 6.877 s on 1 threads; alloced 31 MB

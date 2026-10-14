@@ -1,6 +1,0 @@
-Run from repository root with Verilator 5.042:
-
-verilator --binary --timing -Wno-fatal --top-module tb_record_stalls --Mdir /tmp/fxlms_fifo_review_repro lab/results/2026-09-30_fifo_review/tb_record_stalls.sv kr260_dma/fpga/rtl/i2s_record_stream.sv kr260_dma/fpga/rtl/audio_cdc_fifo.sv
-/tmp/fxlms_fifo_review_repro/Vtb_record_stalls
-
-Scope: actual record bridge and CDC FIFO RTL, with a modeled AXI-Stream sink stall. Does not simulate AMD axi_dma internals or Linux scheduling. Xcelium environment was unavailable on this host; Verilator used instead.

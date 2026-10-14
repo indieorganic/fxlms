@@ -1,7 +1,0 @@
-/sys/class/uio/uio0/name axi-pmon
-/sys/class/uio/uio1/name axi-pmon
-/sys/class/uio/uio2/name axi-pmon
-/sys/class/uio/uio3/name axi-pmon
-/sys/class/uio/uio4/name fabric
-/sys/class/uio/uio5/name dma
-/sys/class/uio/uio6/name kr260_axil_regs

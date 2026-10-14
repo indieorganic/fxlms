@@ -1,6 +1,0 @@
-300 Hz error amplitude off/on/off: 1.39286309e-06 / 8.27510553e-07 / 8.79885124e-07
-300 Hz reference amplitude off/on/off: 1.38367272e-06 / 8.85979012e-07 / 1.01386615e-06
-Tone reduction: 4.523 dB
-Raw WAV absolute peaks reference/error: 0.0298861 / 0.0298748
-Host DAC capture peak: 5487/32768; blocks: 10603
-Board gains ref=1.6, err=4.0, output_q23=4194304

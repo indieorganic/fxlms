@@ -1,7 +1,0 @@
-{
-  "board": "192.168.1.138",
-  "hostname": "kria",
-  "default_firmware": "kr260_axil_dma_drain",
-  "config": "/etc/dfx-mgrd/default_firmware",
-  "verification": "Manager restarted, drain image automatically loaded, selftest passed; no full reboot performed"
-}

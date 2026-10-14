@@ -1,5 +1,0 @@
-$ /home/ubuntu/kr260_axil_dma/rec2_deploy_20261002/kr260_anc_tool live-record -t 12 -s /tmp/cable_tone_repeat_shat.hex -o /tmp/cable_tone_repeat -g 4194304 --ref-gain 1.6 --err-gain 4.0 -r /dev/uio6 -u /dev/uio5
-exit=1
-recording baseline 3s, ANC 12s, baseline 3s
-
-live-record ANC fault or audio clock unlock: live_faults=0x4 audio_status=0x1

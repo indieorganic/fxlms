@@ -1,5 +1,0 @@
-PHASE5_DAC_CDC_UPSAMPLE_PASS transitions=200
-- kr260_dma/fpga/tb/tb_audio_dac_cdc_upsample.sv:108: Verilog $finish
-- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
-- Verilator: $finish at 8ms; walltime 1.376 s; speed 8.877 ms/s
-- Verilator: cpu 0.948 s on 1 threads; alloced 30 MB

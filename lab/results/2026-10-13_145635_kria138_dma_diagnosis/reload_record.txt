@@ -1,1 +1,0 @@
-Recorded 513 frames to /home/ubuntu/kr260_axil_dma/drain_test/diagnostic_reload_left.wav, /home/ubuntu/kr260_axil_dma/drain_test/diagnostic_reload_right.wav

@@ -1,5 +1,0 @@
-PHASE5_UNITS_PASS
-- kr260_dma/fpga/tb/tb_phase5_units.sv:65: Verilog $finish
-- S i m u l a t i o n   R e p o r t: Verilator 5.042 2025-11-02
-- Verilator: $finish at 3us; walltime 0.001 s; speed 2.730 ms/s
-- Verilator: cpu 0.001 s on 1 threads; alloced 30 MB
