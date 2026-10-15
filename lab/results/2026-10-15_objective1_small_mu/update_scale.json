@@ -1,0 +1,17 @@
+{
+  "window": "First 0.3 seconds after ANC marker, before external guard at approximately 0.439 seconds",
+  "method": "Same recorded inputs and effective measured path, floating-point update-filter comparison; normalization, quantization, full tap gradients, output and feedback evolution are not modeled. This is not a stability prediction or bit-exact replay.",
+  "objectives": {
+    "0": {
+      "filtered_reference_update_rms": 0.000744812769245609,
+      "error_update_rms": 0.004634998751609682,
+      "zero_lag_gradient_proxy_rms": 3.3604951138964813e-06
+    },
+    "1": {
+      "filtered_reference_update_rms": 0.003181319994386743,
+      "error_update_rms": 0.012962905661435655,
+      "zero_lag_gradient_proxy_rms": 4.8536362649781926e-05
+    }
+  },
+  "objective1_to_0_gradient_proxy_ratio": 14.44321774165718
+}

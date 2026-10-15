@@ -1,0 +1,66 @@
+[
+  {
+    "name": "screen_gain65536",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 24576,
+    "gain_q23": 65536,
+    "repetition": 1
+  },
+  {
+    "name": "screen_gain131072",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 24576,
+    "gain_q23": 131072,
+    "repetition": 1
+  },
+  {
+    "name": "screen_gain196608",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 24576,
+    "gain_q23": 196608,
+    "repetition": 1
+  },
+  {
+    "name": "screen_gain262144",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 24576,
+    "gain_q23": 262144,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r1_gain131072",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "gain_q23": 131072,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r1_gain262144",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "gain_q23": 262144,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r2_gain262144",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "gain_q23": 262144,
+    "repetition": 2
+  },
+  {
+    "name": "confirm_r2_gain131072",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "gain_q23": 131072,
+    "repetition": 2
+  }
+]

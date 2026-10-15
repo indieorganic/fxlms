@@ -1,0 +1,448 @@
+{
+  "source": {
+    "dc": -4.393966109664352e-08,
+    "rms": 0.00800656129024393,
+    "rms_dbfs": -41.93107934954195,
+    "peak": 0.05999755859375,
+    "peak_dbfs": -24.43732842927202,
+    "headroom_db": 24.43732842927202,
+    "clipped_samples": 0,
+    "band_rms": 0.007685590974164922,
+    "test_band_rms": 0.007685590974164922,
+    "hum60_rms": 1.7486883005808666e-07,
+    "hum50_rms": 1.7062881853793936e-07,
+    "high_rms": 7.1948537217253224e-06,
+    "300hz_rms": 0.0011116812190789748,
+    "440hz_rms": 0.0003650926516529412,
+    "600hz_rms": 0.0001848234341560347,
+    "strongest_bins_hz": [
+      183.0,
+      182.0,
+      184.0,
+      185.0,
+      201.0,
+      203.0,
+      240.0,
+      202.0
+    ]
+  },
+  "quiet": {
+    "left": {
+      "dc": -0.0022281729539235435,
+      "rms": 0.041949146004672186,
+      "rms_dbfs": -27.545537521131664,
+      "peak": 0.35900723934173584,
+      "peak_dbfs": -8.897935876652614,
+      "headroom_db": 8.897935876652614,
+      "clipped_samples": 0,
+      "band_rms": 0.031462201838708015,
+      "test_band_rms": 0.031462201838708015,
+      "hum60_rms": 0.0030649700182348054,
+      "hum50_rms": 0.0010098224573895438,
+      "high_rms": 0.004343994251136089,
+      "300hz_rms": 0.006559420640009804,
+      "440hz_rms": 0.004326042838659974,
+      "600hz_rms": 0.0032197815701428194,
+      "strongest_bins_hz": [
+        270.0,
+        301.0,
+        240.0,
+        316.0,
+        255.0,
+        300.0,
+        285.0,
+        225.0
+      ]
+    },
+    "right": {
+      "dc": -0.0034613137990236282,
+      "rms": 0.028835774005242832,
+      "rms_dbfs": -30.80136773666945,
+      "peak": 0.2539461851119995,
+      "peak_dbfs": -11.905166138869676,
+      "headroom_db": 11.905166138869676,
+      "clipped_samples": 0,
+      "band_rms": 0.021461883993434655,
+      "test_band_rms": 0.021461883993434655,
+      "hum60_rms": 0.002573840249724925,
+      "hum50_rms": 0.0005555685595622164,
+      "high_rms": 0.003428198297527655,
+      "300hz_rms": 0.004449465471812853,
+      "440hz_rms": 0.0029556525036217663,
+      "600hz_rms": 0.0021864399103953564,
+      "strongest_bins_hz": [
+        270.0,
+        301.0,
+        240.0,
+        316.0,
+        255.0,
+        285.0,
+        300.0,
+        331.0
+      ]
+    }
+  },
+  "runs": {
+    "noise1": {
+      "left": {
+        "levels": {
+          "dc": -0.0035582921539743743,
+          "rms": 0.051400593495767005,
+          "rms_dbfs": -25.78063732809115,
+          "peak": 0.36257970333099365,
+          "peak_dbfs": -8.81193021430075,
+          "headroom_db": 8.81193021430075,
+          "clipped_samples": 0,
+          "band_rms": 0.04301057172091401,
+          "test_band_rms": 0.04301057172091401,
+          "hum60_rms": 0.0022500001706265895,
+          "hum50_rms": 0.0010517818219135822,
+          "high_rms": 0.004331504024907666,
+          "300hz_rms": 0.00762743372147585,
+          "440hz_rms": 0.0043618431981267336,
+          "600hz_rms": 0.0032273841977579136,
+          "strongest_bins_hz": [
+            232.0,
+            234.0,
+            240.0,
+            239.0,
+            233.0,
+            231.0,
+            270.0,
+            236.0
+          ],
+          "noise_over_quiet_db": {
+            "band": 2.7157220526233954,
+            "test_band": 2.7157220526233954,
+            "hum60": -2.684873590570996
+          }
+        },
+        "alignment": {
+          "source_offset_samples": 55083.19046173405,
+          "relative_clock_slope_ppm": 369.6879839252662,
+          "offset_residual_samples": [
+            5.585359990574943,
+            -15.71386054368486,
+            14.671641115681268,
+            -4.5431405625568
+          ],
+          "chunk_offsets": [
+            [
+              48000,
+              55106.52084495303
+            ],
+            [
+              96000,
+              55102.96664764719
+            ],
+            [
+              144000,
+              55151.09717253497
+            ],
+            [
+              192000,
+              55149.627414085146
+            ]
+          ],
+          "broadband_correlation": -0.06366056069323127,
+          "valid": false
+        },
+        "source_transfer": {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      },
+      "right": {
+        "levels": {
+          "dc": -0.00432557861506939,
+          "rms": 0.028842817785958562,
+          "rms_dbfs": -30.79924627356379,
+          "peak": 0.2615712881088257,
+          "peak_dbfs": -11.648198578533545,
+          "headroom_db": 11.648198578533545,
+          "clipped_samples": 0,
+          "band_rms": 0.022499476039536285,
+          "test_band_rms": 0.022499476039536285,
+          "hum60_rms": 0.002644060814265736,
+          "hum50_rms": 0.0006655451668376611,
+          "high_rms": 0.003437444235710692,
+          "300hz_rms": 0.00463827403819994,
+          "440hz_rms": 0.002944811887749556,
+          "600hz_rms": 0.0021786441136066987,
+          "strongest_bins_hz": [
+            270.0,
+            301.0,
+            240.0,
+            316.0,
+            255.0,
+            285.0,
+            286.0,
+            300.0
+          ],
+          "noise_over_quiet_db": {
+            "band": 0.41009122892720135,
+            "test_band": 0.41009122892720135,
+            "hum60": 0.23379703499117443
+          }
+        },
+        "alignment": {
+          "source_offset_samples": 55083.19046173405,
+          "relative_clock_slope_ppm": 369.6879839252662,
+          "offset_residual_samples": [
+            5.585359990574943,
+            -15.71386054368486,
+            14.671641115681268,
+            -4.5431405625568
+          ],
+          "chunk_offsets": [
+            [
+              48000,
+              55106.52084495303
+            ],
+            [
+              96000,
+              55102.96664764719
+            ],
+            [
+              144000,
+              55151.09717253497
+            ],
+            [
+              192000,
+              55149.627414085146
+            ]
+          ],
+          "broadband_correlation": -0.06366056069323127,
+          "method": "same source timing as reference; both microphones share ADC clock",
+          "valid": false
+        },
+        "source_transfer": {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      },
+      "mic_transfer": {
+        "test_band_median_coherence": 0.9661954991461827,
+        "bands": {
+          "180-300": {
+            "median_coherence": 0.3716036560985869,
+            "median_transfer_db": -11.269054167683588
+          },
+          "300-500": {
+            "median_coherence": 0.813283207986738,
+            "median_transfer_db": -4.477872432226347
+          },
+          "500-750": {
+            "median_coherence": 0.9726754281865262,
+            "median_transfer_db": -3.6506002682445065
+          },
+          "750-1000": {
+            "median_coherence": 0.97674947540189,
+            "median_transfer_db": -3.7620075989788697
+          }
+        },
+        "tones": {
+          "300": {
+            "gain_db": -7.314802079080637,
+            "phase_deg": -14.354097966024401,
+            "coherence": 0.5028820778406314
+          },
+          "440": {
+            "gain_db": -3.6965131664751305,
+            "phase_deg": -3.385354002870911,
+            "coherence": 0.9371259484662521
+          },
+          "600": {
+            "gain_db": -3.517252282474472,
+            "phase_deg": -2.4017923834907364,
+            "coherence": 0.9863377651666272
+          }
+        }
+      },
+      "err_delay_relative_ref_ms": 0.041666666666666664,
+      "err_minus_ref_rms_db": -5.018608945472641,
+      "err_minus_ref_peak_db": -2.836268364232797
+    },
+    "noise2": {
+      "left": {
+        "levels": {
+          "dc": -0.0034621285423636437,
+          "rms": 0.05812129576428354,
+          "rms_dbfs": -24.713294240885276,
+          "peak": 0.4317331314086914,
+          "peak_dbfs": -7.2956924419380265,
+          "headroom_db": 7.2956924419380265,
+          "clipped_samples": 0,
+          "band_rms": 0.04936302059061017,
+          "test_band_rms": 0.04936302059061017,
+          "hum60_rms": 0.0024886300658961747,
+          "hum50_rms": 0.0008998670408879457,
+          "high_rms": 0.004314893480592381,
+          "300hz_rms": 0.00811472983996058,
+          "440hz_rms": 0.0047869912787045785,
+          "600hz_rms": 0.0034390117240524574,
+          "strongest_bins_hz": [
+            232.0,
+            234.0,
+            177.0,
+            233.0,
+            235.0,
+            231.0,
+            176.0,
+            240.0
+          ],
+          "noise_over_quiet_db": {
+            "band": 3.9122522812118223,
+            "test_band": 3.9122522812118223,
+            "hum60": -1.8093177382150123
+          }
+        },
+        "alignment": {
+          "source_offset_samples": 306433.97087933356,
+          "relative_clock_slope_ppm": 83.0837221959882,
+          "offset_residual_samples": [
+            19.29623252095189,
+            -33.315068761236034,
+            8.741439959674608,
+            5.277396280725952
+          ],
+          "chunk_offsets": [
+            [
+              48000,
+              306457.2551305199
+            ],
+            [
+              96000,
+              306408.63184790313
+            ],
+            [
+              144000,
+              306454.67637528945
+            ],
+            [
+              192000,
+              306455.2003502759
+            ]
+          ],
+          "broadband_correlation": 0.4479824960996766,
+          "valid": false
+        },
+        "source_transfer": {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      },
+      "right": {
+        "levels": {
+          "dc": -0.004239713787039121,
+          "rms": 0.02970077900416513,
+          "rms_dbfs": -30.544643193606262,
+          "peak": 0.26084959506988525,
+          "peak_dbfs": -11.672196662370627,
+          "headroom_db": 11.672196662370627,
+          "clipped_samples": 0,
+          "band_rms": 0.023232679983612885,
+          "test_band_rms": 0.023232679983612885,
+          "hum60_rms": 0.001960329575770921,
+          "hum50_rms": 0.0006481752797571505,
+          "high_rms": 0.00343970590262466,
+          "300hz_rms": 0.004556738146427656,
+          "440hz_rms": 0.0031904498998105817,
+          "600hz_rms": 0.0022644952790050175,
+          "strongest_bins_hz": [
+            270.0,
+            240.0,
+            255.0,
+            301.0,
+            316.0,
+            285.0,
+            331.0,
+            286.0
+          ],
+          "noise_over_quiet_db": {
+            "band": 0.6886293448144225,
+            "test_band": 0.6886293448144225,
+            "hum60": -2.3650499173499213
+          }
+        },
+        "alignment": {
+          "source_offset_samples": 306433.97087933356,
+          "relative_clock_slope_ppm": 83.0837221959882,
+          "offset_residual_samples": [
+            19.29623252095189,
+            -33.315068761236034,
+            8.741439959674608,
+            5.277396280725952
+          ],
+          "chunk_offsets": [
+            [
+              48000,
+              306457.2551305199
+            ],
+            [
+              96000,
+              306408.63184790313
+            ],
+            [
+              144000,
+              306454.67637528945
+            ],
+            [
+              192000,
+              306455.2003502759
+            ]
+          ],
+          "broadband_correlation": 0.4479824960996766,
+          "method": "same source timing as reference; both microphones share ADC clock",
+          "valid": false
+        },
+        "source_transfer": {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      },
+      "mic_transfer": {
+        "test_band_median_coherence": 0.9605505569806522,
+        "bands": {
+          "180-300": {
+            "median_coherence": 0.36545886241898373,
+            "median_transfer_db": -11.804068969756603
+          },
+          "300-500": {
+            "median_coherence": 0.7700505599944953,
+            "median_transfer_db": -5.10241210252355
+          },
+          "500-750": {
+            "median_coherence": 0.968349703331556,
+            "median_transfer_db": -3.7114643401326566
+          },
+          "750-1000": {
+            "median_coherence": 0.9721371933054999,
+            "median_transfer_db": -3.871519772821122
+          }
+        },
+        "tones": {
+          "300": {
+            "gain_db": -8.994589944024924,
+            "phase_deg": -16.95930331251898,
+            "coherence": 0.3915900921628865
+          },
+          "440": {
+            "gain_db": -3.875797162604176,
+            "phase_deg": -1.6902679973153814,
+            "coherence": 0.9245384715847275
+          },
+          "600": {
+            "gain_db": -3.6272405757591124,
+            "phase_deg": -3.264251475640105,
+            "coherence": 0.9870140567789802
+          }
+        }
+      },
+      "err_delay_relative_ref_ms": 0.08333333333333333,
+      "err_minus_ref_rms_db": -5.831348952720985,
+      "err_minus_ref_peak_db": -4.376504220432599
+    }
+  },
+  "note": "Raw ADC channels; input gain registers do not rescale these recordings. Source transfer includes host volume, speaker, room and microphone. Absolute source alignment includes unsynchronized start offset; only relative microphone delay is directly comparable."
+}

@@ -1,0 +1,4 @@
+output_gain_requested_q23=262144 output_gain_interpreted_q23=262144
+recording baseline 3s, identification 20s, baseline 3s
+ID_RECORD_PASS id_completed=480009 dac_peak_q23=32768 live_faults=0x0 record_overflow=0
+Captured 624000 stereo frames; files /home/ubuntu/kr260_axil_dma/tcar_calibration_20261015_161546/error_left.wav /home/ubuntu/kr260_axil_dma/tcar_calibration_20261015_161546/error_right.wav /home/ubuntu/kr260_axil_dma/tcar_calibration_20261015_161546/error_markers.txt

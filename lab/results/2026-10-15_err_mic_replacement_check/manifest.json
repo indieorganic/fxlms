@@ -1,0 +1,32 @@
+{
+  "files": {
+    "README.md": "3aef5a9fefa3f40ee8d713cbabb53a4116ab099b41c07470e0dab9ff57e9e1d6",
+    "analysis.json": "2eeba5b0b5b0413a138dc882a82f26403646381fac3b8a33a4f902854ec68824",
+    "analysis.txt": "1ac57bd51ceb7709b8d03ae2b67d06e174f1bbf48eaecc0a033787c5f9c9de22",
+    "analyze.py": "822e5e34135d63ead8370d117f3809f00c7838d69ed0d9bd71f8d61c8c3772ed",
+    "capture.json": "8cd1baf14464dc87f835eaca4f8067bbac275f71ad9b404c41f322cd3974d599",
+    "capture.py": "fc2d0b0eb3db39e3920fe819805504200c760e708b3021066ea56e4e72101b5b",
+    "compare.py": "8859d695e96ea544399c962cbe973bfa27ff42386fa527b27efdfdbfdda9dce6",
+    "comparison.json": "16581fb5db58e76bbf1858bf40be82959893dec4194512a1693d6d1d57f84897",
+    "controls_before.txt": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc",
+    "controls_final.txt": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc",
+    "idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial_independent_alignment.json": "c0c0f1568455717e998ba968daa05ee5c7334aeb2c83a61176643a67e1821ba8",
+    "mic_analysis.png": "adc7d4c47c0a6e5bf2ceee6a481d1f4054f85cec0ebb9821bb8d7790046afe9d",
+    "mkdir.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noise1.txt": "9fcd0a7766d6f20453ace68bcdec22bf132c81f1df18352b18f6632c0fbdd681",
+    "noise1_left.wav": "9436a95106654a4ea4fcc1dc3c2bdbc1e5ccc5c791cdde0cc11dea9454dc14a8",
+    "noise1_right.wav": "c0716022cbdc093def62629d3cc71ddbf2522695498a7b621a81f43736cb14cb",
+    "noise2.txt": "d7e898e0e07f9b0a12ffa541c68fd839fd99c5f5d3f42c31dce8271aa8e3d63d",
+    "noise2_left.wav": "8d6a9c918823fb0a26ef6cb2229f42fbaf86e83afe6dcebb2f3a13d271d7890f",
+    "noise2_right.wav": "6b643cc9bac0dff5053b8ab3553a3e5fa0a8aa3b1cc7349a003580e2dbc9f83b",
+    "quiet.txt": "1b8c9dc0232b5c269ba643ae4fb6c53257728cdf3009870053260499bb1e3bb7",
+    "quiet_left.wav": "456e0cedd07904a43f6d4dbdd3629c426bb1afbfdce6b3bd069e27bca8e2ff07",
+    "quiet_right.wav": "11a0ba712e05562f52e39c1b3e183fb017641880ace83c8a9929f3cffa6ec689",
+    "source.wav": "7e6757a36e233ede83c83d092f00329f04c676afe5db37b0fe7567e6f485f8af",
+    "status_before.txt": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c",
+    "status_final.txt": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c",
+    "table.md": "0401e6e9d21cc012ef68d9735aa98026cd5ad4025fd54bb9321248e26dfa2df3",
+    "uio.txt": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  }
+}

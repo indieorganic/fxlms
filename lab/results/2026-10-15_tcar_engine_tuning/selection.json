@@ -1,0 +1,13 @@
+{
+  "candidate_mu": 32767,
+  "default_mu": 24576,
+  "criterion": "Highest screening 180\u20131000 Hz matched reduction among valid non-default candidates with <=1 dB high-frequency growth",
+  "candidate_screen_score": {
+    "ac_rms": 0.48799219863108,
+    "injected": 0.6647785402455091,
+    "low_band": 1.1118568665402098,
+    "high": 0.09117867153162212
+  },
+  "confirmation": "TCAR 45\u201390 s held-out; 2 trials each in reversed order; same source scale/gains/SHAT/guards",
+  "promotion_criterion": "Candidate median 180\u20131000 Hz benefit over default >=0.5 dB, positive paired improvement in both reversed-order repetitions, no guard/clipping failures, and no >1 dB high-frequency growth; otherwise retain 24576"
+}

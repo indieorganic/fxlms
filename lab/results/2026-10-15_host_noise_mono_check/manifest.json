@@ -1,0 +1,31 @@
+{
+  "files": {
+    "README.md": "1873d778a0a64cd4c24e9382abf12b34b9fd600501b3157273b2a2b5a63518f3",
+    "analysis.json": "7182786773ce79b434bd0ce701e9a29c24fb1da223b98d3dc6ca47a8a4a4f252",
+    "analysis.txt": "89be47eb4ecdade60f850cb89de95f26d3471eb6f14c2c426f82ef49fe93e582",
+    "analyze.py": "bc5bd7501715527e8ef76d8258777459df0c204ce2861c23d62d1de691a6e7b5",
+    "capture.json": "99da1b5a9d061010fa6de47a24946d79ced00921d5ca26261d96bac91b8d279c",
+    "capture.py": "16a165a174b4fdf5db57a66ef21452967c13a3b11f1c87e7917b771714a6e38d",
+    "compare.py": "cde0fbdfa82083864f4a3a71576356fadf0b722e50193ce6bbc72c301fea590f",
+    "comparison.json": "e6bea31fba71b9f5edc3ac6bd7c81f65160850d69ac87d345665f45f207af63f",
+    "controls_before.txt": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc",
+    "controls_final.txt": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc",
+    "idle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mic_analysis.png": "7d5bb317ff6f793bd4fbf11c2f0397aaed46afb52e79826655382d1287abdb40",
+    "mkdir.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "noise1.txt": "ecd1b72639add9697ffc34da1921325a6ed71e410698c3d51be236bc8bc187cb",
+    "noise1_left.wav": "ac096abfd4d30b07536ceb95c080245c59fb0e2328ff6dc8aa82e88d088c44b3",
+    "noise1_right.wav": "a91dca2a2477fc5a9f30e9e4fabefed2cf3334123ceaa9411cdb9d8e614d8741",
+    "noise2.txt": "cd00ab74a4c7328407682e582a4bf7e68519d6f9ea6f7cc1aabbedc945bb4c0f",
+    "noise2_left.wav": "5958c5b88d397397eca5950067930a44b4e6a7ade9a3765e3f8b5d1e39b36afe",
+    "noise2_right.wav": "077ffa0fcb6304bf208b6f16670956847b2038ef7084a8a9cc2e35c66dc010a5",
+    "quiet.txt": "6c7b75b08bb576776a8247e79361370fea9093703532df5c999c3755cabf7453",
+    "quiet_left.wav": "d10819aa84990feb94cafbf1b390ea8ce23524ab2bf228c10e98492d66066556",
+    "quiet_right.wav": "4a6d758b74d532d8a9876d8868293a7e824aafeb6e20a05c5799c5242547f288",
+    "source.wav": "7e6757a36e233ede83c83d092f00329f04c676afe5db37b0fe7567e6f485f8af",
+    "status_before.txt": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c",
+    "status_final.txt": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c",
+    "table.md": "e1670e86d08452b809384b3280a2f03bc17be6553986d1820653e16fbb4854f9",
+    "uio.txt": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  }
+}

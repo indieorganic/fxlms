@@ -1,0 +1,65 @@
+[
+  {
+    "name": "screen_mu24576",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 24576,
+    "repetition": 1
+  },
+  {
+    "name": "screen_mu8192",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 8192,
+    "repetition": 1
+  },
+  {
+    "name": "screen_mu32767",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 32767,
+    "repetition": 1
+  },
+  {
+    "name": "screen_mu4096",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 4096,
+    "repetition": 1
+  },
+  {
+    "name": "screen_mu16384",
+    "phase": "screen",
+    "stimulus": "tcar",
+    "mu": 16384,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r1_mu24576",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r1_mu32767",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 32767,
+    "repetition": 1
+  },
+  {
+    "name": "confirm_r2_mu32767",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 32767,
+    "repetition": 2
+  },
+  {
+    "name": "confirm_r2_mu24576",
+    "phase": "confirm",
+    "stimulus": "tcar_validation",
+    "mu": 24576,
+    "repetition": 2
+  }
+]

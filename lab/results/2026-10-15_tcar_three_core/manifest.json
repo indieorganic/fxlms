@@ -1,0 +1,426 @@
+{
+  "comparison.json": {
+    "bytes": 6218,
+    "sha256": "e3bec51ba34f6c92f834d8da5d70265f72d3dd9040b444bf215a0df86d2ad9e9"
+  },
+  "report.py": {
+    "bytes": 6093,
+    "sha256": "a5cf992bb780b9f0bf88cf5caa840a518d170435551dde3655f5fbfffef9ac72"
+  },
+  "tcar_comparison.png": {
+    "bytes": 590195,
+    "sha256": "4885c82eacadfbb20705bb50cac5a163ec0f4d63f15192352ab3f6a6324621c1"
+  },
+  "analysis.txt": {
+    "bytes": 2322,
+    "sha256": "5cd824f8dad7c552dfa2e5a8f2fe9f80102fc1d12f014ddca9320b21102557fa"
+  },
+  "analyze.py": {
+    "bytes": 2246,
+    "sha256": "cf43d89daac232dc901f2838498fe25422dcb061d72cdeffa6f6c43e59c64318"
+  },
+  "README.md": {
+    "bytes": 5504,
+    "sha256": "3e5321fdb6df32ac0841300a2c0724e1b6875337a4f339f13cbf44213f3e8f6e"
+  },
+  "acoustic/tcar_1_fxlms_off_left.wav": {
+    "bytes": 2160044,
+    "sha256": "1af71c4b1e581ce5f8f4d6a641e0bd4b7cfc26d5f645dadbea3fa7258c0526f7"
+  },
+  "acoustic/tcar_1_aurras_volume.txt": {
+    "bytes": 105,
+    "sha256": "06a287c59a8c50053d9d83cbdbeb225e753f2827b12577b71a3faff522d6e349"
+  },
+  "acoustic/tcar_1_aurras_off_left.wav": {
+    "bytes": 2160044,
+    "sha256": "100f3e1e718b8194b1c04e149cb7194661dc0a1c796df4bcdab3151efcee6683"
+  },
+  "acoustic/tcar_1_fxlms_on_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "872daae8db3851c16977b34f44c2834a79ebe77e017a0bc7b806507a57c63f2e"
+  },
+  "acoustic/tcar_1_aurras_markers.bin": {
+    "bytes": 720000,
+    "sha256": "0af95f5cdfd3f493f12dd3ffd41c8cc5abfe712eb371836388e83e5545ffdf46"
+  },
+  "acoustic/tcar_1_engine_on_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "562803d2e6844c94284afe36755c67ca904c7b9f04fcf4f12152900ec61742df"
+  },
+  "acoustic/tcar_1_engine_off_capture.txt": {
+    "bytes": 264,
+    "sha256": "b381e78e5da2a1ee4f54cf2612ffa27a2424ae8b734fd3065cc24bb3db505362"
+  },
+  "acoustic/tcar_1_engine_capture.txt": {
+    "bytes": 1477,
+    "sha256": "0c2e5dbc1ddf35c01e4723c90ac64bb701a9bb4b2cc2cd79f0270aec6070cf5b"
+  },
+  "acoustic/tcar_1_fxlms_off_right.wav": {
+    "bytes": 2160044,
+    "sha256": "cb78ad94262194eb636d660e0c7a9a6c095c1ddda3ceb6ebd6d226fb2f8aca22"
+  },
+  "acoustic/tcar_1_fxlms_off_capture.txt": {
+    "bytes": 262,
+    "sha256": "b6d61984a0bb6619003b296bbccc60f4320bfbd163a3636de4efd839304f30c0"
+  },
+  "acoustic/tcar.wav": {
+    "bytes": 2160044,
+    "sha256": "f505d897cf71aa1da20caf8ba6630c12a7cd028433bcb2cba5a10872faf8d624"
+  },
+  "acoustic/tcar_1_fxlms_volume.txt": {
+    "bytes": 105,
+    "sha256": "06a287c59a8c50053d9d83cbdbeb225e753f2827b12577b71a3faff522d6e349"
+  },
+  "acoustic/tcar_1_engine_guard.json": {
+    "bytes": 167,
+    "sha256": "f478c0a10a95010f747ffda3d7e272e7c6b133d42b69080ec1c65d9d78ed27ab"
+  },
+  "acoustic/tcar_1_fxlms_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "483b676762a00906842f6f723f58d2b1da40596f37af8f70fa93f641937dad89"
+  },
+  "acoustic/tcar_1_fxlms_guard.json": {
+    "bytes": 167,
+    "sha256": "525c89a56e036d6c65be8d0296ce55622a4885bb2c637c7072d33b73c4cf6e1c"
+  },
+  "acoustic/tcar_1_engine_markers.txt": {
+    "bytes": 1392,
+    "sha256": "2115c66f46824fcb2ff763814e1b3e061902075988d707a40350aebb1a095067"
+  },
+  "acoustic/tcar_1_fxlms_markers.txt": {
+    "bytes": 378,
+    "sha256": "4143ce89f1b525abee5b726ade1461054781408a186a872336ba48fcad81b0f2"
+  },
+  "acoustic/tcar_1_aurras_guard.json": {
+    "bytes": 166,
+    "sha256": "4da86f603e77fc24ed2dbe371d3851ef2536ad08a94722c5532f9f77b2bc8688"
+  },
+  "acoustic/tcar_1_engine_volume.txt": {
+    "bytes": 105,
+    "sha256": "06a287c59a8c50053d9d83cbdbeb225e753f2827b12577b71a3faff522d6e349"
+  },
+  "acoustic/tcar_1_aurras_right.wav": {
+    "bytes": 2160044,
+    "sha256": "a760d59264fd780e9146bc090d73ebab02af0607cd1c4865d3ed9da0559a6cf6"
+  },
+  "acoustic/tcar_1_engine_on_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "a4b6576c4cf0d878197591c3191eacab21e0567d6ff0ecca41952b8a3ec5c689"
+  },
+  "acoustic/tcar_1_fxlms_on_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "1d4770cd0d220ad4f214d2f9e5e65deaa32ed7c55356b7f525aa03a4e5da9787"
+  },
+  "acoustic/tcar_1_fxlms_left.wav": {
+    "bytes": 2160044,
+    "sha256": "fa031f60ea823aeba3a46c7f8abb4505677d0576ffeb50b094379285a3e475f8"
+  },
+  "acoustic/mkdir.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acoustic/tcar_1_fxlms_on_preflight.txt": {
+    "bytes": 279,
+    "sha256": "129670e08b8d9daf134cf35fece8ece3403c32f5f0e5894894424cd210e6eab9"
+  },
+  "acoustic/tcar_1_engine_off_left.wav": {
+    "bytes": 2160044,
+    "sha256": "f7a830f9ed611e5de50aa0f0327ae8ba57ccbf2d6fcc5a2e4b52b4e7e2d747f2"
+  },
+  "acoustic/status_before.txt": {
+    "bytes": 395,
+    "sha256": "9805f2507ce950e4d3ef6b60ce80b086d3ddc26e5eddb9f2a68c9655669f453b"
+  },
+  "acoustic/tcar_1_engine_right.wav": {
+    "bytes": 2160044,
+    "sha256": "eeda3339994ff5246d8661e58f4615c753f935edcaacae90f7bc13468cb64483"
+  },
+  "acoustic/guard_capture.py": {
+    "bytes": 2301,
+    "sha256": "ce4777d47a1ea3562551ca2e9264080a6f6aae0372aef774a2d7f6cbf2e02409"
+  },
+  "acoustic/summary.json": {
+    "bytes": 31663,
+    "sha256": "beb6989715db1d85069ab224d44bcca635a5d8f326ae8955caccb372e8976eb8"
+  },
+  "acoustic/tcar_1_engine_off_right.wav": {
+    "bytes": 2160044,
+    "sha256": "a7a978222d818865e159bab2601f97fceeacdd5931a50986276f015b408de35b"
+  },
+  "acoustic/tcar_1_fxlms_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "c641741a3c167dfa205376adeb6b1da9223337fc80ca3136af8a78f164aeb928"
+  },
+  "acoustic/tcar_1_aurras_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "c06a3a2110b8e05b024b072eda2c1d00dbb99b1b59a550ae31736f07cb28943a"
+  },
+  "acoustic/tcar_1_fxlms_right.wav": {
+    "bytes": 2160044,
+    "sha256": "1215d6457e31528ff9573d1c8f3a8f140d3483702656802a44d4ce2ce81a20e3"
+  },
+  "acoustic/tcar_1_aurras_preflight.txt": {
+    "bytes": 275,
+    "sha256": "bfe56cad0eec2a652f9610c4933f9c86cffb3a28b2cdd687c054a069551da90d"
+  },
+  "acoustic/tcar_1_engine_on_preflight.txt": {
+    "bytes": 281,
+    "sha256": "ad656f0cab7209663a5c7e0627dbadf6bbf943ac1190724693914d2bf74a9f5b"
+  },
+  "acoustic/tcar_1_aurras_off_capture.txt": {
+    "bytes": 264,
+    "sha256": "dd08ba9397f051fc5242ebe901859e796436cc8a9901802d4cfd8d7b75d3dc2e"
+  },
+  "acoustic/tcar_1_engine_markers.bin": {
+    "bytes": 720000,
+    "sha256": "da4e88729c8778a371d49bc1270992c1f6899c4d3fe94112fb0e3d25572ae61f"
+  },
+  "acoustic/idle.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acoustic/run_comparison.py": {
+    "bytes": 9789,
+    "sha256": "ba20be187f5503e57e521c19d18a44dc8c936654a9e5c6583b1c202976c36eb3"
+  },
+  "acoustic/tcar_1_engine_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "31d822824b4a6d685ef83abe66e92b037b5ad4d06131922f352fffdf0e73fe74"
+  },
+  "acoustic/tcar_1_fxlms_markers.bin": {
+    "bytes": 720000,
+    "sha256": "0af95f5cdfd3f493f12dd3ffd41c8cc5abfe712eb371836388e83e5545ffdf46"
+  },
+  "acoustic/tcar_1_aurras_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "43c24ad9e663b1829ab7834fa07d5ecd5e8fbe5ac49ce60722781455e5ce3870"
+  },
+  "acoustic/tcar_1_aurras_on_preflight.txt": {
+    "bytes": 281,
+    "sha256": "0c4bde67acad6290c42a5dbb69e033a7042aca8bea443980e4c5d919ee2a4170"
+  },
+  "acoustic/tcar_1_aurras_on_preflight_left.wav": {
+    "bytes": 72044,
+    "sha256": "8b78324b43635974d1ee4b464b976ecbb23fb0b4da00965d118446116575a768"
+  },
+  "acoustic/final_controls.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "acoustic/tcar_1_aurras_capture.txt": {
+    "bytes": 561,
+    "sha256": "e0317d564a5fa6730b2a4e7ff4d05ee8149e959eda93d4b04a3e655608c46544"
+  },
+  "acoustic/tcar_1_engine_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "d7d8b5e0ed8198a3cb15f08c713c7c6f5d4cf69b7f785a1522fd22fcd27e29f9"
+  },
+  "acoustic/tcar_1_aurras_markers.txt": {
+    "bytes": 834,
+    "sha256": "095fb7f1e4395438d36b96ba5e097f07f331400e94e238d8b0d961d553500dc4"
+  },
+  "acoustic/tcar_1_engine_preflight.txt": {
+    "bytes": 275,
+    "sha256": "4d29fbadb15baa6aecacbba0833b62cffd99ecfd9f781a0def4019e30711aeca"
+  },
+  "acoustic/tcar_1_aurras_off_right.wav": {
+    "bytes": 2160044,
+    "sha256": "5eddd1d9d0eb1315bacd45a035128077bc20b51c7cce4189cb27b0351af71722"
+  },
+  "acoustic/tcar_1_engine_left.wav": {
+    "bytes": 2160044,
+    "sha256": "7c60ff9bf5554e36e46f6d2d73b17755a85f3e42f7ecad7f95e0c7824b8fdabe"
+  },
+  "acoustic/tcar_1_aurras_left.wav": {
+    "bytes": 2160044,
+    "sha256": "52be74ab8bf44ccbf5425df762660a08f59682d9e49dbbd041b79f2eaa83a13c"
+  },
+  "acoustic/tcar_1_fxlms_capture.txt": {
+    "bytes": 561,
+    "sha256": "18b8a6399aac4eeebac57a31329c45975488b4a27354ca35df86aa4eca6f7c40"
+  },
+  "acoustic/tcar_1_aurras_on_preflight_right.wav": {
+    "bytes": 72044,
+    "sha256": "e8d9d0a4fc5078cdd0708fffab589149640d3cd4b4f16fb8d76efe1fe3a5f957"
+  },
+  "acoustic/tcar_1_fxlms_preflight.txt": {
+    "bytes": 273,
+    "sha256": "cae14d99853e567b43b3584c4abf9e94ec7eb2346eb35b49e483fdaf3a6b975f"
+  },
+  "acoustic/uio.txt": {
+    "bytes": 238,
+    "sha256": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  },
+  "calibration/aurras_128.fit.json": {
+    "bytes": 4279,
+    "sha256": "8f2aecc360bd39ecdcff1fe698eb5011c0d0be0c3dfa7063dc47d85901503d41"
+  },
+  "calibration/validation_left.wav": {
+    "bytes": 720044,
+    "sha256": "14f39ebac6e547d29e8fc2e299152acff8811e6268eccd9d19d0caf10740cd18"
+  },
+  "calibration/reference_right.wav": {
+    "bytes": 1872044,
+    "sha256": "97947838855bc1342106d50823d6e5447fff8111acc2c33c9a761532437116aa"
+  },
+  "calibration/error_right.wav": {
+    "bytes": 1872044,
+    "sha256": "30f846bc8306f39b42c8aa93db601b399e1e70097e2e79671c1a168e43158075"
+  },
+  "calibration/status_final.txt": {
+    "bytes": 395,
+    "sha256": "9805f2507ce950e4d3ef6b60ce80b086d3ddc26e5eddb9f2a68c9655669f453b"
+  },
+  "calibration/error_markers.txt": {
+    "bytes": 450,
+    "sha256": "0398f207597395c18579015cddca42d5dd1d52affe2307b122658398082f14ff"
+  },
+  "calibration/aurras_750.hex": {
+    "bytes": 5250,
+    "sha256": "32f646402abab857394d659f2b883950693aa1b8d8c94e9c5cc62b26b3f50725"
+  },
+  "calibration/train_volume.txt": {
+    "bytes": 105,
+    "sha256": "06a287c59a8c50053d9d83cbdbeb225e753f2827b12577b71a3faff522d6e349"
+  },
+  "calibration/train_right.wav": {
+    "bytes": 720044,
+    "sha256": "6d50998c0bef3a8a247ca489adaec6bbcd64312b688c8d98e5dfd0391b96ba7f"
+  },
+  "calibration/reference_markers.txt": {
+    "bytes": 454,
+    "sha256": "aa27aeeada1dc26bdc7b4b578c1e089c89dfce72f1c6220aefb672b5c764dd65"
+  },
+  "calibration/fit_paths.py": {
+    "bytes": 1514,
+    "sha256": "54f89179f07168456d45ac4b2150fa6525ee139b314b598f05ac494110ff8195"
+  },
+  "calibration/error_shat.hex": {
+    "bytes": 5250,
+    "sha256": "dda51e2ce782219e1977a9e793016a847efac1badcf016600b1c1f1487a490a8"
+  },
+  "calibration/experimental_calibration.json": {
+    "bytes": 19864,
+    "sha256": "e7b9fc39f6d84fcf0c9e669aa20b1965ad632a9f0ecfc675eefd5ec1a024c94e"
+  },
+  "calibration/aurras_750.fit.json": {
+    "bytes": 4231,
+    "sha256": "627e75bebdd79d68252fbcdd658d9a60460d406055869146d53fb502ebcf5b24"
+  },
+  "calibration/calibration.json": {
+    "bytes": 19629,
+    "sha256": "012da6fc7c19c98a5a7f1bb99072689a07c09ecf23c5514b9413b8ceca3415ac"
+  },
+  "calibration/mkdir.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "calibration/status_before.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "calibration/summary.json": {
+    "bytes": 1979,
+    "sha256": "7cac16c9d8164560f2b06549490eb659a4cb4cab4098d424ab0eac004e1dc2d9"
+  },
+  "calibration/train.txt": {
+    "bytes": 242,
+    "sha256": "2367aab18dbb4e5d8e7d7156a4403347fad1b32b123cc7cdd3adb7171a6f0084"
+  },
+  "calibration/reference_shat.hex": {
+    "bytes": 5250,
+    "sha256": "a0d49a7dec99809b697cd30e11d6b2fd2b4721810f13566b0c52b6c4fc6e73f7"
+  },
+  "calibration/sink_inputs_during.txt": {
+    "bytes": 2129,
+    "sha256": "ca4467b38d0bd9d6021dec87e792b082f8390498d4631896cc0e8b0e5ddcff5f"
+  },
+  "calibration/host_noise2.wav": {
+    "bytes": 4320044,
+    "sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c"
+  },
+  "calibration/error_id.txt": {
+    "bytes": 480,
+    "sha256": "d280c6743bd1f53a224cacd3c746b9ce2b810e599c0272ad06e912df5889832f"
+  },
+  "calibration/idle.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "calibration/train_left.wav": {
+    "bytes": 720044,
+    "sha256": "1d4df8ad9a446849b0b75a9f878047c25db3e3d6bc766d70c037205b0a2354d2"
+  },
+  "calibration/validation_volume.txt": {
+    "bytes": 105,
+    "sha256": "06a287c59a8c50053d9d83cbdbeb225e753f2827b12577b71a3faff522d6e349"
+  },
+  "calibration/reference_left.wav": {
+    "bytes": 1872044,
+    "sha256": "113004a90c0dbc7c2994730944aed9ec70073278d3201187e15253640e117fc1"
+  },
+  "calibration/validation_right.wav": {
+    "bytes": 720044,
+    "sha256": "bc441967d89566ec1b9fb28fc45cd0b1ee2ff92dbf7471504adcb1cd39d8f1a8"
+  },
+  "calibration/error_left.wav": {
+    "bytes": 1872044,
+    "sha256": "3beae12911ed894beec01f95ff64fe7e66d080351d291a9eb3bfdd25079ea548"
+  },
+  "calibration/validation.txt": {
+    "bytes": 252,
+    "sha256": "6478537a3fdbb8552c753ac1fe62f669c3bd874f7c7045bb037c883a4092c661"
+  },
+  "calibration/reference_id.txt": {
+    "bytes": 492,
+    "sha256": "b95089e652faa17708f018c03ee5036df5a65dbf26447eb31772759879d4cdcd"
+  },
+  "calibration/capture_paths.py": {
+    "bytes": 6360,
+    "sha256": "aaa0da515f88999f6bfa3c13decd02d19197508e7149176e1b9cd58d8ec65c88"
+  },
+  "calibration/fit_128.txt": {
+    "bytes": 4279,
+    "sha256": "8f2aecc360bd39ecdcff1fe698eb5011c0d0be0c3dfa7063dc47d85901503d41"
+  },
+  "calibration/experimental_fit.txt": {
+    "bytes": 2989,
+    "sha256": "f93ac7fe87a7f9fd9631c93896aaea1cab6b88af9ebf7bead8bf08a42ce60d41"
+  },
+  "calibration/fit_750.txt": {
+    "bytes": 4279,
+    "sha256": "212d443b54f5aa61778fd73a976b353df779bb26e6ae2aaa27539c4c6bc1080f"
+  },
+  "calibration/aurras_750.manifest": {
+    "bytes": 171,
+    "sha256": "05343c7c00d0301261e6fc3fcb92ca4d87d8ca6f6bbf529dfa063a78a5242a16"
+  },
+  "calibration/aurras_750.json": {
+    "bytes": 24703,
+    "sha256": "0f419d59d85f644427e7a3a0f5144f5f7848f38f039051704528181d05ec15bb"
+  },
+  "calibration/uio.txt": {
+    "bytes": 238,
+    "sha256": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  },
+  "calibration/standard_gate/aurras_128.fit.json": {
+    "bytes": 4279,
+    "sha256": "8f2aecc360bd39ecdcff1fe698eb5011c0d0be0c3dfa7063dc47d85901503d41"
+  },
+  "calibration/standard_gate/aurras_750.fit.json": {
+    "bytes": 4279,
+    "sha256": "212d443b54f5aa61778fd73a976b353df779bb26e6ae2aaa27539c4c6bc1080f"
+  },
+  "calibration/standard_gate/calibration.json": {
+    "bytes": 19629,
+    "sha256": "012da6fc7c19c98a5a7f1bb99072689a07c09ecf23c5514b9413b8ceca3415ac"
+  },
+  "calibration/standard_gate/fit_128.txt": {
+    "bytes": 4279,
+    "sha256": "8f2aecc360bd39ecdcff1fe698eb5011c0d0be0c3dfa7063dc47d85901503d41"
+  },
+  "calibration/standard_gate/fit_750.txt": {
+    "bytes": 4279,
+    "sha256": "212d443b54f5aa61778fd73a976b353df779bb26e6ae2aaa27539c4c6bc1080f"
+  }
+}

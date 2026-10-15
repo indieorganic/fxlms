@@ -1,0 +1,38 @@
+[
+  {
+    "name": "mu256",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 256,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  },
+  {
+    "name": "mu512",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 512,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  },
+  {
+    "name": "mu1024",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 1024,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  },
+  {
+    "name": "mu2048",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 2048,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  }
+]

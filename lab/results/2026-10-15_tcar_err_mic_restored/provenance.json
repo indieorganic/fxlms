@@ -1,0 +1,11 @@
+{
+  "parent": "../2026-10-15_tcar_check/source/provenance.json",
+  "processing": "First 45 s, resample 48 to 24 kHz, sixth-order Butterworth 180-1000 Hz forward/backward bandpass, DC removal, constant 6% peak normalization, 50 ms fades",
+  "rms": 0.008006797449797681,
+  "peak": 0.06,
+  "sha256": "f505d897cf71aa1da20caf8ba6630c12a7cd028433bcb2cba5a10872faf8d624",
+  "license": "CC BY-SA 3.0",
+  "prepared_source": "../2026-10-15_tcar_check/bandlimited/source.wav",
+  "attribution": "DEMAND: Joachim Thiemann, Nobutaka Ito, Emmanuel Vincent; https://zenodo.org/records/1227121",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+}

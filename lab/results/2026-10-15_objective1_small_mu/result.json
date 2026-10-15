@@ -1,0 +1,21 @@
+{
+  "trials": 3,
+  "all_requested_completed": false,
+  "restored_objective0": true,
+  "best_observed_mu": 256,
+  "best_score": {
+    "ac_rms": 0.426232581683362,
+    "injected": 0.6984585052029578,
+    "low_band": 1.4143689942359994,
+    "high": -0.20206552585155424
+  },
+  "interpretation": "One trial per mu; no confirmed algorithm ranking or production-default change. Objective 0 restored.",
+  "experiment": {
+    "completed": [
+      256,
+      512
+    ],
+    "restored": true,
+    "stopped_reason": "Command '['/usr/bin/python3', '/data/fxlms/lab/results/2026-10-15_objective1_small_mu/acoustic/run_mu.py', '--job', 'mu1024', '--resume']' returned non-zero exit status 1."
+  }
+}

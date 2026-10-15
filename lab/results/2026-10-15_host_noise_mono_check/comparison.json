@@ -1,0 +1,28 @@
+{
+  "Reference": {
+    "quiet_rms": 0.039353699262457374,
+    "quiet_rms_change_db": -0.39647585026750287,
+    "quiet_band_change_db": -0.1394358357694063,
+    "max_peak": 0.4512580633163452,
+    "rms": 0.05742120867160601,
+    "old_rms": 0.05367435551505696,
+    "min_headroom_db": 6.911500496296,
+    "non_tone_rise_db": 1.2984014417652054,
+    "old_non_tone_coherence": 0.16347137735925016,
+    "non_tone_coherence": 0.19405315347411367,
+    "clips": 0
+  },
+  "Error": {
+    "quiet_rms": 0.025587897036259757,
+    "quiet_rms_change_db": -0.4660696066264278,
+    "quiet_band_change_db": -0.15818961566529802,
+    "max_peak": 0.2720494270324707,
+    "rms": 0.033279275452985646,
+    "old_rms": 0.03678363378930963,
+    "min_headroom_db": 11.307043688629523,
+    "non_tone_rise_db": 0.9722947764523387,
+    "old_non_tone_coherence": 0.1071755778107244,
+    "non_tone_coherence": 0.12937618144612095,
+    "clips": 0
+  }
+}

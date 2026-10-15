@@ -1,0 +1,2 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+Recorded 120000 frames to /home/ubuntu/kr260_axil_dma/err_mic_replacement_20261015_154509/quiet_left, /home/ubuntu/kr260_axil_dma/err_mic_replacement_20261015_154509/quiet_right

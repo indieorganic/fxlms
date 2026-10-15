@@ -1,0 +1,1262 @@
+
+*** Running vivado
+    with args -log kr260_axil_dma_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr260_axil_dma_top.tcl
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Oct 15 17:01:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at '/home/harry/.Xilinx/Vivado/2024.2/XilinxTclStore'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source kr260_axil_dma_top.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/tmp/kr260_engine3_obj1_20261015/ip_repo/kr260_axil_regs'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/data/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [Project 1-5578] Found utility IPs instantiated in block design /tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.srcs/sources_1/bd/kria_axil_kit/kria_axil_kit.bd which have equivalent inline hdl with improved performance and reduced diskspace.
+It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
+More information on inline hdl is available in UG994. 
+Command: synth_design -top kr260_axil_dma_top -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 194
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3186.504 ; gain = 120.688 ; free physical = 25926 ; free virtual = 105411
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-11065] parameter 'SAMPLE_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:221]
+WARNING: [Synth 8-11065] parameter 'FRAC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:222]
+WARNING: [Synth 8-11065] parameter 'DATA_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:248]
+WARNING: [Synth 8-11065] parameter 'COEF_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:249]
+WARNING: [Synth 8-11065] parameter 'ACC_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:250]
+WARNING: [Synth 8-11065] parameter 'MU_W' becomes localparam in 'anc_fxlms_24k_bram' with formal parameter declaration list [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:251]
+INFO: [Synth 8-6157] synthesizing module 'kr260_axil_dma_top' [/tmp/kr260_engine3_obj1_20261015/rtl/kr260_axil_dma_top.sv:16]
+	Parameter ENGINE_UPDATE_OBJECTIVE bound to: 1 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_dma_0_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_dma_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_dma_0_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_dma_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mm2s_prmry_reset_out_n' of module 'kria_axil_kit_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+WARNING: [Synth 8-7071] port 's2mm_prmry_reset_out_n' of module 'kria_axil_kit_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+WARNING: [Synth 8-7071] port 'mm2s_introut' of module 'kria_axil_kit_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+WARNING: [Synth 8-7071] port 's2mm_introut' of module 'kria_axil_kit_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+WARNING: [Synth 8-7071] port 'axi_dma_tstvec' of module 'kria_axil_kit_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+WARNING: [Synth 8-7023] instance 'axi_dma_0' of module 'kria_axil_kit_axi_dma_0_0' has 64 connections declared, but only 59 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:391]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:848]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_1X7RWSY' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1676]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awuser' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' is unconnected for instance 'auto_cc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1898]
+WARNING: [Synth 8-7071] port 'm_axi_aruser' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' is unconnected for instance 'auto_cc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1898]
+WARNING: [Synth 8-7023] instance 'auto_cc' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0' has 86 connections declared, but only 84 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1898]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awprot' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1983]
+WARNING: [Synth 8-7071] port 'm_axi_arprot' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1983]
+WARNING: [Synth 8-7023] instance 'auto_pc' of module 'kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0' has 60 connections declared, but only 58 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1983]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_1X7RWSY' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1676]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_interconnect_lpd_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:848]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_axi_smc_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_axi_smc_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_kr260_axil_regs_0_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_kr260_axil_regs_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_kr260_axil_regs_0_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_kr260_axil_regs_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_proc_sys_reset_lpd_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_proc_sys_reset_lpd_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_proc_sys_reset_lpd_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_proc_sys_reset_lpd_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:655]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:655]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:655]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kria_axil_kit_proc_sys_reset_lpd_0' is unconnected for instance 'proc_sys_reset_lpd' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:655]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_lpd' of module 'kria_axil_kit_proc_sys_reset_lpd_0' has 10 connections declared, but only 6 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:655]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_ps8_0_axi_periph_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1098]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_13EY1FF' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1336]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awprot' of module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1620]
+WARNING: [Synth 8-7071] port 'm_axi_wstrb' of module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1620]
+WARNING: [Synth 8-7071] port 'm_axi_arprot' of module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' is unconnected for instance 'auto_pc' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1620]
+WARNING: [Synth 8-7023] instance 'auto_pc' of module 'kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0' has 56 connections declared, but only 53 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1620]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_13EY1FF' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1336]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_ps8_0_axi_periph_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:1098]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_xlslice_0_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_xlslice_0_0/synth/kria_axil_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'xlslice_v1_0_4_xlslice' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'xlslice_v1_0_4_xlslice' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ipshared/a97c/hdl/xlslice_v1_0_vl_rfs.v:58]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_xlslice_0_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_xlslice_0_0/synth/kria_axil_kit_xlslice_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'kria_axil_kit_zynq_ultra_ps_e_0_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit_zynq_ultra_ps_e_0_0' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/kria_axil_kit_zynq_ultra_ps_e_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'maxigp1_awuser' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7071] port 'maxigp1_aruser' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7071] port 'saxigp2_bid' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7071] port 'saxigp2_rid' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7071] port 'emio_enet0_enet_tsu_timer_cnt' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kria_axil_kit_zynq_ultra_ps_e_0_0' has 126 connections declared, but only 120 given [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:725]
+INFO: [Synth 8-6155] done synthesizing module 'kria_axil_kit' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/synth/kria_axil_kit.v:13]
+INFO: [Synth 8-6157] synthesizing module 'dma_reset_ctrl' [/tmp/kr260_engine3_obj1_20261015/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'dma_reset_ctrl' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/dma_reset_ctrl.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'clk_wiz_audio' [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'clk_wiz_audio' (0#1) [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/.Xil/Vivado-163-prime/realtime/clk_wiz_audio_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'audio_clk_gen' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6155] done synthesizing module 'audio_clk_gen' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_clk_gen.sv:25]
+INFO: [Synth 8-6157] synthesizing module 'i2s_rx' [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_rx.sv:13]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_rx' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_rx.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'i2s_record_stream' [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_record_stream.sv:7]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PACKET_FRAMES bound to: 32'sb00000000000000000000000100000000 
+	Parameter FIFO_DEPTH_LOG2 bound to: 32'sb00000000000000000000000000001100 
+	Parameter FINITE_CAPTURE bound to: 1'b1 
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000110010 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000001100 
+	Parameter RESET_READ_DATA bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'i2s_record_stream' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_record_stream.sv:7]
+INFO: [Synth 8-6157] synthesizing module 'i2s_playback_stream' [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_playback_stream.sv:6]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo__parameterized0' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000110000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000100 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo__parameterized0' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'i2s_playback_stream' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_playback_stream.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_core_arbiter' [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_core_arbiter.sv:34]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'anc_fxlms_24k_bram' [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:1]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'nlms_gain_div_q23' [/tmp/kr260_engine3_obj1_20261015/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-6157] synthesizing module 'udiv64_seq' [/tmp/kr260_engine3_obj1_20261015/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'udiv64_seq' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/udiv64_seq.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'nlms_gain_div_q23' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/nlms_gain_div_q23.sv:1]
+INFO: [Synth 8-155] case statement is not full and has no default [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:429]
+INFO: [Synth 8-6155] done synthesizing module 'anc_fxlms_24k_bram' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:1]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_core_arbiter' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_core_arbiter.sv:34]
+INFO: [Synth 8-6157] synthesizing module 'aurras_fixed_fir_core' [/tmp/kr260_engine3_obj1_20261015/rtl/aurras_fixed_fir_core.sv:9]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter TAPS bound to: 32'sb00000000000000000000001011101110 
+INFO: [Synth 8-226] default block is never used [/tmp/kr260_engine3_obj1_20261015/rtl/aurras_fixed_fir_core.sv:67]
+INFO: [Synth 8-6155] done synthesizing module 'aurras_fixed_fir_core' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/aurras_fixed_fir_core.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'anc_engine_core' [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:8]
+	Parameter UPDATE_OBJECTIVE bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'anc_engine_core' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_closed_loop_stream' [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_closed_loop_stream.sv:24]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+	Parameter S_LEN bound to: 32'sb00000000000000000000001011101110 
+INFO: [Synth 8-6157] synthesizing module 'secondary_path_fir' [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:31]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter S_LEN bound to: 32'sb00000000000000000000001011101110 
+INFO: [Synth 8-6155] done synthesizing module 'secondary_path_fir' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:31]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_closed_loop_stream' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_closed_loop_stream.sv:24]
+INFO: [Synth 8-6157] synthesizing module 'axil_phase4_bridge' [/tmp/kr260_engine3_obj1_20261015/rtl/axil_phase4_bridge.sv:14]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'axil_phase4_bridge' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/axil_phase4_bridge.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'fxlms_live_stream' [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_live_stream.sv:21]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+	Parameter PATH_LEN bound to: 32'sb00000000000000000000001011101110 
+	Parameter CTRL_LEN bound to: 32'sb00000000000000000000010000011010 
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo__parameterized1' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000110000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo__parameterized1' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6157] synthesizing module 'audio_cdc_fifo__parameterized2' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+	Parameter WIDTH bound to: 32'sb00000000000000000000000000011000 
+	Parameter DEPTH_LOG2 bound to: 32'sb00000000000000000000000000000010 
+INFO: [Synth 8-6155] done synthesizing module 'audio_cdc_fifo__parameterized2' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_cdc_fifo.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'fxlms_live_stream' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_live_stream.sv:21]
+INFO: [Synth 8-6157] synthesizing module 'audio_fault_monitor' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'audio_fault_monitor' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_fault_monitor.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'anc_engine_guard' [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:252]
+INFO: [Synth 8-6155] done synthesizing module 'anc_engine_guard' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:252]
+INFO: [Synth 8-6157] synthesizing module 'audio_output_stage' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_output_stage.sv:15]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_output_stage' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_output_stage.sv:15]
+INFO: [Synth 8-6157] synthesizing module 'peak_meter' [/tmp/kr260_engine3_obj1_20261015/rtl/peak_meter.sv:8]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'peak_meter' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/peak_meter.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'audio_dac_cdc_upsample' [/tmp/kr260_engine3_obj1_20261015/rtl/audio_dac_cdc_upsample.sv:12]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'audio_dac_cdc_upsample' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/audio_dac_cdc_upsample.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'i2s_tx' [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_tx.sv:6]
+	Parameter DW bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'i2s_tx' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/i2s_tx.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr260_axil_dma_top' (0#1) [/tmp/kr260_engine3_obj1_20261015/rtl/kr260_axil_dma_top.sv:16]
+WARNING: [Synth 8-6014] Unused sequential element rem_shifted_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/udiv64_seq.sv:41]
+WARNING: [Synth 8-6014] Unused sequential element rem_sub_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/udiv64_seq.sv:42]
+WARNING: [Synth 8-6014] Unused sequential element zhat_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:497]
+WARNING: [Synth 8-6014] Unused sequential element y_term_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:571]
+WARNING: [Synth 8-6014] Unused sequential element xf_term_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:572]
+WARNING: [Synth 8-6014] Unused sequential element y_reg_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:583]
+WARNING: [Synth 8-7137] Register mic_latched_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:450]
+WARNING: [Synth 8-7137] Register pwr_acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:285]
+WARNING: [Synth 8-7137] Register idx_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:454]
+WARNING: [Synth 8-7137] Register acc_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:455]
+WARNING: [Synth 8-7137] Register acc_y_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:462]
+WARNING: [Synth 8-7137] Register acc_xf_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:463]
+WARNING: [Synth 8-7137] Register mac0_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:481]
+WARNING: [Synth 8-7137] Register mac0_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:481]
+WARNING: [Synth 8-7137] Register mac1_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:482]
+WARNING: [Synth 8-7137] Register mac1_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:482]
+WARNING: [Synth 8-7137] Register eid_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:498]
+WARNING: [Synth 8-7137] Register norm_gain_q23_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:511]
+WARNING: [Synth 8-7137] Register gain_mul_a_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:541]
+WARNING: [Synth 8-7137] Register gain_mul_b_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:542]
+WARNING: [Synth 8-7137] Register xf_reg_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:577]
+WARNING: [Synth 8-7137] Register y_out_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:584]
+WARNING: [Synth 8-7137] Register e_reg_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:610]
+WARNING: [Synth 8-7137] Register mac0_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:484]
+WARNING: [Synth 8-7137] Register mac1_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:485]
+WARNING: [Synth 8-7137] Register gain_mul_raw_reg in module anc_fxlms_24k_bram has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_fxlms_24k_bram.sv:706]
+WARNING: [Synth 8-6014] Unused sequential element fx_prev_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:140]
+WARNING: [Synth 8-6014] Unused sequential element err_prev_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:140]
+WARNING: [Synth 8-6014] Unused sequential element fast_over_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:141]
+WARNING: [Synth 8-6014] Unused sequential element slow_over_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:141]
+WARNING: [Synth 8-6014] Unused sequential element sup_over_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/anc_engine_core.sv:141]
+WARNING: [Synth 8-6014] Unused sequential element term_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:173]
+WARNING: [Synth 8-7137] Register d_reg_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:158]
+WARNING: [Synth 8-7137] Register idx_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:159]
+WARNING: [Synth 8-7137] Register acc_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:160]
+WARNING: [Synth 8-7137] Register e_out_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:177]
+WARNING: [Synth 8-7137] Register mac_raw_reg in module secondary_path_fir has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/secondary_path_fir.sv:173]
+WARNING: [Synth 8-7137] Register core_x_in_reg in module fxlms_closed_loop_stream has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_closed_loop_stream.sv:92]
+WARNING: [Synth 8-7137] Register d_reg_reg in module fxlms_closed_loop_stream has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/tmp/kr260_engine3_obj1_20261015/rtl/fxlms_closed_loop_stream.sv:75]
+WARNING: [Synth 8-6014] Unused sequential element gain_mul_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/audio_output_stage.sv:77]
+WARNING: [Synth 8-6014] Unused sequential element gained_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/audio_output_stage.sv:78]
+WARNING: [Synth 8-6014] Unused sequential element limited_reg was removed.  [/tmp/kr260_engine3_obj1_20261015/rtl/audio_output_stage.sv:81]
+WARNING: [Synth 8-7129] Port ref_raw[7] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[6] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[5] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[4] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[3] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[2] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[1] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ref_raw[0] in module anc_engine_guard is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[63] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[62] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[61] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[60] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[59] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[58] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[57] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[56] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[55] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[54] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[53] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[52] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[51] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[50] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[49] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_tdata[48] in module axil_phase4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[7] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[6] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[5] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[4] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[3] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[2] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[1] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_in[0] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[7] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[6] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[5] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[4] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[3] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[2] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[1] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port err_in[0] in module anc_engine_core is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[63] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[62] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[61] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[60] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[59] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[58] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[57] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[56] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[31] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[30] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[29] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[28] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[27] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[26] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[25] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_tdata[24] in module i2s_playback_stream is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[1] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Din[0] in module xlslice_v1_0_4_xlslice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_ACLK in module s00_couplers_imp_13EY1FF is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_ARESETN in module s00_couplers_imp_13EY1FF is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module kria_axil_kit_ps8_0_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module kria_axil_kit_ps8_0_axi_periph_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module kria_axil_kit_axi_interconnect_lpd_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3313.441 ; gain = 247.625 ; free physical = 25777 ; free virtual = 105264
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3319.379 ; gain = 253.562 ; free physical = 25778 ; free virtual = 105264
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3319.379 ; gain = 253.562 ; free physical = 25778 ; free virtual = 105264
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3319.379 ; gain = 0.000 ; free physical = 25778 ; free virtual = 105264
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0/kria_axil_kit_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'bd_i/zynq_ultra_ps_e_0'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_cc'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_pc'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0/kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/axi_interconnect_lpd/s00_couplers/auto_pc'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_in_context.xdc] for cell 'bd_i/proc_sys_reset_lpd'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0/kria_axil_kit_proc_sys_reset_lpd_0_in_context.xdc] for cell 'bd_i/proc_sys_reset_lpd'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0_in_context.xdc] for cell 'bd_i/kr260_axil_regs_0'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0/kria_axil_kit_kr260_axil_regs_0_0_in_context.xdc] for cell 'bd_i/kr260_axil_regs_0'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_dma_0_0/kria_axil_kit_axi_dma_0_0/kria_axil_kit_axi_dma_0_0_in_context.xdc] for cell 'bd_i/axi_dma_0'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_dma_0_0/kria_axil_kit_axi_dma_0_0/kria_axil_kit_axi_dma_0_0_in_context.xdc] for cell 'bd_i/axi_dma_0'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0_in_context.xdc] for cell 'bd_i/ps8_0_axi_periph/s00_couplers/auto_ds'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0_in_context.xdc] for cell 'bd_i/ps8_0_axi_periph/s00_couplers/auto_ds'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/ps8_0_axi_periph/s00_couplers/auto_pc'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0/kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0_in_context.xdc] for cell 'bd_i/ps8_0_axi_periph/s00_couplers/auto_pc'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_smc_0/kria_axil_kit_axi_smc_0/kria_axil_kit_axi_smc_0_in_context.xdc] for cell 'bd_i/axi_smc'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/bd/kria_axil_kit/ip/kria_axil_kit_axi_smc_0/kria_axil_kit_axi_smc_0/kria_axil_kit_axi_smc_0_in_context.xdc] for cell 'bd_i/axi_smc'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc] for cell 'clk_wiz_audio_inst'
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma.xdc]
+WARNING: [Vivado 12-508] No pins matched 'bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]'. [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma.xdc:67]
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/kr260_axil_dma_top_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/kr260_axil_dma_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/kr260_axil_dma_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3443.844 ; gain = 0.000 ; free physical = 25786 ; free virtual = 105273
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3443.844 ; gain = 0.000 ; free physical = 25786 ; free virtual = 105273
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3443.844 ; gain = 378.027 ; free physical = 25773 ; free virtual = 105261
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3451.848 ; gain = 386.031 ; free physical = 25773 ; free virtual = 105261
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property IO_BUFFER_TYPE = NONE for clk_25m. (constraint file  /tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 4).
+Applied set_property CLOCK_BUFFER_TYPE = NONE for clk_25m. (constraint file  /tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.gen/sources_1/ip/clk_wiz_audio/clk_wiz_audio/clk_wiz_audio_in_context.xdc, line 5).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/zynq_ultra_ps_e_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/xlslice_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd/s00_couplers/auto_cc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd/s00_couplers/auto_pc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_interconnect_lpd. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/proc_sys_reset_lpd. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/kr260_axil_regs_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_dma_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/ps8_0_axi_periph/s00_couplers/auto_ds. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/ps8_0_axi_periph/s00_couplers/auto_pc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/ps8_0_axi_periph. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for bd_i/axi_smc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for clk_wiz_audio_inst. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3451.848 ; gain = 386.031 ; free physical = 25773 ; free virtual = 105261
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'aurras_fixed_fir_core'
+INFO: [Synth 8-802] inferred FSM for state register 'fst_reg' in module 'secondary_path_fir'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axil_phase4_bridge'
+INFO: [Synth 8-6904] The RAM "audio_cdc_fifo__parameterized0:/mem_reg" of size (depth=16 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-3971] The signal "anc_fxlms_24k_bram:/w_ctrl_reg" was recognized as a true dual port RAM template.
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                     CLR |                              001 |                               00
+                    IDLE |                              010 |                               01
+                     DOT |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fst_reg' using encoding 'one-hot' in module 'secondary_path_fir'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                                0 |                               00
+                 PRESENT |                                1 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axil_phase4_bridge'
+INFO: [Synth 8-6904] The RAM "audio_cdc_fifo__parameterized1:/mem_reg" of size (depth=4 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "audio_cdc_fifo__parameterized2:/mem_reg" of size (depth=4 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3451.848 ; gain = 386.031 ; free physical = 25775 ; free virtual = 105264
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   65 Bit       Adders := 1     
+	   2 Input   64 Bit       Adders := 14    
+	   2 Input   59 Bit       Adders := 2     
+	   3 Input   33 Bit       Adders := 1     
+	   3 Input   32 Bit       Adders := 12    
+	   2 Input   32 Bit       Adders := 23    
+	   4 Input   32 Bit       Adders := 2     
+	   3 Input   25 Bit       Adders := 4     
+	   2 Input   25 Bit       Adders := 2     
+	   2 Input   24 Bit       Adders := 8     
+	   3 Input   24 Bit       Adders := 1     
+	   3 Input   17 Bit       Adders := 1     
+	   2 Input   14 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 7     
+	   2 Input   12 Bit       Adders := 3     
+	   2 Input   11 Bit       Adders := 8     
+	   2 Input   10 Bit       Adders := 14    
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 5     
+	   2 Input    3 Bit       Adders := 6     
++---XORs : 
+	   2 Input     32 Bit         XORs := 3     
+	   2 Input     13 Bit         XORs := 2     
+	   2 Input      5 Bit         XORs := 2     
+	   2 Input      3 Bit         XORs := 6     
++---Registers : 
+	              320 Bit    Registers := 2     
+	               65 Bit    Registers := 1     
+	               64 Bit    Registers := 22    
+	               59 Bit    Registers := 1     
+	               50 Bit    Registers := 1     
+	               48 Bit    Registers := 3     
+	               32 Bit    Registers := 50    
+	               24 Bit    Registers := 55    
+	               18 Bit    Registers := 2     
+	               16 Bit    Registers := 16    
+	               13 Bit    Registers := 9     
+	               11 Bit    Registers := 5     
+	               10 Bit    Registers := 14    
+	                8 Bit    Registers := 5     
+	                7 Bit    Registers := 3     
+	                5 Bit    Registers := 8     
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 19    
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 94    
++---Multipliers : 
+	              64x64  Multipliers := 1     
+	              32x32  Multipliers := 2     
+	              24x33  Multipliers := 2     
+	              17x32  Multipliers := 1     
+	              16x32  Multipliers := 1     
++---RAMs : 
+	             200K Bit	(4096 X 50 bit)          RAMs := 1     
+	              32K Bit	(1024 X 32 bit)          RAMs := 1     
+	              24K Bit	(1050 X 24 bit)          RAMs := 3     
+	              17K Bit	(750 X 24 bit)          RAMs := 4     
+	              16K Bit	(1024 X 16 bit)          RAMs := 2     
+	              11K Bit	(750 X 16 bit)          RAMs := 1     
+	              768 Bit	(16 X 48 bit)          RAMs := 1     
+	              192 Bit	(4 X 48 bit)          RAMs := 2     
+	               96 Bit	(4 X 24 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 13    
+	  15 Input   64 Bit        Muxes := 8     
+	   4 Input   64 Bit        Muxes := 4     
+	  13 Input   64 Bit        Muxes := 2     
+	   3 Input   64 Bit        Muxes := 1     
+	   4 Input   59 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 42    
+	  13 Input   32 Bit        Muxes := 20    
+	   5 Input   32 Bit        Muxes := 3     
+	   4 Input   32 Bit        Muxes := 2     
+	   2 Input   24 Bit        Muxes := 80    
+	   4 Input   24 Bit        Muxes := 8     
+	   9 Input   24 Bit        Muxes := 5     
+	  13 Input   24 Bit        Muxes := 1     
+	   3 Input   24 Bit        Muxes := 3     
+	   2 Input   16 Bit        Muxes := 15    
+	  13 Input   16 Bit        Muxes := 3     
+	   2 Input   13 Bit        Muxes := 7     
+	   4 Input   13 Bit        Muxes := 2     
+	   2 Input   12 Bit        Muxes := 2     
+	  15 Input   11 Bit        Muxes := 3     
+	   2 Input   11 Bit        Muxes := 9     
+	   9 Input   11 Bit        Muxes := 5     
+	   3 Input   11 Bit        Muxes := 1     
+	  15 Input   10 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 23    
+	   9 Input   10 Bit        Muxes := 3     
+	  13 Input   10 Bit        Muxes := 4     
+	   4 Input   10 Bit        Muxes := 4     
+	   3 Input   10 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 4     
+	   2 Input    7 Bit        Muxes := 2     
+	   4 Input    7 Bit        Muxes := 3     
+	   3 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 4     
+	   2 Input    3 Bit        Muxes := 2     
+	  13 Input    3 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	  15 Input    2 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 4     
+	   5 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 123   
+	  15 Input    1 Bit        Muxes := 21    
+	   4 Input    1 Bit        Muxes := 19    
+	   9 Input    1 Bit        Muxes := 5     
+	  13 Input    1 Bit        Muxes := 40    
+	   3 Input    1 Bit        Muxes := 11    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: PCIN+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP gain_mul_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: operator gain_mul_raw0 is absorbed into DSP gain_mul_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP mac0_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: operator mac0_raw0 is absorbed into DSP mac0_raw0.
+DSP Report: Generating DSP mac1_raw0, operation Mode is: A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP mac1_raw0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: operator mac1_raw0 is absorbed into DSP mac1_raw0.
+DSP Report: Generating DSP acc_s1, operation Mode is: A2*B.
+DSP Report: register s_q_reg is absorbed into DSP acc_s1.
+DSP Report: operator acc_s1 is absorbed into DSP acc_s1.
+DSP Report: Generating DSP sq_fx, operation Mode is: A2*B2.
+DSP Report: register fxd_reg is absorbed into DSP sq_fx.
+DSP Report: register fxd_reg is absorbed into DSP sq_fx.
+DSP Report: operator sq_fx is absorbed into DSP sq_fx.
+DSP Report: Generating DSP fxd_pow2, operation Mode is: C-A2*B2.
+DSP Report: register fxd_reg is absorbed into DSP fxd_pow2.
+DSP Report: register fxd_reg is absorbed into DSP fxd_pow2.
+DSP Report: operator fxd_pow2 is absorbed into DSP fxd_pow2.
+DSP Report: operator sq_fx is absorbed into DSP fxd_pow2.
+DSP Report: Generating DSP fxd_pow2, operation Mode is: -C+A2*B2+1-1.
+DSP Report: register fxd_reg is absorbed into DSP fxd_pow2.
+DSP Report: register fxd_reg is absorbed into DSP fxd_pow2.
+DSP Report: operator fxd_pow2 is absorbed into DSP fxd_pow2.
+DSP Report: operator sq_fx is absorbed into DSP fxd_pow2.
+DSP Report: Generating DSP prod_reg, operation Mode is: (A2*B)'.
+DSP Report: register ed_reg is absorbed into DSP prod_reg.
+DSP Report: register prod_reg is absorbed into DSP prod_reg.
+DSP Report: operator prod0 is absorbed into DSP prod_reg.
+DSP Report: Generating DSP grad, operation Mode is: A*B.
+DSP Report: operator grad is absorbed into DSP grad.
+DSP Report: operator grad is absorbed into DSP grad.
+DSP Report: Generating DSP grad, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator grad is absorbed into DSP grad.
+DSP Report: operator grad is absorbed into DSP grad.
+DSP Report: Generating DSP acc_y1, operation Mode is: A2*B.
+DSP Report: register acc_y1 is absorbed into DSP acc_y1.
+DSP Report: operator acc_y1 is absorbed into DSP acc_y1.
+DSP Report: operator acc_y1 is absorbed into DSP acc_y1.
+DSP Report: Generating DSP acc_y1, operation Mode is: (PCIN>>17)+A*B2.
+DSP Report: register w_q_reg is absorbed into DSP acc_y1.
+DSP Report: operator acc_y1 is absorbed into DSP acc_y1.
+DSP Report: operator acc_y1 is absorbed into DSP acc_y1.
+DSP Report: Generating DSP x_pow2, operation Mode is: -C'+A2*B2+1-1.
+DSP Report: register ref_q_reg is absorbed into DSP x_pow2.
+DSP Report: register ref_q_reg is absorbed into DSP x_pow2.
+DSP Report: register x_pow_reg is absorbed into DSP x_pow2.
+DSP Report: operator x_pow2 is absorbed into DSP x_pow2.
+DSP Report: operator sq_x is absorbed into DSP x_pow2.
+DSP Report: Generating DSP e_pow2, operation Mode is: -C'+A2*B2+1-1.
+DSP Report: register err_q_reg is absorbed into DSP e_pow2.
+DSP Report: register err_q_reg is absorbed into DSP e_pow2.
+DSP Report: register e_pow_reg is absorbed into DSP e_pow2.
+DSP Report: operator e_pow2 is absorbed into DSP e_pow2.
+DSP Report: operator sq_e is absorbed into DSP e_pow2.
+DSP Report: Generating DSP y_pow2, operation Mode is: -C'+A2*B2+1-1.
+DSP Report: register y16_reg is absorbed into DSP y_pow2.
+DSP Report: register y16_reg is absorbed into DSP y_pow2.
+DSP Report: register y_pow_reg is absorbed into DSP y_pow2.
+DSP Report: operator y_pow2 is absorbed into DSP y_pow2.
+DSP Report: operator sq_y is absorbed into DSP y_pow2.
+INFO: [Synth 8-6904] The RAM "i_0/playback_stream_i/playback_fifo/mem_reg" of size (depth=16 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP acc1, operation Mode is: A*B2.
+DSP Report: register acc1 is absorbed into DSP acc1.
+DSP Report: operator acc1 is absorbed into DSP acc1.
+DSP Report: operator acc1 is absorbed into DSP acc1.
+DSP Report: Generating DSP acc1, operation Mode is: (PCIN>>17)+A*B2.
+DSP Report: register coef_q_reg is absorbed into DSP acc1.
+DSP Report: operator acc1 is absorbed into DSP acc1.
+DSP Report: operator acc1 is absorbed into DSP acc1.
+DSP Report: Generating DSP dplant/mac_raw0, operation Mode is: A2*B2.
+DSP Report: register dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: register dplant/ya_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: Generating DSP dplant/mac_raw0, operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register dplant/sa_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: register dplant/ya_dout_reg is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+DSP Report: operator dplant/mac_raw0 is absorbed into DSP dplant/mac_raw0.
+INFO: [Synth 8-6904] The RAM "i_0/live_i/dac_cdc/mem_reg" of size (depth=4 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "i_0/live_i/adc_cdc/mem_reg" of size (depth=4 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP xx, operation Mode is: A*B.
+DSP Report: operator xx is absorbed into DSP xx.
+DSP Report: Generating DSP ema_return2, operation Mode is: -C'+A*B+1-1.
+DSP Report: register xp_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator xx is absorbed into DSP ema_return2.
+DSP Report: Generating DSP ema_return2, operation Mode is: C'-A*B.
+DSP Report: register xp_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator xx is absorbed into DSP ema_return2.
+DSP Report: Generating DSP ee, operation Mode is: A*B.
+DSP Report: operator ee is absorbed into DSP ee.
+DSP Report: Generating DSP ema_return2, operation Mode is: -C'+A*B+1-1.
+DSP Report: register ep_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator ee is absorbed into DSP ema_return2.
+DSP Report: Generating DSP ema_return2, operation Mode is: C'-A*B.
+DSP Report: register ep_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator ee is absorbed into DSP ema_return2.
+DSP Report: Generating DSP hh, operation Mode is: A*B.
+DSP Report: operator hh is absorbed into DSP hh.
+DSP Report: Generating DSP ema_return2, operation Mode is: -C'+A*B+1-1.
+DSP Report: register hp_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator hh is absorbed into DSP ema_return2.
+DSP Report: Generating DSP ema_return2, operation Mode is: C'-A*B.
+DSP Report: register hp_reg is absorbed into DSP ema_return2.
+DSP Report: operator ema_return2 is absorbed into DSP ema_return2.
+DSP Report: operator hh is absorbed into DSP ema_return2.
+DSP Report: Generating DSP relative_ref, operation Mode is: A2*B.
+DSP Report: register relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: Generating DSP relative_ref, operation Mode is: (PCIN>>17)+A*B2.
+DSP Report: register xp_reg is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: Generating DSP relative_ref, operation Mode is: A*B2.
+DSP Report: register relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: Generating DSP relative_ref, operation Mode is: (PCIN>>17)+A*B2.
+DSP Report: register xp_reg is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: operator relative_ref is absorbed into DSP relative_ref.
+DSP Report: Generating DSP relative_error, operation Mode is: A*B2.
+DSP Report: register ep_reg is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: Generating DSP relative_error, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register ep_reg is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: Generating DSP relative_error, operation Mode is: A2*B.
+DSP Report: register relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: Generating DSP relative_error, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: operator relative_error is absorbed into DSP relative_error.
+DSP Report: Generating DSP x0, operation Mode is: A*B.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: Generating DSP x0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator x0 is absorbed into DSP x0.
+DSP Report: operator x0 is absorbed into DSP x0.
+INFO: [Synth 8-6904] The RAM "i_0/dac_cdc_upsample_i/upsample_fifo/mem_reg" of size (depth=4 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP scale_input3, operation Mode is: A*B.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: Generating DSP scale_input3, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: Generating DSP scale_input3, operation Mode is: A*B.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: Generating DSP scale_input3, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+DSP Report: operator scale_input3 is absorbed into DSP scale_input3.
+INFO: [Synth 8-3971] The signal "core_arb_i/core/w_ctrl_reg" was recognized as a true dual port RAM template.
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "core_arb_i/core/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/shat_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/x_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "engine_i/weights_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "i_0/playback_stream_i/playback_fifo/mem_reg" of size (depth=16 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+RAM ("i_0/aurras_i/hist_reg") is too shallow (depth = 750) to use URAM. Choosing BRAM instead of URAM 
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "i_0/phase4_i/dplant/y_hist_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "i_0/phase4_i/dplant/s_coef_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "i_0/live_i/dac_cdc/mem_reg" of size (depth=4 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "i_0/live_i/adc_cdc/mem_reg" of size (depth=4 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "i_0/dac_cdc_upsample_i/upsample_fifo/mem_reg" of size (depth=4 x width=48) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 3499.184 ; gain = 433.367 ; free physical = 25789 ; free virtual = 105296
+---------------------------------------------------------------------------------
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_0 : 0 0 : 3101 12442 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_0 : 0 1 : 3120 12442 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_0 : 0 2 : 3101 12442 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_0 : 0 3 : 3120 12442 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_4 : 0 0 : 3101 11605 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_4 : 0 1 : 3101 11605 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_4 : 0 2 : 2302 11605 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_4 : 0 3 : 3101 11605 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_6 : 0 0 : 3101 10787 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_6 : 0 1 : 2283 10787 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_6 : 0 2 : 2302 10787 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_6 : 0 3 : 3101 10787 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_8 : 0 0 : 2283 8935 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_8 : 0 1 : 2302 8935 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_8 : 0 2 : 2283 8935 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter gain_mul_raw0_8 : 0 3 : 2067 8935 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 scale_input3_41 : 0 0 : 3300 6132 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 scale_input3_41 : 0 1 : 2832 6132 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 scale_input3_43 : 0 0 : 3300 6132 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 scale_input3_43 : 0 1 : 2832 6132 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_error_35 : 0 0 : 3119 5915 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_error_35 : 0 1 : 2796 5915 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_ref_3b : 0 0 : 3119 5913 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_ref_3b : 0 1 : 2794 5913 : Used 1 time 0
+ Sort Area is anc_engine_core grad_13 : 0 0 : 3017 5615 : Used 1 time 0
+ Sort Area is anc_engine_core grad_13 : 0 1 : 2598 5615 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_ref_3e : 0 0 : 2777 5452 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_ref_3e : 0 1 : 2675 5452 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_error_38 : 0 0 : 2775 5450 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 relative_error_38 : 0 1 : 2675 5450 : Used 1 time 0
+ Sort Area is anc_engine_core acc_y1_1c : 0 0 : 2777 5335 : Used 1 time 0
+ Sort Area is anc_engine_core acc_y1_1c : 0 1 : 2558 5335 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 dplant/mac_raw0_26 : 0 0 : 3342 4405 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 dplant/mac_raw0_26 : 0 1 : 1063 4405 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 acc1_23 : 0 0 : 3318 4357 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 acc1_23 : 0 1 : 1039 4357 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter mac0_raw0_b : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter mac0_raw0_b : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter mac1_raw0_e : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is fxlms_core_arbiter mac1_raw0_e : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 x0_40 : 0 0 : 3300 4332 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 x0_40 : 0 1 : 1032 4332 : Used 1 time 0
+ Sort Area is anc_engine_core e_pow2_21 : 0 0 : 2223 2223 : Used 1 time 0
+ Sort Area is anc_engine_core x_pow2_22 : 0 0 : 2223 2223 : Used 1 time 0
+ Sort Area is anc_engine_core y_pow2_1f : 0 0 : 2223 2223 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_29 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_2d : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_2f : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_31 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_32 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ema_return2_34 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is anc_engine_core fxd_pow2_16 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is anc_engine_core fxd_pow2_18 : 0 0 : 2191 2191 : Used 1 time 0
+ Sort Area is anc_engine_core prod_reg_11 : 0 0 : 1985 1985 : Used 1 time 0
+ Sort Area is anc_engine_core sq_fx_1a : 0 0 : 1969 1969 : Used 1 time 0
+ Sort Area is anc_engine_core acc_s1_f : 0 0 : 1953 1953 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 ee_30 : 0 0 : 1937 1937 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 hh_33 : 0 0 : 1937 1937 : Used 1 time 0
+ Sort Area is kr260_axil_dma_top__GB0 xx_2b : 0 0 : 1937 1937 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name         | RTL Object          | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|core_arb_i/core     | u_hist_reg          | 750 x 24(WRITE_FIRST)  | W | R | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
+|core_arb_i/core     | x_hist_reg          | 1 K x 24(WRITE_FIRST)  | W | R |                        |   |   | Port A           | 1      | 1      | 1,1             | 
+|core_arb_i/core     | xf_hist_reg         | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 1,1             | 
+|core_arb_i/core     | w_ctrl_reg          | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  | W | R | Port A and B     | 1      | 1      | 1,1             | 
+|engine_i            | fxd_hist_reg        | 1 K x 16(READ_FIRST)   | W |   | 1 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 1      | 0      | 1               | 
+|i_0/record_stream_i | record_fifo/mem_reg | 4 K x 50(NO_CHANGE)    | W |   | 4 K x 50(WRITE_FIRST)  |   | R | Port A and B     | 0      | 6      | 4,1,1           | 
+|i_0/aurras_i        | hist_reg            | 750 x 24(READ_FIRST)   | W |   | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|Module Name            | RTL Object            | Inference | Size (Depth x Width) | Primitives                                                               | 
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|core_arb_i/core        | shat_reg              | Implied   | 1 K x 24             | RAM16X1D x 24 RAM32X1D x 24 RAM64X1D x 24 RAM128X1D x 24 RAM256X1D x 48  | 
+|engine_i               | shat_reg              | Implied   | 1 K x 16             | RAM64M8 x 108                                                            | 
+|engine_i               | x_hist_reg            | Implied   | 1 K x 16             | RAM64M8 x 96                                                             | 
+|engine_i               | weights_reg           | Implied   | 1 K x 32             | RAM64M8 x 160                                                            | 
+|i_0/playback_stream_i  | playback_fifo/mem_reg | Implied   | 16 x 48              | RAM32M16 x 4                                                             | 
+|i_0/aurras_i           | coef_reg              | Implied   | 1 K x 24             | RAM64M8 x 96                                                             | 
+|i_0/phase4_i           | dplant/y_hist_reg     | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|i_0/phase4_i           | dplant/s_coef_reg     | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|i_0/live_i             | dac_cdc/mem_reg       | Implied   | 4 x 24               | RAM32M16 x 2                                                             | 
+|i_0/live_i             | adc_cdc/mem_reg       | Implied   | 4 x 48               | RAM32M16 x 4                                                             | 
+|i_0/dac_cdc_upsample_i | upsample_fifo/mem_reg | Implied   | 4 x 48               | RAM32M16 x 4                                                             | 
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++----------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name           | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|anc_fxlms_24k_bram    | A*B              | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 13     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 18     | 13     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B         | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A2*B             | 16     | 16     | -      | -      | 32     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A2*B2            | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | C-A2*B2          | 16     | 16     | 32     | -      | 32     | 1    | 1    | 0    | -    | -     | 0    | 0    | 
+|anc_engine_core       | -C+A2*B2+1-1     | 16     | 16     | 32     | -      | 32     | 1    | 1    | 0    | -    | -     | 0    | 0    | 
+|anc_engine_core       | (A2*B)'          | 16     | 16     | -      | -      | 32     | 1    | 0    | -    | -    | -     | 1    | 0    | 
+|anc_engine_core       | A*B              | 18     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | (PCIN>>17)+A*B   | 17     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A2*B             | 18     | 16     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | (PCIN>>17)+A*B2  | 16     | 15     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | -C'+A2*B2+1-1    | 16     | 16     | 32     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_core       | -C'+A2*B2+1-1    | 16     | 16     | 32     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_core       | -C'+A2*B2+1-1    | 16     | 16     | 32     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|aurras_fixed_fir_core | A*B2             | 24     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|aurras_fixed_fir_core | (PCIN>>17)+A*B2  | 24     | 7      | -      | -      | 31     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir    | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir    | (PCIN>>17)+A2*B2 | 24     | 7      | -      | -      | 31     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B              | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | -C'+A*B+1-1      | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-A*B           | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B              | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | -C'+A*B+1-1      | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-A*B           | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B              | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | -C'+A*B+1-1      | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-A*B           | 16     | 16     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A2*B             | 18     | 16     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | (PCIN>>17)+A*B2  | 16     | 16     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B2             | 18     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | (PCIN>>17)+A*B2  | 18     | 16     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B2             | 18     | 16     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | (PCIN>>17)+A2*B  | 16     | 16     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A2*B             | 18     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | (PCIN>>17)+A2*B  | 18     | 16     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage    | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage    | (PCIN>>17)+A*B   | 24     | 7      | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | (PCIN>>17)+A*B   | 24     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | (PCIN>>17)+A*B   | 24     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++----------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 4094.039 ; gain = 1028.223 ; free physical = 25276 ; free virtual = 104786
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/x_hist_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/xf_hist_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-5556] The block RAM "core_arb_i/core/w_ctrl_reg" may be mapped as a cascade chain, because it is not timing critical.
+INFO: [Synth 8-3971] The signal "core_arb_i/core/w_ctrl_reg" was recognized as a true dual port RAM template.
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:35 ; elapsed = 00:00:36 . Memory (MB): peak = 4186.094 ; gain = 1120.277 ; free physical = 25187 ; free virtual = 104696
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name         | RTL Object          | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|core_arb_i/core     | u_hist_reg          | 750 x 24(WRITE_FIRST)  | W | R | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
+|core_arb_i/core     | x_hist_reg          | 1 K x 24(WRITE_FIRST)  | W | R |                        |   |   | Port A           | 1      | 1      | 1,1             | 
+|core_arb_i/core     | xf_hist_reg         | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 1,1             | 
+|core_arb_i/core     | w_ctrl_reg          | 1 K x 24(WRITE_FIRST)  | W | R | 1 K x 24(WRITE_FIRST)  | W | R | Port A and B     | 1      | 1      | 1,1             | 
+|engine_i            | fxd_hist_reg        | 1 K x 16(READ_FIRST)   | W |   | 1 K x 16(WRITE_FIRST)  |   | R | Port A and B     | 1      | 0      | 1               | 
+|i_0/record_stream_i | record_fifo/mem_reg | 4 K x 50(NO_CHANGE)    | W |   | 4 K x 50(WRITE_FIRST)  |   | R | Port A and B     | 0      | 6      | 4,1,1           | 
+|i_0/aurras_i        | hist_reg            | 750 x 24(READ_FIRST)   | W |   | 750 x 24(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 1               | 
++--------------------+---------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|Module Name            | RTL Object            | Inference | Size (Depth x Width) | Primitives                                                               | 
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+|core_arb_i/core        | shat_reg              | Implied   | 1 K x 24             | RAM16X1D x 24 RAM32X1D x 24 RAM64X1D x 24 RAM128X1D x 24 RAM256X1D x 48  | 
+|engine_i               | shat_reg              | Implied   | 1 K x 16             | RAM64M8 x 108                                                            | 
+|engine_i               | x_hist_reg            | Implied   | 1 K x 16             | RAM64M8 x 96                                                             | 
+|engine_i               | weights_reg           | Implied   | 1 K x 32             | RAM64M8 x 160                                                            | 
+|i_0/playback_stream_i  | playback_fifo/mem_reg | Implied   | 16 x 48              | RAM32M16 x 4                                                             | 
+|i_0/aurras_i           | coef_reg              | Implied   | 1 K x 24             | RAM64M8 x 96                                                             | 
+|i_0/phase4_i           | dplant/y_hist_reg     | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|i_0/phase4_i           | dplant/s_coef_reg     | Implied   | 1 K x 24             | RAM16X1S x 24 RAM32X1S x 24 RAM64X1S x 24 RAM128X1S x 24 RAM512X1S x 24  | 
+|i_0/live_i             | dac_cdc/mem_reg       | Implied   | 4 x 24               | RAM32M16 x 2                                                             | 
+|i_0/live_i             | adc_cdc/mem_reg       | Implied   | 4 x 48               | RAM32M16 x 4                                                             | 
+|i_0/dac_cdc_upsample_i | upsample_fifo/mem_reg | Implied   | 4 x 48               | RAM32M16 x 4                                                             | 
++-----------------------+-----------------------+-----------+----------------------+--------------------------------------------------------------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/u_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/u_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/x_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/x_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/xf_hist_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance core_arb_i/core/w_ctrl_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance engine_i/fxd_hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance record_stream_i/record_fifo/mem_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance record_stream_i/record_fifo/mem_reg_bram_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance record_stream_i/record_fifo/mem_reg_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance aurras_i/hist_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 4211.156 ; gain = 1145.340 ; free physical = 25150 ; free virtual = 104660
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25075 ; free virtual = 104585
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25067 ; free virtual = 104578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104568
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104568
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104568
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104568
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++----------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name           | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|kr260_axil_dma_top    | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | PCIN>>17+A*B      | 30     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|kr260_axil_dma_top    | PCIN>>17+A*B      | 30     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage    | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_output_stage    | PCIN>>17+A*B      | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|aurras_fixed_fir_core | A*B'              | 30     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|aurras_fixed_fir_core | PCIN>>17+A*B'     | 30     | 18     | -      | -      | 31     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN>>17+A*B      | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B               | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN>>17+A*B      | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN+A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | PCIN>>17+A*B      | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17+A*B)'   | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_fxlms_24k_bram    | A*B               | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_fxlms_24k_bram    | (PCIN>>17+A*B)'   | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_engine_guard      | A*B               | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | not(C')+A*B+1     | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-(A*B)          | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B               | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | not(C')+A*B+1     | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-(A*B)          | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B               | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | not(C')+A*B+1     | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | C'-(A*B)          | 30     | 18     | 32     | -      | 32     | 0    | 0    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A'*B'             | 17     | 15     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | PCIN>>17+A'*B'    | 15     | 15     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B'              | 17     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | PCIN>>17+A*B'     | 17     | 15     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A*B'              | 17     | 15     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | PCIN>>17+A'*B'    | 15     | 15     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | A'*B              | 17     | 17     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_guard      | PCIN>>17+A'*B'    | 17     | 15     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A'*B'             | 30     | 18     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A'*B'             | 30     | 18     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | C-(A'*B')         | 30     | 18     | 48     | -      | 32     | 1    | 1    | 0    | -    | -     | 0    | 0    | 
+|anc_engine_core       | not(C)+A'*B'+1    | 30     | 18     | 48     | -      | 32     | 1    | 1    | 0    | -    | -     | 0    | 0    | 
+|anc_engine_core       | (A'*B)'           | 30     | 18     | -      | -      | 32     | 1    | 0    | -    | -    | -     | 0    | 1    | 
+|anc_engine_core       | A*B               | 17     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | PCIN>>17+A*B      | 16     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | A'*B'             | 17     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | PCIN>>17+A'*B'    | 30     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|anc_engine_core       | not(C')+A'*B'+1   | 30     | 18     | 48     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_core       | not(C')+A'*B'+1   | 30     | 18     | 48     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|anc_engine_core       | not(C')+A'*B'+1   | 30     | 18     | 48     | -      | 32     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
+|secondary_path_fir    | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|secondary_path_fir    | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 31     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++----------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+-------------------------------------------------+----------+
+|      |BlackBox name                                    |Instances |
++------+-------------------------------------------------+----------+
+|1     |kria_axil_kit_axi_dma_0_0                        |         1|
+|2     |kria_axil_kit_axi_interconnect_lpd_imp_auto_cc_0 |         1|
+|3     |kria_axil_kit_axi_interconnect_lpd_imp_auto_pc_0 |         1|
+|4     |kria_axil_kit_axi_smc_0                          |         1|
+|5     |kria_axil_kit_kr260_axil_regs_0_0                |         1|
+|6     |kria_axil_kit_proc_sys_reset_lpd_0               |         1|
+|7     |kria_axil_kit_ps8_0_axi_periph_imp_auto_ds_0     |         1|
+|8     |kria_axil_kit_ps8_0_axi_periph_imp_auto_pc_0     |         1|
+|9     |kria_axil_kit_zynq_ultra_ps_e_0_0                |         1|
+|10    |clk_wiz_audio                                    |         1|
++------+-------------------------------------------------+----------+
+
+Report Cell Usage: 
++------+-----------------------------------------------+------+
+|      |Cell                                           |Count |
++------+-----------------------------------------------+------+
+|1     |clk_wiz_audio                                  |     1|
+|2     |kria_axil_kit_axi_dma_0                        |     1|
+|3     |kria_axil_kit_axi_interconnect_lpd_imp_auto_cc |     1|
+|4     |kria_axil_kit_axi_interconnect_lpd_imp_auto_pc |     1|
+|5     |kria_axil_kit_axi_smc                          |     1|
+|6     |kria_axil_kit_kr260_axil_regs_0                |     1|
+|7     |kria_axil_kit_proc_sys_reset_lpd               |     1|
+|8     |kria_axil_kit_ps8_0_axi_periph_imp_auto_ds     |     1|
+|9     |kria_axil_kit_ps8_0_axi_periph_imp_auto_pc     |     1|
+|10    |kria_axil_kit_zynq_ultra_ps_e_0                |     1|
+|11    |CARRY8                                         |   557|
+|12    |DSP_ALU                                        |    53|
+|13    |DSP_A_B_DATA                                   |    53|
+|17    |DSP_C_DATA                                     |    53|
+|19    |DSP_MULTIPLIER                                 |    53|
+|20    |DSP_M_DATA                                     |    53|
+|21    |DSP_OUTPUT                                     |    53|
+|23    |DSP_PREADD                                     |    53|
+|24    |DSP_PREADD_DATA                                |    53|
+|25    |LUT1                                           |   703|
+|26    |LUT2                                           |  3063|
+|27    |LUT3                                           |  1179|
+|28    |LUT4                                           |  1487|
+|29    |LUT5                                           |  1273|
+|30    |LUT6                                           |  2345|
+|31    |MUXF7                                          |   245|
+|32    |MUXF8                                          |    82|
+|33    |RAM128X1D                                      |    24|
+|34    |RAM128X1S                                      |    48|
+|35    |RAM16X1D                                       |    24|
+|36    |RAM16X1S                                       |    48|
+|37    |RAM256X1D                                      |    48|
+|38    |RAM32M                                         |     3|
+|39    |RAM32M16                                       |    11|
+|40    |RAM32X1D                                       |    24|
+|41    |RAM32X1S                                       |    48|
+|42    |RAM512X1S                                      |    48|
+|43    |RAM64M                                         |    92|
+|44    |RAM64M8                                        |   368|
+|45    |RAM64X1D                                       |    24|
+|46    |RAM64X1S                                       |    48|
+|47    |RAMB18E2                                       |     4|
+|50    |RAMB36E2                                       |    11|
+|58    |FDCE                                           |  2068|
+|59    |FDPE                                           |    21|
+|60    |FDRE                                           |  3021|
+|61    |FDSE                                           |   100|
+|62    |IBUF                                           |     1|
+|63    |OBUF                                           |     8|
++------+-----------------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104568
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 27 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:38 ; elapsed = 00:00:39 . Memory (MB): peak = 4305.969 ; gain = 1115.688 ; free physical = 25055 ; free virtual = 104569
+Synthesis Optimization Complete : Time (s): cpu = 00:00:43 ; elapsed = 00:00:43 . Memory (MB): peak = 4305.969 ; gain = 1240.152 ; free physical = 25055 ; free virtual = 104569
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.09 . Memory (MB): peak = 4305.969 ; gain = 0.000 ; free physical = 25222 ; free virtual = 104736
+INFO: [Netlist 29-17] Analyzing 1796 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4305.969 ; gain = 0.000 ; free physical = 25219 ; free virtual = 104733
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 912 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 53 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 1 instance 
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 24 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 48 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM16X1S => RAM32X1S (RAMS32): 48 instances
+  RAM256X1D => RAM256X1D (MUXF7(x4), MUXF8(x2), RAMD64E(x8)): 48 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 11 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 24 instances
+  RAM32X1S => RAM32X1S (RAMS32): 48 instances
+  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 48 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 92 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 368 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 24 instances
+  RAM64X1S => RAM64X1S (RAMS64E): 48 instances
+
+Synth Design complete | Checksum: 36ff8e7f
+INFO: [Common 17-83] Releasing license: Synthesis
+147 Infos, 169 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:51 ; elapsed = 00:00:50 . Memory (MB): peak = 4305.969 ; gain = 2270.293 ; free physical = 25219 ; free virtual = 104733
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3301.969; main = 3158.691; forked = 242.665
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5759.949; main = 4288.168; forked = 1548.789
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4312.176 ; gain = 0.000 ; free physical = 25216 ; free virtual = 104733
+INFO: [Common 17-1381] The checkpoint '/tmp/kr260_engine3_obj1_20261015/kr260_axil_dma/kr260_axil_dma.runs/synth_1/kr260_axil_dma_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file kr260_axil_dma_top_utilization_synth.rpt -pb kr260_axil_dma_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Oct 15 17:02:16 2026...

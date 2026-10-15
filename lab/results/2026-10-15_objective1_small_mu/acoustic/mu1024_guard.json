@@ -1,0 +1,10 @@
+{
+  "dac_limit_q23": 58982,
+  "tripped": true,
+  "max_dac_peak_q23": 60512,
+  "max_ref_peak_q23": 2101625,
+  "trip_seconds": 18.39532581201638,
+  "reason": "DAC peak",
+  "exit_code": 0,
+  "elapsed_seconds": 30.21846870201989
+}

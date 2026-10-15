@@ -1,0 +1,202 @@
+[
+  {
+    "core": "fxlms",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 16051,
+      "max_ref_peak_q23": 2018606,
+      "exit_code": 0,
+      "elapsed_seconds": 30.215777734993026
+    },
+    "matched_reduction_db": {
+      "ac_rms": -0.12473527270145031,
+      "injected": -0.019314263793109653,
+      "low_band": -0.06209710107144184,
+      "high": -0.37326386636111314
+    },
+    "matched_reference_change_db": {
+      "ac_rms": -0.2061528296026146,
+      "injected": -0.008294874700866723,
+      "low_band": -0.00628263941573201,
+      "high": -0.9505936220041447
+    },
+    "performance_pass": false,
+    "markers": {
+      "capture_layout": "REC2_RAW_STEREO",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "1",
+      "requested_frames": "720000",
+      "completed_frames": "720000",
+      "on_count": "576010",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584533",
+      "output_gain_q23": "-131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "sample_rate": "24000",
+      "frames": "720000",
+      "anc_first_frame": "72004",
+      "anc_last_frame": "648013"
+    },
+    "peak_by_channel": {
+      "left": 0.4812730550765991,
+      "right": 0.27106261253356934
+    }
+  },
+  {
+    "core": "engine",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 12676,
+      "max_ref_peak_q23": 1861811,
+      "exit_code": 0,
+      "elapsed_seconds": 30.217379361012718
+    },
+    "matched_reduction_db": {
+      "ac_rms": 0.5742720690350798,
+      "injected": 0.7410615137916321,
+      "low_band": 1.0445997695360782,
+      "high": -0.1046445681231617
+    },
+    "matched_reference_change_db": {
+      "ac_rms": 0.03589271757501454,
+      "injected": 0.19499380919281065,
+      "low_band": 0.24955501521589177,
+      "high": -0.31312160274571266
+    },
+    "performance_pass": false,
+    "markers": {
+      "capture_layout": "REC2_RAW_STEREO",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "1",
+      "requested_frames": "720000",
+      "completed_frames": "720000",
+      "on_count": "576010",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584533",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "sample_rate": "24000",
+      "frames": "720000",
+      "algorithm": "anc_engine",
+      "shat_source": "/home/ubuntu/kr260_axil_dma/tcar_three_core_20261015_161855/error_shat.hex",
+      "engine_sat_out": "0",
+      "engine_sat_aux": "0",
+      "engine_w_clamps": "0",
+      "engine_wd_trips": "0",
+      "engine_wd_muted": "0",
+      "engine_fxd_pow": "1998",
+      "engine_x_pow": "512553",
+      "engine_e_pow": "128440",
+      "engine_norm_shift": "-3",
+      "engine_sup_trips": "0",
+      "engine_y_pow": "540564",
+      "engine_samples": "576010",
+      "engine_nonzero_updates": "545009163",
+      "engine_max_update": "2429",
+      "engine_weight_peak": "784078",
+      "engine_weight_q": "24",
+      "engine_mu_q15": "24576",
+      "engine_guard_trip": "0",
+      "engine_guard_raw_error_peak": "2255009",
+      "engine_guard_dac_active": "574486",
+      "engine_guard_physical_dac_peak": "12676",
+      "engine_guard_baseline_frames": "72003",
+      "engine_guard_baseline_ref_power": "13953956",
+      "engine_guard_baseline_err_power": "6622420",
+      "engine_guard_baseline_hf_power": "53248",
+      "engine_guard_trip_frame": "0",
+      "engine_guard_limiter_count": "0",
+      "engine_source_fnv1a32": "9e4d5e48",
+      "engine_effective_fnv1a32": "6eb75979",
+      "engine_id_gain": "0.03125",
+      "engine_id_err_gain": "0.5",
+      "engine_shat_scale": "0.5",
+      "engine_requested_mu_q15": "24576",
+      "anc_first_frame": "72003",
+      "anc_last_frame": "648012"
+    },
+    "peak_by_channel": {
+      "left": 0.4438903331756592,
+      "right": 0.2688180208206177
+    }
+  },
+  {
+    "core": "aurras",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 9932,
+      "max_ref_peak_q23": 2205698,
+      "exit_code": 0,
+      "elapsed_seconds": 30.215700304019265
+    },
+    "matched_reduction_db": {
+      "ac_rms": -0.12947078974604928,
+      "injected": -0.024630373475686675,
+      "low_band": 0.10970394249863778,
+      "high": -0.26078488891258794
+    },
+    "matched_reference_change_db": {
+      "ac_rms": -0.24024540693476507,
+      "injected": 0.0018908718331638028,
+      "low_band": 0.034101397609905486,
+      "high": -0.5895622128073553
+    },
+    "performance_pass": false,
+    "markers": {
+      "capture_layout": "REC2_RAW_STEREO",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "1",
+      "requested_frames": "720000",
+      "completed_frames": "720000",
+      "on_count": "576010",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584533",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "sample_rate": "24000",
+      "frames": "720000",
+      "algorithm": "aurras_fixed_fir",
+      "coefficient_manifest": "/home/ubuntu/kr260_axil_dma/tcar_three_core_20261015_161855/aurras_750.manifest",
+      "engine_guard_trip": "0",
+      "engine_guard_raw_error_peak": "2001502",
+      "engine_guard_dac_active": "575717",
+      "engine_guard_physical_dac_peak": "9932",
+      "engine_guard_baseline_frames": "72004",
+      "engine_guard_baseline_ref_power": "1109210",
+      "engine_guard_baseline_err_power": "876297",
+      "engine_guard_baseline_hf_power": "22203",
+      "engine_guard_trip_frame": "0",
+      "engine_guard_limiter_count": "0",
+      "anc_first_frame": "72004",
+      "anc_last_frame": "648013"
+    },
+    "peak_by_channel": {
+      "left": 0.5258792638778687,
+      "right": 0.252072811126709
+    }
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "noise1_left.wav": {
+    "bytes": 720044,
+    "sha256": "1ade56a801db09d9fc716eef3acf702886baea33627f08d8e01f2ddf8dd4ab53"
+  },
+  "noise2.txt": {
+    "bytes": 232,
+    "sha256": "5b5a41b0501ce385e41650c7103a7f077e95571ecd3d8788470f77c5b8da0546"
+  },
+  "capture.json": {
+    "bytes": 1458,
+    "sha256": "7c6a9e75cb3852b12d05b831610137be00e2075e76c7463d2510dd228a4a904c"
+  },
+  "controls_before.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "noise2_right.wav": {
+    "bytes": 720044,
+    "sha256": "8052ce1ec469ce63896917863cfd105daf50f5c46250f396d70f42a74c6830f3"
+  },
+  "status_final.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "quiet_left.wav": {
+    "bytes": 360044,
+    "sha256": "1f8dfcca34b3c913a9aad5166688ace428113dc328bc9ab29ddb1f1f8f373b7e"
+  },
+  "prepare.py": {
+    "bytes": 2197,
+    "sha256": "b87de634c1464e55dff2178a931aea94158f215b6f3eb8228a9ae9c1b8ac95ab"
+  },
+  "noise1_right.wav": {
+    "bytes": 720044,
+    "sha256": "d7abb017cb9b4c320868a336d73da5827acaaf43e4c0011cbad1980ec74c7e8e"
+  },
+  "controls_final.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "quiet_right.wav": {
+    "bytes": 360044,
+    "sha256": "ebae02afc4f85a2c0ee923ef615ab92cf1bae53956ce197b270769ef1c5c4db8"
+  },
+  "source.wav": {
+    "bytes": 2160044,
+    "sha256": "67643822b4c242cd618acc6c5fe9b12a60f9e92fd73aeb82ef06e3db4f472d06"
+  },
+  "mkdir.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status_before.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "analysis.txt": {
+    "bytes": 6942,
+    "sha256": "941e65ee79768fc856c95b65b308671aab6d4d78f4c60606dba108669c8f9c69"
+  },
+  "mic_analysis.png": {
+    "bytes": 361216,
+    "sha256": "c6c869a067f62a8d691c0fc9526a15501e15aec1dfda2242e7af04053e258a6f"
+  },
+  "noise1.txt": {
+    "bytes": 232,
+    "sha256": "f240d19ffbc7e999cac2062fa23acc4601e478bfe25f871cc24eb084fc2a4996"
+  },
+  "idle.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "analyze.py": {
+    "bytes": 6875,
+    "sha256": "15f043a3ee37e49dc103bc8283e2d7bce640decfd12766b4c437e6ddd235e1d0"
+  },
+  "analysis.json": {
+    "bytes": 13739,
+    "sha256": "5d8bbb86d809e6be25b148bcd86005044c5b04dc86fdcb81e20567630c1e1e72"
+  },
+  "noise2_left.wav": {
+    "bytes": 720044,
+    "sha256": "bc7ee4c486bad848fb82cb614a043e4226eb39e1359c36455d92ecddd1cee907"
+  },
+  "quiet.txt": {
+    "bytes": 230,
+    "sha256": "92153a7cd6a28aa78d2bd68857e84cdd6efd5c42dae33b19cf029093f9ab6718"
+  },
+  "capture.py": {
+    "bytes": 4060,
+    "sha256": "f5e58470a2e6f04c5f414bd30f45d02835f815871d9947b5849b959bc8e0025e"
+  },
+  "README.md": {
+    "bytes": 4055,
+    "sha256": "f86932751f9a7f29c836f0cc498f04b99fbdeb9001231482d0dc5d835e4e0634"
+  },
+  "uio.txt": {
+    "bytes": 238,
+    "sha256": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  },
+  "source/ATTRIBUTION.md": {
+    "bytes": 1499,
+    "sha256": "87876209ff9332ad9f22bfee0290693c17ebb5e29ca7fb779e3dd02b51eacdbb"
+  },
+  "source/provenance.json": {
+    "bytes": 943,
+    "sha256": "550390213aee942c80088dce2524f06e2507f95424260ed6e63a9004f6822ff1"
+  },
+  "source/TCAR_48k.first_member.zip.part": {
+    "bytes": 23378985,
+    "sha256": "6d74aeaaa643243ea28499b18e79ad2ceb949c2e8a65237a8ddc1f3f838db824"
+  },
+  "source/ch08.wav": {
+    "bytes": 28800428,
+    "sha256": "85dbfa4e1c398fc633f06e57cc2230ef8c1e1730a88da6814b22cdbcbeb36ece"
+  },
+  "bandlimited/noise1_left.wav": {
+    "bytes": 720044,
+    "sha256": "0a104e5a153fb089cdf4e3886d036495cffa8dbd43d03a24c43767d845014e10"
+  },
+  "bandlimited/noise2.txt": {
+    "bytes": 244,
+    "sha256": "e1715f62e678405ffa0cc65d63ec88e714ada1269a8d58df19db0d18a8504b95"
+  },
+  "bandlimited/capture.json": {
+    "bytes": 1485,
+    "sha256": "7523a27d030fa1edadd61eac1dd5f29b1ad79ee173eac0a6e626aa1b778119a3"
+  },
+  "bandlimited/controls_before.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "bandlimited/noise2_right.wav": {
+    "bytes": 720044,
+    "sha256": "f63347f9271ee8ce71d85f30be7428a3472f34f556f7565e1e7823286e813501"
+  },
+  "bandlimited/status_final.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "bandlimited/quiet_left.wav": {
+    "bytes": 360044,
+    "sha256": "5610c641cd72bf3557b5a8c316e039b18540b23288eece97c49ebb5ce8fefaed"
+  },
+  "bandlimited/prepare.py": {
+    "bytes": 943,
+    "sha256": "d61625d223ee4ae42551ba82cbe8e4e22826bebf94952a942c597ba3ee29ee7c"
+  },
+  "bandlimited/noise1_right.wav": {
+    "bytes": 720044,
+    "sha256": "88e2826a125a5c1c253218b676675028de135bf477c1ce4b7626ec74599d9694"
+  },
+  "bandlimited/controls_final.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "bandlimited/quiet_right.wav": {
+    "bytes": 360044,
+    "sha256": "ca58d5dbf653a8888e261c968ea0f8832cc4a9210ce975849df73a02acb8159e"
+  },
+  "bandlimited/source.wav": {
+    "bytes": 2160044,
+    "sha256": "f505d897cf71aa1da20caf8ba6630c12a7cd028433bcb2cba5a10872faf8d624"
+  },
+  "bandlimited/mkdir.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bandlimited/status_before.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "bandlimited/analysis.txt": {
+    "bytes": 6942,
+    "sha256": "dc66a426f72705ed2eaab0796342b710f89600175e83108a6cf2063609307737"
+  },
+  "bandlimited/mic_analysis.png": {
+    "bytes": 380425,
+    "sha256": "1ecaec196941cd9fedf1e4e9a3445dc2fac052fe55252a83d723c8971e6f2fc4"
+  },
+  "bandlimited/provenance.json": {
+    "bytes": 373,
+    "sha256": "2effe97df566628d7edfa8082ab0609affe94ab3a1321e4d79fb407e81034d1e"
+  },
+  "bandlimited/noise1.txt": {
+    "bytes": 244,
+    "sha256": "cd2db5025eb57d3120968b476704bae74afd92065a9ee356618890712606bcdc"
+  },
+  "bandlimited/idle.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bandlimited/analyze.py": {
+    "bytes": 6875,
+    "sha256": "15f043a3ee37e49dc103bc8283e2d7bce640decfd12766b4c437e6ddd235e1d0"
+  },
+  "bandlimited/analysis.json": {
+    "bytes": 13748,
+    "sha256": "c81679d24d127347865149e4421d3b4cb0192e6a04a07df95871033467dce1d9"
+  },
+  "bandlimited/noise2_left.wav": {
+    "bytes": 720044,
+    "sha256": "6a016731e76e4639a43ec44ef37c2da3012c4d8d49aa3211ec3fcc72fc73c3fc"
+  },
+  "bandlimited/quiet.txt": {
+    "bytes": 242,
+    "sha256": "784ea44c17e7d650af655d9e512db2539708e97a7edc89110df608d6b85e5dba"
+  },
+  "bandlimited/capture.py": {
+    "bytes": 4087,
+    "sha256": "256af03bc7edb39c31e0fafd12eef235af0863be30493b8b062f2d92fa8e16a3"
+  },
+  "bandlimited/uio.txt": {
+    "bytes": 238,
+    "sha256": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "previous": {
+    "left": {
+      "quiet_rms": 0.041949146004672186,
+      "quiet_band_rms": 0.031462201838708015,
+      "peak": 0.4317331314086914,
+      "rms": [
+        0.051400593495767005,
+        0.05812129576428354
+      ],
+      "band_rise_db": [
+        2.7157220526233954,
+        3.9122522812118223
+      ],
+      "clipped": 0,
+      "source_alignment_valid": [
+        false,
+        false
+      ],
+      "source_transfer": [
+        {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        },
+        {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      ]
+    },
+    "right": {
+      "quiet_rms": 0.028835774005242832,
+      "quiet_band_rms": 0.021461883993434655,
+      "peak": 0.2615712881088257,
+      "rms": [
+        0.028842817785958562,
+        0.02970077900416513
+      ],
+      "band_rise_db": [
+        0.41009122892720135,
+        0.6886293448144225
+      ],
+      "clipped": 0,
+      "source_alignment_valid": [
+        false,
+        false
+      ],
+      "source_transfer": [
+        {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        },
+        {
+          "valid": false,
+          "reason": "Source alignment failed: insufficient source correlation or inconsistent chunk offsets; no source coherence/phase estimate accepted"
+        }
+      ]
+    }
+  },
+  "restored": {
+    "left": {
+      "quiet_rms": 0.04135634455250799,
+      "quiet_band_rms": 0.031441244055582775,
+      "peak": 0.41499602794647217,
+      "rms": [
+        0.05112661661780392,
+        0.05764250591338569
+      ],
+      "band_rise_db": [
+        2.664391502679158,
+        3.8058335519708297
+      ],
+      "clipped": 0,
+      "source_alignment_valid": [
+        true,
+        true
+      ],
+      "source_transfer": [
+        {
+          "test_band_median_coherence": 0.02600394694053337,
+          "bands": {
+            "180-300": {
+              "median_coherence": 0.58176073837042,
+              "median_transfer_db": 13.296808298243636
+            },
+            "300-500": {
+              "median_coherence": 0.07270643545351946,
+              "median_transfer_db": 8.256282052995946
+            },
+            "500-750": {
+              "median_coherence": 0.018826298314705458,
+              "median_transfer_db": 5.736131850180055
+            },
+            "750-1000": {
+              "median_coherence": 0.010187060134905158,
+              "median_transfer_db": 3.515632547654337
+            }
+          },
+          "tones": {
+            "300": {
+              "gain_db": 11.801972506444558,
+              "phase_deg": -37.66762520038176,
+              "coherence": 0.24051824183003545
+            },
+            "440": {
+              "gain_db": -1.9061650388346099,
+              "phase_deg": 10.23723699636137,
+              "coherence": 0.0037259145694764073
+            },
+            "600": {
+              "gain_db": 4.644341490221862,
+              "phase_deg": 105.39188423659627,
+              "coherence": 0.0076752832730576075
+            }
+          },
+          "valid": true
+        },
+        {
+          "test_band_median_coherence": 0.03286492990954268,
+          "bands": {
+            "180-300": {
+              "median_coherence": 0.6640270135319938,
+              "median_transfer_db": 12.24684054786534
+            },
+            "300-500": {
+              "median_coherence": 0.11077283967379435,
+              "median_transfer_db": 7.506564417039584
+            },
+            "500-750": {
+              "median_coherence": 0.020244278315692955,
+              "median_transfer_db": 4.38049987924737
+            },
+            "750-1000": {
+              "median_coherence": 0.014935685421152197,
+              "median_transfer_db": 3.372881822256353
+            }
+          },
+          "tones": {
+            "300": {
+              "gain_db": 12.253468406205304,
+              "phase_deg": -48.167179677144226,
+              "coherence": 0.26607347919953717
+            },
+            "440": {
+              "gain_db": 9.402615177499596,
+              "phase_deg": -4.31483224960282,
+              "coherence": 0.07046273875111361
+            },
+            "600": {
+              "gain_db": 1.3515403557545627,
+              "phase_deg": -91.27728359941975,
+              "coherence": 0.005865130302001108
+            }
+          },
+          "valid": true
+        }
+      ]
+    },
+    "right": {
+      "quiet_rms": 0.025612208833963986,
+      "quiet_band_rms": 0.01929783752642143,
+      "peak": 0.2552323341369629,
+      "rms": [
+        0.02932731843716265,
+        0.03244465260806824
+      ],
+      "band_rise_db": [
+        1.988002347014377,
+        2.9369027037041406
+      ],
+      "clipped": 0,
+      "source_alignment_valid": [
+        true,
+        true
+      ],
+      "source_transfer": [
+        {
+          "test_band_median_coherence": 0.027019730128987514,
+          "bands": {
+            "180-300": {
+              "median_coherence": 0.35822044171913625,
+              "median_transfer_db": 5.439682320427922
+            },
+            "300-500": {
+              "median_coherence": 0.04812122886551374,
+              "median_transfer_db": 2.6682547778995804
+            },
+            "500-750": {
+              "median_coherence": 0.012277539729980694,
+              "median_transfer_db": 0.35760516776375517
+            },
+            "750-1000": {
+              "median_coherence": 0.019008835313341854,
+              "median_transfer_db": 1.0192193693267535
+            }
+          },
+          "tones": {
+            "300": {
+              "gain_db": 6.728153704435368,
+              "phase_deg": 178.36470396099347,
+              "coherence": 0.20553344794579603
+            },
+            "440": {
+              "gain_db": 5.248452326090613,
+              "phase_deg": -155.94921443631895,
+              "coherence": 0.050242412241170216
+            },
+            "600": {
+              "gain_db": -7.029625228345627,
+              "phase_deg": 73.32562264527333,
+              "coherence": 0.0015112395153537683
+            }
+          },
+          "valid": true
+        },
+        {
+          "test_band_median_coherence": 0.03994074423228493,
+          "bands": {
+            "180-300": {
+              "median_coherence": 0.5034174474421996,
+              "median_transfer_db": 5.9337810742629005
+            },
+            "300-500": {
+              "median_coherence": 0.08251942372059595,
+              "median_transfer_db": 3.057721951408862
+            },
+            "500-750": {
+              "median_coherence": 0.029987985030767616,
+              "median_transfer_db": 1.4235294021093559
+            },
+            "750-1000": {
+              "median_coherence": 0.0216579441992371,
+              "median_transfer_db": -0.11220329092916984
+            }
+          },
+          "tones": {
+            "300": {
+              "gain_db": 5.988679344853164,
+              "phase_deg": 168.82060590603507,
+              "coherence": 0.17456612709826963
+            },
+            "440": {
+              "gain_db": -2.831825099536864,
+              "phase_deg": -134.21389900369408,
+              "coherence": 0.011926904926604108
+            },
+            "600": {
+              "gain_db": 2.0539449994367933,
+              "phase_deg": -79.40844495250363,
+              "coherence": 0.01927131817450133
+            }
+          },
+          "valid": true
+        }
+      ]
+    }
+  }
+}

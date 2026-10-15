@@ -98,6 +98,27 @@ RMS reductions: FxLMS 4.69 dB, engine 5.72 dB, Aurras 1.81 dB. Non-tone
 180–1000 Hz levels grew by 0.77/0.80/0.60 dB respectively; the benefit remains
 tonal. Gains and limiter match the preceding tests. ANC and playback are stopped.
 
+**Objective-1 experiment (2026-10-15):** Separate bundle/app
+`app_axil_dma_engine3_obj1` / `kr260_axil_dma_engine3_obj1`, matching XSA
+`kr260_axil_dma_engine3_obj1_top.xsa`, tool `~/kr260_axil_dma/engine3_obj1_test/kr260_anc_tool`.
+Bitstream SHA-256 `6a16b60b87e395b654338abcce159fabf7f1fb7f9808d4c64876a9e74355f215`.
+Same FXE3 version register; distinguish by app name and verified hash.
+Top parameter `ENGINE_UPDATE_OBJECTIVE` defaults to 0; build script accepts
+isolated root and objective as two arguments. Objective-1 C/RTL, combined-top,
+guard, timing, board Phase4 and silent captures passed. Its first TCAR trial
+at mu 24576, +0.015625 output tripped the external DAC guard after about
+0.44 seconds of ANC; capture is invalid and no attenuation is accepted.
+Objective 0 was restored; retain objective 1 only as an experimental image.
+Follow-up small-mu TCAR trials: mu 256/512 completed cleanly with 0.698/0.605 dB
+matched 180–1000 Hz reduction; mu 1024 tripped the external DAC guard after
+about 15.4 s of ANC, so 2048 was skipped and objective 0 restored again.
+Evidence: `lab/results/2026-10-15_objective1_small_mu/`. The failed 1024 run
+has board capture_valid=1 but external guard tripped=true; use both validity
+sources. Small-mu results are single trials, not a production recommendation.
+Details: `docs/anc_engine_objective1.md`; evidence and rollback script:
+`lab/results/2026-10-15_engine_objective1/`. Do not relax guards or treat
+successful digital verification as acoustic acceptance.
+
 **Retained anc-engine baseline, FXE2 (2026-10-14):** The separate app
 `kr260_axil_dma_engine2` remains available on **192.168.2.226**, with tool
 `~/kr260_axil_dma/engine2_test/kr260_anc_tool` (`-r /dev/uio5 -u /dev/uio4`,

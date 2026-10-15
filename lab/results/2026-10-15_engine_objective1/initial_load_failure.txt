@@ -1,0 +1,7 @@
+First deployment attempt: xmutil returned exit status 0 but output:
+kr260_axil_dma_engine3_obj1: load Error: -1
+The deployment script rejected this output and did not run acoustic ANC.
+A second invocation of the same deployment procedure loaded the app successfully,
+verified the installed bitstream hash, and passed selftest/clock/513-frame capture.
+The original per-stage logs were replaced by the retry; this note preserves the
+observed failure. Cause of the initial load error was not established.

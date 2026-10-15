@@ -3,10 +3,15 @@
 # tree containing project, RTL and ip_repo.
 set root [file dirname [file normalize [info script]]]
 if {[llength $argv]} { set root [file normalize [lindex $argv 0]] }
+set objective 0
+if {[llength $argv] > 1} { set objective [lindex $argv 1] }
+if {$objective ni {0 1 2}} { error "Objective must be 0, 1 or 2" }
 # Use the installed board store rather than the original developer's path.
 set board_repo [file join $::env(XILINX_VIVADO) data xhub boards XilinxBoardStore boards Xilinx]
 set_param board.repoPaths [list $board_repo]
 open_project $root/kr260_axil_dma/kr260_axil_dma.xpr
+set_property generic ENGINE_UPDATE_OBJECTIVE=$objective [get_filesets sources_1]
+puts "ENGINE_UPDATE_OBJECTIVE=$objective"
 set_property ip_repo_paths [list $root/ip_repo/kr260_axil_regs] [current_project]
 set_property board_part xilinx.com:kr260_som:part0:1.1 [current_project]
 set_property board_connections {som240_1_connector xilinx.com:kr260_carrier:som240_1_connector:1.1 som240_2_connector xilinx.com:kr260_carrier:som240_2_connector:1.1} [current_project]
@@ -45,6 +50,8 @@ foreach delay {min max} {
     set paths [get_timing_paths -delay_type $delay -max_paths 1]
     if {![llength $paths] || [get_property SLACK $paths] < 0} { error "TIMING_FAILED ($delay)" }
 }
-write_hw_platform -fixed -include_bit -force $root/kr260_axil_dma_engine3_top.xsa
+set image_name kr260_axil_dma_engine3
+if {$objective != 0} { append image_name _obj$objective }
+write_hw_platform -fixed -include_bit -force $root/${image_name}_top.xsa
 puts "BUILD_RECORD_DONE"
 close_project

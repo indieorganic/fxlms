@@ -13,7 +13,9 @@
 // The ANC/loopback/Phase4 datapath (I2S RX -> arbiter -> live/phase4 core
 // -> output stage -> I2S TX) is otherwise unchanged from kr260_axil_top.sv
 // -- same RTL, reused verbatim, same wiring.
-module kr260_axil_dma_top (
+module kr260_axil_dma_top #(
+  parameter integer ENGINE_UPDATE_OBJECTIVE = 0
+) (
   // External 25MHz oscillator, pin C3 -- same audio MMCM reference already
   // established and proven in kr260_top.sv / kr260_axil_top.sv.
   input  wire clk_25m,
@@ -501,7 +503,7 @@ module kr260_axil_dma_top (
     .x_in(core_x_in), .idle(aurras_idle),
     .y_out(aurras_y_out), .y_valid(aurras_y_valid)
   );
-  anc_engine_core engine_i (
+  anc_engine_core #(.UPDATE_OBJECTIVE(ENGINE_UPDATE_OBJECTIVE)) engine_i (
     .clk(pl_clk), .rst_n(dma_resetn),
     .start_anc(core_start_anc && engine_mode), .sample_tick(core_sample_tick && engine_mode),
     .load_shat(load_shat), .shat_addr(shat_load_addr), .shat_data(shat_load_data),

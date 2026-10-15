@@ -1,0 +1,110 @@
+{
+  "noise1_left.wav": {
+    "bytes": 720044,
+    "sha256": "a0fd5c0724cc61260be2da2ec5350897cb16bb70547aada8ed9d6371d56ef61b"
+  },
+  "comparison.json": {
+    "bytes": 7785,
+    "sha256": "d9a293c9e17309989d8d363c0092db6adda5c0a0d50850533fc58c2912f28511"
+  },
+  "noise2.txt": {
+    "bytes": 246,
+    "sha256": "7e95d2156ee642d80632f8177a041dd3acd51883f4e7131b8ed7ace532e9a790"
+  },
+  "capture.json": {
+    "bytes": 1522,
+    "sha256": "14c78ffb41730fbd27860b290d5ca4933936720888bf3460a03f62b6667eebad"
+  },
+  "controls_before.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "noise2_right.wav": {
+    "bytes": 720044,
+    "sha256": "7cae179b76f2a5e6f8a0616c05a14bdf0d852560b8092e2f3b79cc19955cf0b5"
+  },
+  "status_final.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "quiet_left.wav": {
+    "bytes": 360044,
+    "sha256": "571aaf1cc0f157e10a357a7300e55d108883145592fcff6bb2cb33db0525aef4"
+  },
+  "noise1_right.wav": {
+    "bytes": 720044,
+    "sha256": "143ab241302a4d01375ea896e325bc46b5705802fb8f29deb95c190d39e93655"
+  },
+  "controls_final.txt": {
+    "bytes": 10,
+    "sha256": "28424b9740a4858ab20502d04f9c3f4ca77ed9eb5cbe069a1478fee03dedd9bc"
+  },
+  "quiet_right.wav": {
+    "bytes": 360044,
+    "sha256": "5b27311299590d2f0a8f997355dc9eacf2e2511ffe5a7d7fc7c174b1526a9ef5"
+  },
+  "source.wav": {
+    "bytes": 2160044,
+    "sha256": "f505d897cf71aa1da20caf8ba6630c12a7cd028433bcb2cba5a10872faf8d624"
+  },
+  "mkdir.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status_before.txt": {
+    "bytes": 395,
+    "sha256": "bbf1fde019571d0f011080256c5e8922e4d5da3645a87a221687d42065ebb44c"
+  },
+  "compare.py": {
+    "bytes": 1140,
+    "sha256": "53bdb923077266a6239ac2f2dffb8a1efa9e866c736d77df07a33c04cd33174b"
+  },
+  "analysis.txt": {
+    "bytes": 9475,
+    "sha256": "65d888dd25e35669bb84db3d7d58659acb2242e92ace4c7b2aa6ccc857d7b9e0"
+  },
+  "mic_analysis.png": {
+    "bytes": 533192,
+    "sha256": "1cfb1ff07e033a50c31b1728ee021ded527c66e3da6efd1553e25540e0d6c448"
+  },
+  "provenance.json": {
+    "bytes": 648,
+    "sha256": "1df44d99c2fec00ef941b9646545a144f8be9ff1be51efec0d7f7a3ca5ca8a13"
+  },
+  "noise1.txt": {
+    "bytes": 246,
+    "sha256": "20ef6a0f3c182e2a120625afbf8ddfe010097b935fc9ecda951da7e6633c1199"
+  },
+  "idle.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "analyze.py": {
+    "bytes": 6875,
+    "sha256": "15f043a3ee37e49dc103bc8283e2d7bce640decfd12766b4c437e6ddd235e1d0"
+  },
+  "analysis.json": {
+    "bytes": 18130,
+    "sha256": "713dad45e5177175aabeb3c9ed8d18ed24233683ddf147869fe9d3f119a21f37"
+  },
+  "noise2_left.wav": {
+    "bytes": 720044,
+    "sha256": "049e93c06f55e91c5e7ff1511bc7cccbc656b2c5b7ce53f62fa68a7dccfd956b"
+  },
+  "quiet.txt": {
+    "bytes": 244,
+    "sha256": "3c1b6c07e442a5e3ab0f05e07100209157b66c2d48cb44182778837459105b0c"
+  },
+  "capture.py": {
+    "bytes": 4124,
+    "sha256": "5c660d9adbfb1f52ab84dda9291dbc94e835bc526cb319bb461d94d2afc72bb8"
+  },
+  "README.md": {
+    "bytes": 3620,
+    "sha256": "d4a5ce1604e190a1247be8e5599bdf8aa15fa38189586b214887ed6d25029ddb"
+  },
+  "uio.txt": {
+    "bytes": 238,
+    "sha256": "c594c0ffa5b20bc89adaf1df023b23f2ddffc5b6a08f7d35eaa1d48187163f98"
+  }
+}

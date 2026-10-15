@@ -1,0 +1,69 @@
+{
+  "board": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/tcar_calibration_20261015_161546",
+  "paths": {
+    "error": {
+      "left": {
+        "rms": 0.042465324121517004,
+        "peak": 0.3811990022659302,
+        "clipped": 0
+      },
+      "right": {
+        "rms": 0.035205120667367876,
+        "peak": 0.2414836883544922,
+        "clipped": 0
+      }
+    },
+    "reference": {
+      "left": {
+        "rms": 0.04181996391203215,
+        "peak": 0.38082635402679443,
+        "clipped": 0
+      },
+      "right": {
+        "rms": 0.03495917997116846,
+        "peak": 0.2634478807449341,
+        "clipped": 0
+      }
+    }
+  },
+  "captures": {
+    "train": {
+      "left": {
+        "rms": 0.05673188347595954,
+        "peak": 0.4587033987045288,
+        "clipped": 0,
+        "injected_band_rms": 0.04960428769319824,
+        "dominant_hz": 300.0
+      },
+      "right": {
+        "rms": 0.03774205860527179,
+        "peak": 0.24880099296569824,
+        "clipped": 0,
+        "injected_band_rms": 0.03416977766877983,
+        "dominant_hz": 300.0
+      }
+    },
+    "validation": {
+      "left": {
+        "rms": 0.0576086632565118,
+        "peak": 0.4197859764099121,
+        "clipped": 0,
+        "injected_band_rms": 0.05014595656764294,
+        "dominant_hz": 300.0
+      },
+      "right": {
+        "rms": 0.03826636776755753,
+        "peak": 0.23627257347106934,
+        "clipped": 0,
+        "injected_band_rms": 0.03446523133602105,
+        "dominant_hz": 300.0
+      }
+    }
+  },
+  "volume_before": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "host_volume": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "stimulus_source": "/data/fxlms/lab/results/2026-10-14_three_core_noise_repeat/acoustic/noise2.wav",
+  "stimulus_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "complete": true
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "baseline1",
+    "phase": "objective0",
+    "objective": 0,
+    "mu": 24576,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  },
+  {
+    "name": "objective1_r1",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 24576,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 1
+  },
+  {
+    "name": "objective1_r2",
+    "phase": "objective1",
+    "objective": 1,
+    "mu": 24576,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 2
+  },
+  {
+    "name": "baseline2",
+    "phase": "objective0",
+    "objective": 0,
+    "mu": 24576,
+    "gain_q23": 131072,
+    "stimulus": "tcar",
+    "repetition": 2
+  }
+]

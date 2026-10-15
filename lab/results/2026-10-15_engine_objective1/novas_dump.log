@@ -1,0 +1,146 @@
+xmsim(64) 24.03-s001
+Linux 6.8.0-124-generic #124~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 21:05:19 UTC  x86_64
+CPU cores: 24
+Limit information:
+======================================
+cputime			unlimited
+filesize		unlimited
+datasize		unlimited
+stacksize		8192 kbytes
+coredumpsize	0 kbytes
+memoryuse		unlimited
+vmemoryuse		unlimited
+descriptors		1048576
+memorylocked	16454812 kbytes
+maxproc			513874
+======================================
+(Special)Runtime environment variables:
+
+Runtime environment variables:
+SHELL=/bin/bash
+SESSION_MANAGER=local/prime:@/tmp/.ICE-unix/12294,unix/prime:/tmp/.ICE-unix/12294
+CODEX_MANAGED_PACKAGE_ROOT=/home/harry/.nvm/versions/node/v18.20.8/lib/node_modules/@openai/codex
+OPENSSL_ENGINES=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/lib/engines-3
+COLORTERM=truecolor
+XDG_CONFIG_DIRS=/etc/xdg/xdg-xfce:/etc/xdg
+NVM_INC=/home/harry/.nvm/versions/node/v18.20.8/include/node
+XDG_MENU_PREFIX=xfce-
+VRST_HOME=/data/tools/Cadence/xcelium2403/tools
+TERMINATOR_DBUS_PATH=/net/tenshu/Terminator2
+CODEX_VERSION=0.162.1
+LC_ADDRESS=lzh_TW
+XILINX_VIVADO=/data/tools/Xilinx/2025.2/Vivado
+PETALINUX_MAJOR_VER=2024
+LC_NAME=lzh_TW
+SSH_AUTH_SOCK=/tmp/ssh-XXXXXXQ2et7e/agent.12314
+TERMINATOR_UUID=urn:uuid:49026efc-0647-4014-be40-5e362bd676c9
+VERDI_HOME=/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1
+DESKTOP_SESSION=xfce
+LC_MONETARY=lzh_TW
+SSH_AGENT_PID=12315
+CDS_INST_DIR=/data/tools/Cadence/xcelium2403
+MATLABPATH=/data/tools/Xilinx/2025.2/Vitis/functional_suite/lib/matlab/mex:/data/tools/Xilinx/2025.2/Vitis/functional_suite/varray/matlab:/data/tools/Xilinx/2025.2/Vitis/functional_suite/vfs/matlab:/data/tools/Xilinx/2025.2/Vitis/functional_suite/vfs/matlab/src:/data/tools/Xilinx/2025.2/Vitis/functional_suite/common/matlab:/data/tools/Xilinx/2025.2/Vitis/functional_suite/hil/matlab
+GH_PAGER=cat
+PWD=/data/fxlms/lab/results/2026-10-15_engine_objective1
+LOGNAME=harry
+XDG_SESSION_TYPE=tty
+PETALINUX_VER=2024.2
+CODEX_MANAGED_BY_NPM=1
+PETALINUX=/tools/Xilinx/PetaLinux/2024.2
+HOME=/home/harry
+CODEX_SESSION_ID=01a0e54d-165b-72a0-b672-120034194bdd
+GIT_SSL_CAINFO=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt
+LC_PAPER=lzh_TW
+LANG=en_US.UTF-8
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+OPENSSL_CONF=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/lib/ssl-3/openssl.cnf
+XDG_CURRENT_DESKTOP=XFCE
+VNCDESKTOP=X
+VTE_VERSION=6800
+SSL_CERT_DIR=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/lib/ssl-3/certs
+XILINX_HLS=/data/tools/Xilinx/2025.2/Vitis
+OPENSSL_MODULES=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/lib/ossl-modules/
+TERMINATOR_DBUS_NAME=net.tenshu.Terminator23558193cd9818af7fe4d2c2f5bd9d00f
+SSH_CONNECTION=192.168.2.211 40336 192.168.2.211 22
+PKG_CONFIG_LIBDIR=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux//usr/lib/pkgconfig:/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux//usr/share/pkgconfig:/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig
+VRST_PATH=
+NVM_DIR=/home/harry/.nvm
+LESSCLOSE=/usr/bin/lesspipe %s %s
+CODEX_PERMISSION_PROFILE=:workspace
+XDG_SESSION_CLASS=user
+PYTHONPATH=/data/tools/Xilinx/2025.2/Vitis/functional_suite/vfs/python:/data/tools/Xilinx/2025.2/Vitis/functional_suite/varray/python:/data/tools/Xilinx/2025.2/Vitis/functional_suite/lib/python:/data/tools/Xilinx/2025.2/Vitis/functional_suite/hil/python
+IBUS_DISABLE_SNOOPER=1
+TERM=xterm-256color
+LC_IDENTIFICATION=lzh_TW
+CODEX_THREAD_ID=01a0e54d-165b-72a0-b672-120034194bdd
+LESSOPEN=| /usr/bin/lesspipe %s
+USER=harry
+GIT_PAGER=cat
+CURL_CA_BUNDLE=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt
+ARCH=lnx86
+DISPLAY=:1.0
+CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS=1
+SHLVL=4
+NVM_CD_FLAGS=
+PAGER=cat
+LC_TELEPHONE=lzh_TW
+LC_MEASUREMENT=lzh_TW
+XDG_SESSION_ID=3
+PYTHONDONTWRITEBYTECODE=1
+NO_COLOR=1
+LM_LICENSE_FILE=/data/tools/Cadence/license.dat:27000@prime
+LD_LIBRARY_PATH=/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1/share/PLI/IUS/LINUX64
+CODEX_CI=1
+LC_CTYPE=C.UTF-8
+XDG_RUNTIME_DIR=/run/user/1000
+SSL_CERT_FILE=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/lib/ssl-3/certs/ca-certificates.crt
+SSH_CLIENT=192.168.2.211 40336 22
+REQUESTS_CA_BUNDLE=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt
+LC_TIME=lzh_TW
+LC_ALL=C.UTF-8
+CDS_AUTO_64BIT=ALL
+XDG_DATA_DIRS=/usr/share/xfce:/usr/share/gnome:/home/harry/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop:/usr/share
+CODEX_SANDBOX_NETWORK_DISABLED=1
+PATH=/data/tools/Cadence/xcelium2403/tools/bin/64bit:/data/tools/Cadence/xcelium2403/tools/bin/64bit:/data/tools/Cadence/xcelium2403/tools/bin/64bit:/data/tools/Cadence/xcelium2403/tools/bin:/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1/bin:/home/harry/.codex/packages/app-server-daemon/releases/0.162.1-x86_64-unknown-linux-musl/codex-path:/home/harry/.local/bin:/home/harry/bin:/home/harry/.codex/tmp/arg0/codex-arg0ScsJmu:/home/harry/.codex/packages/app-server-daemon/releases/0.162.1-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0sIQbUX:/home/harry/.codex/packages/app-server-daemon/releases/0.162.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg041h5Q5:/home/harry/.codex/packages/app-server-daemon/releases/0.161.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0fQUGNL:/home/harry/.codex/packages/app-server-daemon/releases/0.160.1-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0gKbMvq:/home/harry/.codex/packages/app-server-daemon/releases/0.160.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0l4B8WP:/home/harry/.codex/packages/app-server-daemon/releases/0.159.3-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0YIR43F:/home/harry/.codex/packages/app-server-daemon/releases/0.159.2-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0NOm9Ml:/home/harry/.codex/packages/app-server-daemon/releases/0.159.1-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0ZOdXXN:/home/harry/.codex/packages/app-server-daemon/releases/0.159.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg07scLwc:/home/harry/.codex/packages/app-server-daemon/releases/0.158.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0WWGXGW:/home/harry/.codex/packages/app-server-daemon/releases/0.157.1-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0pvgus9:/home/harry/.codex/packages/app-server-daemon/releases/0.157.0-x86_64-unknown-linux-musl/codex-path:/home/harry/.codex/tmp/arg0/codex-arg0YH2Apk:/home/harry/.nvm/versions/node/v18.20.8/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1/bin:/edata/tools/Cadence/xcelium2023/tools/bin:/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1/bin:/edata/tools/Cadence/xcelium2023/tools/bin:/tools/Xilinx/DocNav:/data/tools/Xilinx/2025.2/Model_Composer/bin:/data/tools/Xilinx/2025.2/Vivado/bin:/data/tools/Xilinx/2025.2/Vitis/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/microblaze/lin/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/microblaze/linux_toolchain/lin64_le/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/aarch64/lin/aarch64-linux/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/aarch64/lin/aarch64-none/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/armr5/lin/gcc-arm-none-eabi/bin:/data/tools/Xilinx/2025.2/Vitis/aietools/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/riscv/lin/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/riscv/linux_toolchain/lin32/bin:/data/tools/Xilinx/2025.2/Vitis/gnu/riscv/linux_toolchain/lin64/bin:/data/tools/Xilinx/2025.2/Vitis/functional_suite/hil:/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/bin:/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/sbin:/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/bin:/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/sbin:/tools/Xilinx/PetaLinux/2024.2/scripts:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/microblaze/lin/bin:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/armr5/lin/gcc-arm-none-eabi/bin:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/aarch64/lin/aarch64-linux/bin:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/aarch64/lin/aarch64-none/bin:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/tools/Xilinx/PetaLinux/2024.2/components/xsct/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/home/harry/.local/bin:/home/harry/bin:/home/harry/.nvm/versions/node/v18.20.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PETALINUX_NATIVE_SYSROOT=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+MAGIC=/tools/Xilinx/PetaLinux/2024.2/sysroots/x86_64-petalinux-linux/usr/share/misc/magic.mgc
+NVM_BIN=/home/harry/.nvm/versions/node/v18.20.8/bin
+SSH_TTY=/dev/pts/3
+XSCT_TOOLCHAIN=/tools/Xilinx/PetaLinux/2024.2/components/xsct
+LC_NUMERIC=lzh_TW
+XILINX_VITIS=/data/tools/Xilinx/2025.2/Vitis
+OLDPWD=/data/fxlms
+NOVAS_HOME=/data/tools/Synopsys/verdi/verdi/R-2020.12-SP1
+_=/data/tools/Cadence/xcelium2403/tools/bin/xrun
+_XRUNROOT_=/data/tools/Cadence/xcelium2403/tools
+_HELIUMROOT_=/data/tools/Cadence/xcelium2403/tools
+_IRUNROOT_=/data/tools/Cadence/xcelium2403/tools
+CDS_ARCH=lnx86
+XMRUNMODE=xrun:./xcelium.d/run.lnx8664.24.03.d
+XRUNBATCH=FALSE
+AMS_LOG_FILE_NAME=guard.log
+IMPERAS_PORT_FILE=.vsp_ovp_gdb_port
+TCL_LIBRARY=/data/tools/Cadence/xcelium2403/tools/inca/files/tcl/library
+Runtime command line arguments:
+argv[0]=xrun
+argv[1]=-64bit
+argv[2]=-sv
+argv[3]=-top
+argv[4]=tb_anc_engine_guard
+argv[5]=/data/fxlms/kr260_dma/fpga/tb/tb_anc_engine_guard.sv
+argv[6]=/data/fxlms/kr260_dma/fpga/rtl/anc_engine_core.sv
+argv[7]=/data/fxlms/kr260_dma/fpga/rtl/audio_output_stage.sv
+argv[8]=-l
+argv[9]=guard.log
+135 profile - 100
+          CPU/Mem usage: 0.020 sys,  0.170 user,  418.91M sys,  0.00M vm
+136 VC callback profile - scalar:0 vector:0
+137 Thu Oct 15 17:10:25 2026
+138 pliAppInit
+139 FSDB_GATE is disabled.
+140 Enable Parallel Dumping.
+141 pliAppMiscSet: New Sim Round
+142 pliEntryInit
+143 LIBSSCORE=found /data/tools/Synopsys/verdi/verdi/R-2020.12-SP1/share/PLI/IUS/LINUX64/libsscore_xcelium171.so through $LD_LIBRARY_PATH setting.
+144 Sim process exit

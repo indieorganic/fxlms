@@ -103,9 +103,12 @@ files=()
 for f in "$root"/rtl/*.sv; do
   case "$f" in *kr260_top.sv|*kr260_axil_top.sv|*kr260_fxlms_top.sv) ;; *) files+=("$f");; esac
 done
-xrun -64bit -sv -top tb_shared_anc_top "$root/tb/tb_shared_anc_top.sv" \
-  "$root/tb/shared_anc_stubs.sv" "${files[@]}" -l shared_anc_top.log
-rg -q '^SHARED_ANC_TOP_PASS' shared_anc_top.log
+for objective in 0 1; do
+  xrun -64bit -sv -top tb_shared_anc_top +define+ENGINE_OBJECTIVE=$objective \
+    "$root/tb/tb_shared_anc_top.sv" "$root/tb/shared_anc_stubs.sv" "${files[@]}" \
+    -l "shared_anc_top_objective${objective}.log"
+  rg -q '^SHARED_ANC_TOP_PASS' "shared_anc_top_objective${objective}.log"
+done
 for objective in 1 2; do
   python3 "$root/sim/anc_engine/run_reference.py" --q24 --objective "$objective" --generate-only
   xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_Q=24 +define+ENGINE_LEGACY=0 \

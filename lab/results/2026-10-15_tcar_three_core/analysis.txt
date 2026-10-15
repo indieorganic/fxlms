@@ -1,0 +1,89 @@
+[
+  {
+    "core": "fxlms",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 16051,
+      "max_ref_peak_q23": 2018606,
+      "exit_code": 0,
+      "elapsed_seconds": 30.215777734993026
+    },
+    "matched_reduction_db": {
+      "ac_rms": -0.12473527270145031,
+      "injected": -0.019314263793109653,
+      "low_band": -0.06209710107144184,
+      "high": -0.37326386636111314
+    },
+    "matched_reference_change_db": {
+      "ac_rms": -0.2061528296026146,
+      "injected": -0.008294874700866723,
+      "low_band": -0.00628263941573201,
+      "high": -0.9505936220041447
+    },
+    "performance_pass": false,
+    "peak_by_channel": {
+      "left": 0.4812730550765991,
+      "right": 0.27106261253356934
+    }
+  },
+  {
+    "core": "engine",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 12676,
+      "max_ref_peak_q23": 1861811,
+      "exit_code": 0,
+      "elapsed_seconds": 30.217379361012718
+    },
+    "matched_reduction_db": {
+      "ac_rms": 0.5742720690350798,
+      "injected": 0.7410615137916321,
+      "low_band": 1.0445997695360782,
+      "high": -0.1046445681231617
+    },
+    "matched_reference_change_db": {
+      "ac_rms": 0.03589271757501454,
+      "injected": 0.19499380919281065,
+      "low_band": 0.24955501521589177,
+      "high": -0.31312160274571266
+    },
+    "performance_pass": false,
+    "peak_by_channel": {
+      "left": 0.4438903331756592,
+      "right": 0.2688180208206177
+    }
+  },
+  {
+    "core": "aurras",
+    "valid": true,
+    "guard": {
+      "dac_limit_q23": 58982,
+      "tripped": false,
+      "max_dac_peak_q23": 9932,
+      "max_ref_peak_q23": 2205698,
+      "exit_code": 0,
+      "elapsed_seconds": 30.215700304019265
+    },
+    "matched_reduction_db": {
+      "ac_rms": -0.12947078974604928,
+      "injected": -0.024630373475686675,
+      "low_band": 0.10970394249863778,
+      "high": -0.26078488891258794
+    },
+    "matched_reference_change_db": {
+      "ac_rms": -0.24024540693476507,
+      "injected": 0.0018908718331638028,
+      "low_band": 0.034101397609905486,
+      "high": -0.5895622128073553
+    },
+    "performance_pass": false,
+    "peak_by_channel": {
+      "left": 0.5258792638778687,
+      "right": 0.252072811126709
+    }
+  }
+]

@@ -1,0 +1,5 @@
+# TCAR anc-engine output gain sweep
+
+Screen positive output gains 65536, 131072 (baseline), 196608, 262144 Q23 = 0.0078125, 0.015625, 0.0234375, 0.03125. Fixed mu 24576, mic gains 0.5/0.5, host 75%, limiter 65536, external DAC guard 58982 and existing hardware protection. Reuse the same-day fresh path and true identification metadata (+0.03125 / 0.5); tool rescales effective SHAT per live gain. No subsequent physical change reported.
+
+Each trial: same filtered TCAR first 45 s, matched 30 s ANC-off playback and 30 s capture with 24 s ANC. Score final 8 s against matched OFF. Stop on guard, clipping, invalid capture, or >3 dB total error growth. Select strongest valid nonbaseline candidate with <=1 dB high-frequency growth; then compare with baseline twice in reversed order on TCAR seconds 45–90 at the same source scaling. Promote only with >=0.5 dB median benefit, positive paired benefit in both repeats, and no validity/protection failure. Otherwise retain baseline. Do not modify FPGA/tool defaults. Stop playback and mute ANC at completion.

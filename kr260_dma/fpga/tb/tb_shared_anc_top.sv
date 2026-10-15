@@ -8,7 +8,14 @@ module tb_shared_anc_top;
   logic [2:0] mode=3;
   logic [9:0] addr=0,read_addr=0;
   logic signed [23:0] data=0,err=0;
-  kr260_axil_dma_top dut(.clk_25m(pl),.i2s_adc_sdata(1'b0));
+`ifndef ENGINE_OBJECTIVE
+`define ENGINE_OBJECTIVE 0
+`endif
+  kr260_axil_dma_top #(.ENGINE_UPDATE_OBJECTIVE(`ENGINE_OBJECTIVE)) dut(.clk_25m(pl),.i2s_adc_sdata(1'b0));
+  initial begin
+    if (dut.engine_i.UPDATE_OBJECTIVE != `ENGINE_OBJECTIVE)
+      $fatal(1,"Engine objective parameter did not reach core");
+  end
   task tick;
     @(negedge au);frame=1;@(negedge au);frame=0;
   endtask

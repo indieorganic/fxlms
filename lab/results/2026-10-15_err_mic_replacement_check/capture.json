@@ -1,0 +1,35 @@
+{
+  "board": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/err_mic_replacement_20261015_154509",
+  "source_sha256": "7e6757a36e233ede83c83d092f00329f04c676afe5db37b0fe7567e6f485f8af",
+  "parent_source_sha256": "1f92cf7b593177602299a4148d03ac58f8745e83dc4a0a642526540d1a1b548c",
+  "source_channels": 1,
+  "setup": "user replaced error microphone; same mono speaker setup and source amplitude",
+  "captures": [
+    {
+      "label": "quiet",
+      "seconds": 5
+    },
+    {
+      "label": "noise1",
+      "seconds": 10
+    },
+    {
+      "label": "noise2",
+      "seconds": 10
+    }
+  ],
+  "volume_events": [],
+  "anc": false,
+  "raw_capture": true,
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "playback_volume": "Volume: front-left: 49152 /  75% / -7.50 dB,   front-right: 49152 /  75% / -7.50 dB\n        balance 0.00\n",
+  "complete": true,
+  "status_final": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x46584533 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=240000\nid_completed=0 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=0.5000 err_input_gain=0.5000\ncapture_drop_count=0\n",
+  "controls_final": [
+    0,
+    0,
+    1
+  ]
+}

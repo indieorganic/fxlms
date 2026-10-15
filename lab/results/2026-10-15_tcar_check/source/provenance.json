@@ -1,0 +1,28 @@
+{
+  "dataset": "DEMAND",
+  "authors": [
+    "Joachim Thiemann",
+    "Nobutaka Ito",
+    "Emmanuel Vincent"
+  ],
+  "url": "https://zenodo.org/records/1227121",
+  "download_url": "https://zenodo.org/records/1227121/files/TCAR_48k.zip?download=1",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "member": "TCAR/ch08.wav",
+  "member_crc32": "5a13aad4",
+  "member_sha256": "85dbfa4e1c398fc633f06e57cc2230ef8c1e1730a88da6814b22cdbcbeb36ece",
+  "source_rate": 48000,
+  "source_seconds": 300.004,
+  "prepared_rate": 24000,
+  "excerpt_seconds": [
+    0,
+    45
+  ],
+  "processing": "48k to 24k polyphase resampling; mean removal; constant scaling to 6% peak; 50 ms fades",
+  "scale": 0.07615562758160485,
+  "rms": 0.008397544383816204,
+  "peak": 0.06,
+  "band_180_1000_energy_fraction": 0.0009179584851278859,
+  "prepared_sha256": "67643822b4c242cd618acc6c5fe9b12a60f9e92fd73aeb82ef06e3db4f472d06"
+}

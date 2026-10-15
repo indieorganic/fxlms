@@ -1,0 +1,8 @@
+{
+  "completed": [
+    256,
+    512
+  ],
+  "restored": true,
+  "stopped_reason": "Command '['/usr/bin/python3', '/data/fxlms/lab/results/2026-10-15_objective1_small_mu/acoustic/run_mu.py', '--job', 'mu1024', '--resume']' returned non-zero exit status 1."
+}
