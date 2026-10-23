@@ -1,0 +1,4 @@
+output_gain_requested_q23=-131072 output_gain_interpreted_q23=-131072
+recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_194823/mix7_1_fxlms_left.wav /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_194823/mix7_1_fxlms_right.wav /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_194823/mix7_1_fxlms_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 12700, "max_ref_peak_q23": 560521, "exit_code": 0, "elapsed_seconds": 30.21748155200021}

@@ -1,0 +1,19 @@
+Two-core 5/6/7/8-tone extension — 2026-10-23
+Earlier 2–5-tone evidence committed as 6c89a61 before this extension. These new results are not committed.
+Nested frequencies 200 Hz through N*200 Hz, in 200 Hz steps. Five tones repeat the exact earlier WAV; 6/7/8 add 1200/1400/1600 Hz. Equal total RMS 0.042426 FS, equal component amplitude within each mix, Schroeder phases. Peaks 7.35–8.49% FS, 50 ms fades; see stimuli.json.
+Board 192.168.2.226, FXE3 objective 0. Same post-amplifier-change secondary path, mic gains 0.5/0.5, host master verified 75%, engine output +0.015625 and mu 24576, FxLMS -0.015625. Limiter 65536, external DAC guard 58982; engine hardware raw-error protections retained. FxLMS raw clipping checked afterward.
+Each core/mixture has a separate matched 30-second OFF replay and 30-second ANC capture (3 s before, 24 s ANC, 3 s after), with alternating core order. Final two-second windows scored. Combined tone energy includes ±5 Hz around ALL injected frequencies through 1600 Hz. Legacy runner injected-band field remains 180–1000 Hz and does not summarize the extended stimulus.
+All eight captures valid: complete 720000 frames, valid markers, no clipping, live faults, guard trips or host-volume deviations. Positive reductions mean quieter.
+
+Tones | Engine overall dB | FxLMS overall dB | Engine combined tones dB | FxLMS combined tones dB
+5 | 16.66 | 5.25 | 23.80 | 5.44
+6 | 8.76 | 4.09 | 22.57 | 4.10
+7 | 16.12 | 5.21 | 24.25 | 5.38
+8 | 14.13 | 5.37 | 22.84 | 5.58
+
+engine: maximum out-of-tone 180–1800 Hz growth 6.84 dB; maximum 4–12 kHz growth 0.18 dB; largest reference-tone change magnitude 0.80 dB; maximum DAC peak 19968 Q23.
+fxlms: maximum out-of-tone 180–1800 Hz growth 0.00 dB; maximum 4–12 kHz growth 0.06 dB; largest reference-tone change magnitude 0.99 dB; maximum DAC peak 35728 Q23.
+
+Engine maintained stronger cancellation of injected tones, especially above 400 Hz, but generated or coincided with additional out-of-tone energy in some runs. The energy includes harmonics, residual noise and ambient sound; cause is not established. This is not broadband acceptance. One trial per new condition and a repeated five-tone trial do not establish confidence intervals or asymptotic performance. Source level is equal RMS, not equal peak or equal per-tone amplitude across mixtures. Playback/capture starts are not hardware synchronized.
+Five-tone repeat overall reduction: engine 16.66 dB versus previous 17.23 dB; FxLMS 5.25 dB versus previous 5.31 dB. Engine 600 Hz attenuation varied materially, reinforcing the need for repetitions before ranking settings.
+Final controls [0,0,1]: ANC disabled, gain zero, DAC muted. Host playback stopped, original volume restored. FXE3 remains loaded.
