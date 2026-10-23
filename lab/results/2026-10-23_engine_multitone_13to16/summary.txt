@@ -1,0 +1,16 @@
+Anc-engine 13/14/15/16-tone test — 2026-10-23
+Anc-engine only. Nested frequencies 200 Hz through N*200 Hz, step 200 Hz, highest frequencies 2600/2800/3000/3200 Hz. Equal total RMS 0.042426 FS, equal component amplitude within each mixture, Schroeder phases, 50 ms fades. Exact frequencies and peaks in stimuli.json.
+Board 192.168.2.226, FXE3 objective 0. Same post-amplifier-change SHAT; mic gains 0.5/0.5, verified host master 75%, output +0.015625, mu 24576. Limiter 65536, external DAC guard 58982, hardware raw-error protections unchanged.
+Each mixture has a separate matched 30-second OFF replay and 30-second capture with 3 s OFF, 24 s ANC, 3 s OFF. Scores compare final two seconds of ANC with the same capture-time window of OFF replay. Combined tone energy integrates full ±5 Hz bands around every injected tone through 3200 Hz. Legacy runner injected-band score remains 180–1000 Hz and is not the extended-stimulus aggregate.
+All four captures valid: 720000 frames each, valid markers, no clipping, live faults, guard trips or host-volume deviations. Positive reductions mean quieter.
+
+Tones | Overall reduction dB | Combined tones reduction dB | 600 Hz reduction dB | Out-of-tone reduction dB | 4–12 kHz reduction dB
+13 | 17.34 | 22.48 | 4.83 | -0.28 | -0.00
+14 | 17.05 | 22.52 | 5.04 | -0.95 | -0.01
+15 | 16.97 | 22.82 | 4.88 | -0.57 | -0.03
+16 | 16.09 | 23.10 | 4.31 | -1.50 | -0.62
+
+Maximum out-of-tone 180–3400 Hz growth 1.50 dB; maximum 4–12 kHz growth 0.62 dB; largest reference-tone change magnitude 0.77 dB; maximum DAC peak 21004 Q23.
+
+Every injected tone decreased; 600 Hz was consistently weakest. One 24-second trial per mixture is not an asymptotic performance measure or confidence estimate. Source level is equal total RMS, not equal peak/per-tone amplitude across mixtures. Combined scores can be dominated by the loudest acoustic tones. Out-of-tone energy includes ambient noise, harmonics and residual energy; cause of growth is not established. This is not broadband cancellation acceptance. Replays are not hardware synchronized and strongest suppressed tones may approach ambient floor.
+Final controls [0,0,1]: ANC disabled, gain zero, DAC muted. Host playback stopped and original volume restored. FXE3 remains loaded. Results not committed.
