@@ -1,0 +1,23 @@
+Two-core single-tone sweep — 2026-10-23
+200–1000 Hz inclusive, 100 Hz steps; one trial per core/frequency, alternating order. Fresh secondary-path model reused from the immediately preceding amplifier-change identification. Board 192.168.2.226, FXE3 objective 0.
+Mono tones at 24 kHz, 6% PCM peak, host master verified at 75%. Input gains 0.5/0.5. Engine output +0.015625, mu 24576; FxLMS output -0.015625. Limiter 65536, external DAC guard 58982; hardware raw-error guard for engine retained. Raw clipping checked for both cores.
+Each pair of recordings uses a separate 30-second OFF baseline and a 30-second ANC capture (3 s before, 24 s ANC, 3 s after). Scores compare the final 2 seconds of ANC against the same time window in the OFF recording. Tone RMS integrates PSD over ±5 Hz; positive reduction means quieter.
+All 18 trials passed: complete captures, valid markers, no clipping, live faults, guard trips, or host volume changes.
+
+Hz | Engine tone dB | FxLMS tone dB | Engine overall dB | FxLMS overall dB
+200 | 40.53 | 36.67 | 21.29 | 19.43
+300 | 53.91 | 44.39 | 27.76 | 22.79
+400 | 36.09 | 35.21 | 11.72 | 12.30
+500 | 48.20 | 46.98 | 19.87 | 19.73
+600 | 35.56 | 30.59 | 12.61 | 12.19
+700 | 39.08 | 39.07 | 11.39 | 13.10
+800 | 35.81 | 35.28 | 8.80 | 8.66
+900 | 36.42 | 31.14 | 12.29 | 11.73
+1000 | 40.71 | 42.49 | 17.20 | 18.60
+
+engine: tone median 39.08 dB; maximum DAC peak 17336 Q23; largest 4–12 kHz increase 0.254 dB; maximum absolute reference-tone change 0.506 dB.
+fxlms: tone median 36.67 dB; maximum DAC peak 36370 Q23; largest 4–12 kHz increase 0.562 dB; maximum absolute reference-tone change 0.219 dB.
+
+Limitations: one trial per core/frequency; these are screening results, not confidence intervals or broadband acceptance. Strong suppression can bring residual tone close to the ambient floor. The two replays are not hardware synchronized. Alternating order limits but does not eliminate drift. Do not infer broadband performance from individual tone cancellation.
+Final controls [0,0,1]: ANC disabled, output gain zero, DAC muted. Host playback stopped and original host volume restored. FXE3 remains loaded. No commit.
+Files: results.csv, analysis.json, tone_sweep.png, acoustic/ raw captures and per-frame markers/guard reports, calibration/error_shat.hex and provenance.txt.

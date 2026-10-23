@@ -1,0 +1,20 @@
+{
+  "board": "192.168.2.226",
+  "remote": "/home/ubuntu/kr260_axil_dma/tcar_calibration_20261023_185302",
+  "paths": {
+    "error": {
+      "left": {
+        "rms": 0.00945796554341456,
+        "peak": 0.17539095878601074,
+        "clipped": 0
+      },
+      "right": {
+        "rms": 0.07047140833037008,
+        "peak": 0.5494543313980103,
+        "clipped": 0
+      }
+    }
+  },
+  "captures": {},
+  "complete": true
+}

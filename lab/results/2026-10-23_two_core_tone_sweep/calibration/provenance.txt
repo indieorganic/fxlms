@@ -1,0 +1,2 @@
+Reused error_shat.hex from ../2026-10-23_two_core_amp_changed/calibration/, freshly identified after the microphone amplifier change. Identification output +0.03125, mic gains 0.5/0.5. No subsequent setup change reported.
+The identification script, raw recordings, markers and status evidence have also been copied into this directory to preserve a self-contained record.

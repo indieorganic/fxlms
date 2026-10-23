@@ -1,0 +1,38 @@
+output_gain_requested_q23=131072 output_gain_interpreted_q23=131072
+engine_shat_scale=0.5 engine_mu_q15=24576 effective_nonzero_taps=736
+recording baseline 3s, ANC 24s, baseline 3s
+engine_sat_out=0
+engine_sat_aux=0
+engine_w_clamps=0
+engine_wd_trips=0
+engine_wd_muted=0
+engine_fxd_pow=2288
+engine_x_pow=59959
+engine_e_pow=5656
+engine_norm_shift=-3
+engine_sup_trips=0
+engine_y_pow=3577223
+engine_samples=576010
+engine_nonzero_updates=536007590
+engine_max_update=322
+engine_weight_peak=310785
+engine_weight_q=24
+engine_mu_q15=24576
+engine_guard_trip=0
+engine_guard_raw_error_peak=595367
+engine_guard_dac_active=575789
+engine_guard_physical_dac_peak=11240
+engine_guard_baseline_frames=72002
+engine_guard_baseline_ref_power=343360
+engine_guard_baseline_err_power=1703333
+engine_guard_baseline_hf_power=29584
+engine_guard_trip_frame=0
+engine_guard_limiter_count=0
+engine_source_fnv1a32=4a31c5d1
+engine_effective_fnv1a32=e7ece07e
+engine_id_gain=0.03125
+engine_id_err_gain=0.5
+engine_shat_scale=0.5
+engine_requested_mu_q15=24576
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_190311/tone1000_1_engine_left.wav /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_190311/tone1000_1_engine_right.wav /home/ubuntu/kr260_axil_dma/tcar_three_core_20261023_190311/tone1000_1_engine_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 11240, "max_ref_peak_q23": 254409, "exit_code": 0, "elapsed_seconds": 30.21824454999978}
