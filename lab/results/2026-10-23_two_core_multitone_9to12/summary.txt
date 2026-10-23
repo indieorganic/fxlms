@@ -1,0 +1,17 @@
+Two-core 9/10/11/12-tone extension — 2026-10-23
+Nested frequencies 200 Hz through N*200 Hz, step 200 Hz. Highest frequencies 1800/2000/2200/2400 Hz. Equal total RMS 0.042426 FS, equal component amplitude within each mix, Schroeder phases, 50 ms fades. Exact peaks and frequencies in stimuli.json.
+Board 192.168.2.226, FXE3 objective 0. Same post-amplifier-change SHAT, mic gains 0.5/0.5, verified host master 75%, engine output +0.015625 and mu 24576, FxLMS output -0.015625. Limiter 65536, external DAC guard 58982. Engine hardware raw-error guards retained; FxLMS raw ADC clipping checked afterward.
+Each condition has its own matched 30-second OFF replay and 30-second capture (3 s OFF, 24 s ANC, 3 s OFF). Alternating core order. Scores compare final two seconds of ANC with the same capture-time window of OFF replay. Combined tone energy includes full ±5 Hz bands around all injected frequencies. Legacy runner injected-band field is still 180–1000 Hz and is not the aggregate extended-stimulus score.
+All eight captures valid: 720000 frames each, valid markers, no raw clipping, live faults, guard trips or host-volume deviations. Positive dB means quieter.
+
+Tones | Engine overall dB | FxLMS overall dB | Engine combined tones dB | FxLMS combined tones dB
+9 | 15.54 | 6.36 | 27.14 | 6.70
+10 | 18.20 | 4.46 | 26.35 | 4.51
+11 | 17.20 | 4.93 | 25.47 | 5.07
+12 | 17.45 | 4.07 | 24.68 | 5.07
+
+engine: maximum out-of-tone 180–2600 Hz growth 5.51 dB; maximum 4–12 kHz growth 0.30 dB; largest reference-tone change magnitude 0.34 dB; maximum DAC peak 15264 Q23.
+fxlms: maximum out-of-tone 180–2600 Hz growth 6.34 dB; maximum 4–12 kHz growth 0.11 dB; largest reference-tone change magnitude 0.79 dB; maximum DAC peak 43316 Q23.
+
+Limits: one trial per condition, no confidence intervals or general algorithm ranking. Source levels are equal RMS, not equal peak or per-tone amplitude across mixtures. Combined tone scores can be dominated by the loudest physical tones. Out-of-tone energy includes harmonics, residual noise and ambient sound; growth is not assigned a cause. This is not broadband cancellation acceptance. Replays are not hardware synchronized; microphone/source drift remains possible. Largest suppressed tones can approach the ambient floor. Settings and duration were held fixed rather than tuned separately for each core.
+Final controls [0,0,1]: ANC disabled, gain zero, DAC muted. Host playback stopped, initial host volume restored. FXE3 remains loaded. Results not committed.
