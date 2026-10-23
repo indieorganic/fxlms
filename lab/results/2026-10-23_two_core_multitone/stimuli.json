@@ -1,0 +1,52 @@
+{
+  "mix2": {
+    "frequencies_hz": [
+      200,
+      400
+    ],
+    "total_rms_fs": 0.04242640687119285,
+    "peak_fs": 0.07467359488690917,
+    "component_peak_fs": 0.04242640687119285,
+    "phase_formula": "-pi*k*(k-1)/N",
+    "duration_seconds": 45
+  },
+  "mix3": {
+    "frequencies_hz": [
+      200,
+      400,
+      600
+    ],
+    "total_rms_fs": 0.042426406871192826,
+    "peak_fs": 0.09127346169111646,
+    "component_peak_fs": 0.034641016151377546,
+    "phase_formula": "-pi*k*(k-1)/N",
+    "duration_seconds": 45
+  },
+  "mix4": {
+    "frequencies_hz": [
+      200,
+      400,
+      600,
+      800
+    ],
+    "total_rms_fs": 0.04242640687119258,
+    "peak_fs": 0.08019097822503884,
+    "component_peak_fs": 0.03,
+    "phase_formula": "-pi*k*(k-1)/N",
+    "duration_seconds": 45
+  },
+  "mix5": {
+    "frequencies_hz": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "total_rms_fs": 0.04242640687119254,
+    "peak_fs": 0.07354310704010349,
+    "component_peak_fs": 0.026832815729997475,
+    "phase_formula": "-pi*k*(k-1)/N",
+    "duration_seconds": 45
+  }
+}

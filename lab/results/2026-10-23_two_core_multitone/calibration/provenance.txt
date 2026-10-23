@@ -1,0 +1,1 @@
+SHAT copied from committed 2026-10-23_two_core_tone_sweep/calibration/error_shat.hex; identified after microphone amplifier change. Identification output +0.03125; input gains 0.5/0.5. No subsequent setup change reported.

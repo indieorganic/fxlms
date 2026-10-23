@@ -1,0 +1,15 @@
+Two-core synthetic multitone test — 2026-10-23
+Nested tone sets: 2 = 200/400 Hz; 3 adds 600 Hz; 4 adds 800 Hz; 5 adds 1000 Hz. All sources have equal total RMS 0.042426 FS (same RMS as 6%-peak single sine), equal component amplitude within each mixture, Schroeder phases, 50 ms fades. Peaks vary 7.35–9.13% FS; exact source settings in stimuli.json.
+Board 192.168.2.226, FXE3 objective 0. Reused SHAT freshly identified after amplifier change, preserved with provenance. Host master verified at 75%; mic gains 0.5/0.5; engine gain +0.015625, mu 24576; FxLMS gain -0.015625. Limiter 65536, external DAC guard 58982. Hardware raw-error protection covers engine, not FxLMS; both captures checked for raw ADC clipping.
+One trial per core/mixture, alternating order. Each has separate 30-second OFF replay and 30-second ANC capture with 3 seconds before, 24 seconds ANC, 3 seconds after. Scores compare final two seconds of ANC to matched OFF time window. Combined tone reduction integrates power within ±5 Hz of each injected tone, including the entire 1000 Hz band. Positive means quieter.
+All 8 trials valid: full captures, valid markers, zero raw clipping, live faults, guard trips or host-volume deviations.
+
+Tones | Engine overall dB | FxLMS overall dB | Engine combined tones dB | FxLMS combined tones dB
+2 | 18.29 | 18.58 | 36.49 | 31.90
+3 | 14.76 | 11.58 | 30.44 | 12.73
+4 | 16.18 | 6.98 | 28.35 | 7.85
+5 | 17.23 | 5.31 | 28.12 | 5.52
+
+Anc-engine preserved stronger combined-tone suppression as tone count increased. FxLMS suppression at 600/800 Hz was essentially absent in the four-tone trial. Exact individual-tone and reference-channel changes are in analysis.json/results.csv.
+Limitations: one 24-second trial per condition, no repeated confidence estimates; this is not evidence of asymptotic convergence or a general algorithm ranking. These are mixtures of tones, not broadband noise. Energy outside the injected ±5 Hz bands within 180–1200 Hz grew in several trials: up to 3.01 dB for engine (three tones), 2.57 dB for FxLMS (four tones). This includes harmonics, ambient noise and residual spectral energy; cause is not established. No broadband cancellation claim. Maximum reference-tone change magnitude is about 0.53 dB. Playback/capture starts are not hardware synchronized.
+Final controls [0,0,1]: ANC off, zero gain, DAC muted. Host playback stopped and initial host volume restored. FXE3 remains loaded. No commit.
