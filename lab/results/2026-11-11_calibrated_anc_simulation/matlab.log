@@ -1,0 +1,14 @@
+TRAIN fixed_step_fxlms overall0.000 band0.000 limit0.00000 trip0
+TRAIN normalized_fxlms_mu_0.001 overall0.720 band0.936 limit0.00000 trip0
+TRAIN normalized_fxlms_mu_0.01 overall0.921 band0.794 limit0.00000 trip0
+TRAIN normalized_fxlms_mu_0.05 overall0.161 band-1.132 limit0.00000 trip0
+TEST validation fixed_step_fxlms overall0.000 band0.000 trip0
+TEST validation normalized_fxlms_mu_0.001 overall0.678 band0.810 trip0
+TEST repeat fixed_step_fxlms overall0.000 band0.000 trip0
+TEST repeat normalized_fxlms_mu_0.001 overall0.707 band0.921 trip0
+SENS alternate_secondary overall0.685 band0.833 trip0
+SENS alternate_feedback overall0.676 band0.805 trip0
+SENS both_alternate overall0.684 band0.829 trip0
+SENS feedback_absent overall0.671 band0.798 trip0
+SENS extra_delay_4 overall-0.533 band0.714 trip0
+SENS extra_delay_24 overall-25.217 band-31.667 trip0

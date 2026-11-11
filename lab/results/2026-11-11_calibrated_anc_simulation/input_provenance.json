@@ -1,0 +1,17 @@
+{
+  "calibration_directory": "lab/results/2026-11-11_replaced_setup_path_calibration",
+  "sha256": {
+    "settings.json": "9af4d8afcd84ad43e838529e8ca7681a853088fffd47585d8e60767895a50b58",
+    "error_shat.hex": "4ee73bd1299439eaca6ca305a7c13f5611de81a8b798866ccef9522094052456",
+    "error_repeat_shat.hex": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab",
+    "reference_shat.hex": "8e11ee31a2d728344a5e9f5ab4c6fe707c640875179ce9cfa1534e99af09f0e7",
+    "reference_repeat_shat.hex": "8dc97f3b8ce3de84dc804cf2f44204d25a36105a8b681c4ffa3dd6095267836b",
+    "primary_model.mat": "cfc233a85f9901e74acc1b366e2347525365da434fae49dad3fd8b6fc7cbc09c",
+    "train_left.wav": "5d64be81876bbc1539e3535d3716d90f48573a8ff342d2a0efaa4d942b67a005",
+    "train_right.wav": "77980b82ef415bb60d682a3cd71f51680b2d12528b388be22aaccacfbc30508d",
+    "validation_left.wav": "ed11646e613199f8e7d5651ce9724fb024c1b8b248f3a8cc06b09c5d404499b5",
+    "validation_right.wav": "3ecd02f47b51cb47c148e7ea05d592fba442a5838e59448a8c552f9ae0560e30",
+    "repeat_left.wav": "b45bf168646f293680417e86e184ca74a78f177e034d726324cbbe90a1db56b4",
+    "repeat_right.wav": "57a9470618478c2e42c039538fa7dc8adf5a6565cbc7b1de7aeeb582566a073b"
+  }
+}

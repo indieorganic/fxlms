@@ -1,0 +1,30 @@
+ANC MATLAB simulation with latest calibrated independent-microphone setup — 2026-11-11
+Offline MATLAB R2025a simulation only. No hardware interaction, new acoustic playback, or FPGA changes. Calibration source: ../2026-11-11_replaced_setup_path_calibration; exact input hashes in input_provenance.json.
+Used real train/validation/repeat microphone recordings, scaled by calibrated digital gains0.5/0.5. Each simulation lasts24s (capture seconds1–25); score final6s. Train selects normalized step from0.001/0.01/0.05; independent validation and repeat evaluate the frozen choice. Secondary error_repeat_shat.hex and provisional feedback reference_shat.hex are normalized by ID gain0.015625 to physical DAC full scale, retaining mic gain0.5. One additional sample command delay assumed. Absolute delay remains unverified.
+Controllers:1050 taps; output gain magnitude0.015625 with cancellation polarity. Floating fixed-step comparator mu280/Q23; normalized candidate mu0.001 selected on training180–1000Hz reduction, leakage1e-7, normalization floor1e-10, effective update step capped1000, coefficient bounds±1, saturation back-projection. Both include modeled physical feedback, without feedback compensation. Floating approximation is not a bit-exact reproduction of deployed RTL and does not establish deployed-core performance.
+DAC clamped at58982/Q23=0.0070312FS. Report field tripped means only nonfinite error or instantaneous scaled error>0.45; hardware growth guards and external DAC polling are not simulated. Output-limited cases must not be described as passing hardware guards.
+
+Dataset | Controller | Overall reduction dB | 180–1000Hz reduction dB | 100–5000Hz reduction dB
+validation | fixed_step_fxlms | 0.0000 | 0.0001 | 0.0000
+validation | normalized_fxlms_mu_0.001 | 0.6779 | 0.8100 | 0.7209
+repeat | fixed_step_fxlms | 0.0000 | 0.0001 | 0.0000
+repeat | normalized_fxlms_mu_0.001 | 0.7066 | 0.9205 | 0.7537
+primary_model_only_optimistic | normalized_fxlms_mu_0.001 | 1.3240 | 1.2355 | 1.4598
+
+Primary-model-only row synthesizes d=P*x and omits the measured unpredictable error component; it is an optimistic diagnostic, not the main performance result. Main measured-data normalized result is0.678dB overall/0.810dB180–1000Hz on validation and0.707/0.921dB on repeat. No output limiting, coefficient clamping, or simulation peak stop in nominal runs. Validation DAC peak0.00048225FS. Fixed-step comparator adapts negligibly within24s at these levels.
+Calibration uncertainty: primary held-out R2 approximately0.423, predictionSNR2.39dB; feedback repeats differ substantially. Exact actuator delay and secondary acoustic accuracy remain unvalidated. The model therefore predicts modest performance rather than certifying actual attenuation.
+
+Sensitivity (controller model fixed; true path changed):
+alternate_secondary: overall 0.685dB, band 0.833dB, output limited 0.000% of samples.
+alternate_feedback: overall 0.676dB, band 0.805dB, output limited 0.000% of samples.
+both_alternate: overall 0.684dB, band 0.829dB, output limited 0.000% of samples.
+feedback_absent: overall 0.671dB, band 0.798dB, output limited 0.000% of samples.
+extra_delay_4: overall -0.533dB, band 0.714dB, output limited 0.000% of samples.
+extra_delay_24: overall -25.217dB, band -31.667dB, output limited 1.145% of samples.
+
+Changing true plant to repeated measured secondary/feedback estimates gave similar modest reductions. Added4sample delay caused0.53dB overall growth. Added24sample delay (1ms at24kHz) caused25.22dB overall growth and31.67dB noise-band growth, with1.145% limiting. This is a robustness failure even though the simple instantaneous error threshold did not trigger. Do not deploy the normalized candidate without actual delay measurement and additional protection/robustness work.
+Meaningful simulation checks passed: zero-adaptation produces no output and no attenuation; known one-sample plant has correct cancellation sign and convergence; command remains bounded. These do not replace fixed-point or RTL checks.
+
+Reproduce:
+/home/harry/bin/matlab -batch "addpath('/data/fxlms/lab/results/2026-11-11_calibrated_anc_simulation'); run_calibrated_anc;"
+Artifacts: report.json, results.csv, simulation.png, validation_timeseries.mat, models_and_results.mat, MATLAB source/log. Report.json includes explicit simulation-only guard definitions. Hardware state was not changed.

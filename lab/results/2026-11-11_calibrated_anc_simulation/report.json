@@ -1,0 +1,197 @@
+{
+  "sample_rate": 24000,
+  "controller_taps": 1050,
+  "simulation_seconds": 24,
+  "score_final_seconds": 6,
+  "input_gains": [
+    0.5,
+    0.5
+  ],
+  "output_gain_magnitude": 0.015625,
+  "dac_bound": 0.00703120231628418,
+  "added_command_delay_samples": 1,
+  "primary_validation_r2": 0.4230717330826623,
+  "selected_configuration": {
+    "name": "normalized_fxlms_mu_0.001",
+    "mu": 0.001,
+    "normalized": true,
+    "leak": 1e-07,
+    "gain": 0.015625,
+    "feedback_compensation": 0
+  },
+  "selection_metric": "training final-six-second 180-1000Hz reduction with no trip and <0.1% limiting",
+  "training": [
+    {
+      "algorithm": "fixed_step_fxlms",
+      "overall_db": 4.742481179899287e-05,
+      "band_db": 0.0001229432426437728,
+      "wideband_db": 5.178756790673667e-05,
+      "peak_dac": 2.544647806695361e-08,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.7200344256103848,
+      "band_db": 0.9359962408281458,
+      "wideband_db": 0.7682988485336051,
+      "peak_dac": 0.0004896523377516112,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.01",
+      "overall_db": 0.9205573795449257,
+      "band_db": 0.7940699954343627,
+      "wideband_db": 0.9744871592020721,
+      "peak_dac": 0.00123161775051649,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.05",
+      "overall_db": 0.16135833593842874,
+      "band_db": -1.1315150676248964,
+      "wideband_db": 0.20406010506836908,
+      "peak_dac": 0.006084523872273891,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false
+    }
+  ],
+  "validation": [
+    {
+      "algorithm": "fixed_step_fxlms",
+      "overall_db": 4.1759643437536404e-05,
+      "band_db": 9.951235745834516e-05,
+      "wideband_db": 4.5475032800851066e-05,
+      "peak_dac": 2.3661448104176704e-08,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "validation"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.6779151026925033,
+      "band_db": 0.8099937132126788,
+      "wideband_db": 0.7208933135537574,
+      "peak_dac": 0.0004822474479928956,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "validation"
+    },
+    {
+      "algorithm": "fixed_step_fxlms",
+      "overall_db": 4.5589870801567586e-05,
+      "band_db": 0.00011789586795698197,
+      "wideband_db": 4.979550625340253e-05,
+      "peak_dac": 2.487009369060386e-08,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "repeat"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.7065511561574865,
+      "band_db": 0.9205149942672151,
+      "wideband_db": 0.753748485570474,
+      "peak_dac": 0.000475189156280767,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "repeat"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 1.3240223630269543,
+      "band_db": 1.2355201029681253,
+      "wideband_db": 1.4598165360379536,
+      "peak_dac": 0.00046302260074992105,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "primary_model_only_optimistic"
+    }
+  ],
+  "sensitivity": [
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.6848898343766028,
+      "band_db": 0.8333757682912251,
+      "wideband_db": 0.7308862493274283,
+      "peak_dac": 0.000515657090166058,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "alternate_secondary"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.6761518524294596,
+      "band_db": 0.805245998499532,
+      "wideband_db": 0.7190656601544226,
+      "peak_dac": 0.0004851179762331108,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "alternate_feedback"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.683649915762006,
+      "band_db": 0.8293930583543262,
+      "wideband_db": 0.7292276771640355,
+      "peak_dac": 0.0005237167984141549,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "both_alternate"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.6713331054297365,
+      "band_db": 0.7981885366736619,
+      "wideband_db": 0.7139819393404614,
+      "peak_dac": 0.0006437840409530581,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "feedback_absent"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": -0.5330955038121723,
+      "band_db": 0.714168200802206,
+      "wideband_db": -0.5401803565490472,
+      "peak_dac": 0.0006602005995389709,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "extra_delay_4"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": -25.21694639214186,
+      "band_db": -31.667474983261855,
+      "wideband_db": -25.711541420767603,
+      "peak_dac": 0.00703120231628418,
+      "limited_fraction": 0.011454861111111112,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "scenario": "extra_delay_24"
+    }
+  ],
+  "bit_exact_hardware_model": false,
+  "absolute_delay_verified": false,
+  "feedback_model_confidence": "Provisional; repeated models differ substantially",
+  "test_checks": "zero-adaptation identity; known-plant sign/convergence; output bound",
+  "simulation_peak_stop_definition": "tripped means nonfinite error or scaled error peak above0.45; hardware growth/ADC guards are not modeled",
+  "output_limit_definition": "Physical DAC command is clamped at58982/Q23; limited_fraction counts attempted exceedances, not live hardware acceptance.",
+  "eligible_training_candidate": true
+}
