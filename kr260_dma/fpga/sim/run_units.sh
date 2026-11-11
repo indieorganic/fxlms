@@ -7,6 +7,12 @@ out="$root/sim/results"
 mkdir -p "$out"
 cd "$out"
 
+# Diagnostic recorder ABI, finite acquisition and passive replay telemetry CDC.
+xrun -64bit -sv -top tb_three_signal_capture \
+  "$root/tb/tb_three_signal_capture.sv" "$root/rtl/anc_trace_record_stream.sv" \
+  "$root/rtl/anc_replay_telemetry.sv" "$root/rtl/audio_cdc_fifo.sv" -l three_signal_capture.log
+rg -q '^THREE_SIGNAL_CAPTURE_PASS' three_signal_capture.log
+
 python3 "$root/sim/anc_engine/run_reference.py" --q24 --generate-only
 xrun -64bit -sv -top tb_anc_engine_core +define+ENGINE_Q=24 +define+ENGINE_LEGACY=0 \
   "$root/tb/tb_anc_engine_core.sv" "$root/rtl/anc_engine_core.sv" \

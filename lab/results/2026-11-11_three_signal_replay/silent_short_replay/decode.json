@@ -1,0 +1,17 @@
+{
+  "frames": 168000,
+  "transactions": 24002,
+  "first_frame": 0,
+  "last_frame": 167999,
+  "latency_cycles_min": 1052,
+  "latency_cycles_max": 1052,
+  "raw_pair_match_count_by_frame_offset": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 24002,
+    "0": 0,
+    "1": 0
+  },
+  "nonzero_core_outputs": 23920,
+  "max_abs_dac_q23": 0
+}

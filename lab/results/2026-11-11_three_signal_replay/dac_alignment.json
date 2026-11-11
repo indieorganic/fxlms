@@ -1,0 +1,7 @@
+{
+  "scope": "fixed gain/limiter applied to latest completed core output at the same recorded frame; excludes four frames at each ANC marker edge",
+  "checked_frames": 143997,
+  "mismatches": 0,
+  "first_mismatch_indices": [],
+  "maximum_error_q23": 0
+}

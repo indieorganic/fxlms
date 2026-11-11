@@ -1,0 +1,112 @@
+Three-signal synchronized capture and bit-accurate FxLMS replay — 2026-11-11
+
+Implemented and verified on KR260 192.168.2.226 as a separate diagnostic image.
+Production core algorithm, production top/tool and existing images are unchanged.
+No commit requested or performed for this implementation.
+
+Implementation
+- anc_trace_record_stream.sv: atomic 256-bit FIFO records, four64-bit AXIS beats,
+  finite frame count,256-frame packets,4096-frame FIFO, stable backpressure,
+  final partial packet and overflow accounting.
+- anc_replay_telemetry.sv: passive capture of exact core x/error/y, sequence and
+  input-to-y_valid latency; coherent asynchronous FIFO to the audio clock.
+- Diagnostic combined top: raw reference and error plus accepted DAC command,
+  common frame counter, latest completed core transaction. Existing record modes
+  preserved. Telemetry overflow invalidates diagnostic recording.
+- Diagnostic aarch64 tool: --trace-three on FxLMS live-record; streams32-byte
+  frames, validates format/counters, preserves raw binary, three WAVs and markers.
+  A distinct FXD2 version rejects use with older images.
+- Decoder checks valid metadata, frame IDs, core sequence continuity, coherent
+  held transactions and required external guard status for nonzero output.
+- Independent C and MATLAB integer models implement the current1050/750-tap
+  Q1.23 FxLMS, mu280, per-product floor shifts/saturation and weight saturation.
+- tb_fxlms_recorded_replay.sv drives exact captured inputs into the real BRAM
+  RTL and checks every output plus measured input-to-output latency.
+- Recorder unit test is wired into kr260_dma/fpga/sim/run_units.sh.
+  Full pre-existing unit suite was not rerun; targeted recorder/top/replay tests
+  and hardware Phase4/legacy capture checks were run for this isolated extension.
+
+Verification
+Synthetic independent arithmetic vectors:4096 samples,4092 nonzero outputs;
+C, MATLAB and RTL match exactly. This is a testbench/reference check, not acoustic
+acceptance. Synthetic latency is unspecified (0); hardware replay requires it.
+Recorder unit:513 frames with randomized backpressure, two full packets plus
+one final frame, coherent transaction crossing, deliberately overflowing finite
+capture. Combined-top legacy diagnostic/ownership/guard test passed.
+Decoder:9 unit tests including malformed tags, gaps, held-record corruption,
+overflow, invalid markers, missing guard report and tripped external guard.
+
+Board deployment: on-device aarch64 compilation, FXD2 version, selftest,
+clock-check, legacy513-frame raw record and bit-exact48000-frame Phase4 passed.
+
+Silent short:168000 audio frames,24002 controller transactions.
+  All24002 board outputs matched C and real RTL, including latency.
+Silent long:720000 audio frames (30 seconds),576009 controller transactions.
+  All576009 board outputs matched C. No dropped frames/transactions; DAC exactly0.
+  Long-run data was not separately replayed through RTL/MATLAB.
+Acoustic500Hz:288000 audio frames (3s off,6s ANC,3s off),144005 transactions.
+  All144005 board outputs matched C, MATLAB integer model and real RTL exactly.
+  All144005 input-to-y_valid latencies matched RTL at1052 PL cycles.
+  All144005 core x/error pairs matched the previous audio frame's raw microphone
+  samples after exact Q16 input-gain scaling (no guessed correlation alignment).
+  All143997 steady ANC DAC commands matched gain/limiter applied to the latest
+  core y at that recorded frame. Four frames at each marker edge were excluded
+  from this output-stage check; transient mute/ramp behavior was not verified.
+
+All three board recordings have capture_valid=1, transport_valid=1,
+markers_valid=1, zero live faults and no record/telemetry overflow. Acoustic
+capture external DAC guard did not trip; max DAC peak2261/Q23, raw-error
+peak0.39598FS including startup; no clipping. Host50%, tone peak0.02FS,
+input gains0.5/0.5, output-0.0078125, limiter65536, external guard58982.
+The acoustic trial verifies implementation/replay, not a new ANC performance
+claim. SHAT is the previously calibrated error_repeat_shat.hex, copied as
+capture_shat.hex with provenance hash. No physical path re-identification needed
+for this instrumentation-only comparison; no algorithm/coefficient changes made.
+
+Timing interpretation
+1052 clocks is core sample acceptance -> y_valid observation, NOT full adaptive
+update completion or total acoustic loop delay. Latest completed transactions
+have an independent sequence; they may repeat across audio rows. The observed
+previous-raw-frame -> current accepted-DAC relationship supports a one-audio-frame
+schedule for steady FxLMS in this configuration. Keep it separate from the
+previously measured accepted-DAC -> ADC FIR (peak24 samples). Future full-loop
+MATLAB simulation must model this scheduling explicitly. Do not infer timing for
+anc-engine or for other gain/ramp, clock, mode-transition or FIFO conditions.
+
+Scope and limitations
+Bit-accurate arithmetic and input-to-y_valid timing are validated for existing
+FxLMS, including real recorded closed-loop inputs. The exact core telemetry
+avoids estimating adaptation start or pairing samples by waveform correlation.
+This is not a bit-accurate anc-engine model, a new normalized algorithm, a full
+analog simulation, or a proof that every mute/ramp transient is modeled.
+The recorder's reference/error channels are from one common I2S frame; analog
+ADC sample aperture simultaneity is not asserted. DAC samples are digital commands.
+
+Build/deployment
+App:kr260_axil_dma_trace3; version0x46584432 (FXD2); objective0.
+Tool:/home/ubuntu/kr260_axil_dma/engine3_trace3_test/kr260_anc_tool.
+Bitstream SHA256:8dc3cf3896234f6216efc8b7c39b42d1bc3808eb1afa5b59699c704dcf310def
+Vivado setup slack1.120ns, hold slack0.010ns. Bundle, matching XSA, top/tool source,
+build TCL, timing report and build log retained. prepare_build.py creates a fresh
+isolated build from repository sources, independent of earlier /tmp experiments.
+
+Final state
+Original kr260_axil_dma_engine3 restored and verified:
+ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab
+Selftest, clock and raw record checks passed after restore. enable0, gain0, mute1;
+host playback stopped and host master remains50%. Boot default unchanged.
+
+Reproduction (from repository root)
+gcc -O2 -Wall -Wextra -Werror -o /tmp/fxlms_replay_q23 lab/scripts/host_scripts/fxlms_replay_q23.c
+/usr/bin/python3 lab/scripts/host_scripts/decode_three_signal.py \
+ lab/results/2026-11-11_three_signal_replay/three_signal_500_trace.bin \
+ lab/results/2026-11-11_three_signal_replay/three_signal_500_markers.txt \
+ lab/results/2026-11-11_three_signal_replay/replay
+/tmp/fxlms_replay_q23 lab/results/2026-11-11_three_signal_replay/capture_shat.hex \
+ lab/results/2026-11-11_three_signal_replay/replay/transactions.txt \
+ lab/results/2026-11-11_three_signal_replay/replay/replay
+bash lab/results/2026-11-11_three_signal_replay/run_replay.sh \
+ /data/fxlms/lab/results/2026-11-11_three_signal_replay/replay/replay_vectors.txt \
+ /data/fxlms/lab/results/2026-11-11_three_signal_replay/capture_shat.hex 144005
+MATLAB: addpath('/data/fxlms/matlab'); replay_fxlms_q23(shat_path,transactions_path,report_path)
+See format.txt for the full record ABI and diagnostic validity contract.

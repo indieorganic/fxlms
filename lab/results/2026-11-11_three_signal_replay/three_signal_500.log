@@ -1,0 +1,4 @@
+output_gain_requested_q23=-65536 output_gain_interpreted_q23=-65536
+recording baseline 3s, ANC 6s, baseline 3s
+Captured 288000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine3_trace3_test/three_signal_500_left.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/three_signal_500_right.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/three_signal_500_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 2261, "max_ref_peak_q23": 194626, "exit_code": 0, "elapsed_seconds": 12.184307281997462}

@@ -1,0 +1,16 @@
+{
+  "base_commit": "3457460e11cb17fe74e6140f76ea5fa183d71706",
+  "files_sha256": {
+    "kr260_dma/fpga/rtl/anc_trace_record_stream.sv": "5058c62b0f396bec0d890912348fe9e0a5160c169096850f99350543ff72d61b",
+    "kr260_dma/fpga/rtl/anc_replay_telemetry.sv": "aa3d019a7a974e63541aebc337cafaa9595b0ea504bf5dde5fa9c55c8ddcb653",
+    "kr260_dma/fpga/tb/tb_three_signal_capture.sv": "bd74f31008838c1693450cf627a729ad8d27c30001df1853338813b87c4dbf70",
+    "kr260_dma/fpga/tb/tb_fxlms_recorded_replay.sv": "552530767a06c8b9fd6d3755814c3ce384eb86ff43043c6a403c8caf0f9fc68e",
+    "lab/scripts/host_scripts/decode_three_signal.py": "61c8dc1a50e2beb5b822dd47db948263e9f8cacc39299d20ab9407efec465411",
+    "lab/scripts/host_scripts/fxlms_replay_q23.c": "71e7279146416580b52d34bf981e523df6fdfe7209c4b9e0eb224d689aea4284",
+    "matlab/replay_fxlms_q23.m": "56f83c4fcb0162826472c8e6dcdde3caa0faccb607921465649e8a74dbae669e",
+    "lab/results/2026-11-11_three_signal_replay/kr260_axil_dma_top.sv": "8d18fcbb7011c6df99692e0e0a64af3875800889681996a55a58308db9f9fabe",
+    "lab/results/2026-11-11_three_signal_replay/kr260_anc_tool.c": "7a3f9b5213c095c41b1b3f95d7d2b93825db1fe798be591a39917112d57e2ada",
+    "lab/results/2026-11-11_three_signal_replay/capture_shat.hex": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab",
+    "lab/results/2026-11-11_three_signal_replay/build_trace3.tcl": "29ba855efd8044f1ce4cfffe325fd3fed55a900419d681467184a60beee8eeb0"
+  }
+}

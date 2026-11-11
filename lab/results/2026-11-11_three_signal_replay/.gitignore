@@ -1,0 +1,9 @@
+# Deliberate verification evidence; omit transient simulator work databases.
+!*.log
+!*.rpt
+!*_markers.bin
+!*_trace.bin
+!bundle/kr260_axil_dma_top.bit.bin
+*.history
+xcelium.d/
+novas*

@@ -1,0 +1,13 @@
+MATLAB_Q23_REPLAY_PASS samples=4096 nonzero=4092
+
+ans = 
+
+  struct with fields:
+
+            samples: 4096
+         mismatches: 0
+     first_mismatch: 0
+    nonzero_outputs: 4092
+         arithmetic: 'Q1.23 per-product saturation and arithmetic right shifts; int64 accumulators'
+              scope: 'existing fixed-step FxLMS core; no output stage or controller scheduling model'
+

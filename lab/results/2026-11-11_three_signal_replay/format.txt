@@ -1,0 +1,60 @@
+FXD2_THREE_SIGNAL_REPLAY_V1 — 32 bytes per audio frame
+
+Separate diagnostic image version 0x46584432; use its matching tool.
+--trace-three is supported only with FxLMS live-record (not identification,
+anc-engine or Aurras). Existing raw stereo and older diagnostic layouts retain
+their frame sizes. Configure capture mode while recording is disabled.
+
+Four little-endian 64-bit AXIS beats per frame, low words first:
+word 0: bits23:0 signed raw reference ADC; bit24 ANC marker; bit25 transaction
+        valid; bit26 replay telemetry overflow; bits31:27 zero.
+word 1: bits23:0 signed raw error ADC; bits31:24 zero.
+word 2: bits23:0 signed accepted DAC command; bits31:24 format tag 0xd3.
+word 3: 32-bit audio frame counter, increments at every ADC frame_valid.
+word 4: bits23:0 exact core x; bits31:24 transaction flags (1=valid,0=empty).
+word 5: bits23:0 exact core error; bits31:24 latency low byte.
+word 6: bits23:0 exact core y; bits31:24 latency high byte.
+word 7: core transaction sequence, starting at 1 after shared reset; 0=empty.
+
+Raw channels bypass input gain/polarity processing. The matching test config
+uses channel0=reference, channel1=error, positive polarity and 0.5 input gains.
+Core x/e include the actual hardware input processing. The DAC command includes
+output gain, limiter and mute and is not analog speaker-terminal voltage.
+The DAC snapshot occurs at audio_rx_frame_tick; the just-completed ADC frame
+is consumed one audio clock later, as in FXD1. Counter reset is audio reset.
+The ADC channels use serial stereo slots; synchronous capture means one common
+hardware frame, not a claim of simultaneous analog ADC aperture times.
+
+Core x/e are captured on the controller sample tick, and y when it becomes valid.
+The complete transaction crosses through an asynchronous FIFO. The audio record
+contains the LATEST completed transaction, which may repeat across audio frames.
+Its sequence is independent of the audio frame counter. Never assume row i is
+controller transaction i. Decode unique sequences and require continuity from1.
+For the tested live FxLMS wrapper, err_valid is tied high and error remains stable
+through the update. Other error timing contracts require a different observer.
+Latency counts PL clocks from accepted input to output-valid observation, with
+age=0 on the acceptance edge. It does not include the remaining weight-update
+cycles, FIFO delivery, output-stage scheduling or the electroacoustic path.
+
+Transport: 256 source frames per packet, TLAST only on beat3 of the last frame.
+A final partial packet also terminates on beat3. FIFO depth4096 atomic frames.
+Frame limit counts ADC boundaries including dropped frames; overflow invalidates
+capture instead of extending its time window. Telemetry overflow is also routed
+to record fault status. Backpressure holds all beat fields stable.
+
+At24kHz bandwidth is768000 bytes/s. Maximum30-second capture is23040000 bytes;
+the tool streams8192-byte packets through the existing4MB DMA buffer and retains
+the complete result in ordinary process memory. It writes *_left/right/dac.wav,
+*_trace.bin, and the existing marker text/binary files. Invalid completed packets
+are retained with capture_valid=0. Never accept attenuation/replay from invalid
+metadata or an external guard trip.
+
+Replay: decode_three_signal.py validates ABI, frame continuity, transaction
+continuity and held-packet coherence. fxlms_replay_q23.c implements the current
+Q1.23 fixed-step FxLMS (1050 control taps,750 SHAT taps,mu280) independently.
+Its vector file feeds tb_fxlms_recorded_replay.sv, checking output AND latency
+against the actual BRAM RTL. MATLAB replay_fxlms_q23.m adds a third arithmetic
+implementation. Supply the exact loaded SHAT, not the raw physical-path FIR.
+
+This observer validates the existing FxLMS core only. It does not implement a
+new ANC adaptation algorithm or provide bit-accurate anc-engine replay.

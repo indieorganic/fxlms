@@ -1,0 +1,6 @@
+{
+  "root": "/tmp/kr260_trace3_20261111",
+  "version": "0x46584432",
+  "image": "FXD2",
+  "rollback": "kr260_axil_dma_engine3"
+}

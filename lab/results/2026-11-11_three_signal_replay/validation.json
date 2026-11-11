@@ -1,0 +1,73 @@
+{
+  "synthetic": {
+    "samples": 4096,
+    "mismatches": 0,
+    "first_mismatch": 0,
+    "nonzero_outputs": 4092,
+    "arithmetic": "Q1.23 per-product saturation and arithmetic right shifts; int64 accumulators",
+    "scope": "existing fixed-step FxLMS core; no output stage or controller scheduling model"
+  },
+  "board_silent_short": {
+    "transactions": 24002,
+    "mismatches": 0,
+    "nonzero_outputs": 23920,
+    "coefficient_q": 23,
+    "mu_q23": 280
+  },
+  "board_silent_long": {
+    "transactions": 576009,
+    "mismatches": 0,
+    "nonzero_outputs": 575965,
+    "coefficient_q": 23,
+    "mu_q23": 280
+  },
+  "board_acoustic_c": {
+    "transactions": 144005,
+    "mismatches": 0,
+    "nonzero_outputs": 143997,
+    "coefficient_q": 23,
+    "mu_q23": 280
+  },
+  "board_acoustic_matlab": {
+    "samples": 144005,
+    "mismatches": 0,
+    "first_mismatch": 0,
+    "nonzero_outputs": 143997,
+    "arithmetic": "Q1.23 per-product saturation and arithmetic right shifts; int64 accumulators",
+    "scope": "existing fixed-step FxLMS core; no output stage or controller scheduling model"
+  },
+  "board_acoustic_decode": {
+    "frames": 288000,
+    "transactions": 144005,
+    "first_frame": 0,
+    "last_frame": 287999,
+    "latency_cycles_min": 1052,
+    "latency_cycles_max": 1052,
+    "raw_pair_match_count_by_frame_offset": {
+      "-3": 0,
+      "-2": 0,
+      "-1": 144005,
+      "0": 0,
+      "1": 0
+    },
+    "nonzero_core_outputs": 143997,
+    "max_abs_dac_q23": 2261,
+    "steady_dac_alignment": {
+      "frames": 143997,
+      "mismatches": 0,
+      "maximum_error_q23": 0,
+      "excludes_anc_edge_frames": 4,
+      "scope": "fixed gain/limiter only; not transient mute/ramp verification"
+    }
+  },
+  "board_acoustic_rtl": "144005 samples and latency1052: PASS",
+  "restored": {
+    "app": "kr260_axil_dma_engine3",
+    "sha256": "ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab",
+    "controls": {
+      "8": 0,
+      "16": 0,
+      "20": 1
+    }
+  }
+}
