@@ -1,0 +1,10 @@
+{
+  "version": "FXD1",
+  "objective": 0,
+  "app": "kr260_axil_dma_delaytrace",
+  "hashes": {
+    "kr260_axil_dma_top.dtbo": "606111afa6ce6cbf636d6b87b06b98b013ae56d8f37ba2d9e036c7d9548fae0c",
+    "shell.json": "23bd4d2e324efa4876c92feb49d80b3e54e3028e204610a1fd36773039929ae9",
+    "kr260_axil_dma_top.bit.bin": "1e2cbe842758976c466c89a6cfd4f1a3be689c0519f7b6d3426c99389ce7258c"
+  }
+}

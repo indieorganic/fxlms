@@ -1,0 +1,125 @@
+Secondary-path timing measurement and closed-loop model validation — 2026-11-11
+
+Outcome
+The measured DAC-command-to-error-ADC impulse response peaks at 24 samples
+(1.000 ms at nominal 24 kHz). Its 1%-cumulative-energy point is sample 23.
+All three error-path probes, including half amplitude, have the same peak.
+These are full electroacoustic path measurements including DAC CDC/serialization,
+converter filters, speaker/acoustics, microphone and ADC acquisition. The peak is
+not a pure transport delay or a separate air-propagation measurement. Milliseconds
+use nominal sample rate, not an independently measured clock frequency.
+
+The previous hardware SHAT peaks at 25 samples. The earlier MATLAB simulation
+prepended another zero, placing its peak at 26. The new measured FIR should be
+used directly for accepted-DAC-command -> raw-ADC prediction: the measured delay
+is already embedded in its taps. Do not append an additional 24-sample delay.
+Controller computation/scheduling latency is a separate boundary not measured by
+this command/microphone trace and remains to be validated in an exact loop model.
+
+Path identification
+Five synchronized 26-second recordings: error, error repeat, error at half probe
+amplitude, reference, reference repeat. ANC output was muted after each sequence.
+Input gains 0.5/0.5. Identification output gain 0.015625, half test 0.0078125;
+limiter 65536/Q23. Actual probe commands peak at 0.001953125 and 0.0009765625 FS.
+No host playback during identification. No raw clipping or transport faults.
+ID recordings correctly report markers_valid=0 (ANC markers do not denote ID);
+capture_valid=1 and transport_valid=1 for all five.
+
+1024-tap ridge-regularized correlation/Toeplitz FIR fits use seconds 5–19.
+Independent validation uses repeat recordings, never time-shifted to improve fit.
+Error repeat: prediction SNR 16.329 dB, R2 0.976716; 180–1000 Hz SNR 13.379 dB.
+Error half-level: SNR 11.159 dB, R2 0.923427; band SNR 8.299 dB.
+FIR relative L2 differences: repeat 0.973%, half-level 1.518%.
+These support linearity/repeatability within the tested range; lower probe SNR
+limits the half-amplitude prediction. Repeated IDs use the same hardware probe
+sequence, so this alone is not validation on a new excitation spectrum.
+
+Reference feedback: impulse peak at 30 samples (1.25 ms), but independent
+prediction SNR only 0.176 dB, R2 0.03966, coefficient difference 19.25%.
+The response is weak relative to background. Keep feedback compensation
+provisional; the reference-path peak is not a precise accepted delay estimate.
+
+Physical closed-loop validation
+FxLMS, fresh starts, one 30-second capture per 300/500/800 Hz tone:
+3 seconds off + 24 seconds ANC + 3 seconds off. Host sine peak 0.02 FS,
+verified host master 50% before/after recording; mic gains 0.5/0.5;
+output gain -0.0078125, limiter 65536, external DAC guard 58982.
+All three captures valid, no guard trips, clipping or transport faults.
+
+Prediction e_hat = d_hat + filter(S_measured, u_actual).
+S is frozen from the first independent error-path identification. d_hat frequency,
+amplitude and phase are fitted ONLY to pre/post ANC-off windows. ANC-on error is
+never used to fit the plant or disturbance, or to shift prediction timing.
+Alternate samples within off windows check the disturbance fit, not independent
+acoustic conditions. Scoring uses the final approximately 6 seconds of ANC.
+
+Hz     measured tone reduction    predicted tone reduction    previous model
+300          10.537 dB                    10.183 dB                9.522 dB
+500           6.702 dB                     6.774 dB                6.004 dB
+800          17.784 dB                    14.969 dB                7.373 dB
+
+Tone prediction phase errors: 0.40, -2.77, 5.83 degrees.
+Measured total RMS reductions: 7.671, 6.609, 10.785 dB.
+ANC-on full-waveform prediction SNR: 1.978, 11.868, 0.645 dB.
+Off tone-model SNR: 4.491, 12.719, 5.699 dB; ambient/unmodeled components limit
+full-waveform prediction especially at 300/800 Hz. Predicted total RMS excludes
+ambient noise and must not be equated with a full broadband prediction.
+
+This is partial validation of the additive secondary plant in a physical closed
+loop, conditional on actual measured DAC output. Tone agreement improves over
+the previous model, but 800 Hz still differs by 2.82 dB and residual waveform
+agreement is limited. It is NOT bit-exact adaptive-controller validation, an
+anc-engine validation, a broadband cancellation pass, or an independent prediction
+of the controller's DAC trajectory. Reference samples are absent in trace mode2.
+
+Updated MATLAB floating-point simulation
+Freeze the earlier normalized FxLMS mu=0.001 and use the new measured path FIRs
+(multiplied by 0.5 for digital input gain), without an arbitrary extra leading zero.
+Held-out calibration recording: 0.711 dB total / 0.901 dB 180–1000 Hz reduction.
+Repeat: 0.735 / 1.003 dB. Alternate measured plant gives 0.711 / 0.900 dB.
+No output limiting, coefficient clamps or modeled peak stops. These remain
+floating-point predictions; hardware scheduling/quantization and full guards are
+not reproduced. The weak broadband improvement persists after correcting the
+plant timing; delay correction alone does not solve the reference predictability
+limit in the primary-path data.
+
+Diagnostic implementation and verification
+Separate FXD1 image 0x46584431, objective0, app kr260_axil_dma_delaytrace.
+Production RTL/tool/bundles unchanged. Trace mode2 captures accepted DAC command
+and raw error; mode3 captures command and raw reference. Mode0 preserves raw
+stereo; mode1 preserves legacy output snapshots. Capture layout is explicit.
+The command snapshot occurs at RX frame boundary, the same write enable as DAC
+CDC. The recorder consumes that snapshot with the just-completed ADC frame one
+audio clock later. RTL tests verify mux, hold and this framing relationship.
+This samples digital commands, not analog speaker-terminal voltage.
+
+Xcelium: DELAY_CAPTURE_TOP_PASS and FRAME_ALIGNMENT_PASS.
+Vivado timing: setup 1.194 ns, hold 0.010 ns; bitstream and matching XSA retained.
+On-device aarch64 compile, version/selftest/clock check, 513-frame capture and
+48,000-frame bit-exact Phase4 passed before acoustic measurements.
+Bitstream SHA256: 1e2cbe842758976c466c89a6cfd4f1a3be689c0519f7b6d3426c99389ce7258c
+The only post-build top-source change is a corrected frame-alignment comment.
+
+Final hardware state
+Production kr260_axil_dma_engine3 restored and verified against original SHA256
+ ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab.
+Selftest/clock/raw capture passed after restore; enable=0, output gain=0, mute=1.
+Host playback stopped; host volume remains 50%. No commit performed.
+
+Reproduction / artifacts
+analyze_delay.py -> delay_report.json, measured_paths.mat, measured_delay.png.
+MATLAB validate_closed_loop -> closed_loop_validation.json and plot/predictions.
+MATLAB rerun_measured_model -> measured_model_simulation.json and model MAT.
+measure.py and closed_loop_capture.py require the separately deployed FXD1 image;
+deploy_board.py installs bundle and matching tool; restore_production.py rolls back.
+Build uses build_delaytrace.tcl and isolated project root in build_location.json;
+copy the baseline project/RTL/IP repository to that root, substitute the saved top,
+and invoke Vivado with the isolated root and objective0. Original project files
+are not used as a build output directory. Provenance/hashes retained separately.
+
+Next refinement
+Validate controller sample-to-command scheduling and fixed-point adaptation against
+synchronized reference/error/DAC telemetry (requires at least three fields per
+frame or a deterministic replay facility). Keep the measured secondary FIR fixed.
+Improve primary-reference predictability and ambient-noise modeling before tuning
+for broadband cancellation; separately improve feedback-path identification SNR.

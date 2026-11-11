@@ -1,0 +1,16 @@
+{
+  "base_commit": "ee282eec93bde0a17f64f97f9321cc0efd990624",
+  "production_rtl_modified": false,
+  "diagnostic_version": "0x46584431",
+  "build_top_sha256": "ac2932121f0934dde985c510596e13c6e6a48c7f1271eb89fdf780480c32ae45",
+  "evidence_top_comment_only_difference": "Updated frame-alignment comment after build; logic identical.",
+  "files": {
+    "kr260_axil_dma_top.sv": "622443e0ea5acd9e941e78c44b226b66b3113ce2b672ebed4034681daa773203",
+    "kr260_anc_tool.c": "3c4cc69338163fdffeb166a8e0b43dbfbc5adff83184d2175b438036aa9bf560",
+    "build_delaytrace.tcl": "05d652e0659ca8de8eb84737d8187635f735ef447e3950bfc9707a0a6813902e",
+    "measured_paths.mat": "4198f53e8402a5cf8d1a221f9c98ddaf72430f3d5fa10b88fa0748e5d68ae788",
+    "delay_report.json": "bb01d6793d1489e98cf3f814bf605a3d32c49e7b735d8e7259316e82dc032104",
+    "closed_loop_validation.json": "bf556f2da9425d7859f87e0218867b374d30015fe7af8d84f8fcff789fae8afc",
+    "measured_model_simulation.json": "0bc61c95ccce61869a98d518063e98046e4705b0a1382c032e51ab6b70c54eba"
+  }
+}

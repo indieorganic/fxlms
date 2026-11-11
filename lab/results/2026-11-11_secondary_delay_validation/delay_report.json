@@ -1,0 +1,91 @@
+{
+  "sample_rate_nominal": 24000,
+  "fir_taps": 1024,
+  "delay_origin": "DAC input accepted at RX frame boundary; paired raw ADC frame completed at same boundary; no correlation realignment",
+  "models": {
+    "delay_error": {
+      "peak_samples": 24,
+      "peak_ms": 1.0,
+      "energy_1pct_samples": 23,
+      "energy_50pct_samples": 24,
+      "same_record_fit": {
+        "prediction_snr_db": 16.615452029158305,
+        "r2": 0.9782000851589757,
+        "band180_1000_prediction_snr_db": 13.787134690535904
+      }
+    },
+    "delay_error_repeat": {
+      "peak_samples": 24,
+      "peak_ms": 1.0,
+      "energy_1pct_samples": 23,
+      "energy_50pct_samples": 24,
+      "same_record_fit": {
+        "prediction_snr_db": 16.343479416656027,
+        "r2": 0.9767912335450397,
+        "band180_1000_prediction_snr_db": 13.395465307940398
+      }
+    },
+    "delay_error_half": {
+      "peak_samples": 24,
+      "peak_ms": 1.0,
+      "energy_1pct_samples": 23,
+      "energy_50pct_samples": 24,
+      "same_record_fit": {
+        "prediction_snr_db": 11.167958383389374,
+        "r2": 0.923580505311338,
+        "band180_1000_prediction_snr_db": 8.302817453303796
+      }
+    },
+    "delay_reference": {
+      "peak_samples": 30,
+      "peak_ms": 1.25,
+      "energy_1pct_samples": 30,
+      "energy_50pct_samples": 65,
+      "same_record_fit": {
+        "prediction_snr_db": 0.18412994741162514,
+        "r2": 0.04151128216099553,
+        "band180_1000_prediction_snr_db": 0.869527243221853
+      }
+    },
+    "delay_reference_repeat": {
+      "peak_samples": 30,
+      "peak_ms": 1.25,
+      "energy_1pct_samples": 30,
+      "energy_50pct_samples": 65,
+      "same_record_fit": {
+        "prediction_snr_db": 0.18184876527766525,
+        "r2": 0.04100769259922554,
+        "band180_1000_prediction_snr_db": 0.9114655677356251
+      }
+    }
+  },
+  "independent_validation": {
+    "delay_error_repeat": {
+      "training": "delay_error",
+      "prediction_snr_db": 16.329447244800775,
+      "r2": 0.9767161241196518,
+      "band180_1000_prediction_snr_db": 13.379115549484759,
+      "fir_relative_l2_difference": 0.009727921803203771
+    },
+    "delay_error_half": {
+      "training": "delay_error",
+      "prediction_snr_db": 11.159217721045575,
+      "r2": 0.9234265476518048,
+      "band180_1000_prediction_snr_db": 8.299023244365376,
+      "fir_relative_l2_difference": 0.01518120817766162
+    },
+    "delay_reference_repeat": {
+      "training": "delay_reference",
+      "prediction_snr_db": 0.17574383936677318,
+      "r2": 0.03965867848995719,
+      "band180_1000_prediction_snr_db": 0.8974017625271442,
+      "fir_relative_l2_difference": 0.19250290862070452
+    }
+  },
+  "old_shat_comparison": {
+    "best_shape_lag_samples": -1,
+    "old_peak_samples": 25,
+    "measured_peak_samples": 24,
+    "note": "Lag comparison is diagnostic only; measured model is never shifted."
+  }
+}

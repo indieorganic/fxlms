@@ -1,0 +1,55 @@
+{
+  "controller": "unchanged floating normalized FxLMS from previous simulation; mu frozen at .001",
+  "secondary_delay": "Full accepted-command-to-ADC FIR; no arbitrary leading zero added",
+  "limits": "Controller scheduling/quantization not hardware matched; reference feedback has weak identification SNR; these are predictions, not acoustic acceptance",
+  "results": [
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.71103574813751447,
+      "band_db": 0.90135743177754346,
+      "wideband_db": 0.75865277093760852,
+      "peak_dac": 0.00059165443978069672,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "validation",
+      "scenario": "measured_plant"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.73477883985087589,
+      "band_db": 1.0029816752005956,
+      "wideband_db": 0.78654930508314336,
+      "peak_dac": 0.000597091988505762,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "repeat",
+      "scenario": "measured_plant"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.711092506970178,
+      "band_db": 0.90018484331382154,
+      "wideband_db": 0.75842424330049241,
+      "peak_dac": 0.00059866499901509911,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "validation",
+      "scenario": "independent_plant_repeat"
+    },
+    {
+      "algorithm": "normalized_fxlms_mu_0.001",
+      "overall_db": 0.70967107937875351,
+      "band_db": 0.90077604793896526,
+      "wideband_db": 0.75718064004030239,
+      "peak_dac": 0.00069792782675474614,
+      "limited_fraction": 0,
+      "coefficient_clamps": 0,
+      "tripped": false,
+      "dataset": "validation",
+      "scenario": "no_feedback_sensitivity"
+    }
+  ]
+}

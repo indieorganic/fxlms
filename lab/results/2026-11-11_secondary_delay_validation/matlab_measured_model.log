@@ -1,0 +1,4 @@
+validation measured_plant overall 0.711 band 0.901 trip 0
+repeat measured_plant overall 0.735 band 1.003 trip 0
+validation independent_plant_repeat overall 0.711 band 0.900 trip 0
+validation no_feedback_sensitivity overall 0.710 band 0.901 trip 0

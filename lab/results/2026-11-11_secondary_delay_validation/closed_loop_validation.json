@@ -1,0 +1,60 @@
+{
+  "method": "Fixed command-to-error FIR from separate identification; disturbance frequency/amplitude/phase from ANC-off windows only; no fitting to ANC-on error",
+  "scope": "Validates additive secondary plant in physical closed loop conditional on measured DAC commands; does not validate bit-exact adaptation or controller scheduling",
+  "results": [
+    {
+      "frequency_nominal": 300,
+      "frequency_fitted_from_off_only": 299.99394352764369,
+      "off_prediction_snr_db": 4.4909842765535233,
+      "off_tone_amplitude": 0.011325153587075708,
+      "measured_total_reduction_db": 7.67102789698999,
+      "predicted_total_reduction_without_ambient_db": 9.8760003765457469,
+      "measured_tone_reduction_db": 10.53681525778315,
+      "predicted_tone_reduction_db": 10.182612848997559,
+      "on_prediction_snr_db": 1.9781610018149409,
+      "prediction_error_relative_primary_db": -7.7407435082224163,
+      "dac_peak": 0.00030648708343505859,
+      "guard_pass": true,
+      "previous_model_tone_reduction_db": 9.5220130352529591,
+      "tone_prediction_phase_error_degrees": 0.40083571642052168,
+      "off_pre_amplitude": 0.011327162080251044,
+      "off_post_amplitude": 0.01131266501756889
+    },
+    {
+      "frequency_nominal": 500,
+      "frequency_fitted_from_off_only": 499.98978612143651,
+      "off_prediction_snr_db": 12.719079492465561,
+      "off_tone_amplitude": 0.038239233904320782,
+      "measured_total_reduction_db": 6.6090875913280982,
+      "predicted_total_reduction_without_ambient_db": 6.7250929465222544,
+      "measured_tone_reduction_db": 6.70193592625306,
+      "predicted_tone_reduction_db": 6.7744437484280349,
+      "on_prediction_snr_db": 11.868446555667273,
+      "prediction_error_relative_primary_db": -18.238479847213277,
+      "dac_peak": 0.000815272331237793,
+      "guard_pass": true,
+      "previous_model_tone_reduction_db": 6.0036424804625943,
+      "tone_prediction_phase_error_degrees": -2.767791989792959,
+      "off_pre_amplitude": 0.038233346515275955,
+      "off_post_amplitude": 0.038243264664194289
+    },
+    {
+      "frequency_nominal": 800,
+      "frequency_fitted_from_off_only": 799.98365100417141,
+      "off_prediction_snr_db": 5.698707368274385,
+      "off_tone_amplitude": 0.014844063124324069,
+      "measured_total_reduction_db": 10.785191227083498,
+      "predicted_total_reduction_without_ambient_db": 14.800920135265256,
+      "measured_tone_reduction_db": 17.783844363774154,
+      "predicted_tone_reduction_db": 14.968610140614405,
+      "on_prediction_snr_db": 0.644529426269626,
+      "prediction_error_relative_primary_db": -10.066385379909853,
+      "dac_peak": 0.00054705142974853516,
+      "guard_pass": true,
+      "previous_model_tone_reduction_db": 7.3728099730176924,
+      "tone_prediction_phase_error_degrees": 5.8297884191194314,
+      "off_pre_amplitude": 0.01488849762884795,
+      "off_post_amplitude": 0.014800594332227683
+    }
+  ]
+}

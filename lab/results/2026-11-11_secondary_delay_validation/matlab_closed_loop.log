@@ -1,0 +1,3 @@
+closed_loop_300 actual 10.537 dB predicted 10.183 dB on SNR 1.978 dB
+closed_loop_500 actual 6.702 dB predicted 6.774 dB on SNR 11.868 dB
+closed_loop_800 actual 17.784 dB predicted 14.969 dB on SNR 0.645 dB

@@ -1,0 +1,7 @@
+{
+  "root": "/tmp/kr260_delay_capture_20261111",
+  "image": "FXD1",
+  "version": "0x46584431",
+  "rollback": "kr260_axil_dma_engine3",
+  "capture_reference": "DAC CDC accepted command at audio_rx_frame_tick, held until same-frame ADC valid; not analog DAC voltage"
+}

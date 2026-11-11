@@ -1,0 +1,8 @@
+# Keep measurement and verification evidence; omit simulator working files.
+!*.log
+!*.rpt
+!*_markers.bin
+!bundle/kr260_axil_dma_top.bit.bin
+*.history
+xcelium.d/
+novas.*
