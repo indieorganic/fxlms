@@ -1,0 +1,137 @@
+{
+  "identification_output_gain": 0.015625,
+  "reference_input_gain": 1.0,
+  "error_input_gain": 0.5,
+  "paths": {
+    "error": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480007",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.029715418815612793,
+          "active_peak": 0.01840198040008545,
+          "active_rms": 0.0031733321631638584,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.6541028022766113,
+          "active_peak": 0.26020312309265137,
+          "active_rms": 0.06541309925483225,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "d0e1bbd2021d67c46408a10612f653389321b718100a140f1499f7f3e446b7f8"
+    },
+    "reference": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "reference",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480009",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.02510976791381836,
+          "active_peak": 0.01728224754333496,
+          "active_rms": 0.003169919525500052,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.6605072021484375,
+          "active_peak": 0.25776207447052,
+          "active_rms": 0.06541104184858229,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "097cd5429621cf2c12bb26b8477ddf71cfdec83707b73bd9515ca3209f1e4f27"
+    },
+    "error_repeat": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480007",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.025503873825073242,
+          "active_peak": 0.016776442527770996,
+          "active_rms": 0.0031733682314532196,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.6731126308441162,
+          "active_peak": 0.2615398168563843,
+          "active_rms": 0.06540759865625383,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "6e2108569c62f8f59d9013ff082e97747c963f7c83c36dea607b61393ff4542e"
+    }
+  },
+  "remote": "/home/ubuntu/kr260_axil_dma/speaker_moved_id_20261111_153132",
+  "complete": true,
+  "final_status": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x46584533 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=624000\nid_completed=480007 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=1.0000 err_input_gain=0.5000\ncapture_drop_count=0\n",
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1,
+    "152": 65536,
+    "156": 32768
+  }
+}

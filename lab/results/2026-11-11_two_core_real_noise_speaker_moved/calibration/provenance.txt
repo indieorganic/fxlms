@@ -1,0 +1,1 @@
+Fresh secondary-path ID after ANC speaker relocation. Three 20-second IDs: error, reference, error repeat; selected first fresh error_shat.hex, verified against repeat. ID output gain 0.015625; reference/error gains 1.0/0.5. All captures valid and unclipped. Transient error peak up to 0.673 FS; active peak up to 0.262 FS.

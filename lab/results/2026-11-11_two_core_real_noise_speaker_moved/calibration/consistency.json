@@ -1,0 +1,6 @@
+{
+  "coefficient_correlation": 0.9992826588697227,
+  "relative_l2_difference": 0.03810486910125727,
+  "selected_model": "error_shat.hex (first fresh measurement)",
+  "selected_shat_sha256": "d0e1bbd2021d67c46408a10612f653389321b718100a140f1499f7f3e446b7f8"
+}
