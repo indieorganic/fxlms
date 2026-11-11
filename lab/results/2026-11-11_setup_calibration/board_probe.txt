@@ -1,0 +1,4 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+Loopback captured 151200 frames to /home/ubuntu/kr260_axil_dma/setup_20261111_123908/board_probe_left, /home/ubuntu/kr260_axil_dma/setup_20261111_123908/board_probe_right
+left: min=-154124 max=218372 rms=53904.8
+right: min=-3721961 max=720745 rms=255433.5

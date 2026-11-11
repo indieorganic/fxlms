@@ -1,0 +1,2 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+Recorded 720000 frames to /home/ubuntu/kr260_axil_dma/real_noise_20261111_20261111_133431/tcar_a_1_fxlms_off_left, /home/ubuntu/kr260_axil_dma/real_noise_20261111_20261111_133431/tcar_a_1_fxlms_off_right

@@ -1,0 +1,118 @@
+{
+  "captures": {
+    "quiet": {
+      "left": {
+        "peak": 0.032178640365600586,
+        "settled_peak": 0.017492055892944336,
+        "rms": 0.002113301683236533,
+        "clipped": 0,
+        "tone440": 6.03448700890483e-05,
+        "band": 0.0012095520276658555
+      },
+      "right": {
+        "peak": 0.3698844909667969,
+        "settled_peak": 0.022336483001708984,
+        "rms": 0.0028358357412082867,
+        "clipped": 0,
+        "tone440": 7.626364602031192e-05,
+        "band": 0.0015271830586919292
+      }
+    },
+    "host440_50": {
+      "left": {
+        "peak": 0.0467754602432251,
+        "settled_peak": 0.02549147605895996,
+        "rms": 0.009207366587355909,
+        "clipped": 0,
+        "tone440": 0.008984438321491706,
+        "band": 0.009056764079365493
+      },
+      "right": {
+        "peak": 0.41258347034454346,
+        "settled_peak": 0.03497910499572754,
+        "rms": 0.013298687874446193,
+        "clipped": 0,
+        "tone440": 0.013019191185079939,
+        "band": 0.013096591380595938
+      }
+    },
+    "host_mix12": {
+      "left": {
+        "peak": 0.09441602230072021,
+        "settled_peak": 0.0273057222366333,
+        "rms": 0.006073873182874936,
+        "clipped": 0,
+        "tone440": 0.00011284384416486415,
+        "band": 0.0057045960831245985
+      },
+      "right": {
+        "peak": 0.44772183895111084,
+        "settled_peak": 0.04568636417388916,
+        "rms": 0.00981532263436402,
+        "clipped": 0,
+        "tone440": 0.00014283159375663495,
+        "band": 0.009378485977332733
+      }
+    },
+    "board_probe": {
+      "left": {
+        "peak": 0.026031970977783203,
+        "settled_peak": 0.018210768699645996,
+        "rms": 0.003047623039536119,
+        "clipped": 0,
+        "tone440": 0.0002455345706043105,
+        "band": 0.002242688993017679
+      },
+      "right": {
+        "peak": 0.44369232654571533,
+        "settled_peak": 0.08609461784362793,
+        "rms": 0.031805517113476324,
+        "clipped": 0,
+        "tone440": 0.0015676337150779098,
+        "band": 0.03390256445369384
+      }
+    },
+    "final_quiet": {
+      "left": {
+        "peak": 0.024973511695861816,
+        "settled_peak": 0.015017867088317871,
+        "rms": 0.0019338708720126236,
+        "clipped": 0,
+        "tone440": 8.290857882436515e-05,
+        "band": 0.0011560316218250104
+      },
+      "right": {
+        "peak": 0.4559692144393921,
+        "settled_peak": 0.01812291145324707,
+        "rms": 0.002654750748123179,
+        "clipped": 0,
+        "tone440": 8.520900888379717e-05,
+        "band": 0.0013905386318271936
+      }
+    }
+  },
+  "anc_enabled": false,
+  "remote": "/home/ubuntu/kr260_axil_dma/setup_20261111_123908",
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 63677 /  97% / -0.75 dB,   front-right: 63677 /  97% / -0.75 dB\n        balance 0.00",
+  "host440_50_volume": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "snr_50": {
+    "left": 43.45701149817717,
+    "right": 44.64532880747275
+  },
+  "validation_stimulus_sha256": "41ae488e087ba57d7be290f9925aff3060e03e3dc014abf4e742605a0adbe5d9",
+  "host_mix12_volume": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "final_status": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x46584533 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=72000\nid_completed=0 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=1.0000 err_input_gain=0.5000\ncapture_drop_count=0\n",
+  "selected_host_volume_percent": 50,
+  "selected_input_gains": {
+    "left": 1.0,
+    "right": 0.5
+  },
+  "complete": true
+}

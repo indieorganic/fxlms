@@ -1,0 +1,21 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_engine3",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "host_volume_percent": 50,
+  "reference_input_gain": 1.0,
+  "error_input_gain": 0.5,
+  "identification_output_gain": 0.015625,
+  "identification_output_gain_q23": 131072,
+  "identification_error_input_gain": 0.5,
+  "limiter_q23": 65536,
+  "external_dac_guard_q23": 58982,
+  "anc_output_gain_q23": 0,
+  "anc_output_muted": true,
+  "anc_output_gain_acoustically_validated": false,
+  "error_shat": "error_repeat_shat.hex",
+  "error_shat_sha256": "192dc0975327698fd0843c0017a73ee362e408212947b65371622f9e2ba6e1e6",
+  "feedback_shat": "reference_shat.hex",
+  "feedback_model_confidence": "limited: weaker reference pickup near background",
+  "note": "Raw ADC captures bypass digital input gains. Microphone analog controls were not remotely adjusted. ANC attenuation has not been tested with this setup."
+}

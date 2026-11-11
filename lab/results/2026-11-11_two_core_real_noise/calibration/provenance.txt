@@ -1,0 +1,1 @@
+Reused fresh 2026-11-11_setup_calibration/error_repeat_shat.hex; ID output +0.015625, ref gain 1.0, err gain 0.5. No intervening physical setup change reported.

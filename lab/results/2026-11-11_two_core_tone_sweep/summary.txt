@@ -1,0 +1,22 @@
+Two-core single-tone sweep after new setup calibration — 2026-11-11
+200–1000 Hz inclusive, 100 Hz steps; one trial per core/frequency, alternating order. Fresh path from 2026-11-11_setup_calibration/error_repeat_shat.hex, copied as calibration/error_shat.hex. Identification gain +0.015625 and error gain 0.5, reference gain 1.0; repeated-path correlation 0.999884 documented in original calibration. Speaker and microphones changed since October, so differences must not be attributed to algorithm changes.
+Board 192.168.2.226, FXE3 objective 0. Host tones mono 24 kHz, 6% digital peak, host volume verified at 50% during recording. Reference input gain 1.0, error input gain 0.5. Engine output +0.015625, mu 24576, engine SHAT identification-gain metadata +0.015625/0.5; FxLMS native output gain -0.015625. Limiter 65536, external DAC guard 58982. Hardware raw-error guard covers engine; FxLMS raw clipping checked afterward. No guard relaxation or gain tuning during sweep.
+Each trial has matched 30-second ANC-off replay and 30-second ANC capture containing 3 s before, 24 s ANC, 3 s after. Scores compare final two seconds of ANC against corresponding OFF time window. Tone energy integrates ±5 Hz about test frequency. Positive reduction means quieter.
+All 18 captures valid: full 720000 frames each, valid markers, no clipping, live faults, guard trips or host-volume changes.
+
+Hz | Engine tone dB | FxLMS tone dB | Engine overall dB | FxLMS overall dB
+200 | 0.52 | 12.46 | 0.22 | 8.77
+300 | 1.25 | 13.42 | 1.14 | 8.83
+400 | 16.05 | 38.22 | 12.51 | 14.79
+500 | 2.73 | 11.92 | 2.49 | 8.74
+600 | 36.07 | 36.76 | 8.79 | 8.84
+700 | 1.49 | 4.03 | 0.65 | 0.99
+800 | 39.20 | 36.29 | 9.72 | 9.55
+900 | 21.26 | 18.73 | 6.87 | 7.33
+1000 | 36.09 | 32.95 | 10.52 | 9.90
+
+engine: maximum physical DAC peak 13720 Q23; maximum 4–12 kHz growth 0.010 dB; maximum absolute reference-tone change 1.189 dB.
+fxlms: maximum physical DAC peak 19018 Q23; maximum 4–12 kHz growth 0.083 dB; maximum absolute reference-tone change 3.117 dB.
+
+Interpretation: FxLMS produced stronger tone suppression at 200–500 Hz with these settings; engine performed better at 800/900 Hz in this single pair per frequency. Cancellation is strongly frequency dependent. Fixed 24-second duration and default mu do not establish asymptotic performance or a general core ranking. No repeated confidence estimates. Replays are not hardware synchronized. Tone residuals may approach ambient noise. Calibration repeatability does not independently prove absolute path accuracy; digital input gains do not eliminate the observed raw error-mic startup transient. These single-tone trials are not broadband acceptance.
+Final controls [0,0,1]: ANC disabled, output gain zero, DAC muted. Host playback stopped; original selected 50% host volume restored. Input gains remain 1.0/0.5 and FXE3 remains loaded. Results not committed.

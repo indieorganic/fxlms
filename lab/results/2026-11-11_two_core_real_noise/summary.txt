@@ -1,0 +1,15 @@
+Two-core real-noise test with calibrated setup — 2026-11-11
+Two real DEMAND TCAR car-interior excerpts: A from seconds 0–45, B from 45–90 of TCAR/ch08.wav. Retained processed WAVs: mono 24 kHz, 180–1000 Hz sixth-order forward/backward Butterworth filtering, shared amplitude scale, 50 ms fades. Peaks A 6%, B 5.214%. These are band-limited recordings, not the original full car spectrum. Source authors Joachim Thiemann, Nobutaka Ito, Emmanuel Vincent; https://zenodo.org/records/1227121 ; CC BY-SA 3.0. Original provenance in ../2026-10-15_tcar_check/source/ATTRIBUTION.md; B metadata copied to validation_provenance.json. SHA-256 per trial saved in acoustic/summary.json.
+Used today's error_repeat_shat.hex, copied as calibration/error_shat.hex. FXE3 objective 0 on 192.168.2.226, reference gain 1.0/error gain 0.5, host volume verified at 50%. Engine output +0.015625, mu 24576, identification-gain metadata +0.015625/0.5; FxLMS native output -0.015625. Limiter 65536, external DAC guard 58982; engine hardware raw-error protection unchanged. FxLMS raw clipping checked afterward.
+One 24-second ANC trial per core/excerpt, each within a 30-second recording (3 s before and after), paired with its own 30-second OFF replay. Order engine/FxLMS on A and FxLMS/engine on B. Predeclared primary score: final 8 seconds of ANC versus corresponding OFF capture-time window. Positive reduction means quieter. Earlier/late within-trial diagnostics are retained but must not be used as cancellation scores because source loudness varies naturally.
+All four captures valid: complete 720000 frames, valid markers, no raw clipping, live faults, guard trips, or host-volume deviations.
+
+Excerpt | Core | Overall dB | 180–1000 Hz dB | 180–300 Hz dB | 4–12 kHz dB | Reference 180–1000 Hz change dB
+tcar_a | engine | -0.261 | -0.331 | -0.351 | 0.067 | -0.430
+tcar_a | fxlms | 0.704 | 0.780 | 0.834 | -0.021 | 0.548
+tcar_b | fxlms | 0.116 | 0.134 | 0.123 | -0.028 | -0.135
+tcar_b | engine | -0.100 | -0.211 | -0.183 | -0.009 | -0.315
+
+Neither core reached the predefined >=1 dB 180–1000 Hz screening target on either excerpt. No reliable broadband benefit established. FxLMS's largest apparent band reduction (0.780 dB on A) coincided with a 0.548 dB reference-band decrease. Engine's small error growth also coincided with reference-level increases. These reference changes and unsynchronized replay/capture starts limit causal interpretation; reference normalization is not independent proof because acoustic feedback can affect the reference. These are two excerpts from one recording, not different environmental noise classes or statistical repetitions.
+Engine maximum DAC peaks were 108/72 Q23 for A/B, FxLMS 3248/2971 Q23. Weak physical engine output is observed, but the cause is not established by this test. No gain or guard changes were made to chase improvement.
+Final controls [0,0,1]: ANC disabled, gain zero, DAC muted. Host playback stopped, selected 50% volume restored; input gains 1.0/0.5 and FXE3 remain. Results not committed.
