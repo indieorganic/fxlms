@@ -1,4 +1,0 @@
-output_gain_requested_q23=131072 output_gain_interpreted_q23=131072
-recording baseline 3s, identification 20s, baseline 3s
-ID_RECORD_PASS id_completed=480007 dac_peak_q23=16384 live_faults=0x0 record_overflow=0
-Captured 624000 stereo frames; files /home/ubuntu/kr260_axil_dma/speaker_moved_id_20261111_153132/error_left.wav /home/ubuntu/kr260_axil_dma/speaker_moved_id_20261111_153132/error_right.wav /home/ubuntu/kr260_axil_dma/speaker_moved_id_20261111_153132/error_markers.txt

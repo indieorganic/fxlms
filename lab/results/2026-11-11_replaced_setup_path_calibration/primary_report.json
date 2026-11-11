@@ -1,0 +1,102 @@
+{
+  "sample_rate": 24000,
+  "definition": "raw reference microphone x -> raw error microphone d; ANC off",
+  "discard_seconds_each_end": 1,
+  "selected_length": 512,
+  "selected_ridge": 1E-5,
+  "selection": [
+    {
+      "length": 1,
+      "ridge": 1E-5,
+      "selection_mse": 7.5504429258920931E-5
+    },
+    {
+      "length": 1,
+      "ridge": 0.001,
+      "selection_mse": 7.5503083896454629E-5
+    },
+    {
+      "length": 1,
+      "ridge": 0.1,
+      "selection_mse": 7.5408104364061888E-5
+    },
+    {
+      "length": 32,
+      "ridge": 1E-5,
+      "selection_mse": 5.8441398046703622E-5
+    },
+    {
+      "length": 32,
+      "ridge": 0.001,
+      "selection_mse": 5.8441082318125269E-5
+    },
+    {
+      "length": 32,
+      "ridge": 0.1,
+      "selection_mse": 5.8598792214866689E-5
+    },
+    {
+      "length": 128,
+      "ridge": 1E-5,
+      "selection_mse": 5.213643565922452E-5
+    },
+    {
+      "length": 128,
+      "ridge": 0.001,
+      "selection_mse": 5.213586110351014E-5
+    },
+    {
+      "length": 128,
+      "ridge": 0.1,
+      "selection_mse": 5.2402196055919286E-5
+    },
+    {
+      "length": 512,
+      "ridge": 1E-5,
+      "selection_mse": 4.399639258808482E-5
+    },
+    {
+      "length": 512,
+      "ridge": 0.001,
+      "selection_mse": 4.3996593142729049E-5
+    },
+    {
+      "length": 512,
+      "ridge": 0.1,
+      "selection_mse": 4.4382851198191978E-5
+    }
+  ],
+  "train": {
+    "r2": 0.44123291032148326,
+    "prediction_snr_db": 2.5276918092564049,
+    "error_rms": 0.0066440971987573186,
+    "measured_rms": 0.0088883381312348363,
+    "reference_error_correlation": 0.18408526121908284,
+    "prediction_snr_100_5000_db": 2.1609597804888749
+  },
+  "validation": {
+    "r2": 0.42307173308266233,
+    "prediction_snr_db": 2.388781820238711,
+    "error_rms": 0.0065358717220049059,
+    "measured_rms": 0.0086048362639846,
+    "reference_error_correlation": 0.17675433120935305,
+    "prediction_snr_100_5000_db": 2.0509260525550705
+  },
+  "repeat": {
+    "r2": 0.435037769299246,
+    "prediction_snr_db": 2.47980585006276,
+    "error_rms": 0.006669136517064648,
+    "measured_rms": 0.0088727838135521826,
+    "reference_error_correlation": 0.17680693055494417,
+    "prediction_snr_100_5000_db": 2.1557135628139639
+  },
+  "peak_cross_correlation_lag_samples": 11,
+  "peak_cross_correlation": 0.40385126057097004,
+  "median_coherence_100_5000": 0.47597942944820115,
+  "median_coherence_180_1000": 0.48133662318645354,
+  "repeat_coefficient_relative_difference": 0.049865378725792588,
+  "validation_refit_relative_difference": 0.080025169932608387,
+  "host_to_mic_absolute_delays_measured": false,
+  "microphone_independence_verified": true,
+  "channel_validation_basis": "Complementary single-connected microphone checks and subsequent both-connected check on 2026-11-11"
+}

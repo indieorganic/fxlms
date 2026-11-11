@@ -1,0 +1,118 @@
+{
+  "captures": {
+    "quiet": {
+      "left": {
+        "peak": 0.02930736541748047,
+        "settled_peak": 0.016994714736938477,
+        "rms": 0.004105358587818121,
+        "clipped": 0,
+        "tone440": 7.792317350128415e-05,
+        "band": 0.001194061059334807
+      },
+      "right": {
+        "peak": 0.3787202835083008,
+        "settled_peak": 0.0208895206451416,
+        "rms": 0.004021544576529557,
+        "clipped": 0,
+        "tone440": 0.0002094073809432283,
+        "band": 0.0028659199731185443
+      }
+    },
+    "train": {
+      "left": {
+        "peak": 0.04926109313964844,
+        "settled_peak": 0.03180503845214844,
+        "rms": 0.006279679090487666,
+        "clipped": 0,
+        "tone440": 0.0004321472220380093,
+        "band": 0.004111386539760006
+      },
+      "right": {
+        "peak": 0.37037956714630127,
+        "settled_peak": 0.046828627586364746,
+        "rms": 0.008930148916872514,
+        "clipped": 0,
+        "tone440": 0.0005337666928990567,
+        "band": 0.0072685701689294445
+      }
+    },
+    "validation": {
+      "left": {
+        "peak": 0.04120016098022461,
+        "settled_peak": 0.029608726501464844,
+        "rms": 0.006195615907587017,
+        "clipped": 0,
+        "tone440": 0.0004244694290006991,
+        "band": 0.0040149004719023645
+      },
+      "right": {
+        "peak": 0.3930450677871704,
+        "settled_peak": 0.04543495178222656,
+        "rms": 0.008711515992827054,
+        "clipped": 0,
+        "tone440": 0.0005409516582364894,
+        "band": 0.007060465641845787
+      }
+    },
+    "repeat": {
+      "left": {
+        "peak": 0.040410399436950684,
+        "settled_peak": 0.03211796283721924,
+        "rms": 0.006315928639258485,
+        "clipped": 0,
+        "tone440": 0.0004274590764570264,
+        "band": 0.004111276801519127
+      },
+      "right": {
+        "peak": 0.392055869102478,
+        "settled_peak": 0.04796469211578369,
+        "rms": 0.008983795027300977,
+        "clipped": 0,
+        "tone440": 0.0005418203264841932,
+        "band": 0.007276948842580338
+      }
+    }
+  },
+  "anc_enabled": false,
+  "remote": "/home/ubuntu/kr260_axil_dma/setup_20261111_211351",
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "volume_before": "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+  "probe": {
+    "type": "band-limited Gaussian white noise",
+    "band_hz": [
+      100,
+      5000
+    ],
+    "peak": 0.04,
+    "host_volume_percent": 50,
+    "seeds": [
+      71111,
+      71112
+    ],
+    "anc": "disabled",
+    "input_gains": [
+      0.5,
+      0.5
+    ]
+  },
+  "train_stimulus_sha256": "261410a98b0817f703a420cd2d2719e7ed3c0d20cea48d5a1b6538d506085c1b",
+  "train_volume": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "validation_stimulus_sha256": "352ad70a6d173c5265d44433050f3333283303fc457ee63b3481a23367085804",
+  "validation_volume": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "repeat_volume": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "complete": true,
+  "final_status": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x46584533 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=720000\nid_completed=0 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=0.5000 err_input_gain=0.5000\ncapture_drop_count=0\n",
+  "selected_input_gains": {
+    "left": 0.5,
+    "right": 0.5
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "error": {
+    "coefficient_correlation": 0.9990294211743983,
+    "relative_l2_difference": 0.04424345096958356,
+    "median_magnitude_difference_db": 0.1523326981340208,
+    "median_phase_difference_deg": 1.0203075780533442,
+    "first_peak_tap": 25,
+    "repeat_peak_tap": 25,
+    "comparison_band_hz": [
+      180,
+      3400
+    ],
+    "deep_nulls_excluded": true
+  },
+  "reference": {
+    "coefficient_correlation": 0.8030443214056996,
+    "relative_l2_difference": 0.6232522785033037,
+    "median_magnitude_difference_db": 1.70360591697335,
+    "median_phase_difference_deg": 14.886511382014962,
+    "first_peak_tap": 31,
+    "repeat_peak_tap": 31,
+    "comparison_band_hz": [
+      180,
+      3400
+    ],
+    "deep_nulls_excluded": true
+  }
+}

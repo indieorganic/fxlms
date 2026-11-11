@@ -1,0 +1,21 @@
+Fresh acoustic-path calibration after verified channel reconnection — 2026-11-11
+Configuration: FXE3 objective0 on192.168.2.226; host50%; reference/error input gains0.5/0.5. Channel mapping supported by complementary individual microphone tests (54.67/60.78dB separation) and both-connected distinct-signal check. Old path models are not promoted for this changed setup.
+
+PRIMARY PATH
+Three30s host-speaker recordings: training white noise seed71111, independent validation seed71112, repeat seed71111. Probe is100–5000Hz band-limited white noise,4% PCM peak;8s quiet baseline. Raw stereo24kHz. First/last1s discarded for identification. All unclipped, no capture faults.
+Estimated causal relative path from raw reference to raw error,512 taps, ridge1e-5. Length/ridge chosen by split within training recording; independent validation held out. Held-out R2=0.4231, overall predictionSNR2.389dB;100–5000Hz predictionSNR2.051dB. Repeat predictionSNR2.480dB. Median coherence180–1000Hz0.4813. This model has limited predictive power and does not establish broadband ANC feasibility.
+Cross-correlation peak suggests error lags reference by11samples (~0.458ms), but normalized peak only0.404. Treat as a tentative relative-delay observation, not a calibrated causal margin. Host and board clocks are separate; absolute host-to-mic and actuator delays are not calibrated.
+
+SECONDARY AND FEEDBACK PATHS
+Four20s identify-record runs: error, reference, repeated error, repeated reference. Probe output gain+0.015625 (Q23 131072), limiter65536. Both mic gains0.5. All complete, capture/transport valid, no live faults or raw clipping. Maximum active error peak0.107FS. Startup peak about0.38FS retained.
+Error path: repeat coefficient correlation0.999029, relativeL2 difference4.424%; median magnitude difference0.152dB, phase1.020deg over180–3400Hz excluding deep nulls. Both peaks at tap25. Selected error_repeat_shat.hex, SHA256 aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab. Repeatable identification candidate; independent secondary gain/delay validation and acoustic ANC acceptance still required.
+Reference feedback path: repeat correlation0.803044, relativeL2 difference62.325%; median magnitude difference1.704dB, phase14.887deg; peaks at tap31. Provisional only, not accepted for precise feedback compensation. Reference pickup during the ANC probe is close to background in full-band RMS, limiting identification. Keep both estimates as uncertainty evidence; do not silently treat them as interchangeable.
+Model scaling: secondary/reference Q23 coefficients include ID output gain0.015625 and selected input gain0.5. Future engine use must pass --engine-id-gain0.015625 --engine-id-err-gain0.5 with the appropriate actual gains; do not infer physical delay from peak tap alone.
+
+ARTIFACTS AND REPRODUCTION
+primary_model.mat and primary_fir.csv: current relative primary FIR and metadata. error_repeat_shat.hex: selected secondary path. reference_shat.hex/reference_repeat_shat.hex: provisional feedback estimates. settings.json/calibration.env: exact settings, also saved in board directory /home/ubuntu/kr260_axil_dma/setup_20261111_211351/settings.json. Raw WAVs, probe WAVs, logs, identification markers and plots retained.
+Offline primary analysis: /home/harry/bin/matlab -batch "addpath('/data/fxlms/lab/results/2026-11-11_replaced_setup_path_calibration'); identify_primary;"
+Offline repeatability analysis: /usr/bin/python3 lab/results/2026-11-11_replaced_setup_path_calibration/analyze_paths.py
+Final readback: ANC disabled, output gain0, DAC muted; ref/error gain0.5/0.5, audio clock locked, ADC/DAC/record underflow and overflow0, live faults0, capture drops0. Host playback stopped, volume50%. No ANC performance test run.
+
+Earlier local result directories dated2026-11-11 were removed at user request; see cleanup_manifest.json. This calibration contains its own raw path recordings, probes, models and reproduction scripts. Prior microphone-isolation measurements are summarized above; their separate local raw result directories were deleted. Previously tracked results remain in Git history. The ANC design proposal in docs remains retained.

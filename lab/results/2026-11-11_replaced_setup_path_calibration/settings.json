@@ -1,0 +1,38 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_axil_dma_engine3",
+  "host_sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "host_volume_percent": 50,
+  "reference_input_gain": 0.5,
+  "error_input_gain": 0.5,
+  "identification_output_gain": 0.015625,
+  "identification_output_gain_q23": 131072,
+  "identification_error_input_gain": 0.5,
+  "limiter_q23": 65536,
+  "external_dac_guard_q23": 58982,
+  "anc_output_gain_q23": 0,
+  "anc_output_muted": true,
+  "anc_output_gain_acoustically_validated": false,
+  "error_shat": "error_repeat_shat.hex",
+  "error_shat_sha256": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab",
+  "feedback_shat": "reference_shat.hex",
+  "feedback_model_confidence": "Provisional: repeat correlation0.803 and relative coefficient difference62.3%; not accepted for precise feedback compensation",
+  "note": "Raw ADC captures bypass digital input gains. Microphone analog controls were not remotely adjusted. ANC attenuation has not been tested with this setup.",
+  "secondary_repeatability": {
+    "coefficient_correlation": 0.9990294211743983,
+    "relative_l2_difference": 0.04424345096958356,
+    "median_magnitude_difference_db": 0.1523326981340208,
+    "median_phase_difference_deg": 1.0203075780533442,
+    "first_peak_tap": 25,
+    "repeat_peak_tap": 25,
+    "comparison_band_hz": [
+      180,
+      3400
+    ],
+    "deep_nulls_excluded": true
+  },
+  "secondary_status": "Repeatable identification candidate; independent physical gain/delay validation pending",
+  "primary_model": "primary_model.mat",
+  "primary_status": "Limited predictability: held-out R2 0.423, SNR2.39dB; do not assume broadband cancellation",
+  "absolute_actuator_delay_calibrated": false
+}

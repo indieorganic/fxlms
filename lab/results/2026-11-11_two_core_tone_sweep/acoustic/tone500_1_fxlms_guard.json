@@ -1,8 +1,0 @@
-{
-  "dac_limit_q23": 58982,
-  "tripped": false,
-  "max_dac_peak_q23": 9998,
-  "max_ref_peak_q23": 292514,
-  "exit_code": 0,
-  "elapsed_seconds": 30.216098257999874
-}

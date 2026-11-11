@@ -1,2 +1,0 @@
-output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
-Recorded 24000 frames to /home/ubuntu/kr260_axil_dma/sweep_20261111_20261111_125113/tone200_1_engine_preflight_left, /home/ubuntu/kr260_axil_dma/sweep_20261111_20261111_125113/tone200_1_engine_preflight_right

@@ -1,1 +1,0 @@
-Uses error_repeat_shat.hex measured 2026-11-11 in ../2026-11-11_setup_calibration after speaker/microphone changes. Identification gain +0.015625; reference gain 1.0, error gain 0.5. Original metadata and repeated-path verification remain in that calibration directory.

@@ -1,0 +1,19 @@
+                               sample_rate: 24000
+                                definition: 'raw reference microphone x -> raw error microphone d; ANC off'
+                  discard_seconds_each_end: 1
+                           selected_length: 512
+                            selected_ridge: 1.0000e-05
+                                 selection: [12×1 struct]
+                                     train: [1×1 struct]
+                                validation: [1×1 struct]
+                                    repeat: [1×1 struct]
+        peak_cross_correlation_lag_samples: 11
+                    peak_cross_correlation: 0.4039
+                 median_coherence_100_5000: 0.4760
+                 median_coherence_180_1000: 0.4813
+    repeat_coefficient_relative_difference: 0.0499
+      validation_refit_relative_difference: 0.0800
+      host_to_mic_absolute_delays_measured: 0
+          microphone_independence_verified: 1
+                  channel_validation_basis: 'Complementary single-connected microphone checks and subsequent both-connected check on 2026-11-11'
+

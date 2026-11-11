@@ -1,2 +1,0 @@
-output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
-Recorded 96000 frames to /home/ubuntu/kr260_axil_dma/setup_20261111_123908/host_mix12_left, /home/ubuntu/kr260_axil_dma/setup_20261111_123908/host_mix12_right

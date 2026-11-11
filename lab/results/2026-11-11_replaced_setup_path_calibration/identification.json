@@ -1,0 +1,176 @@
+{
+  "identification_output_gain": 0.015625,
+  "reference_input_gain": 0.5,
+  "error_input_gain": 0.5,
+  "paths": {
+    "error": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480009",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.03019881248474121,
+          "active_peak": 0.015298008918762207,
+          "active_rms": 0.004022801910554059,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.3816474676132202,
+          "active_peak": 0.10610413551330566,
+          "active_rms": 0.024774181157932302,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "4ee73bd1299439eaca6ca305a7c13f5611de81a8b798866ccef9522094052456"
+    },
+    "reference": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "reference",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480009",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.03287076950073242,
+          "active_peak": 0.01487421989440918,
+          "active_rms": 0.004021647933249083,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.3670145273208618,
+          "active_peak": 0.10615622997283936,
+          "active_rms": 0.024773930183740803,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "8e11ee31a2d728344a5e9f5ab4c6fe707c640875179ce9cfa1534e99af09f0e7"
+    },
+    "error_repeat": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480008",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.03134763240814209,
+          "active_peak": 0.018158912658691406,
+          "active_rms": 0.004101634867563293,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.37751734256744385,
+          "active_peak": 0.10678398609161377,
+          "active_rms": 0.02483107669444355,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab"
+    },
+    "reference_repeat": {
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584533",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "reference",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480008",
+        "dac_peak_q23": "16384"
+      },
+      "channels": {
+        "left": {
+          "peak": 0.030066251754760742,
+          "active_peak": 0.017890214920043945,
+          "active_rms": 0.004111283419444867,
+          "clipped": 0
+        },
+        "right": {
+          "peak": 0.37742769718170166,
+          "active_peak": 0.10348844528198242,
+          "active_rms": 0.0248555922211745,
+          "clipped": 0
+        }
+      },
+      "shat_sha256": "8dc97f3b8ce3de84dc804cf2f44204d25a36105a8b681c4ffa3dd6095267836b"
+    }
+  },
+  "complete": true,
+  "final_status": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x46584533 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=624000\nid_completed=480008 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=0.5000 err_input_gain=0.5000\ncapture_drop_count=0\n",
+  "final_controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1,
+    "152": 32768,
+    "156": 32768
+  }
+}

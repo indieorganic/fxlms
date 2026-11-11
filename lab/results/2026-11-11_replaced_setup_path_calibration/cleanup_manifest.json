@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-11",
+  "retained_results": "lab/results/2026-11-11_replaced_setup_path_calibration",
+  "removed_earlier_local_result_directories": [
+    "lab/results/2026-11-11_channel_path_experiment",
+    "lab/results/2026-11-11_fxlms_gain_tuning",
+    "lab/results/2026-11-11_measured_primary_fxlms",
+    "lab/results/2026-11-11_mic_setup_recalibration",
+    "lab/results/2026-11-11_replaced_mics_speaker_check",
+    "lab/results/2026-11-11_replaced_setup_both_connected",
+    "lab/results/2026-11-11_replaced_setup_error_disconnected",
+    "lab/results/2026-11-11_replaced_setup_reference_disconnected",
+    "lab/results/2026-11-11_setup_calibration",
+    "lab/results/2026-11-11_two_core_real_noise",
+    "lab/results/2026-11-11_two_core_real_noise_speaker_moved",
+    "lab/results/2026-11-11_two_core_tone_sweep",
+    "lab/results/2026-11-11_wave_two_core",
+    "lab/results/2026-11-11_wave_two_core_gain_half"
+  ],
+  "previously_tracked_directories": [
+    "lab/results/2026-11-11_setup_calibration",
+    "lab/results/2026-11-11_two_core_real_noise",
+    "lab/results/2026-11-11_two_core_real_noise_speaker_moved",
+    "lab/results/2026-11-11_two_core_tone_sweep"
+  ],
+  "note": "User requested deletion of earlier results of today. Previously committed results remain recoverable through Git history. Board-side copies were not deleted."
+}
