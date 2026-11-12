@@ -7,6 +7,13 @@ out="$root/sim/results"
 mkdir -p "$out"
 cd "$out"
 
+# Reference-only fixed FIR: independent integer arithmetic and protection tests.
+/usr/bin/python3 "$root/sim/generate_reference_only_tests.py" "$out/reference_only" --unit-only
+xrun -64bit -sv -top tb_reference_only_fir \
+  "$root/rtl/reference_only_fir_core.sv" "$root/tb/tb_reference_only_fir.sv" \
+  +vectors="$out/reference_only/unit_vectors.txt" -l reference_only_units.log
+rg -q '^REFERENCE_ONLY_UNITS_PASS' reference_only_units.log
+
 # Diagnostic recorder ABI, finite acquisition and passive replay telemetry CDC.
 xrun -64bit -sv -top tb_three_signal_capture \
   "$root/tb/tb_three_signal_capture.sv" "$root/rtl/anc_trace_record_stream.sv" \

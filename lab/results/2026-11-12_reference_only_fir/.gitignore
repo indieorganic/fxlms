@@ -1,0 +1,7 @@
+!*.log
+!*.rpt
+*.mex*
+*.jou
+*.backup.*
+*.history
+novas.*

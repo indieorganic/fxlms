@@ -1,0 +1,20 @@
+{
+  "format": "REFERENCE_ONLY_FIR_V1",
+  "taps": 256,
+  "sample_rate": 24000,
+  "sample_q_fraction": 23,
+  "coefficient_fraction": 29,
+  "ramp_step_q16": 64,
+  "limiter_q23": 65536,
+  "guard_q23": 58982,
+  "input_gain": 1,
+  "operating_gain": "folded into coefficients",
+  "polarity": "embedded in signed coefficients; no extra inversion",
+  "rounding": "nearest ties to even after full dot product and Q16 ramp",
+  "external_command_delay_frames": 1,
+  "headroom_peak_fs": 0.0035,
+  "simulation_candidate_accepted": true,
+  "hardware_acoustically_accepted": false,
+  "source": "/data/fxlms/lab/results/2026-11-12_moved_reference_noise",
+  "coefficient_sha256": "7cf1717859503cf1ee8cbbcdc75c829fff0ff9ed6347d9d9ac98b865ce5f6b46"
+}

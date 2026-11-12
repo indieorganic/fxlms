@@ -1,0 +1,16 @@
+{
+  "checks": "model gates, coefficient hash, full RTL replay, boundary replay, lint and OOC setup/hold passed",
+  "source_sha256": {
+    "matlab/design_reference_only_fir.m": "5415ca99c09e57dfae87158de6e33909a2f7c959b929b1c6f832e76e1a107102",
+    "matlab/reference_only_fir_mex.c": "f53ee623ca660ee62781d1f762c9f91bc03ed72ac7675ac5c5ae0cd866ca30bf",
+    "matlab/compare_reference_only_baseline.m": "b78688dc68f23f740d0c3f2401e446e1857da2eeb0b35a5998d96366b4d3c239",
+    "kr260_dma/fpga/rtl/reference_only_fir_core.sv": "6c08eda6c1f672824f23023925c3b0b5e8ed7d6e0784651248f35ed54b1c646a",
+    "kr260_dma/fpga/rtl/reference_only_anc_stream.sv": "fe23ad2ab4e88f5315fb39511af89883779acb4c9b622d756e6baa23be3d4319",
+    "kr260_dma/fpga/sim/run_reference_only.sh": "31f4e2fa792784f5db90438976fbdc0bc4bbd88d1437295fa4a8c7060833d88a",
+    "kr260_dma/fpga/sim/generate_reference_only_tests.py": "86b63e71072d81d4ba9ddb9158a34e79f7bf9888c02d5dde90ddb762f0bf8526",
+    "kr260_dma/fpga/sim/synth_reference_only.tcl": "5fbc9ebc156ba29873c792cb3d7da4e68f7a993ffd09ed5cbb74059d5c41bfdf",
+    "kr260_dma/fpga/tb/tb_reference_only_fir.sv": "e08801c666ed915c347ba8368e31dff61b55a16204737a3e7c355fca1827ac79",
+    "kr260_dma/fpga/tb/tb_reference_only_replay.sv": "9428b3217e832607b1901bc2d8f0739c89ea20855dc9bbf85ad70312d4ef7fda"
+  },
+  "board_deployed": false
+}

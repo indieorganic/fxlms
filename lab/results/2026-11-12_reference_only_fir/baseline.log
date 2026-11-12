@@ -1,0 +1,10 @@
+Building with 'gcc'.
+MEX completed successfully.
+  1×2 struct array with fields:
+
+    window
+    fixed_fir_overall_db
+    fixed_fir_band_db
+    fxlms_overall_db
+    fxlms_band_db
+

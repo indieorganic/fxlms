@@ -1,0 +1,684 @@
+{
+  "selection": "Training first18 seconds fit, remaining training holdout score; shortest within0.15dB of best eligible; validation never used for tuning",
+  "optimization": "stationary regularized Toeplitz fit, full-band +4x band residual, output and coefficient penalties; training peak enforced by radial scaling, not exact constrained optimum",
+  "selected_index": 34,
+  "selected": {
+    "taps": 1050,
+    "effort": 0.001,
+    "ridge": 0.01,
+    "radial_scale": 1,
+    "eligible": true,
+    "metrics": {
+      "overall_db": 2.3788684925750996,
+      "band_db": 2.9018355878620095,
+      "outband_db": 2.2466445165547451,
+      "peak_dac": 0.0032840073054604072
+    }
+  },
+  "candidates": [
+    {
+      "taps": 128,
+      "effort": 0.001,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.99733226753337068,
+        "band_db": 1.49169557051438,
+        "outband_db": 0.87962239361005989,
+        "peak_dac": 0.0024049525985350038
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 0.001,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.96275520271029136,
+        "band_db": 1.4711795252916469,
+        "outband_db": 0.84216942699829511,
+        "peak_dac": 0.0022068779783123828
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 0.01,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.0477029210279425,
+        "band_db": 1.2771127429227345,
+        "outband_db": 1.0509184644105023,
+        "peak_dac": 0.0014254338465362695
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 0.01,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.0143083477173827,
+        "band_db": 1.2729791193783735,
+        "outband_db": 1.0058876792308773,
+        "peak_dac": 0.0013782768724272033
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 0.1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.0074828521623589,
+        "band_db": 0.96549147862404339,
+        "outband_db": 1.1224536220814965,
+        "peak_dac": 0.0007854428631208527
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 0.1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.98679127048225557,
+        "band_db": 0.96508570141852823,
+        "outband_db": 1.0912699004974638,
+        "peak_dac": 0.00077860816455224582
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.7178611660364469,
+        "band_db": 0.63810009562097036,
+        "outband_db": 0.81534609727759522,
+        "peak_dac": 0.00036946871274792131
+      }
+    },
+    {
+      "taps": 128,
+      "effort": 1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.70575549512046754,
+        "band_db": 0.63522792557078467,
+        "outband_db": 0.79808963869301719,
+        "peak_dac": 0.0003651040895605179
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.001,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.2993659911861843,
+        "band_db": 1.8193866491967314,
+        "outband_db": 1.1816304781643743,
+        "peak_dac": 0.0022946114299784836
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.001,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.2606091859166366,
+        "band_db": 1.8027702172290305,
+        "outband_db": 1.1358062845069823,
+        "peak_dac": 0.0020822259931114586
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.01,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.3326433223071097,
+        "band_db": 1.6917982698111591,
+        "outband_db": 1.2860067071356716,
+        "peak_dac": 0.0013423582180202354
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.01,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.2938277224676267,
+        "band_db": 1.6815926198627096,
+        "outband_db": 1.236314307799228,
+        "peak_dac": 0.00124064951640776
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.3197098663772231,
+        "band_db": 1.5671430432600504,
+        "outband_db": 1.3125659695600358,
+        "peak_dac": 0.00087195898403613626
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 0.1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.2923894813120755,
+        "band_db": 1.5624894659933952,
+        "outband_db": 1.2759454583753098,
+        "peak_dac": 0.00081838954151920869
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.97281591998037109,
+        "band_db": 1.1625278003755073,
+        "outband_db": 0.9762875186990233,
+        "peak_dac": 0.00042364101896833422
+      }
+    },
+    {
+      "taps": 256,
+      "effort": 1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 0.96215278024974982,
+        "band_db": 1.1617021132225747,
+        "outband_db": 0.96118633248356,
+        "peak_dac": 0.00041994203922925393
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.001,
+      "ridge": 0.0001,
+      "radial_scale": 0.89774289783061512,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.7616336308970029,
+        "band_db": 2.218158485057903,
+        "outband_db": 1.6153923264615742,
+        "peak_dac": 0.0035
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.001,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.7066908851557296,
+        "band_db": 2.2552443887195945,
+        "outband_db": 1.5457214432849906,
+        "peak_dac": 0.0026413461802222487
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.01,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.755196460630619,
+        "band_db": 2.3043319930685726,
+        "outband_db": 1.5875206500854111,
+        "peak_dac": 0.0032774791827783253
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.01,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.7096305361574813,
+        "band_db": 2.2378443953249256,
+        "outband_db": 1.5567268980478768,
+        "peak_dac": 0.0021880129258331289
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.7354750093763918,
+        "band_db": 2.1918035492401358,
+        "outband_db": 1.6095357316349919,
+        "peak_dac": 0.0019318370749002133
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 0.1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.7004508345905009,
+        "band_db": 2.1546563047469145,
+        "outband_db": 1.5777698659354202,
+        "peak_dac": 0.0017521990702240265
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.3259462640402733,
+        "band_db": 1.7851334484847263,
+        "outband_db": 1.2010307446033874,
+        "peak_dac": 0.0009339892000916972
+      }
+    },
+    {
+      "taps": 512,
+      "effort": 1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.3156679389657522,
+        "band_db": 1.7726432207375942,
+        "outband_db": 1.1918072842302065,
+        "peak_dac": 0.00091526678297567646
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.001,
+      "ridge": 0.0001,
+      "radial_scale": 0.53959885564310606,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.6781255870438951,
+        "band_db": 1.8670782200276257,
+        "outband_db": 1.623747262224859,
+        "peak_dac": 0.0035
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.001,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.0874291648936811,
+        "band_db": 2.7476066651655278,
+        "outband_db": 1.9140982353317137,
+        "peak_dac": 0.0031189871178628837
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.01,
+      "ridge": 0.0001,
+      "radial_scale": 0.81436499258147144,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.095205167180278,
+        "band_db": 2.5383465956784379,
+        "outband_db": 1.9711076358617743,
+        "peak_dac": 0.0035
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.01,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.0908996888081437,
+        "band_db": 2.7298550215378588,
+        "outband_db": 1.9258827784722286,
+        "peak_dac": 0.0025159132637442884
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.1173966126088968,
+        "band_db": 2.6928500802237614,
+        "outband_db": 1.9735870407508807,
+        "peak_dac": 0.0023259672541822837
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 0.1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.0811507339924482,
+        "band_db": 2.6390454280007809,
+        "outband_db": 1.9468432064351282,
+        "peak_dac": 0.001867749483848175
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.6161909539599273,
+        "band_db": 2.20094373619225,
+        "outband_db": 1.4717598142117825,
+        "peak_dac": 0.0010211766470867533
+      }
+    },
+    {
+      "taps": 750,
+      "effort": 1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.6044916023956144,
+        "band_db": 2.1850896545454828,
+        "outband_db": 1.4619626819326184,
+        "peak_dac": 0.000988634150428375
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.001,
+      "ridge": 0.0001,
+      "radial_scale": 0.445817583255249,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.6244001385363529,
+        "band_db": 1.6617172040068993,
+        "outband_db": 1.61874824069483,
+        "peak_dac": 0.0035
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.001,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.3788684925750996,
+        "band_db": 2.9018355878620095,
+        "outband_db": 2.2466445165547451,
+        "peak_dac": 0.0032840073054604072
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.01,
+      "ridge": 0.0001,
+      "radial_scale": 0.69634072134846869,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.21979434711333,
+        "band_db": 2.408489668309342,
+        "outband_db": 2.1720492248697219,
+        "peak_dac": 0.0035
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.01,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.3810572680491386,
+        "band_db": 2.8879110871435278,
+        "outband_db": 2.2558813797010413,
+        "peak_dac": 0.0029189637728653708
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.4028876427942465,
+        "band_db": 2.8492222497195114,
+        "outband_db": 2.2999695296269409,
+        "peak_dac": 0.0025542921733591878
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 0.1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 2.3627129221289911,
+        "band_db": 2.7962351866597772,
+        "outband_db": 2.267856915169161,
+        "peak_dac": 0.0021837207745279735
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 1,
+      "ridge": 0.0001,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.8274275187438793,
+        "band_db": 2.3414607122973741,
+        "outband_db": 1.7024955406110263,
+        "peak_dac": 0.0011300447210489497
+      }
+    },
+    {
+      "taps": 1050,
+      "effort": 1,
+      "ridge": 0.01,
+      "radial_scale": 1,
+      "eligible": true,
+      "metrics": {
+        "overall_db": 1.8143655584955045,
+        "band_db": 2.3242805527690842,
+        "outband_db": 1.6913715864269396,
+        "peak_dac": 0.0011003894862108106
+      }
+    }
+  ],
+  "validation": {
+    "overall_db": 0,
+    "band_db": -6.3414174200567307E-12,
+    "outband_db": 1.1456210302652295E-12,
+    "peak_dac": 0.0069855451583862305,
+    "stats": [
+      0,
+      0,
+      1,
+      59152,
+      6161,
+      3.175673292445E+13,
+      0
+    ]
+  },
+  "floating_no_feedback": {
+    "overall_db": 2.0695643168731879,
+    "band_db": 2.4755216170377117,
+    "outband_db": 2.0040537921735964,
+    "peak_dac": 0.0030823578628076565
+  },
+  "quantized_no_feedback": {
+    "overall_db": 2.0695652723021589,
+    "band_db": 2.4755238254441729,
+    "outband_db": 2.0040543361983265,
+    "peak_dac": 0.0030823945999145508
+  },
+  "sensitivity": [
+    {
+      "overall_db": 0,
+      "band_db": 3.5545110417146885E-12,
+      "outband_db": 3.863095831011609E-12,
+      "peak_dac": 0.0069855451583862305,
+      "name": "measured_repeat",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": -8.4021852160828543E-12,
+      "outband_db": 4.8216373327663024E-13,
+      "peak_dac": 0.0069855451583862305,
+      "name": "measured_half_probe",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": -6.4455647864445622E-12,
+      "outband_db": 3.0723473084382294E-12,
+      "peak_dac": 0.0069855451583862305,
+      "name": "gain_minus10pct",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": -2.416604631182874E-12,
+      "outband_db": 3.895882964874406E-12,
+      "peak_dac": 0.0069855451583862305,
+      "name": "gain_plus10pct",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": -9.6432746655334064E-13,
+      "outband_db": 1.9151543485746168E-12,
+      "peak_dac": 0.0069855451583862305,
+      "name": "delay_plus1",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": -1.4956719006242771E-12,
+      "outband_db": -5.5593478446814796E-12,
+      "peak_dac": 0.0069855451583862305,
+      "name": "delay_minus1",
+      "stats": [
+        0,
+        0,
+        1,
+        59152,
+        6161,
+        3.175673292445E+13,
+        0
+      ]
+    },
+    {
+      "overall_db": 0,
+      "band_db": 5.618171820137634E-12,
+      "outband_db": -2.7483332796769114E-13,
+      "peak_dac": 0.0070165395736694336,
+      "name": "feedback_times2",
+      "stats": [
+        0,
+        0,
+        1,
+        59086,
+        2895,
+        3.1721524744602E+13,
+        0
+      ]
+    }
+  ],
+  "feedback_l1_sufficient_bound": 14.607526057879193,
+  "checks": "half-LSB ties; native MATLAB4096 integer replay; zero plant identity; one-frame DAC schedule; exact closed-loop reference-only replay",
+  "limitations": "Measured reference feedback is weak/unreliable; sensitivity is not a robust stability certificate. Simulation acceptance does not authorize deployment."
+}

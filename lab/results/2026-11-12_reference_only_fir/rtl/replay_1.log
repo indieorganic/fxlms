@@ -1,0 +1,514 @@
+xrun(64): 24.03-s001: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.03-s001: Started on Nov 12, 2026 at 18:12:29 CST
+xrun
+	-64bit
+	-sv
+	-top tb_reference_only_replay
+	+define+REFERENCE_TAPS=1
+	/data/fxlms/kr260_dma/fpga/rtl/reference_only_fir_core.sv
+	/data/fxlms/kr260_dma/fpga/rtl/reference_only_anc_stream.sv
+	/data/fxlms/kr260_dma/fpga/tb/tb_reference_only_replay.sv
+	+coefs=/data/fxlms/lab/results/2026-11-12_reference_only_fir/one_tap.hex
+	+fraction=0
+	+replay=/data/fxlms/lab/results/2026-11-12_reference_only_fir/one_tap_replay.txt
+	+errors=/data/fxlms/lab/results/2026-11-12_reference_only_fir/analysis_error.txt
+	+max_samples=4096
+	-l replay_1.log
+
+   User defined plus("+") options:
+	+coefs=/data/fxlms/lab/results/2026-11-12_reference_only_fir/one_tap.hex
+	+fraction=0
+	+replay=/data/fxlms/lab/results/2026-11-12_reference_only_fir/one_tap_replay.txt
+	+errors=/data/fxlms/lab/results/2026-11-12_reference_only_fir/analysis_error.txt
+	+max_samples=4096
+
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmvlog: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+file: /data/fxlms/kr260_dma/fpga/tb/tb_reference_only_replay.sv
+	module worklib.tb_reference_only_replay:sv
+		errors: 0, warnings: 0
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 15
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xrun: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+DEFINE std       ./STD
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmelab: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_reference_only_replay
+		Caching library 'worklib' ....... Done
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+DEFINE std       ./STD
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmvlog_cg: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+		worklib.reference_only_fir_core:sv <0x1d7f3946>
+			streams:  48, words: 31423
+		worklib.tb_reference_only_replay:sv <0x4c99bf81>
+			streams:  35, words: 28781
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 7       3
+		Registers:             193      87
+		Scalar wires:           78       -
+		Vectored wires:         57       -
+		Always blocks:          13       5
+		Initial blocks:         22      20
+		Cont. assignments:      21       8
+		Pseudo assignments:     63       -
+		Assertions:              3       1
+		Process Clocks:         12       3
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_reference_only_replay:sv
+DEFINE std       ./STD
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,1): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/STD' (cds.lib command ignored).
+DEFINE synopsys  ./SYNOPSYS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,2): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/SYNOPSYS' (cds.lib command ignored).
+DEFINE ieee      ./IEEE
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,3): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/IEEE' (cds.lib command ignored).
+DEFINE ambit     ./AMBIT
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,4): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/AMBIT' (cds.lib command ignored).
+DEFINE vital_memory ./VITAL_MEMORY
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,5): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/VITAL_MEMORY' (cds.lib command ignored).
+DEFINE ncutils ./NCUTILS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,6): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCUTILS' (cds.lib command ignored).
+DEFINE ncinternal ./NCINTERNAL
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,7): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCINTERNAL' (cds.lib command ignored).
+DEFINE ncmodels ./NCMODELS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,8): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/NCMODELS' (cds.lib command ignored).
+DEFINE xmutils ./XMUTILS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,9): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMUTILS' (cds.lib command ignored).
+DEFINE xminternal ./XMINTERNAL
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,10): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMINTERNAL' (cds.lib command ignored).
+DEFINE xmmodels ./XMMODELS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,11): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/XMMODELS' (cds.lib command ignored).
+DEFINE cds_assertions ./CDS_ASSERTIONS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,12): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_ASSERTIONS' (cds.lib command ignored).
+DEFINE cds_inhconn ./CDS_INHCONN
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,13): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_INHCONN' (cds.lib command ignored).
+DEFINE cds_spicelib ./CDS_SPICELIB
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,14): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_SPICELIB' (cds.lib command ignored).
+DEFINE cds_amsfunctions ./CDS_AMSFUNCTIONS
+|
+xmsim: *W,DLCPTH (/data/tools/Cadence/xcelium2403/tools/inca/files/cdsvhdl.lib,15): cds.lib Invalid path '/data/tools/Cadence/xcelium2403/tools/inca/files/CDS_AMSFUNCTIONS' (cds.lib command ignored).
+Loading snapshot worklib.tb_reference_only_replay:sv .................... Done
+*Verdi* Loading libsscore_xcelium171.so
+xcelium> source /data/tools/Cadence/xcelium2403/tools/xcelium/files/xmsimrc
+xcelium> run
+REFERENCE_ONLY_REPLAY_PASS taps=1 samples=4096 cycles=22 error_streams=zero,recorded,noise_and_rails
+Simulation complete via $finish(1) at time 983110 NS + 0
+/data/fxlms/kr260_dma/fpga/tb/tb_reference_only_replay.sv:52     $display("REFERENCE_ONLY_REPLAY_PASS taps=%0d samples=%0d cycles=%0d error_streams=zero,recorded,noise_and_rails",TAPS,n,2*TAPS+20);$finish;
+xcelium> exit
+TOOL:	xrun(64)	24.03-s001: Exiting on Nov 12, 2026 at 18:12:30 CST  (total: 00:00:01)

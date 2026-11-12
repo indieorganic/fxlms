@@ -3,6 +3,10 @@
 Proposal, 2026-11-12. No RTL, board configuration or controller coefficients are
 changed by this document.
 
+The subsequent [model and RTL implementation](reference_only_fir_implementation.md)
+provides the offline fitter, reference-only core, analysis wrapper and replay
+tests. Its implementation status is separate from this original proposal.
+
 Use a fixed causal FIR to convert reference-microphone samples directly into
 speaker commands. Compute its coefficients offline from measured acoustic data.
 During operation, the error microphone records performance only; it does not

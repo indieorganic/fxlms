@@ -1,0 +1,25 @@
+{
+  "scope": "Simulation only; identical validation raw inputs, measured plant and score windows. Fixed FIR pretrained offline; FxLMS begins with zero adaptive weights. FxLMS gains0.5/0.5,-1/128 and mu280/Q23; fixed FIR uses exported raw-to-DAC coefficients.",
+  "rows": [
+    {
+      "window": "seconds2_to24",
+      "fixed_fir_overall_db": 1.0720740406045319,
+      "fixed_fir_band_db": 1.3892636833118888,
+      "fxlms_overall_db": -0.017436968692562945,
+      "fxlms_band_db": -0.077397601521597081
+    },
+    {
+      "window": "final6seconds_minus24samples",
+      "fixed_fir_overall_db": 1.2058908850651187,
+      "fixed_fir_band_db": 1.4599523704754298,
+      "fxlms_overall_db": -0.026702158882752909,
+      "fxlms_band_db": -0.1253821385190487
+    }
+  ],
+  "fxlms_peak_dac": 0.00022995471954345703,
+  "fxlms_stats": [
+    0,
+    0,
+    0
+  ]
+}
