@@ -1,0 +1,10 @@
+Building with 'gcc'.
+MEX completed successfully.
+MATLAB_Q23_REPLAY_PASS samples=4096 nonzero=4083
+{Requested 143976x143976 (154.4GB) array exceeds maximum array size preference
+(125.5GB) and might cause MATLAB to become unresponsive.
+
+Error in run_wave_comparison (line 18)
+r=struct('wave',name,'transactions',N,'matlab_mex_replay_mismatches',nnz(yrep~=A(:,4)),'native_matlab_prefix_samples',native.samples,'native_matlab_prefix_mismatches',native.mismatches,'fpga_overall_reduction_db',reduction(I.d0,I.e_hw),'matlab_overall_reduction_db',reduction(I.d0,esim),'fpga_band180_1000_reduction_db',reduction(db,eb),'matlab_band180_1000_reduction_db',reduction(db,sb),'closed_loop_error_prediction_snr_db',10*log10(var(I.e_hw(ii))/var(I.e_hw(ii)-esim(ii))),'conditional_plant_prediction_snr_db',10*log10(var(I.e_hw(ii))/var(I.e_hw(ii)-econditional(ii))),'fpga_dac_peak',max(abs(I.u_hw)),'model_dac_peak',max(abs(usim)),'model_limiter_samples',stats(1),'model_adc_clip_samples',stats(2),'model_external_guard_trip',logical(stats(3)),'alignment',al,'score','final6 seconds of adaptation excluding last24 samples; RMS removes DC','model','Integer existing FxLMS plus floating measured S/F, one-frame output schedule, Q16 input gains0.5; S/F frozen from prior calibration','limits','Independent ambient noise between matched recordings; provisional feedback model; no tuning on ANC-on error. Exact replay is not an independent acoustic prediction.');
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+} 

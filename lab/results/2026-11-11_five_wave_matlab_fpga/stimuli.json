@@ -1,0 +1,52 @@
+[
+  {
+    "name": "airplaneinterior",
+    "source": "wave/airplaneinterior.wav",
+    "source_sha256": "4de72a49d1ea4067a3945ee9d8195a7991865a7f77c5993af36678a35c72fa52",
+    "source_rate": 44100,
+    "source_seconds": 59.791383219954646,
+    "mono_peak_scale": 0.210388585432139,
+    "host_peak_fs": 0.02,
+    "stimulus_sha256": "84ebf100e2a779563654504dedab9fd9a6100a573da193a469b1c50a76f23a6d"
+  },
+  {
+    "name": "citynoise",
+    "source": "wave/citynoise.wav",
+    "source_sha256": "88ad301539f2c182eaf17639b3e60c8ec19b53d891dd5b813cff3c2f09a12960",
+    "source_rate": 44100,
+    "source_seconds": 4.733333333333333,
+    "mono_peak_scale": 0.13586900707875024,
+    "host_peak_fs": 0.02,
+    "stimulus_sha256": "98103e6b56c3d60bdfe6b9766dd40c8e7a7d10cf17391d41903e3c4d7c8dfadc"
+  },
+  {
+    "name": "citypark",
+    "source": "wave/citypark.wav",
+    "source_sha256": "106143f51f1852c9948a8775dcaa7d26da8abe3bf99b01adef04b056140b8769",
+    "source_rate": 44100,
+    "source_seconds": 16.671927437641724,
+    "mono_peak_scale": 0.1666462332798033,
+    "host_peak_fs": 0.02,
+    "stimulus_sha256": "b583d46930e2c33bf5c038afcd362476a28fe690822e3c8bd8f7cbca339528b2"
+  },
+  {
+    "name": "factoryfan",
+    "source": "wave/factoryfan.wav",
+    "source_sha256": "71092454a8be843c80a28cc1709f06656eb9d1de22596f2e554d85405ef133bd",
+    "source_rate": 44100,
+    "source_seconds": 15.023310657596372,
+    "mono_peak_scale": 0.0336583448354505,
+    "host_peak_fs": 0.02,
+    "stimulus_sha256": "54d145273a3d1d3a0f9b6eb7a6f4329d05de4ac7637da7249869c402036c3f2e"
+  },
+  {
+    "name": "synthetic_noise_mono_24khz_24bit",
+    "source": "wave/synthetic_noise_mono_24khz_24bit.wav",
+    "source_sha256": "9599a16ccdb7c6a9bc8ba4ee978b07eaffe784b8f5ba78639f38f30f9012bf6f",
+    "source_rate": 24000,
+    "source_seconds": 0.5,
+    "mono_peak_scale": 0.027084708768413835,
+    "host_peak_fs": 0.02,
+    "stimulus_sha256": "7b7aea359c371950661af05fef5cafeacb3e25981ffe4c0bdb56814051af86f6"
+  }
+]

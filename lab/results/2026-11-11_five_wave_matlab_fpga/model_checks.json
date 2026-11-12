@@ -1,0 +1,7 @@
+{
+  "samples": 8192,
+  "zero_plant_integer_replay_identity": true,
+  "zero_output_identity": true,
+  "one_frame_output_schedule": true,
+  "secondary_and_feedback_convolution_match_matlab_filter": true
+}

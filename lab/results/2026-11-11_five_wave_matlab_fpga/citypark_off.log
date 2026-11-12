@@ -1,0 +1,4 @@
+output_gain_requested_q23=0 output_gain_interpreted_q23=0
+recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine3_trace3_test/five_wave_test/citypark_off_left.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/five_wave_test/citypark_off_right.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/five_wave_test/citypark_off_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 0, "max_ref_peak_q23": 133774, "exit_code": 0, "elapsed_seconds": 30.4385531730004}

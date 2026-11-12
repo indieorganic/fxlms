@@ -1,0 +1,5 @@
+!*.log
+!*_trace.bin
+!*_markers.bin
+*.mex*
+__pycache__/

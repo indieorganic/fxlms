@@ -1,0 +1,36 @@
+{
+  "frames": 720000,
+  "transactions": 576009,
+  "first_frame": 0,
+  "last_frame": 719999,
+  "latency_cycles_min": 1052,
+  "latency_cycles_max": 1052,
+  "raw_pair_match_count_by_frame_offset": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 576009,
+    "0": 0,
+    "1": 0
+  },
+  "nonzero_core_outputs": 575992,
+  "max_abs_dac_q23": 4068,
+  "steady_dac_alignment": {
+    "frames": 576001,
+    "mismatches": 0,
+    "maximum_error_q23": 0,
+    "excludes_anc_edge_frames": 4,
+    "scope": "fixed gain/limiter only; not transient mute/ramp verification"
+  }
+}
+{
+  "reference_only_alignment": true,
+  "pre_lag_samples": -29.691652033866617,
+  "post_lag_samples": -29.66729154074041,
+  "relative_drift_ppm": 0.038302662148123036,
+  "pre_reference_correlation": 0.9666794551460245,
+  "post_reference_correlation": 0.9698359739944554,
+  "usable": true,
+  "interpolation": "linear; frequency and phase uncertainty remains, especially where reference SNR is low",
+  "first_raw_frame": 72002,
+  "transactions": 576009
+}

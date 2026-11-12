@@ -1,0 +1,8 @@
+{
+  "samples": 4096,
+  "mismatches": 0,
+  "first_mismatch": 0,
+  "nonzero_outputs": 3974,
+  "arithmetic": "Q1.23 per-product saturation and arithmetic right shifts; int64 accumulators",
+  "scope": "existing fixed-step FxLMS core; no output stage or controller scheduling model"
+}

@@ -1,0 +1,33 @@
+{
+  "wave": "factoryfan",
+  "transactions": 576009,
+  "matlab_mex_replay_mismatches": 0,
+  "native_matlab_prefix_samples": 4096,
+  "native_matlab_prefix_mismatches": 0,
+  "fpga_overall_reduction_db": -0.15395159859790525,
+  "matlab_overall_reduction_db": 0.0999697395783407,
+  "fpga_band180_1000_reduction_db": -0.017964936482655309,
+  "matlab_band180_1000_reduction_db": 0.060574925634719612,
+  "closed_loop_error_prediction_snr_db": 1.4378680365055345,
+  "conditional_plant_prediction_snr_db": 1.4678647135284137,
+  "fpga_dac_peak": 0.00012624263763427734,
+  "model_dac_peak": 0.00012576580047607422,
+  "model_limiter_samples": 0,
+  "model_adc_clip_samples": 0,
+  "model_external_guard_trip": false,
+  "alignment": {
+    "reference_only_alignment": true,
+    "pre_lag_samples": 85.431969082769328,
+    "post_lag_samples": 85.252598097413383,
+    "relative_drift_ppm": -0.28202985118859253,
+    "pre_reference_correlation": 0.85872011134231785,
+    "post_reference_correlation": 0.85705171222418408,
+    "usable": true,
+    "interpolation": "linear; frequency and phase uncertainty remains, especially where reference SNR is low",
+    "first_raw_frame": 72002,
+    "transactions": 576009
+  },
+  "score": "final6 seconds of adaptation excluding last24 samples; RMS removes DC",
+  "model": "Integer existing FxLMS plus floating measured S/F, one-frame output schedule, Q16 input gains0.5; S/F frozen from prior calibration",
+  "limits": "Independent ambient noise between matched recordings; provisional feedback model; no tuning on ANC-on error. Exact replay is not an independent acoustic prediction."
+}

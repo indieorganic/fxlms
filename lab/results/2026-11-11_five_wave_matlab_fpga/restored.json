@@ -1,0 +1,9 @@
+{
+  "app": "kr260_axil_dma_engine3",
+  "sha256": "ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab",
+  "controls": {
+    "8": 0,
+    "16": 0,
+    "20": 1
+  }
+}

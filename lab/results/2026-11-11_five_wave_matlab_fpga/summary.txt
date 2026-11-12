@@ -1,0 +1,110 @@
+Five source WAVs: FxLMS FPGA versus MATLAB — capture started2026-11-11,
+analysis completed2026-11-12 after an assistant-server interruption.
+
+Completed all five ANC-off/on pairs. Ten valid30-second synchronized captures,
+zero clipping, guard trips, live faults or transport failures. No capture was
+repeated after the interruption; the capture process had completed and muted
+output. Original production image subsequently restored and verified.
+
+Error-microphone reduction, final6 seconds of24-second adaptation (dB):
+Source          FPGA overall  MATLAB overall   FPGA180–1000  MATLAB180–1000
+Airplane             -0.089         0.009          0.121           0.040
+City noise           -0.343        -0.039         -0.337          -0.090
+City park              N/A           N/A            N/A             N/A
+Factory fan          -0.154         0.100         -0.018           0.061
+Synthetic             4.709         4.924          6.610           6.910
+Positive means reduction; negative means growth. These are single matched pairs,
+not confidence intervals. Changes near0dB are not evidence of useful cancellation.
+The synthetic source is a repeated deterministic0.5-second mixture, so its
+cancellation does not establish general broadband ANC performance.
+
+City park: controller replay passed, but reference alignment correlations were
+only0.168/0.140 before/after ANC. The estimated relative timing drift was implausible
+(-957ppm), and timing alignment was rejected rather than applied. Additional
+ANC-off-only checks of both microphones and several bands did not establish a
+reliable repeatable waveform. No measured matched attenuation or waveform
+prediction score is accepted for this source. The standalone MATLAB prediction
+on its unaligned OFF recording was -0.020dB overall/-0.030dB in band; it is not
+an accepted FPGA/model comparison. The file remains in all replay checks.
+
+Exact controller comparison
+All2,880,045 ANC-on FxLMS transactions (576009 for each source) matched MATLAB's
+integer MEX replay with ZERO output mismatches. Native MATLAB int64 arithmetic
+independently matched the first4096 outputs of each file (20480 total).
+The MEX uses the existing1050-control/750-SHAT Q1.23 core, fixed mu280,
+per-product floor shifts/saturation and coefficient saturation. Replay uses
+recorded exact core inputs/error and the exact loaded SHAT. This validates
+controller arithmetic; it is not an independent acoustic prediction.
+The previously verified RTL replay implementation is unchanged; RTL replay was
+not repeated for these five datasets. Prior hardware/RTL replay evidence is in
+2026-11-11_three_signal_replay (commit a03badb).
+
+Independent closed-loop MATLAB prediction
+The OFF recording supplies primary reference and disturbance. S/F are frozen
+from2026-11-11_secondary_delay_validation/measured_paths.mat (1024 taps).
+The physical accepted-DAC-to-error FIR includes its24-sample impulse peak.
+A separate one-audio-frame controller-output schedule follows the measured FXD2
+transaction/frame alignment. Controller arithmetic is Q1.23; acoustic plant
+convolution is floating point. Input gain0.5, output gain-65536/Q23 and limiter
+65536/Q23 match the board. Neither step size nor plant coefficients were fitted
+to ANC-on error. Feedback identification remains provisional and weak.
+
+Baseline-to-ANC alignment uses reference data ONLY in the pre/post ANC-off
+windows (0.8–2.7s and27.3–29.2s), with sub-sample interpolation and linear clock
+correction. Reference correlations pre/post:
+Airplane0.874/0.839; city noise0.784/0.727; fan0.859/0.857;
+synthetic0.967/0.970. City park failed as described above.
+
+The independent simulations produce their own DAC output and error trajectory.
+A separate conditional check uses actual recorded DAC commands with frozen S;
+these conditional waveform prediction SNRs are only0.93/-0.01/1.47/3.51dB for
+plane/city noise/fan/synthetic. Independent ambient noise and path/model errors
+limit precise waveform prediction even when reduction magnitudes agree.
+All predicted runs completed without modeled clipping, limiting or DAC guard
+trips. MATLAB model checks independently verified zero-output identity, zero-
+plant integer replay identity, one-frame output scheduling, and S/F convolution
+against MATLAB filter(). This is not a full analog/converter/guard timing model.
+
+Measurement conditions
+Board192.168.2.226, diagnostic FXD2 app kr260_axil_dma_trace3.
+Bitstream8dc3cf3896234f6216efc8b7c39b42d1bc3808eb1afa5b59699c704dcf310def.
+Selftest, clock and raw capture checks passed on loading; unchanged image/tool
+from the prior hardware-verified experiment. Input gains0.5/0.5.
+Host master50%, monitored every0.5seconds during every capture; all checks passed.
+Sources downmixed to mono, resampled to48kHz, peak-normalized to0.02FS, and
+extended to40seconds by repetition when short. The airplane source uses its
+first40seconds. This preserves the source waveform apart from resampling,
+normalization and a100ms startup fade; the files in ./wave are unchanged.
+A30-second recording begins about1second after host playback opens. This is a
+fixed-level comparison, not individually optimized gain/volume settings.
+OFF uses output gain0; ON uses-0.0078125. Each run starts fresh and contains
+3s baseline +24s core activity +3s baseline. Limiter65536; external DAC guard58982.
+Loaded SHAT is the retained error_repeat calibration, copied as capture_shat.hex.
+Recordings preserve raw reference/error/DAC and exact core transactions.
+
+Limits
+One pair per file; ambient variability and interpolation affect small RMS
+changes. The numeric reductions use aligned baseline data and remove DC. Band
+metrics use a third-order zero-phase Butterworth180–1000Hz filter. Sub-dB
+changes should not be over-interpreted. City-park playback is much weaker in
+RMS at equal peak normalization, so its ambient-noise-limited comparison is not
+accepted. No claim of improved real-noise broadband ANC is supported here.
+
+Final state
+Production kr260_axil_dma_engine3 restored, hash
+ ee7b38cb54c322aff4e1156fd73ef4ef3b3e4e325c66832461120d9c26c771ab.
+Selftest, clock and raw capture passed after restore; enable0, gain0, mute1.
+Host playback stopped, master50%. No commit performed.
+
+Files
+report.json/comparison.csv/comparison.png: combined results.
+Each *_analysis/: inputs, transactions, alignment, comparison.json, simulation.mat,
+native MATLAB prefix report and comparison.png.
+run_wave_comparison.m: full replay plus independent closed-loop simulation.
+matlab/fxlms_wave_mex.c: integer core and measured-plant simulation accelerator;
+compiled by MATLAB locally. check_model.m/model_checks.json: semantic checks.
+capture_waves.py: original acquisition; prepare_comparison.py: alignment/export;
+finalize.py: result aggregation. capture JSON/logs/WAVs/trace binaries and source
+hashes retained. Authoritative successful MATLAB logs: matlab_first_two.log and
+matlab_remaining.log. The earlier per-airplane log records a fixed reporting
+vector-orientation error; it is not a failed hardware capture.

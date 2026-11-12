@@ -1,0 +1,14 @@
+{
+  "base_commit": "a03badb23a3a8cf9024a4296b8f3ba50d7813a4c",
+  "hashes": {
+    "lab/results/2026-11-11_five_wave_matlab_fpga/capture_shat.hex": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab",
+    "matlab/fxlms_wave_mex.c": "b6af54b417930c9a1cf14054c62b88bf641f0a7951094ef0ae932ceb18161a32",
+    "lab/results/2026-11-11_five_wave_matlab_fpga/run_wave_comparison.m": "f17019104ffa2ca82133ed8239b883306f27ae3fa035bc32e28886a82fe98830",
+    "lab/results/2026-11-11_five_wave_matlab_fpga/prepare_comparison.py": "13d26b226379aa93f31d3a3840f2863cbf4be1df3903ac7dfce6250d7ef45f6c",
+    "lab/results/2026-11-11_five_wave_matlab_fpga/capture_waves.py": "4cb824cafa9b1707bde287f2732c92654992cec1a78d08e3c17141785ce2c13a",
+    "lab/results/2026-11-11_five_wave_matlab_fpga/check_model.m": "d766cb4d721eaf2a2af469fce4b57d62653bada3e50e2d2ada287281629bcb97",
+    "lab/results/2026-11-11_five_wave_matlab_fpga/report.json": "521c6d4c8aa89972ea445ed1aa294f28bd46cc3de2c6e17c68d8c41a9b3ee736"
+  },
+  "secondary_path_source": "lab/results/2026-11-11_secondary_delay_validation/measured_paths.mat",
+  "secondary_path_sha256": "4198f53e8402a5cf8d1a221f9c98ddaf72430f3d5fa10b88fa0748e5d68ae788"
+}
