@@ -1,0 +1,4 @@
+!*.log
+!*_markers.bin
+!*_trace.bin
+*.mexa64

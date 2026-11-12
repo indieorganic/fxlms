@@ -1,0 +1,10 @@
+MEASURE delay_error
+{"left": {"peak": 0.001953125, "rms": 0.0011286201933810895}, "right": {"peak": 0.3700767755508423, "rms": 0.024835016725479178}}
+MEASURE delay_error_repeat
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.3752269744873047, "rms": 0.024667176049504542}}
+MEASURE delay_error_half
+{"left": {"peak": 0.0009765625, "rms": 0.0005643090470761016}, "right": {"peak": 0.3741995096206665, "rms": 0.012680351112614957}}
+MEASURE delay_reference
+{"left": {"peak": 0.001953125, "rms": 0.0011286201933810895}, "right": {"peak": 0.031164050102233887, "rms": 0.009637955663834432}}
+MEASURE delay_reference_repeat
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.039011478424072266, "rms": 0.009667968581575731}}

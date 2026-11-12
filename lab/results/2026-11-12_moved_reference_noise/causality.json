@@ -1,0 +1,115 @@
+{
+  "sample_rate": 24000,
+  "cross_correlation_peak_lag_samples": 20,
+  "peak_normalized_correlation": 0.22031177726620835,
+  "secondary_impulse_peak_plus_schedule_samples": 25,
+  "lag_interpretation": "positive peak means error follows reference; correlation peak is not a pure propagation delay or causality proof",
+  "prediction_taps": 1050,
+  "held_out_prediction": [
+    {
+      "reference_delay_samples": -48,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 3.394305784718594,
+        "band180_1000_db": 2.7633089604338257
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": -24,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 3.384233309919285,
+        "band180_1000_db": 2.7661524884342774
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 0,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 3.338121981271671,
+        "band180_1000_db": 2.742828781580491
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 12,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 3.3389952233173603,
+        "band180_1000_db": 2.727830392666355
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 24,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 2.4737929340180083,
+        "band180_1000_db": 2.2241823388310724
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 25,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 2.46738582443027,
+        "band180_1000_db": 2.1920609727554248
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 36,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 1.536525382824846,
+        "band180_1000_db": 1.7372138852772578
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 48,
+      "ridge": 0.0001,
+      "validation_prediction_reduction": {
+        "overall_db": 1.3525884125764762,
+        "band180_1000_db": 1.2349907454716926
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    },
+    {
+      "reference_delay_samples": 96,
+      "ridge": 0.001,
+      "validation_prediction_reduction": {
+        "overall_db": 0.9028040843297335,
+        "band180_1000_db": 0.572187628050666
+      },
+      "note": "negative delay allows future reference and is noncausal"
+    }
+  ],
+  "coherence": {
+    "100_5000": {
+      "error_power_weighted_coherence": 0.6465666217763733,
+      "optimistic_noncausal_linear_reduction_db": 4.516924381517919
+    },
+    "180_1000": {
+      "error_power_weighted_coherence": 0.5435660155176741,
+      "optimistic_noncausal_linear_reduction_db": 3.406220269977564
+    }
+  },
+  "plant_aware_controller": {
+    "ridge": 0.0001,
+    "linear_validation": {
+      "overall_db": 2.2819962816033703,
+      "band180_1000_db": 2.069221861821697
+    },
+    "bounded_validation": {
+      "overall_db": 2.2819962816033703,
+      "band180_1000_db": 2.069221861821697
+    },
+    "unconstrained_peak_dac": 0.006957462001716511,
+    "limited_fraction": 0.0,
+    "assumptions": "fixed1050-tap causal FIR, measured secondary path plus one-frame schedule, no speaker-to-reference feedback; fitted on training only; model feasibility estimate, not guaranteed acoustic bound"
+  }
+}

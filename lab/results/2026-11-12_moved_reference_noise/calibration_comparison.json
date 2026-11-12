@@ -1,0 +1,6 @@
+{
+  "previous_secondary_model": "lab/results/2026-11-11_secondary_delay_validation/measured_paths.mat",
+  "current_secondary_relative_l2_change": 0.0411276345461125,
+  "current_calibration_shat_sha256": "e8b903c351ec46f2d4743277bb70826f9876a513e60629f0cdf341108a46833d",
+  "previous_capture_shat_sha256": "aae5eb70d1e6c20841ede3ae4a1fc61712aab7d53e713b4268b62aeada5f55ab"
+}

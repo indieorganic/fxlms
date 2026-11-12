@@ -1,0 +1,174 @@
+{
+  "train": {
+    "off": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 0,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.04065907001495361,
+        "right": 0.35955822467803955,
+        "dac": 0.0
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 170536,
+        "exit_code": 0,
+        "elapsed_seconds": 30.435020727993106
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576010",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584432",
+        "output_gain_q23": "0",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "anc_first_frame": "72002",
+        "anc_last_frame": "648011"
+      }
+    },
+    "on": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": -65536,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.0353318452835083,
+        "right": 0.3656991720199585,
+        "dac": 0.00011873245239257812
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 996,
+        "max_ref_peak_q23": 148192,
+        "exit_code": 0,
+        "elapsed_seconds": 30.447464332013624
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576009",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584432",
+        "output_gain_q23": "-65536",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "anc_first_frame": "72002",
+        "anc_last_frame": "648010"
+      }
+    }
+  },
+  "validation": {
+    "off": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 0,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.03777790069580078,
+        "right": 0.3672199249267578,
+        "dac": 0.0
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 158452,
+        "exit_code": 0,
+        "elapsed_seconds": 30.438967807000154
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576010",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584432",
+        "output_gain_q23": "0",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "648012"
+      }
+    },
+    "on": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": -65536,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.04035687446594238,
+        "right": 0.3889946937561035,
+        "dac": 0.0001138448715209961
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 955,
+        "max_ref_peak_q23": 169269,
+        "exit_code": 0,
+        "elapsed_seconds": 30.43968362499436
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576010",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "46584432",
+        "output_gain_q23": "-65536",
+        "ref_gain_q16": "32768",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "anc_first_frame": "72002",
+        "anc_last_frame": "648011"
+      }
+    }
+  }
+}

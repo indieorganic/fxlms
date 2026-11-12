@@ -1,0 +1,182 @@
+{
+  "delay_error": {
+    "gain": 131072,
+    "stats": {
+      "left": {
+        "peak": 0.001953125,
+        "rms": 0.0011286201933810895
+      },
+      "right": {
+        "peak": 0.3700767755508423,
+        "rms": 0.024835016725479178
+      }
+    },
+    "markers": {
+      "capture_layout": "FXD2_DAC_COMMAND_ERROR_V1",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "0",
+      "requested_frames": "624000",
+      "completed_frames": "624000",
+      "on_count": "0",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584432",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "identified_path": "error",
+      "sample_rate": "24000",
+      "frames": "624000",
+      "id_completed": "480008",
+      "dac_peak_q23": "16384"
+    }
+  },
+  "delay_error_repeat": {
+    "gain": 131072,
+    "stats": {
+      "left": {
+        "peak": 0.001953125,
+        "rms": 0.00112861797219199
+      },
+      "right": {
+        "peak": 0.3752269744873047,
+        "rms": 0.024667176049504542
+      }
+    },
+    "markers": {
+      "capture_layout": "FXD2_DAC_COMMAND_ERROR_V1",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "0",
+      "requested_frames": "624000",
+      "completed_frames": "624000",
+      "on_count": "0",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584432",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "identified_path": "error",
+      "sample_rate": "24000",
+      "frames": "624000",
+      "id_completed": "480009",
+      "dac_peak_q23": "16384"
+    }
+  },
+  "delay_error_half": {
+    "gain": 65536,
+    "stats": {
+      "left": {
+        "peak": 0.0009765625,
+        "rms": 0.0005643090470761016
+      },
+      "right": {
+        "peak": 0.3741995096206665,
+        "rms": 0.012680351112614957
+      }
+    },
+    "markers": {
+      "capture_layout": "FXD2_DAC_COMMAND_ERROR_V1",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "0",
+      "requested_frames": "624000",
+      "completed_frames": "624000",
+      "on_count": "0",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584432",
+      "output_gain_q23": "65536",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "identified_path": "error",
+      "sample_rate": "24000",
+      "frames": "624000",
+      "id_completed": "480008",
+      "dac_peak_q23": "8192"
+    }
+  },
+  "delay_reference": {
+    "gain": 131072,
+    "stats": {
+      "left": {
+        "peak": 0.001953125,
+        "rms": 0.0011286201933810895
+      },
+      "right": {
+        "peak": 0.031164050102233887,
+        "rms": 0.009637955663834432
+      }
+    },
+    "markers": {
+      "capture_layout": "FXD2_DAC_COMMAND_REFERENCE_V1",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "0",
+      "requested_frames": "624000",
+      "completed_frames": "624000",
+      "on_count": "0",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584432",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "identified_path": "reference",
+      "sample_rate": "24000",
+      "frames": "624000",
+      "id_completed": "480008",
+      "dac_peak_q23": "16384"
+    }
+  },
+  "delay_reference_repeat": {
+    "gain": 131072,
+    "stats": {
+      "left": {
+        "peak": 0.001953125,
+        "rms": 0.00112861797219199
+      },
+      "right": {
+        "peak": 0.039011478424072266,
+        "rms": 0.009667968581575731
+      }
+    },
+    "markers": {
+      "capture_layout": "FXD2_DAC_COMMAND_REFERENCE_V1",
+      "capture_valid": "1",
+      "transport_valid": "1",
+      "markers_valid": "0",
+      "requested_frames": "624000",
+      "completed_frames": "624000",
+      "on_count": "0",
+      "live_faults": "0",
+      "audio_status": "1",
+      "guard_trip": "0",
+      "image_version": "46584432",
+      "output_gain_q23": "131072",
+      "ref_gain_q16": "32768",
+      "err_gain_q16": "32768",
+      "limiter_q23": "65536",
+      "ramp_step": "0",
+      "identified_path": "reference",
+      "sample_rate": "24000",
+      "frames": "624000",
+      "id_completed": "480009",
+      "dac_peak_q23": "16384"
+    }
+  }
+}

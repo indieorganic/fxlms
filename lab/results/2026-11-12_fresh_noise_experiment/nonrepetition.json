@@ -1,0 +1,20 @@
+{
+  "train": {
+    "half_second_blocks": 80,
+    "unique_half_second_blocks": 80,
+    "normalized_autocorrelation": {
+      "0.5": 0.0012027751468125557,
+      "1": -0.0007245012433019141,
+      "2": 0.0005235049907191475
+    }
+  },
+  "validation": {
+    "half_second_blocks": 80,
+    "unique_half_second_blocks": 80,
+    "normalized_autocorrelation": {
+      "0.5": -0.0011529959632990527,
+      "1": -0.001550655245855432,
+      "2": 0.0015416131702055955
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Building with 'gcc'.
+MEX completed successfully.
+TRAIN normalized mu0.0001 band0.321 total0.204 guard0
+TRAIN normalized mu0.001 band1.179 total1.135 guard0
+TRAIN normalized mu0.01 band-0.000 total0.000 guard1
+TRAIN normalized mu0.05 band0.000 total0.000 guard1
+RESULT train q23_fixed overall-0.032 band-0.136 subLSB1.000000
+RESULT train float_fixed overall0.000 band0.001 subLSB1.000000
+RESULT train normalized_float overall1.135 band1.179 subLSB0.082118
+RESULT validation q23_fixed overall-0.032 band-0.126 subLSB1.000000
+RESULT validation float_fixed overall0.000 band0.001 subLSB1.000000
+RESULT validation normalized_float overall1.043 band0.979 subLSB0.079757

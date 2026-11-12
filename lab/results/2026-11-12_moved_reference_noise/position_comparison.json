@@ -1,0 +1,326 @@
+{
+  "previous": {
+    "reference_error_correlation_peak_lag_samples": 11,
+    "peak_normalized_correlation": 0.38131062909899666,
+    "secondary_peak_plus_schedule_samples": 25,
+    "coherence": {
+      "100_5000": {
+        "error_power_weighted_coherence": 0.6261805328183103,
+        "optimistic_noncausal_linear_reduction_db": 4.2733808586397455
+      },
+      "180_1000": {
+        "error_power_weighted_coherence": 0.657407279220126,
+        "optimistic_noncausal_linear_reduction_db": 4.652218689207656
+      }
+    },
+    "prediction_by_delay": {
+      "-48": {
+        "overall_db": 3.0205341496345364,
+        "band180_1000_db": 3.9680885938914328
+      },
+      "-24": {
+        "overall_db": 3.034098843881221,
+        "band180_1000_db": 3.9567703556013356
+      },
+      "0": {
+        "overall_db": 3.0284383647238515,
+        "band180_1000_db": 3.93657079859983
+      },
+      "12": {
+        "overall_db": 2.969667394516287,
+        "band180_1000_db": 3.889435821455469
+      },
+      "24": {
+        "overall_db": 1.3123507873198972,
+        "band180_1000_db": 1.8592264616462972
+      },
+      "25": {
+        "overall_db": 1.3107893826091077,
+        "band180_1000_db": 1.864491148795067
+      },
+      "36": {
+        "overall_db": 1.2974560875685193,
+        "band180_1000_db": 1.8575752606890963
+      },
+      "48": {
+        "overall_db": 1.1370591828552805,
+        "band180_1000_db": 1.1686157880574795
+      },
+      "96": {
+        "overall_db": 0.8950408500475786,
+        "band180_1000_db": 0.5416084548833618
+      }
+    },
+    "plant_aware_controller": {
+      "ridge": 0.0001,
+      "linear_validation": {
+        "overall_db": 1.2075800733309334,
+        "band180_1000_db": 1.2397631424220437
+      },
+      "bounded_validation": {
+        "overall_db": 1.2075800733309334,
+        "band180_1000_db": 1.2397631424220437
+      },
+      "unconstrained_peak_dac": 0.0035833380222580653,
+      "limited_fraction": 0.0,
+      "assumptions": "fixed1050-tap causal FIR, measured secondary path plus one-frame schedule, no speaker-to-reference feedback; fitted on training only; model feasibility estimate, not guaranteed acoustic bound"
+    },
+    "selected_normalized_mu": 0.001,
+    "validation_algorithms": [
+      {
+        "overall_db": -0.016681649340878908,
+        "band_db": -0.04380600191010149,
+        "wideband_db": -0.018852037285268016,
+        "dac_peak": 0.00011944770812988281,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "q23_fixed",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": 1,
+        "zero_updates": 304095469.0,
+        "minus_one_lsb_updates": 300715031.0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": 0.00048658786702847074,
+        "band_db": 0.0012366602029323587,
+        "wideband_db": 0.0005291153225117447,
+        "dac_peak": 1.1920928955078125e-07,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "float_fixed",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": 1,
+        "zero_updates": 0,
+        "minus_one_lsb_updates": 0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": 0.5831090486860239,
+        "band_db": 0.8397611185324011,
+        "wideband_db": 0.6221546799741486,
+        "dac_peak": 0.00045752525329589844,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "normalized_float",
+        "mu": 0.001,
+        "sub_lsb_update_fraction": 0.06112139256841606,
+        "zero_updates": 0,
+        "minus_one_lsb_updates": 0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": -0.3059362300387216,
+        "band_db": -0.12850602243110484,
+        "wideband_db": -0.2643914306706229,
+        "dac_peak": 0.0001138448715209961,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "FPGA",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": null,
+        "zero_updates": null,
+        "minus_one_lsb_updates": null,
+        "other_updates": null,
+        "weight_clamps": null
+      }
+    ],
+    "replay": [
+      {
+        "dataset": "train",
+        "samples": 576009,
+        "mismatches": 0
+      },
+      {
+        "dataset": "validation",
+        "samples": 576010,
+        "mismatches": 0
+      }
+    ],
+    "raw_mic_levels": {
+      "left": {
+        "overall_rms_fs": 0.005693988853019178,
+        "band180_1000_rms_fs": 0.0027630617323693,
+        "peak_fs": 0.03777790069580078
+      },
+      "right": {
+        "overall_rms_fs": 0.008555486653770294,
+        "band180_1000_rms_fs": 0.003930638100810147,
+        "peak_fs": 0.3672199249267578
+      }
+    }
+  },
+  "moved_reference": {
+    "reference_error_correlation_peak_lag_samples": 20,
+    "peak_normalized_correlation": 0.22031177726620835,
+    "secondary_peak_plus_schedule_samples": 25,
+    "coherence": {
+      "100_5000": {
+        "error_power_weighted_coherence": 0.6465666217763733,
+        "optimistic_noncausal_linear_reduction_db": 4.516924381517919
+      },
+      "180_1000": {
+        "error_power_weighted_coherence": 0.5435660155176741,
+        "optimistic_noncausal_linear_reduction_db": 3.406220269977564
+      }
+    },
+    "prediction_by_delay": {
+      "-48": {
+        "overall_db": 3.394305784718594,
+        "band180_1000_db": 2.7633089604338257
+      },
+      "-24": {
+        "overall_db": 3.384233309919285,
+        "band180_1000_db": 2.7661524884342774
+      },
+      "0": {
+        "overall_db": 3.338121981271671,
+        "band180_1000_db": 2.742828781580491
+      },
+      "12": {
+        "overall_db": 3.3389952233173603,
+        "band180_1000_db": 2.727830392666355
+      },
+      "24": {
+        "overall_db": 2.4737929340180083,
+        "band180_1000_db": 2.2241823388310724
+      },
+      "25": {
+        "overall_db": 2.46738582443027,
+        "band180_1000_db": 2.1920609727554248
+      },
+      "36": {
+        "overall_db": 1.536525382824846,
+        "band180_1000_db": 1.7372138852772578
+      },
+      "48": {
+        "overall_db": 1.3525884125764762,
+        "band180_1000_db": 1.2349907454716926
+      },
+      "96": {
+        "overall_db": 0.9028040843297335,
+        "band180_1000_db": 0.572187628050666
+      }
+    },
+    "plant_aware_controller": {
+      "ridge": 0.0001,
+      "linear_validation": {
+        "overall_db": 2.2819962816033703,
+        "band180_1000_db": 2.069221861821697
+      },
+      "bounded_validation": {
+        "overall_db": 2.2819962816033703,
+        "band180_1000_db": 2.069221861821697
+      },
+      "unconstrained_peak_dac": 0.006957462001716511,
+      "limited_fraction": 0.0,
+      "assumptions": "fixed1050-tap causal FIR, measured secondary path plus one-frame schedule, no speaker-to-reference feedback; fitted on training only; model feasibility estimate, not guaranteed acoustic bound"
+    },
+    "selected_normalized_mu": 0.001,
+    "validation_algorithms": [
+      {
+        "overall_db": -0.03153781694323585,
+        "band_db": -0.12562952842850383,
+        "wideband_db": -0.03438081801405209,
+        "dac_peak": 0.0002224445343017578,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "q23_fixed",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": 1,
+        "zero_updates": 303961461.0,
+        "minus_one_lsb_updates": 300849039.0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": 0.0004127825267378731,
+        "band_db": 0.0006654449123629348,
+        "wideband_db": 0.00043598953077847447,
+        "dac_peak": 1.1920928955078125e-07,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "float_fixed",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": 1,
+        "zero_updates": 0,
+        "minus_one_lsb_updates": 0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": 1.0427718669490185,
+        "band_db": 0.9794574578397546,
+        "wideband_db": 1.0898146629050318,
+        "dac_peak": 0.0003972053527832031,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "normalized_float",
+        "mu": 0.001,
+        "sub_lsb_update_fraction": 0.07975707432327978,
+        "zero_updates": 0,
+        "minus_one_lsb_updates": 0,
+        "other_updates": 0,
+        "weight_clamps": 0
+      },
+      {
+        "overall_db": -0.4828383125280834,
+        "band_db": -0.09284114805649288,
+        "wideband_db": -0.39726597792909535,
+        "dac_peak": 0.0002504587173461914,
+        "limiter_fraction": 0,
+        "adc_clip_samples": 0,
+        "guard_trip": false,
+        "dataset": "validation",
+        "algorithm": "FPGA",
+        "mu": 3.337860107421875e-05,
+        "sub_lsb_update_fraction": null,
+        "zero_updates": null,
+        "minus_one_lsb_updates": null,
+        "other_updates": null,
+        "weight_clamps": null
+      }
+    ],
+    "replay": [
+      {
+        "dataset": "train",
+        "samples": 576010,
+        "mismatches": 0
+      },
+      {
+        "dataset": "validation",
+        "samples": 576010,
+        "mismatches": 0
+      }
+    ],
+    "raw_mic_levels": {
+      "left": {
+        "overall_rms_fs": 0.011707948569060019,
+        "band180_1000_rms_fs": 0.003275969931300268,
+        "peak_fs": 0.04901230335235596
+      },
+      "right": {
+        "overall_rms_fs": 0.00899769102083618,
+        "band180_1000_rms_fs": 0.004201103404225176,
+        "peak_fs": 0.3710207939147949
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+CAPTURE train_off
+train_off VALID {"left": 0.048696041107177734, "right": 0.37504124641418457, "dac": 0.0}
+CAPTURE train_on
+train_on VALID {"left": 0.05250287055969238, "right": 0.3801373243331909, "dac": 0.0002568960189819336}
+CAPTURE validation_off
+validation_off VALID {"left": 0.04901230335235596, "right": 0.3710207939147949, "dac": 0.0}
+CAPTURE validation_on
+validation_on VALID {"left": 0.04759848117828369, "right": 0.3753865957260132, "dac": 0.0002504587173461914}

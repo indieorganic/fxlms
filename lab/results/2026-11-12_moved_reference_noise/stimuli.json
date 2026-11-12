@@ -1,0 +1,28 @@
+[
+  {
+    "name": "train",
+    "seed": 20261112,
+    "band_hz": [
+      100,
+      5000
+    ],
+    "seconds": 40,
+    "repeating": false,
+    "host_peak_fs": 0.04,
+    "rms_fs": 0.008103247502681855,
+    "stimulus_sha256": "22220c059e580d3757960598d4b397b063599fe9d13da1d11fd27136dcae7e0a"
+  },
+  {
+    "name": "validation",
+    "seed": 20261113,
+    "band_hz": [
+      100,
+      5000
+    ],
+    "seconds": 40,
+    "repeating": false,
+    "host_peak_fs": 0.04,
+    "rms_fs": 0.008047689302539294,
+    "stimulus_sha256": "2d7393cae9cb77729e0db50fc4e25ef97b8dcdbe2f02c7667631774856b914ec"
+  }
+]
