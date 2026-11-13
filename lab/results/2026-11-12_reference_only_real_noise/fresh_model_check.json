@@ -1,0 +1,36 @@
+{
+  "scope": "Frozen controller, earlier validation input, newly measured secondary/reference feedback; preflight only, not fresh real-noise performance",
+  "rows": [
+    {
+      "coefficient_scale": 0.25,
+      "overall_db": 0.42157276491068563,
+      "band_db": 0.452495072137996,
+      "dac_peak": 0.00023066997528076172,
+      "stats": [
+        0,
+        0,
+        0,
+        1935,
+        0,
+        1.039004683548E+12,
+        0
+      ]
+    },
+    {
+      "coefficient_scale": 1,
+      "overall_db": 1.0505295549158826,
+      "band_db": 1.3857846551150725,
+      "dac_peak": 0.00090646743774414062,
+      "stats": [
+        0,
+        0,
+        0,
+        7604,
+        0,
+        4.082456445649E+12,
+        0
+      ]
+    }
+  ],
+  "secondary_relative_change": 0.041371058616781989
+}

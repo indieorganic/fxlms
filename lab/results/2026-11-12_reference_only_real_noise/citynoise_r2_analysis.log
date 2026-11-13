@@ -1,0 +1,37 @@
+{
+  "frames": 720000,
+  "transactions": 576010,
+  "first_frame": 0,
+  "last_frame": 719999,
+  "latency_cycles_min": 532,
+  "latency_cycles_max": 532,
+  "raw_pair_match_count_by_frame_offset": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 576010,
+    "0": 0,
+    "1": 0
+  },
+  "nonzero_core_outputs": 575800,
+  "max_abs_dac_q23": 5379,
+  "steady_dac_alignment": {
+    "frames": 576002,
+    "mismatches": 0,
+    "maximum_error_q23": 0,
+    "excludes_anc_edge_frames": 4,
+    "scope": "REF1 direct DAC-domain output; ramp/limiter already inside core; edge mute excluded"
+  }
+}
+{
+  "reference_only_alignment": true,
+  "pre_lag_samples": 63.77751496602189,
+  "post_lag_samples": 63.782883857127366,
+  "relative_drift_ppm": 0.008441652681566566,
+  "pre_reference_correlation": 0.8254364489281364,
+  "post_reference_correlation": 0.7239768778476162,
+  "usable": true,
+  "alignment_applied": true,
+  "interpolation": "linear; frequency and phase uncertainty remains, especially where reference SNR is low",
+  "first_raw_frame": 72002,
+  "transactions": 576010
+}

@@ -1,0 +1,18 @@
+{
+  "source_manifest": "/data/fxlms/lab/results/2026-11-12_reference_only_fir/manifest.json",
+  "source_sha256": "7cf1717859503cf1ee8cbbcdc75c829fff0ff9ed6347d9d9ac98b865ce5f6b46",
+  "variants": [
+    {
+      "name": "quarter",
+      "coefficient_scale": 0.25,
+      "fnv1a32": "cf3fbb08",
+      "sha256": "42d5ba01f4453007341227fa046ad94c56c06ff8c6682c5b7b42660b22ed945f"
+    },
+    {
+      "name": "full",
+      "coefficient_scale": 1.0,
+      "fnv1a32": "feaaec57",
+      "sha256": "9293b35867758fbeb3073a9266f0137edb7c392ee956e6abb033655f70cd51dc"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "reference_only_alignment": true,
+  "pre_lag_samples": -268.5552594151193,
+  "post_lag_samples": -269.0046599416106,
+  "relative_drift_ppm": -0.7066046014014642,
+  "pre_reference_correlation": 0.8127890312962716,
+  "post_reference_correlation": 0.8625516720397076,
+  "usable": true,
+  "alignment_applied": true,
+  "interpolation": "linear; frequency and phase uncertainty remains, especially where reference SNR is low",
+  "first_raw_frame": 72003,
+  "transactions": 576010
+}

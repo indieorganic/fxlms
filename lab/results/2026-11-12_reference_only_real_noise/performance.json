@@ -1,0 +1,274 @@
+{
+  "definition": "Positive dB means reduction. Steady window 5\u201326s, ANC active 3\u201327s. Unreliable reference alignment is not accepted as matched attenuation.",
+  "pairs": [
+    {
+      "name": "airplaneinterior_r1",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 6079,
+      "steady_band_db": 1.6540099958015935,
+      "steady_overall_db": 0.7243229448329236,
+      "last6_band_db": 1.7244455085440973,
+      "last6_overall_db": 0.7021575118555023,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "airplaneinterior_r2",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5793,
+      "steady_band_db": 0.9235885849236667,
+      "steady_overall_db": -0.06609432116606581,
+      "last6_band_db": 0.6868161113180415,
+      "last6_overall_db": -0.32563742163605913,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "airplaneinterior_r3",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5472,
+      "steady_band_db": 1.44591090800744,
+      "steady_overall_db": 0.626271890004026,
+      "last6_band_db": 1.3386633516137878,
+      "last6_overall_db": 0.4590720083076469,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "citynoise_r1",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5392,
+      "steady_band_db": 1.5824903561148695,
+      "steady_overall_db": 0.5215098428344723,
+      "last6_band_db": 2.4510026676896937,
+      "last6_overall_db": 1.4175733655059006,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "citynoise_r2",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5379,
+      "steady_band_db": 1.7526999156861756,
+      "steady_overall_db": 0.8975977291502582,
+      "last6_band_db": 2.8381766576706893,
+      "last6_overall_db": 1.954518708264089,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "citynoise_r3",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5589,
+      "steady_band_db": 0.8069594486223033,
+      "steady_overall_db": 0.154456416460084,
+      "last6_band_db": -0.8476666670561034,
+      "last6_overall_db": -1.41517839856522,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "citypark_r1",
+      "alignment_usable": false,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5177,
+      "steady_band_db": -0.09016517470222431,
+      "steady_overall_db": -0.07370461422838351,
+      "last6_band_db": -0.5315689706235347,
+      "last6_overall_db": -0.7440959063925446,
+      "attenuation_accepted": false
+    },
+    {
+      "name": "citypark_r2",
+      "alignment_usable": false,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 4674,
+      "steady_band_db": 0.12479693941315287,
+      "steady_overall_db": 0.07195462841345862,
+      "last6_band_db": 0.3638520121325389,
+      "last6_overall_db": 0.052931239337764495,
+      "attenuation_accepted": false
+    },
+    {
+      "name": "citypark_r3",
+      "alignment_usable": false,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5093,
+      "steady_band_db": -1.031021374955988,
+      "steady_overall_db": -0.9336130401227509,
+      "last6_band_db": 0.08849561201211034,
+      "last6_overall_db": -0.04601566527919053,
+      "attenuation_accepted": false
+    },
+    {
+      "name": "factoryfan_r1",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 6421,
+      "steady_band_db": 0.44074495628700805,
+      "steady_overall_db": -0.07480890990887558,
+      "last6_band_db": -0.28537117652385763,
+      "last6_overall_db": -0.8454293082978313,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "factoryfan_r2",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 6370,
+      "steady_band_db": 0.7951757011817588,
+      "steady_overall_db": 0.5171169431684398,
+      "last6_band_db": 0.9452563078505059,
+      "last6_overall_db": 0.45356856665494405,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "factoryfan_r3",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5931,
+      "steady_band_db": 0.4176038249536409,
+      "steady_overall_db": -0.14647876195082832,
+      "last6_band_db": 0.2095815608037786,
+      "last6_overall_db": -0.38107490937208166,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "preflight_full",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 5904,
+      "steady_band_db": 1.6524082785647138,
+      "steady_overall_db": 0.8659321417348188,
+      "last6_band_db": 1.5698250612812,
+      "last6_overall_db": 0.8074223175081743,
+      "attenuation_accepted": true
+    },
+    {
+      "name": "preflight_quarter",
+      "alignment_usable": true,
+      "dac_mapping_mismatches": 0,
+      "latency_cycles": [
+        532,
+        532
+      ],
+      "dac_peak_q23": 1432,
+      "steady_band_db": 0.3473739954137893,
+      "steady_overall_db": 0.038386345401226984,
+      "last6_band_db": 0.36885767519106205,
+      "last6_overall_db": 0.16109625851312512,
+      "attenuation_accepted": true
+    }
+  ],
+  "summary": {
+    "airplaneinterior": {
+      "accepted_pairs": 3,
+      "steady_band_db": {
+        "median": 1.44591090800744,
+        "min": 0.9235885849236667,
+        "max": 1.6540099958015935
+      },
+      "steady_overall_db": {
+        "median": 0.626271890004026,
+        "min": -0.06609432116606581,
+        "max": 0.7243229448329236
+      },
+      "last6_band_db": {
+        "median": 1.3386633516137878,
+        "min": 0.6868161113180415,
+        "max": 1.7244455085440973
+      }
+    },
+    "citynoise": {
+      "accepted_pairs": 3,
+      "steady_band_db": {
+        "median": 1.5824903561148695,
+        "min": 0.8069594486223033,
+        "max": 1.7526999156861756
+      },
+      "steady_overall_db": {
+        "median": 0.5215098428344723,
+        "min": 0.154456416460084,
+        "max": 0.8975977291502582
+      },
+      "last6_band_db": {
+        "median": 2.4510026676896937,
+        "min": -0.8476666670561034,
+        "max": 2.8381766576706893
+      }
+    },
+    "citypark": {
+      "accepted_pairs": 0
+    },
+    "factoryfan": {
+      "accepted_pairs": 3,
+      "steady_band_db": {
+        "median": 0.44074495628700805,
+        "min": 0.4176038249536409,
+        "max": 0.7951757011817588
+      },
+      "steady_overall_db": {
+        "median": -0.07480890990887558,
+        "min": -0.14647876195082832,
+        "max": 0.5171169431684398
+      },
+      "last6_band_db": {
+        "median": 0.2095815608037786,
+        "min": -0.28537117652385763,
+        "max": 0.9452563078505059
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "frames": 720000,
+  "transactions": 576009,
+  "first_frame": 0,
+  "last_frame": 719999,
+  "latency_cycles_min": 532,
+  "latency_cycles_max": 532,
+  "raw_pair_match_count_by_frame_offset": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 576009,
+    "0": 0,
+    "1": 0
+  },
+  "nonzero_core_outputs": 575784,
+  "max_abs_dac_q23": 6079,
+  "steady_dac_alignment": {
+    "frames": 576001,
+    "mismatches": 0,
+    "maximum_error_q23": 0,
+    "excludes_anc_edge_frames": 4,
+    "scope": "REF1 direct DAC-domain output; ramp/limiter already inside core; edge mute excluded"
+  }
+}

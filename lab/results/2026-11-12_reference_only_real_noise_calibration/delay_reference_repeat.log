@@ -1,0 +1,4 @@
+output_gain_requested_q23=131072 output_gain_interpreted_q23=131072
+recording baseline 3s, identification 20s, baseline 3s
+ID_RECORD_PASS id_completed=480009 dac_peak_q23=16384 live_faults=0x0 record_overflow=0
+Captured 624000 stereo frames; files /home/ubuntu/kr260_axil_dma/engine3_trace3_test/reference_only_noise_calibration/delay_reference_repeat_left.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/reference_only_noise_calibration/delay_reference_repeat_right.wav /home/ubuntu/kr260_axil_dma/engine3_trace3_test/reference_only_noise_calibration/delay_reference_repeat_markers.txt

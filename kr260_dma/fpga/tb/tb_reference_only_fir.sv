@@ -4,6 +4,7 @@ module tb_reference_only_fir;
   logic clk=0;always #5 clk=~clk;
   logic rst_n=0,load_begin=0,coef_we=0,sample_valid=0,transport_fault=0,stop=0;
   logic [AW-1:0] coef_addr=0;logic signed [23:0] coef_data=0,reference_in=0;
+  logic [AW-1:0] coef_read_addr=0;wire signed [23:0] coef_read_data;
   logic [5:0] cfg_fraction=0;logic [16:0] cfg_ramp_step=65536;
   logic [23:0] cfg_limit=65536,cfg_guard=58982;
   wire sample_ready,command_valid,limited,loaded,busy;wire [4:0] faults;wire signed [23:0] command_out;
@@ -19,6 +20,8 @@ module tb_reference_only_fir;
   task automatic coefficient(input int address,input int value);
     @(negedge clk);coef_we=1;coef_addr=AW'(address);coef_data=24'(value);
     @(negedge clk);coef_we=0;#1;
+    coef_read_addr=AW'(address);repeat(2)@(negedge clk);
+    if(!faults && coef_read_data!==24'(value))$fatal(1,"actual coefficient readback");
   endtask
   task automatic load_identity;
     cfg_fraction=0;cfg_ramp_step=65536;cfg_limit=100;cfg_guard=200;

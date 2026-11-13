@@ -1,0 +1,18 @@
+{
+  "completed_at_utc": "2026-11-13T02:30:14.107816+00:00",
+  "status": "complete",
+  "main_captures": 24,
+  "valid_captures": 24,
+  "matched_pairs": 9,
+  "alignment_rejected_pairs": 3,
+  "main_replay_samples": 6912110,
+  "replay_mismatches": 0,
+  "peak_dac_q23": 6421,
+  "production_restored": true,
+  "controls": {
+    "mode": 0,
+    "gain": 0,
+    "mute": 1
+  },
+  "commit_created": false
+}

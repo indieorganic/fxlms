@@ -1,0 +1,10 @@
+format=reference-only-fir-v1
+taps=256
+sample_rate=24000
+fnv1a32=cf3fbb08
+coefficient_fraction=29
+ramp_step_q16=64
+ref_gain_q16=65536
+output_enable_q23=0
+limiter_q23=65536
+guard_q23=58982

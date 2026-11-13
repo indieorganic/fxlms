@@ -1,0 +1,4 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/airplaneinterior_r2_on_left.wav /home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/airplaneinterior_r2_on_right.wav /home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/airplaneinterior_r2_on_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 5793, "max_ref_peak_q23": 381748, "exit_code": 0, "elapsed_seconds": 30.437918916000058}

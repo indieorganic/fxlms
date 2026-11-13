@@ -1,0 +1,2 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+Recorded 513 frames to /home/ubuntu/kr260_axil_dma/reference_only_test/bootcheck_left.wav, /home/ubuntu/kr260_axil_dma/reference_only_test/bootcheck_right.wav

@@ -1,0 +1,62 @@
+ANALYZED citynoise_r3
+/home/harry/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-3m_p_ess because there was an issue with the default path (/home/harry/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+{
+  "airplaneinterior": {
+    "accepted_pairs": 3,
+    "steady_band_db": {
+      "median": 1.44591090800744,
+      "min": 0.9235885849236667,
+      "max": 1.6540099958015935
+    },
+    "steady_overall_db": {
+      "median": 0.626271890004026,
+      "min": -0.06609432116606581,
+      "max": 0.7243229448329236
+    },
+    "last6_band_db": {
+      "median": 1.3386633516137878,
+      "min": 0.6868161113180415,
+      "max": 1.7244455085440973
+    }
+  },
+  "citynoise": {
+    "accepted_pairs": 3,
+    "steady_band_db": {
+      "median": 1.5824903561148695,
+      "min": 0.8069594486223033,
+      "max": 1.7526999156861756
+    },
+    "steady_overall_db": {
+      "median": 0.5215098428344723,
+      "min": 0.154456416460084,
+      "max": 0.8975977291502582
+    },
+    "last6_band_db": {
+      "median": 2.4510026676896937,
+      "min": -0.8476666670561034,
+      "max": 2.8381766576706893
+    }
+  },
+  "citypark": {
+    "accepted_pairs": 0
+  },
+  "factoryfan": {
+    "accepted_pairs": 3,
+    "steady_band_db": {
+      "median": 0.44074495628700805,
+      "min": 0.4176038249536409,
+      "max": 0.7951757011817588
+    },
+    "steady_overall_db": {
+      "median": -0.07480890990887558,
+      "min": -0.14647876195082832,
+      "max": 0.5171169431684398
+    },
+    "last6_band_db": {
+      "median": 0.2095815608037786,
+      "min": -0.28537117652385763,
+      "max": 0.9452563078505059
+    }
+  }
+}

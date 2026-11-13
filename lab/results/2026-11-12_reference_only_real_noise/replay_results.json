@@ -1,0 +1,212 @@
+[
+  {
+    "name": "airplaneinterior_r1",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      6079,
+      0,
+      3.263802118212E+12,
+      0
+    ]
+  },
+  {
+    "name": "airplaneinterior_r2",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5793,
+      0,
+      3.109909931881E+12,
+      0
+    ]
+  },
+  {
+    "name": "airplaneinterior_r3",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5472,
+      0,
+      3.047434779818E+12,
+      0
+    ]
+  },
+  {
+    "name": "citynoise_r1",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5392,
+      0,
+      3.74773884012E+12,
+      0
+    ]
+  },
+  {
+    "name": "citynoise_r2",
+    "samples": 576010,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5379,
+      0,
+      2.98892071662E+12,
+      0
+    ]
+  },
+  {
+    "name": "citynoise_r3",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5589,
+      0,
+      3.000792331435E+12,
+      0
+    ]
+  },
+  {
+    "name": "citypark_r1",
+    "samples": 576008,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5177,
+      0,
+      3.285965496451E+12,
+      0
+    ]
+  },
+  {
+    "name": "citypark_r2",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      4674,
+      0,
+      2.575155630384E+12,
+      0
+    ]
+  },
+  {
+    "name": "citypark_r3",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5093,
+      0,
+      3.62312413122E+12,
+      0
+    ]
+  },
+  {
+    "name": "factoryfan_r1",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      6421,
+      0,
+      3.447348214938E+12,
+      0
+    ]
+  },
+  {
+    "name": "factoryfan_r2",
+    "samples": 576010,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      6370,
+      0,
+      4.074023627699E+12,
+      0
+    ]
+  },
+  {
+    "name": "factoryfan_r3",
+    "samples": 576010,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5931,
+      0,
+      3.184446633991E+12,
+      0
+    ]
+  },
+  {
+    "name": "preflight_full",
+    "samples": 576009,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5904,
+      0,
+      3.169705935948E+12,
+      0
+    ]
+  },
+  {
+    "name": "preflight_quarter",
+    "samples": 576010,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      1432,
+      0,
+      9.41838057803E+11,
+      0
+    ]
+  }
+]

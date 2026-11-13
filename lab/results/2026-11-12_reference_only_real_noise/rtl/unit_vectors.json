@@ -1,0 +1,6 @@
+{
+  "seed": 20261112,
+  "cases": 102,
+  "samples": 6489,
+  "oracle": "Python unbounded integers, one ties-even rounding"
+}

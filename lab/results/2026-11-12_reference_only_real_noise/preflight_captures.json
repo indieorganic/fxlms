@@ -1,0 +1,196 @@
+{
+  "preflight_quarter": {
+    "off": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 0,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.03624904155731201,
+        "right": 0.378831148147583,
+        "dac": 0.0
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 304079,
+        "exit_code": 0,
+        "elapsed_seconds": 30.438282780996815
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576009",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "52454631",
+        "output_gain_q23": "0",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "algorithm": "reference_only_fixed_fir",
+        "coefficient_manifest": "/home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/quarter_off.manifest",
+        "coefficient_fraction": "29",
+        "core_ramp_step_q16": "64",
+        "reference_faults": "0",
+        "anc_first_frame": "72002",
+        "anc_last_frame": "648010"
+      }
+    },
+    "on": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 8388607,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.046025991439819336,
+        "right": 0.3690134286880493,
+        "dac": 0.00017070770263671875
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 1432,
+        "max_ref_peak_q23": 386094,
+        "exit_code": 0,
+        "elapsed_seconds": 30.437103199001285
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576010",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "52454631",
+        "output_gain_q23": "8388607",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "algorithm": "reference_only_fixed_fir",
+        "coefficient_manifest": "/home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/quarter_on.manifest",
+        "coefficient_fraction": "29",
+        "core_ramp_step_q16": "64",
+        "reference_faults": "0",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "648012"
+      }
+    },
+    "preflight_band_db": 0.3532346897067545
+  },
+  "preflight_full": {
+    "off": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 0,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.03641939163208008,
+        "right": 0.37219083309173584,
+        "dac": 0.0
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 0,
+        "max_ref_peak_q23": 305508,
+        "exit_code": 0,
+        "elapsed_seconds": 30.4379104260006
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576010",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "52454631",
+        "output_gain_q23": "0",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "algorithm": "reference_only_fixed_fir",
+        "coefficient_manifest": "/home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/full_off.manifest",
+        "coefficient_fraction": "29",
+        "core_ramp_step_q16": "64",
+        "reference_faults": "0",
+        "anc_first_frame": "72003",
+        "anc_last_frame": "648012"
+      }
+    },
+    "on": {
+      "valid": true,
+      "exit_code": 0,
+      "gain_q23": 8388607,
+      "volume_checks": 61,
+      "volume_stable": true,
+      "peaks": {
+        "left": 0.04725086688995361,
+        "right": 0.3913447856903076,
+        "dac": 0.0007038116455078125
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 5904,
+        "max_ref_peak_q23": 396369,
+        "exit_code": 0,
+        "elapsed_seconds": 30.4382872999995
+      },
+      "markers": {
+        "capture_layout": "FXD2_THREE_SIGNAL_REPLAY_V1",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "1",
+        "requested_frames": "720000",
+        "completed_frames": "720000",
+        "on_count": "576009",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "52454631",
+        "output_gain_q23": "8388607",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "32768",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "sample_rate": "24000",
+        "frames": "720000",
+        "algorithm": "reference_only_fixed_fir",
+        "coefficient_manifest": "/home/ubuntu/kr260_axil_dma/reference_only_test/real_noise_test/full_on.manifest",
+        "coefficient_fraction": "29",
+        "core_ramp_step_q16": "64",
+        "reference_faults": "0",
+        "anc_first_frame": "72002",
+        "anc_last_frame": "648010"
+      }
+    },
+    "preflight_band_db": 1.6564984349569967
+  }
+}

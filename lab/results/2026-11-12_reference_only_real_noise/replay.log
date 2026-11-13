@@ -1,0 +1,8 @@
+  1×14 struct array with fields:
+
+    name
+    samples
+    mismatches
+    max_error_q23
+    stats
+

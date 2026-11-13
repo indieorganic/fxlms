@@ -25,6 +25,7 @@ module reference_only_anc_stream #(
 );
   reference_only_fir_core #(.TAPS(TAPS),.AW(AW)) core (
     .clk,.rst_n,.load_begin,.coef_we,.coef_addr,.coef_data,
+    .coef_read_addr({AW{1'b0}}),.coef_read_data(),
     .cfg_fraction,.cfg_ramp_step,.cfg_limit,.cfg_guard,
     .sample_valid,.sample_ready,.reference_in,.transport_fault,.stop,
     .command_out,.command_valid,.limited,.loaded,.busy,.faults

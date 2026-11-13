@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-11-13T02:00:30.937878+00:00",
+  "status": "blocked_board_unreachable",
+  "board": "192.168.2.226",
+  "completed": [
+    "fresh_acoustic_calibration",
+    "separate_REF1_build_and_deployment",
+    "phase4_and_silent_validation",
+    "airplane_quarter_off_on",
+    "airplane_full_off_on",
+    "exact_MATLAB_replay"
+  ],
+  "pending": [
+    "three_repetitions_four_real_noise_waves",
+    "production_image_restoration"
+  ],
+  "connection_checks": "two capture connection failures, direct SSH No route to host, production restore connection failure",
+  "last_verified_output": "gain 0 and mute 1; host playback stopped",
+  "last_verified_app": "kr260_axil_dma_reference",
+  "resolved_by": "User restored board connection; complete rerun and restoration verified in completion.json"
+}

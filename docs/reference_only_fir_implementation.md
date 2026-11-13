@@ -209,3 +209,36 @@ needs an explicit coefficient/configuration loading interface, manifest/hash
 validation, command scheduling, force-mute wiring and synchronized capture before
 a bounded physical trial. The selected manifest deliberately states
 `hardware_acoustically_accepted=false`.
+
+## Separate REF1 board experiment (2026-11-13)
+
+The real-noise experiment adds an isolated board image and tool under
+`lab/results/2026-11-12_reference_only_real_noise/`; the production top and tool
+remain unchanged. REF1 identifies as `0x52454631`, app
+`kr260_axil_dma_reference`, and adds mode 7 with the 256-tap controller.
+The actual coefficient RAM now has synchronous idle readback. The board adapter
+is `kr260_dma/fpga/rtl/reference_only_board_core.sv`.
+
+Upload address 1003 starts a load session with `{0, ramp[16:0], fraction[5:0]}`;
+addresses 0–255 then load sequential coefficients. Readback bank 3 selects the
+actual coefficient RAM. Addresses 840–843 report faults, load/ready/busy state,
+fraction and ramp. Loading requires idle mode and disabled audio. Existing
+SHAT writes outside a reference load session do not configure this controller.
+
+`reference-record` validates a typed manifest, resets and loads the core, checks
+all 256 readback words and configuration, then captures raw microphones, actual
+DAC and exact core transactions using the existing 32-byte diagnostic frame ABI.
+Its manifest binds the coefficient FNV-1a hash, 24 kHz rate, 256 taps, coefficient
+fraction, ramp, unity reference input, output enable, limiter and guard.
+
+The output gain register is an enable for REF1: zero is silent, 8388607 enables
+the already-scaled DAC-domain command. Other values mute. There is no second Q23
+multiplication or extra polarity change. Unloaded state, core/transport faults,
+manual mute and mode exit clear or mute the held output. Error ADC samples enter
+capture only; they do not enter this core or its runtime guards. The external
+wrapper monitors DAC peaks and timeout; error levels are analyzed after captures.
+
+Full board timing passes (setup 0.894 ns, hold 0.010 ns). RTL board tests verify
+coefficient readback, exact DAC mapping, muting and error-input independence.
+The on-board 48,000-sample Phase4 regression remains bit-exact. Acoustic results,
+limits and restoration status are recorded in the experiment README.

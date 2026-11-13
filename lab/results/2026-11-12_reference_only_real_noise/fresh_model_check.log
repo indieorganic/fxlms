@@ -1,0 +1,4 @@
+                        scope: 'Frozen controller, earlier validation input, newly measured secondary/reference feedback; preflight only, not fresh real-noise performance'
+                         rows: [1×2 struct]
+    secondary_relative_change: 0.0414
+

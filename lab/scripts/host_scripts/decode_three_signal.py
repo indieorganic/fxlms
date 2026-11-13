@@ -1,4 +1,4 @@
-"""Validate FXD2 32-byte frames and export exact FxLMS transactions for replay.
+"""Validate FXD2/REF1 32-byte frames and export controller transactions.
 
 No guessed offset or correlation alignment is used for the replay stream.
 The independent core sequence identifies repeated held snapshots and missing data.
@@ -13,6 +13,10 @@ def decode(trace,markers,out):
     assert all(m[k]=='1' for k in ('capture_valid','transport_valid','markers_valid')),'invalid capture'
     assert m['live_faults']=='0' and m['guard_trip']=='0','hardware fault'
     gain=int(m['output_gain_q23'])
+    reference_only=m.get('algorithm')=='reference_only_fixed_fir'
+    if reference_only:
+        assert m['image_version'].lower()=='52454631','reference-only data requires REF1'
+        assert gain in (0,8388607),'REF1 output word is an enable, not an extra gain'
     if gain!=0:
         guard=trace.with_name(trace.name.removesuffix('_trace.bin')+'_guard.json')
         assert guard.exists(),'nonzero-output capture requires external guard report'
@@ -48,9 +52,13 @@ def decode(trace,markers,out):
     on=np.flatnonzero((a[:,0]>>24)&1)
     if int(m.get('ramp_step','0'))==0 and len(on)>8:
         selected=on[4:-4]
-        predicted=np.clip(np.clip((signed(a[:,6])*gain)>>23,-8388608,8388607),-int(m['limiter_q23']),int(m['limiter_q23']))
+        if reference_only:
+            predicted=signed(a[:,6]) if gain else np.zeros(len(a),dtype=np.int64)
+        else:
+            predicted=np.clip(np.clip((signed(a[:,6])*gain)>>23,-8388608,8388607),-int(m['limiter_q23']),int(m['limiter_q23']))
         error=predicted[selected]-signed(a[selected,2])
         r['steady_dac_alignment']={'frames':len(selected),'mismatches':int(np.count_nonzero(error)),'maximum_error_q23':int(abs(error).max()),'excludes_anc_edge_frames':4,'scope':'fixed gain/limiter only; not transient mute/ramp verification'}
+        if reference_only:r['steady_dac_alignment']['scope']='REF1 direct DAC-domain output; ramp/limiter already inside core; edge mute excluded'
     (out/'decode.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2));return r
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('trace',type=Path);p.add_argument('markers',type=Path);p.add_argument('output',type=Path);a=p.parse_args();decode(a.trace,a.markers,a.output)

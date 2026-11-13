@@ -12,6 +12,8 @@ module reference_only_fir_core #(
   input  logic load_begin, coef_we,
   input  logic [AW-1:0] coef_addr,
   input  logic signed [23:0] coef_data,
+  input  logic [AW-1:0] coef_read_addr,
+  output logic signed [23:0] coef_read_data,
   input  logic [5:0] cfg_fraction,
   input  logic [16:0] cfg_ramp_step,
   input  logic [23:0] cfg_limit, cfg_guard,
@@ -67,9 +69,10 @@ module reference_only_fir_core #(
   always_ff @(posedge clk) begin
     if (coef_write_ok) coefficients[coef_addr]<=coef_data;
     if (history_write_ok) history[head]<=reference_in;
-    cq<=coefficients[tap];
+    cq<=coefficients[(state==IDLE) ? coef_read_addr : tap];
     xq<=history[rd];
   end
+  assign coef_read_data=cq; // Actual bank, synchronous and meaningful while idle.
 
   function automatic logic signed [81:0] round_even(
     input logic signed [81:0] value, input logic [5:0] shift
