@@ -1,0 +1,8 @@
+{
+  "architecture": "aarch64",
+  "source_sha256": "c0edcce7c3b401768ebb6c33e4aca9d16264b5f54ce4e80cb6545c1efdd89a61",
+  "tool": "/home/ubuntu/kr260_anc3_build_tool/kr260_anc3_tool",
+  "compile": "passed with -Werror",
+  "removed_commands": "rejected before hardware access",
+  "fpga_app_changed": false
+}

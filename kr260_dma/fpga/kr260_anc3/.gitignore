@@ -1,0 +1,7 @@
+/*.gen/
+/*.ip_user_files/
+*.bda
+**/ui/
+!timing_summary.rpt
+!synthesis_utilization.rpt
+!implementation_utilization.rpt

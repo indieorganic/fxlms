@@ -27,6 +27,8 @@ class ReferenceDecodeTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):return decode(p/'test_trace.bin',p/'test_markers.txt',p/'decoded')
     def test_direct_mapping(self):
         self.assertEqual(self.run_decode()['steady_dac_alignment']['mismatches'],0)
+    def test_anc3_direct_mapping(self):
+        self.assertEqual(self.run_decode(image='414e4333')['steady_dac_alignment']['mismatches'],0)
     def test_silent(self):
         self.assertEqual(self.run_decode(gain=0)['steady_dac_alignment']['mismatches'],0)
     def test_legacy_gain(self):

@@ -1,0 +1,30 @@
+{
+  "app": "kr260_anc3",
+  "version": "0x414e4333",
+  "project": "kr260_anc3/kr260_anc3.xpr",
+  "top": "kr260_anc3_top",
+  "modes": {
+    "2": "fxlms",
+    "6": "anc_engine",
+    "7": "reference_only"
+  },
+  "reserved_muted_modes": [
+    5
+  ],
+  "engine_update_objective": 0,
+  "core_inventory": "anc_fxlms_24k_bram core_arb_i/core anc_engine_core engine_i reference_only_fir_core reference_i/core",
+  "checks": [
+    "synthesis core inventory",
+    "setup timing",
+    "hold timing"
+  ],
+  "board_image_deployed": false,
+  "acoustic_validation": "not performed",
+  "sha256": {
+    "kr260_dma/fpga/app_anc3/kr260_axil_dma_top.bit.bin": "4c0f5c878493ce085f76c46df6ffdc7f9413c6b2a1fafe42c1649f6e11a4e792",
+    "kr260_dma/fpga/app_anc3/kr260_axil_dma_top.dtbo": "606111afa6ce6cbf636d6b87b06b98b013ae56d8f37ba2d9e036c7d9548fae0c",
+    "kr260_dma/fpga/kr260_anc3_top.xsa": "0f86283c50fac2fc0f994a1d85e45b530df25f194fa1ac95e30f2bc1b3fe1915",
+    "kr260_dma/fpga/rtl/kr260_anc3_top.sv": "988edeb7d027a96f613ae981324553c8d717bdb2c685126625dc2d9a62685b39",
+    "kr260_dma/sw/kr260_anc3_tool.c": "c0edcce7c3b401768ebb6c33e4aca9d16264b5f54ce4e80cb6545c1efdd89a61"
+  }
+}

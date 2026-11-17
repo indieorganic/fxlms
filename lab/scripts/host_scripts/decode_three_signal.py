@@ -1,4 +1,4 @@
-"""Validate FXD2/REF1 32-byte frames and export controller transactions.
+"""Validate FXD2/REF1/ANC3 32-byte frames and export controller transactions.
 
 No guessed offset or correlation alignment is used for the replay stream.
 The independent core sequence identifies repeated held snapshots and missing data.
@@ -15,7 +15,7 @@ def decode(trace,markers,out):
     gain=int(m['output_gain_q23'])
     reference_only=m.get('algorithm')=='reference_only_fixed_fir'
     if reference_only:
-        assert m['image_version'].lower()=='52454631','reference-only data requires REF1'
+        assert m['image_version'].lower() in ('52454631','414e4333'),'reference-only data requires REF1 or ANC3'
         assert gain in (0,8388607),'REF1 output word is an enable, not an extra gain'
     if gain!=0:
         guard=trace.with_name(trace.name.removesuffix('_trace.bin')+'_guard.json')

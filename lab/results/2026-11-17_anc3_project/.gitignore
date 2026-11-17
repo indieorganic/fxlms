@@ -1,0 +1,4 @@
+!*.log
+!*.rpt
+!rtl/*.log
+rtl/*.history
