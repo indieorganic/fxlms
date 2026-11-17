@@ -1,0 +1,184 @@
+{
+  "scope": "Exploratory review on reused data; gain selected on original training holdout only. Not independent validation or hardware acceptance.",
+  "construction": "Subtract coefficient mean and enforce exact zero integer sum; test gain grid under unchanged .35 feedback bound and .0035 output peak",
+  "original_dc_gain": -0.067324189469218254,
+  "selected_index": 4,
+  "candidates": [
+    {
+      "gain": 0.25,
+      "fraction": 30,
+      "feedback_bound": 0.14712233772222238,
+      "eligible": true,
+      "train_band_db": 0.41068838814823733,
+      "train_overall_db": 0.46698729355750235,
+      "peak": 0.00025236606597900391,
+      "stats": [
+        0,
+        0,
+        0,
+        2117,
+        0,
+        2.273009242275E+12,
+        0
+      ]
+    },
+    {
+      "gain": 0.5,
+      "fraction": 30,
+      "feedback_bound": 0.29424284733872491,
+      "eligible": true,
+      "train_band_db": 0.77007903044766512,
+      "train_overall_db": 0.84775778767929766,
+      "peak": 0.00048613548278808594,
+      "stats": [
+        0,
+        0,
+        0,
+        4078,
+        0,
+        4.378238599277E+12,
+        0
+      ]
+    },
+    {
+      "gain": 0.55,
+      "fraction": 30,
+      "feedback_bound": 0.32366731448196517,
+      "eligible": true,
+      "train_band_db": 0.83429593291583926,
+      "train_overall_db": 0.911037517660366,
+      "peak": 0.00053107738494873047,
+      "stats": [
+        0,
+        0,
+        0,
+        4455,
+        0,
+        4.783125365617E+12,
+        0
+      ]
+    },
+    {
+      "gain": 0.59,
+      "fraction": 30,
+      "feedback_bound": 0.34720683961433557,
+      "eligible": true,
+      "train_band_db": 0.88360677088804185,
+      "train_overall_db": 0.95821735665259322,
+      "peak": 0.00056660175323486328,
+      "stats": [
+        0,
+        0,
+        0,
+        4753,
+        0,
+        5.103632297147E+12,
+        0
+      ]
+    },
+    {
+      "gain": 1,
+      "fraction": 29,
+      "feedback_bound": 0.58848569467744982,
+      "eligible": false,
+      "train_band_db": null,
+      "train_overall_db": null,
+      "peak": null,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "gain": 1.25,
+      "fraction": 29,
+      "feedback_bound": 0.73560794030906218,
+      "eligible": false,
+      "train_band_db": null,
+      "train_overall_db": null,
+      "peak": null,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "gain": 1.5,
+      "fraction": 29,
+      "feedback_bound": 0.88273037011934041,
+      "eligible": false,
+      "train_band_db": null,
+      "train_overall_db": null,
+      "peak": null,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "gain": 2,
+      "fraction": 28,
+      "feedback_bound": 1.1769713893548996,
+      "eligible": false,
+      "train_band_db": null,
+      "train_overall_db": null,
+      "peak": null,
+      "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "baseline": true,
+      "band_db": 1.3892636833118888,
+      "overall_db": 1.0720740406045319,
+      "peak": 0.00089573860168457031,
+      "stats": [
+        0,
+        0,
+        0,
+        7514,
+        0,
+        4.033872558318E+12,
+        0
+      ]
+    },
+    {
+      "baseline": false,
+      "band_db": 0.809766122873055,
+      "overall_db": 0.82726765408812353,
+      "peak": 0.00057673454284667969,
+      "stats": [
+        0,
+        0,
+        0,
+        4838,
+        0,
+        5.194949722509E+12,
+        0
+      ]
+    }
+  ]
+}

@@ -242,3 +242,7 @@ Full board timing passes (setup 0.894 ns, hold 0.010 ns). RTL board tests verify
 coefficient readback, exact DAC mapping, muting and error-input independence.
 The on-board 48,000-sample Phase4 regression remains bit-exact. Acoustic results,
 limits and restoration status are recorded in the experiment README.
+
+The [improvement plan](reference_only_fir_improvement_plan.md) reviews these
+results, rejects a simple post-fit DC-removal shortcut, and proposes fitting
+across multiple recordings with explicit frequency and feedback constraints.

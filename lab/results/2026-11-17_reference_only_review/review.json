@@ -1,0 +1,323 @@
+{
+  "scope": "Exploratory OFF-record spectral analysis; coherence is finite-record/noncausal and does not establish achievable causal ANC attenuation. Dense loop sampling is diagnostic, not a certified continuous-frequency bound.",
+  "feedback_bounds": [
+    {
+      "path": "delay_reference",
+      "fft_peak": 0.24928626974687612,
+      "derivative_allowance": 0.047571175945300984,
+      "bound": 0.2968574456921771,
+      "dense_peak": 0.24928626974687612,
+      "peak_frequency_hz": 0.0
+    },
+    {
+      "path": "delay_reference_repeat",
+      "fft_peak": 0.30516181665862135,
+      "derivative_allowance": 0.04483812928312152,
+      "bound": 0.3499999459417429,
+      "dense_peak": 0.30516181665862135,
+      "peak_frequency_hz": 0.0
+    }
+  ],
+  "off_record_coherence": [
+    {
+      "name": "airplaneinterior_r1",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.692709280258091,
+          "noncausal_linear_ideal_db": 5.124505553496679
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.429392938591309,
+          "noncausal_linear_ideal_db": 2.436628581401182
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.19845574479845157,
+          "noncausal_linear_ideal_db": 0.9607249419663286
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6352958870207326,
+          "noncausal_linear_ideal_db": 4.380593388684844
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.07782842696764698,
+          "noncausal_linear_ideal_db": 0.3518826952223799
+        }
+      }
+    },
+    {
+      "name": "airplaneinterior_r2",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.6865211132518182,
+          "noncausal_linear_ideal_db": 5.037917042034012
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.451119592181222,
+          "noncausal_linear_ideal_db": 2.605222710002231
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.1929764170589785,
+          "noncausal_linear_ideal_db": 0.9311377408647282
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6315582446753677,
+          "noncausal_linear_ideal_db": 4.336311573039771
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.06792941094795277,
+          "noncausal_linear_ideal_db": 0.3055119572016391
+        }
+      }
+    },
+    {
+      "name": "airplaneinterior_r3",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.6887841558350469,
+          "noncausal_linear_ideal_db": 5.069383009553308
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.4346211043196841,
+          "noncausal_linear_ideal_db": 2.4766040677795407
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.1903444514705326,
+          "noncausal_linear_ideal_db": 0.9169970357709322
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6308768684507533,
+          "noncausal_linear_ideal_db": 4.328287383605072
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.06930079576453628,
+          "noncausal_linear_ideal_db": 0.3119065741656561
+        }
+      }
+    },
+    {
+      "name": "citynoise_r1",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.5166372309503665,
+          "noncausal_linear_ideal_db": 3.1572680411247944
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.2849327947923162,
+          "noncausal_linear_ideal_db": 1.4565313934681587
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.4148528804519529,
+          "noncausal_linear_ideal_db": 2.327349284902861
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.46083395538818345,
+          "noncausal_linear_ideal_db": 2.68277466439471
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.1395612085995411,
+          "noncausal_linear_ideal_db": 0.6528001842473968
+        }
+      }
+    },
+    {
+      "name": "citynoise_r2",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.5004384744153909,
+          "noncausal_linear_ideal_db": 3.014110167945478
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.25577302287032605,
+          "noncausal_linear_ideal_db": 1.282945914950703
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.36551078409237514,
+          "noncausal_linear_ideal_db": 1.975757549902566
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.4353773676314515,
+          "noncausal_linear_ideal_db": 2.4824171755329534
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.1293748980789357,
+          "noncausal_linear_ideal_db": 0.6016881539060802
+        }
+      }
+    },
+    {
+      "name": "citynoise_r3",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.5169813159765597,
+          "noncausal_linear_ideal_db": 3.160360696390909
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.2889984491610008,
+          "noncausal_linear_ideal_db": 1.4812945198460061
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.39349494573725624,
+          "noncausal_linear_ideal_db": 2.1716557562300824
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.4584872173941932,
+          "noncausal_linear_ideal_db": 2.6639128723876397
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.13749340169445748,
+          "noncausal_linear_ideal_db": 0.6423757382370178
+        }
+      }
+    },
+    {
+      "name": "citypark_r1",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.279564597636151,
+          "noncausal_linear_ideal_db": 1.4240495399590656
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.24258782317934002,
+          "noncausal_linear_ideal_db": 1.2066771706110007
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.11550823070188693,
+          "noncausal_linear_ideal_db": 0.5330620409404689
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.24197090715362596,
+          "noncausal_linear_ideal_db": 1.2031412600359348
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.07965855529342136,
+          "noncausal_linear_ideal_db": 0.3605102043557775
+        }
+      }
+    },
+    {
+      "name": "citypark_r2",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.3239855109737356,
+          "noncausal_linear_ideal_db": 1.7004399572001994
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.21781006140498158,
+          "noncausal_linear_ideal_db": 1.0668777473107172
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.12021291871053978,
+          "noncausal_linear_ideal_db": 0.5562241945155495
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.2620700185965252,
+          "noncausal_linear_ideal_db": 1.3198484431885875
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.07703730383586264,
+          "noncausal_linear_ideal_db": 0.3481585171240148
+        }
+      }
+    },
+    {
+      "name": "citypark_r3",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.30855864175426845,
+          "noncausal_linear_ideal_db": 1.6024464689267546
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.2075632886033191,
+          "noncausal_linear_ideal_db": 1.010354130076887
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.133149840925148,
+          "noncausal_linear_ideal_db": 0.6205596678095919
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.253476737366405,
+          "noncausal_linear_ideal_db": 1.2695665454847425
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.07745860106135743,
+          "noncausal_linear_ideal_db": 0.3501413581693138
+        }
+      }
+    },
+    {
+      "name": "factoryfan_r1",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.729418352091424,
+          "noncausal_linear_ideal_db": 5.677016625880594
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.5539350880280033,
+          "noncausal_linear_ideal_db": 3.5060193756597857
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.32279677582046534,
+          "noncausal_linear_ideal_db": 1.6928098287254225
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6827655844180417,
+          "noncausal_linear_ideal_db": 4.986197038053742
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.11670984173405871,
+          "noncausal_linear_ideal_db": 0.5389660850185309
+        }
+      }
+    },
+    {
+      "name": "factoryfan_r2",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.6989306740449324,
+          "noncausal_linear_ideal_db": 5.21333489744809
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.52680167449007,
+          "noncausal_linear_ideal_db": 3.2495680086381156
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.31364274324206765,
+          "noncausal_linear_ideal_db": 1.634497702237034
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6541690185225568,
+          "noncausal_linear_ideal_db": 4.611361027856768
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.1257841554451266,
+          "noncausal_linear_ideal_db": 0.5838132648925022
+        }
+      }
+    },
+    {
+      "name": "factoryfan_r3",
+      "bands": {
+        "180-400": {
+          "error_power_weighted_coherence": 0.7252228256494733,
+          "noncausal_linear_ideal_db": 5.610193468138618
+        },
+        "400-700": {
+          "error_power_weighted_coherence": 0.5488976928882381,
+          "noncausal_linear_ideal_db": 3.457249517465699
+        },
+        "700-1000": {
+          "error_power_weighted_coherence": 0.3318661595158026,
+          "noncausal_linear_ideal_db": 1.7513653099535456
+        },
+        "180-1000": {
+          "error_power_weighted_coherence": 0.6794920480898238,
+          "noncausal_linear_ideal_db": 4.941611910192078
+        },
+        "1000-5000": {
+          "error_power_weighted_coherence": 0.11636183307499647,
+          "noncausal_linear_ideal_db": 0.537255339425913
+        }
+      }
+    }
+  ]
+}
