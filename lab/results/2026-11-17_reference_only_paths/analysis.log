@@ -1,0 +1,32 @@
+{
+  "fit_seconds_per_run": 20,
+  "average_reference_runs": [
+    "delay_reference",
+    "delay_reference_repeat"
+  ],
+  "independent_reference_validation": {
+    "delay_reference_third": {
+      "r2": 0.0025878080032591955,
+      "band_prediction_snr_db": 0.042744803453875005,
+      "fir_relative_difference": 0.8413440430802501
+    },
+    "delay_reference_fourth": {
+      "r2": 0.0016550498942440317,
+      "band_prediction_snr_db": 0.028262498238918934,
+      "fir_relative_difference": 0.8387493010116007
+    }
+  },
+  "secondary_repeat_validation": {
+    "r2": 0.8876423068549162,
+    "band_prediction_snr_db": 4.69441785632501,
+    "fir_relative_difference": 0.019824969341531412
+  },
+  "secondary_peak_samples": 24,
+  "feedback_measurement_adequate": false,
+  "quality_gate": {
+    "minimum_r2": 0.2,
+    "minimum_band_prediction_snr_db": 3,
+    "maximum_fir_relative_difference": 0.5
+  },
+  "scope": "Fresh synchronized path evidence; averaging does not remove systematic probe/background correlation. These thresholds gate model confidence, not guaranteed physical stability."
+}

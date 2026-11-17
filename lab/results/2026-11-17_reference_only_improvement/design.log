@@ -1,0 +1,26 @@
+FIT radial_low0_effort0.01 bound 0.335095 solver 1
+FIT constrained_low0_effort0.01 bound 0.069427 solver 1
+FIT constrained_zero_dc_low0_effort0.01 bound 0.087716 solver 1
+FIT radial_low0_effort0.1 bound 0.248828 solver 1
+FIT constrained_low0_effort0.1 bound 0.068596 solver 1
+FIT constrained_zero_dc_low0_effort0.1 bound 0.084277 solver 1
+FIT radial_low1_effort0.01 bound 0.322536 solver 1
+FIT constrained_low1_effort0.01 bound 0.069284 solver 1
+FIT constrained_zero_dc_low1_effort0.01 bound 0.085611 solver 1
+FIT radial_low1_effort0.1 bound 0.242995 solver 1
+FIT constrained_low1_effort0.1 bound 0.068301 solver 1
+FIT constrained_zero_dc_low1_effort0.1 bound 0.082645 solver 1
+SCORE baseline band [1.024 1.399]
+SCORE radial_low0_effort0.01 band [0.8409 1.75]
+SCORE constrained_low0_effort0.01 band [0.5583 1.36]
+SCORE constrained_zero_dc_low0_effort0.01 band [0.5004 1.284]
+SCORE radial_low0_effort0.1 band [0.7232 1.603]
+SCORE constrained_low0_effort0.1 band [0.5169 1.333]
+SCORE constrained_zero_dc_low0_effort0.1 band [0.4522 1.253]
+SCORE radial_low1_effort0.01 band [0.6261 1.847]
+SCORE constrained_low1_effort0.01 band [0.2648 1.491]
+SCORE constrained_zero_dc_low1_effort0.01 band [0.1958 1.422]
+SCORE radial_low1_effort0.1 band [0.4855 1.713]
+SCORE constrained_low1_effort0.1 band [0.2291 1.465]
+SCORE constrained_zero_dc_low1_effort0.1 band [0.1511 1.389]
+DESIGN_COMPLETE chosen=baseline export=radial_low0_effort0.01 selection_pass=0

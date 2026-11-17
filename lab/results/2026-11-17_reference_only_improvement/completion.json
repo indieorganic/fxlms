@@ -1,0 +1,27 @@
+{
+  "offline_workflow_implemented": true,
+  "new_candidates_evaluated": 12,
+  "fresh_path_captures": 7,
+  "fresh_selection_recordings": 2,
+  "selection_pass_count": 0,
+  "baseline_retained": true,
+  "feedback_quality_gate_pass": false,
+  "rtl_replay_samples": 48000,
+  "rtl_latency_cycles": 532,
+  "error_streams": [
+    "zero",
+    "recorded",
+    "noise_and_rails"
+  ],
+  "matlab_selftest": "pass",
+  "independent_artifact_validation": "pass",
+  "new_coefficients_deployed": false,
+  "final_acoustic_acceptance": "Not attempted: selection and feedback-confidence prerequisites failed.",
+  "board_restored": "kr260_axil_dma_drain",
+  "muted": true,
+  "input_gains": [
+    1,
+    0.5
+  ],
+  "commit_created": false
+}

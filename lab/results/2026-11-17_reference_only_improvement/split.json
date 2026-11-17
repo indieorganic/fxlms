@@ -1,0 +1,121 @@
+{
+  "records": [
+    {
+      "role": "fit",
+      "group": "fresh_noise_seed_train",
+      "name": "train_off",
+      "start_seconds": 4,
+      "stop_seconds": 28,
+      "left": "lab/results/2026-11-12_moved_reference_noise/train_off_left.wav",
+      "left_sha256": "3a24d2d98ea683da60c9e8b6d71a4a25564a2767a6f583b54db04bc2f952128f",
+      "right": "lab/results/2026-11-12_moved_reference_noise/train_off_right.wav",
+      "right_sha256": "5ccabfb7eb36b596f2d058839f4986307068ee98533b9e145465f901e2428169"
+    },
+    {
+      "role": "fit",
+      "group": "airplaneinterior",
+      "name": "airplaneinterior_r1_off",
+      "start_seconds": 5,
+      "stop_seconds": 26,
+      "left": "lab/results/2026-11-12_reference_only_real_noise/airplaneinterior_r1_off_left.wav",
+      "left_sha256": "a9c64d2fce3564bc185cfdb2a7b41580d613fd574f6c84a980ca287af5069145",
+      "right": "lab/results/2026-11-12_reference_only_real_noise/airplaneinterior_r1_off_right.wav",
+      "right_sha256": "4b51eb89a1e126a27e0265911035105dcd5850188dc5c70e26144ca0b4de7f7e"
+    },
+    {
+      "role": "fit",
+      "group": "citynoise",
+      "name": "citynoise_r1_off",
+      "start_seconds": 5,
+      "stop_seconds": 26,
+      "left": "lab/results/2026-11-12_reference_only_real_noise/citynoise_r1_off_left.wav",
+      "left_sha256": "c59e341b0d7de50cff754124de3114253792bb3a961882e61364ae368c585ef4",
+      "right": "lab/results/2026-11-12_reference_only_real_noise/citynoise_r1_off_right.wav",
+      "right_sha256": "3634b63cc1be2ca66abe974f8c20ab5516988bf047df2b6f743b7047e420158e"
+    },
+    {
+      "role": "fit",
+      "group": "factoryfan",
+      "name": "factoryfan_r1_off",
+      "start_seconds": 5,
+      "stop_seconds": 26,
+      "left": "lab/results/2026-11-12_reference_only_real_noise/factoryfan_r1_off_left.wav",
+      "left_sha256": "eaeab44906cec5461f7418043ad89bb23df5b55f5165ce8e249c92c91d8f1acd",
+      "right": "lab/results/2026-11-12_reference_only_real_noise/factoryfan_r1_off_right.wav",
+      "right_sha256": "54f6523f2012d715e01c34435d50b15174fe1c0483f3ac6edc52cc129d3d2133"
+    },
+    {
+      "role": "selection",
+      "group": "selection_flat",
+      "name": "selection_flat",
+      "start_seconds": 1,
+      "stop_seconds": 29,
+      "left": "lab/results/2026-11-17_reference_only_improvement/selection_flat_left.wav",
+      "left_sha256": null,
+      "right": "lab/results/2026-11-17_reference_only_improvement/selection_flat_right.wav",
+      "right_sha256": null
+    },
+    {
+      "role": "selection",
+      "group": "selection_low",
+      "name": "selection_low",
+      "start_seconds": 1,
+      "stop_seconds": 29,
+      "left": "lab/results/2026-11-17_reference_only_improvement/selection_low_left.wav",
+      "left_sha256": null,
+      "right": "lab/results/2026-11-17_reference_only_improvement/selection_low_right.wav",
+      "right_sha256": null
+    }
+  ],
+  "historical_data_status": "Previously inspected development data, not independent validation. Other repeats of each source remain in the same development group.",
+  "selection_policy": {
+    "mean_band_improvement_db": 0.5,
+    "minimum_per_record_band_improvement_db": 0,
+    "max_overall_regression_db": 0.2,
+    "max_outband_regression_db": 0.2,
+    "design_peak_fs": 0.0035,
+    "feedback_bound": 0.35
+  },
+  "final_test": "Not captured until coefficients are frozen. Requires new seeds or new source content and a later independent session; cannot be replaced by historical repeated clips.",
+  "candidate_grid": {
+    "taps": 256,
+    "effort": [
+      0.01,
+      0.1
+    ],
+    "ridge": 0.01,
+    "objectives": [
+      "band",
+      "low_emphasis"
+    ],
+    "methods": [
+      "radial",
+      "constrained",
+      "constrained_zero_dc"
+    ]
+  },
+  "selection_stimuli": {
+    "selection_flat": {
+      "seed": 17111701,
+      "band_hz": [
+        180,
+        1000
+      ]
+    },
+    "selection_low": {
+      "seed": 17111702,
+      "band_hz": [
+        180,
+        400
+      ]
+    }
+  },
+  "fixed_level": {
+    "host_volume_percent": 50,
+    "stimulus_peak_fs": 0.04,
+    "ref_gain": 1,
+    "err_gain": 0.5
+  },
+  "paths_file": "lab/results/2026-11-17_reference_only_paths/measured_paths.mat",
+  "path_quality_file": "lab/results/2026-11-17_reference_only_paths/averaging_report.json"
+}

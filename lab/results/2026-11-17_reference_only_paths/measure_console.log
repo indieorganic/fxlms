@@ -1,0 +1,14 @@
+MEASURE delay_error
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.3436698913574219, "rms": 0.024485597992113507}}
+MEASURE delay_error_repeat
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.37066173553466797, "rms": 0.02458422530919096}}
+MEASURE delay_error_half
+{"left": {"peak": 0.0009765625, "rms": 0.0005643101575866021}, "right": {"peak": 0.3641798496246338, "rms": 0.01410408991012888}}
+MEASURE delay_reference
+{"left": {"peak": 0.001953125, "rms": 0.0011286201933810895}, "right": {"peak": 0.04865527153015137, "rms": 0.009756684579805679}}
+MEASURE delay_reference_repeat
+{"left": {"peak": 0.001953125, "rms": 0.0011286201933810895}, "right": {"peak": 0.036948204040527344, "rms": 0.009675837321645106}}
+MEASURE delay_reference_third
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.04629325866699219, "rms": 0.009634707629014298}}
+MEASURE delay_reference_fourth
+{"left": {"peak": 0.001953125, "rms": 0.00112861797219199}, "right": {"peak": 0.03726089000701904, "rms": 0.009690364785863888}}

@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "name": "train_off",
+      "left_sha256": "3a24d2d98ea683da60c9e8b6d71a4a25564a2767a6f583b54db04bc2f952128f",
+      "right_sha256": "5ccabfb7eb36b596f2d058839f4986307068ee98533b9e145465f901e2428169"
+    },
+    {
+      "name": "airplaneinterior_r1_off",
+      "left_sha256": "a9c64d2fce3564bc185cfdb2a7b41580d613fd574f6c84a980ca287af5069145",
+      "right_sha256": "4b51eb89a1e126a27e0265911035105dcd5850188dc5c70e26144ca0b4de7f7e"
+    },
+    {
+      "name": "citynoise_r1_off",
+      "left_sha256": "c59e341b0d7de50cff754124de3114253792bb3a961882e61364ae368c585ef4",
+      "right_sha256": "3634b63cc1be2ca66abe974f8c20ab5516988bf047df2b6f743b7047e420158e"
+    },
+    {
+      "name": "factoryfan_r1_off",
+      "left_sha256": "eaeab44906cec5461f7418043ad89bb23df5b55f5165ce8e249c92c91d8f1acd",
+      "right_sha256": "54f6523f2012d715e01c34435d50b15174fe1c0483f3ac6edc52cc129d3d2133"
+    },
+    {
+      "name": "selection_flat",
+      "left_sha256": "4a90869471930a3a746c80d0a4cf4602e710382b0246f10a28f2358a3b9e8044",
+      "right_sha256": "948997f5495f93e7c5204740eba8aa9ef188881f27408cbb28ef805afc949a38"
+    },
+    {
+      "name": "selection_low",
+      "left_sha256": "6b5a4b18255902c9f2c5ba8445bd11003ace4a6cde48f5eb8a94dd86d5b00542",
+      "right_sha256": "08911a8147eba9c3fe0ea761ccedbf6bf1d5ba44ee7e43cdc111c9ba02ea8f57"
+    }
+  ],
+  "split_sha256": "1c8255eaa95892fa61a7285ef9830831c0518892b064eda62cf4a4d5bd86a39a",
+  "paths_sha256": "b00eddd903705f4f6c8562a16df58ddfa09d7bb02ca71d04adb7fe35399e9bee"
+}

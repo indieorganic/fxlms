@@ -164,3 +164,21 @@ and board verification.
 The immediate deliverable is a reproducible MATLAB design comparison with fixed
 data splits, quantified constraints and frozen candidate artifacts. No improved
 controller has yet passed this plan's final acoustic acceptance criteria.
+
+## Implementation outcome on 2026 11 17
+
+The offline workflow is implemented in
+[`design_reference_only_fir_improved.m`](../matlab/design_reference_only_fir_improved.m).
+It compares the baseline and twelve pooled/constrained variants using frozen
+splits, fresh selection recordings and repeated synchronized path measurements.
+The [experiment report](../lab/results/2026-11-17_reference_only_improvement/README.md)
+records results and reproduction commands.
+
+No variant passed the predeclared improvement gates. The best pooled radial
+fit improved the low-band selection case but regressed on the broader-band
+case; constrained candidates also underperformed. Reference-feedback averaging
+still failed its confidence gates. The baseline remains selected, and no new
+coefficients were deployed. The diagnostic export passed solver self-tests,
+independent artifact checks and 48,000-sample bit-exact RTL replay. Independent
+final acoustic acceptance remains conditional on obtaining a qualifying design
+and adequate feedback-path evidence.

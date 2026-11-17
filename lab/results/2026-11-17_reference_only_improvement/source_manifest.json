@@ -1,0 +1,8 @@
+{
+  "matlab/design_reference_only_fir_improved.m": "a287dc8700674ab0d79872eb74856c1383f52987830f7292c2992a8741a20be2",
+  "lab/results/2026-11-17_reference_only_improvement/split.json": "1c8255eaa95892fa61a7285ef9830831c0518892b064eda62cf4a4d5bd86a39a",
+  "lab/results/2026-11-17_reference_only_improvement/implementation_constraints.json": "10c55f8612affb8d4377c8d876ddac0d8950fe0966fdce9d76222a594a8a7057",
+  "lab/results/2026-11-17_reference_only_improvement/validate_candidate.py": "eb9212c1e8e902e84a05ddcb1054808fcf5356003f25f44552b565b27d7fac83",
+  "lab/results/2026-11-17_reference_only_improvement/run_replay.sh": "9c54f1b2bb6145da7b8e58ef9f30fbb12ac03fece9f7fb03f459075f6f8a847d",
+  "lab/results/2026-11-17_reference_only_paths/analyze_paths.py": "d68654ecaa7a7078625a4c5312b86cb85c886896ffe5d9499f9b47cb1ce12173"
+}

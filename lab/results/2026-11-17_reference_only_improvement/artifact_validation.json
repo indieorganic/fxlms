@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "checks": [
+    "input hashes",
+    "disjoint source groups",
+    "coefficient hash and format",
+    "independent continuous feedback bound",
+    "dense frequency crosscheck",
+    "quantized training peak",
+    "independent selection gate evaluation",
+    "no promotion without acceptance"
+  ],
+  "feedback_bounds": [
+    0.3350947479866234,
+    0.19818957870996007,
+    0.23285218415055797
+  ],
+  "training_peak_dac": 0.0013697959233704977,
+  "eligible_candidates": []
+}

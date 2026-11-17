@@ -1,0 +1,48 @@
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1
+                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1
+        kr260_axil_dma_reference            XRT_FLAT        kr260_axil_dma_reference            XRT_FLAT               (0+0)                  -1
+     kr260_axil_dma_engine3_obj1            XRT_FLAT     kr260_axil_dma_engine3_obj1            XRT_FLAT               (0+0)                  -1
+                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1
+            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  0,
+                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1
+           kr260_axil_dma_trace3            XRT_FLAT           kr260_axil_dma_trace3            XRT_FLAT               (0+0)                  -1
+               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1
+          kr260_axil_dma_engine2            XRT_FLAT          kr260_axil_dma_engine2            XRT_FLAT               (0+0)                  -1
+                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1
+             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1
+                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1
+                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1
+       kr260_axil_dma_delaytrace            XRT_FLAT       kr260_axil_dma_delaytrace            XRT_FLAT               (0+0)                  -1
+          kr260_axil_dma_engine3            XRT_FLAT          kr260_axil_dma_engine3            XRT_FLAT               (0+0)                  -1
+           kr260_axil_dma_aurras            XRT_FLAT           kr260_axil_dma_aurras            XRT_FLAT               (0+0)                  -1
+                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1
+                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1
+           kr260_axil_dma_engine            XRT_FLAT           kr260_axil_dma_engine            XRT_FLAT               (0+0)                  -1
+
+exit 0
+/sys/class/uio/uio0/name axi-pmon
+/sys/class/uio/uio1/name axi-pmon
+/sys/class/uio/uio2/name axi-pmon
+/sys/class/uio/uio3/name axi-pmon
+/sys/class/uio/uio4/name dma
+/sys/class/uio/uio5/name kr260_axil_regs
+/sys/class/uio/uio6/name fabric
+
+exit 0
+{"8": 0, "16": 0, "20": 1, "152": 65536, "156": 32768}
+
+exit 0
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+version=0x46584c31 (ok)
+audio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0
+wav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0
+record_caps=0x52454332 record_frames=513
+id_completed=0 live_faults=0x0
+adc_peak_q23=0 dac_peak_q23=0
+ref_input_gain=1.0000 err_input_gain=0.5000
+capture_drop_count=0
+
+exit 0

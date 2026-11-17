@@ -1,0 +1,13 @@
+{
+  "runtime": "Existing 256-tap REF1, reference only; no RTL behavior change",
+  "frequency_polygon_facets": 8,
+  "polygon_type": "Inscribed: radius*cos(pi/8) face distance",
+  "low_frequency_controller_magnitude_bound": 0.02,
+  "low_frequency_grid_hz": "0:8:80",
+  "coefficient_absolute_bound": 0.25,
+  "maximum_constraint_refinements": 12,
+  "feedback_certificate_fft_points": 16384,
+  "feedback_bound": 0.35,
+  "temporal_peak_bound_fs": 0.0035,
+  "quality_gate_action": "Do not deploy candidate if reference-feedback measurement confidence fails, even if simulated attenuation improves."
+}

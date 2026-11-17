@@ -1,0 +1,1401 @@
+{
+  "selection_reason": "No candidate passed the predeclared selection gates; retain baseline.",
+  "chosen_index": 1,
+  "diagnostic_export_index": 2,
+  "candidates": [
+    {
+      "name": "baseline",
+      "fraction": 29,
+      "method": "frozen",
+      "low_emphasis": 0,
+      "effort": 0,
+      "radial_scale": 1,
+      "feedback_bound": 0.21722427931743274,
+      "dc_gain": -0.067324189469218254,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 0,
+        "certificate_pass": true,
+        "method": "existing frozen baseline"
+      },
+      "training": [
+        {
+          "overall_db": 1.2548752857179992,
+          "band_db": 1.4779312354158545,
+          "outband_db": 1.2452539195795984,
+          "peak_dac": 0.00079555495712635427,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.792906538541351,
+          "band_db": 1.5569040803363672,
+          "outband_db": -0.27747731507545009,
+          "peak_dac": 0.00072337957784540674,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.26799944051322211,
+          "band_db": 0.877373927127666,
+          "outband_db": -0.20818215729259532,
+          "peak_dac": 0.00053130667298906264,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.32469797307446957,
+          "band_db": 0.78522219174468488,
+          "outband_db": -0.20603629813868368,
+          "peak_dac": 0.00075877321961348454,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.87258424955465874,
+          "band_db": 1.0238921770846814,
+          "outband_db": 0.05361583953419731,
+          "peak_dac": 0.0010389089584350586,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            8715,
+            0,
+            4.678820218523E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.1196223918798924,
+          "band_db": 1.3990302351203343,
+          "outband_db": -0.16739831595662211,
+          "peak_dac": 0.0011620521545410156,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            9748,
+            0,
+            5.233396284148E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "radial_low0_effort0.01",
+      "fraction": 29,
+      "method": "radial",
+      "low_emphasis": 0,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.33509474798662336,
+      "dc_gain": -0.10611976496875286,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 0,
+        "certificate_pass": true,
+        "method": "fit then radial scaling"
+      },
+      "training": [
+        {
+          "overall_db": 1.1159530861415325,
+          "band_db": 1.1940658295071962,
+          "outband_db": 1.1208921795729168,
+          "peak_dac": 0.0013697959233704982,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 1.1926989292478491,
+          "band_db": 1.8164863753272016,
+          "outband_db": 0.066290210475631745,
+          "peak_dac": 0.0011936452831906585,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.59977565995458915,
+          "band_db": 0.96161066737329959,
+          "outband_db": 0.077863722820655637,
+          "peak_dac": 0.0011042397549407834,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 1.1775196213946524,
+          "band_db": 1.4282997220619966,
+          "outband_db": 0.39416004775408248,
+          "peak_dac": 0.0013405200681180229,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.78195582533663777,
+          "band_db": 0.84094595294631835,
+          "outband_db": 0.28078709136744334,
+          "peak_dac": 0.0016101598739624023,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            13507,
+            0,
+            7.251572886324E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.5603781950822304,
+          "band_db": 1.7501381523136474,
+          "outband_db": 0.41000225757460956,
+          "peak_dac": 0.0015847682952880859,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            13294,
+            0,
+            7.13696611124E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_low0_effort0.01",
+      "fraction": 29,
+      "method": "constrained",
+      "low_emphasis": 0,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.069427145319543693,
+      "dc_gain": -0.018477573990821838,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 1.0467198694805147,
+          "band_db": 0.72465610403121761,
+          "outband_db": 1.2094588574618899,
+          "peak_dac": 0.00068195230041645516,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.90039981360523724,
+          "band_db": 1.3747842369044381,
+          "outband_db": 0.014228588651451603,
+          "peak_dac": 0.00042895346789340033,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.37480793701202719,
+          "band_db": 0.62443821490676577,
+          "outband_db": 0.022437370630975971,
+          "peak_dac": 0.000347243383203244,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.64570351250148,
+          "band_db": 0.83545721463318279,
+          "outband_db": 0.1627747950323879,
+          "peak_dac": 0.00038828156774051154,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.49063233031112419,
+          "band_db": 0.55826648981550908,
+          "outband_db": 0.052976498984631637,
+          "peak_dac": 0.00061559677124023438,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5164,
+            0,
+            2.77245761494E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.1577027009446124,
+          "band_db": 1.3597473949948244,
+          "outband_db": 0.09075677234588525,
+          "peak_dac": 0.00077402591705322266,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6493,
+            0,
+            3.485985643048E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_zero_dc_low0_effort0.01",
+      "fraction": 29,
+      "method": "constrained_zero_dc",
+      "low_emphasis": 0,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.087716222402361432,
+      "dc_gain": 0,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.99742964507781318,
+          "band_db": 0.63365021474533512,
+          "outband_db": 1.1803349308822535,
+          "peak_dac": 0.00076354113708476667,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.82185843863460972,
+          "band_db": 1.2913015310175124,
+          "outband_db": -0.042517865866294066,
+          "peak_dac": 0.00039341634763156991,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.300462134541764,
+          "band_db": 0.54880719207506379,
+          "outband_db": -0.030916759301309497,
+          "peak_dac": 0.00038179407697347406,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.53055782370287674,
+          "band_db": 0.72855307154979343,
+          "outband_db": 0.0739267931937507,
+          "peak_dac": 0.0003823486060963166,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.42536917475693775,
+          "band_db": 0.50035787874082072,
+          "outband_db": -0.0272704506898532,
+          "peak_dac": 0.00067949295043945312,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5700,
+            0,
+            3.060379554597E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.0739260275720417,
+          "band_db": 1.2839557814528519,
+          "outband_db": -0.0098936035222023048,
+          "peak_dac": 0.000803828239440918,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6743,
+            0,
+            3.620025959984E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "radial_low0_effort0.1",
+      "fraction": 30,
+      "method": "radial",
+      "low_emphasis": 0,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.24882802252923547,
+      "dc_gain": -0.077804041095077991,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 0,
+        "certificate_pass": true,
+        "method": "fit then radial scaling"
+      },
+      "training": [
+        {
+          "overall_db": 1.0714817990852774,
+          "band_db": 1.0253090903741993,
+          "outband_db": 1.1198534846758805,
+          "peak_dac": 0.00082938665531362443,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 1.0999140075133536,
+          "band_db": 1.6542770971582503,
+          "outband_db": 0.077803117960140181,
+          "peak_dac": 0.00082069381587113188,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.547039069308461,
+          "band_db": 0.85883561891903659,
+          "outband_db": 0.088722360436312417,
+          "peak_dac": 0.00056001534734106961,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 1.0311180862867184,
+          "band_db": 1.2377321034045485,
+          "outband_db": 0.35475614733301486,
+          "peak_dac": 0.00079737816338110168,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.67476167797568709,
+          "band_db": 0.723192269528591,
+          "outband_db": 0.264419331712708,
+          "peak_dac": 0.001025080680847168,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            8599,
+            0,
+            9.233517941187E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.4204780454807748,
+          "band_db": 1.6032512375317023,
+          "outband_db": 0.36853629567265739,
+          "peak_dac": 0.0011379718780517578,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            9546,
+            0,
+            1.025036020372E+13,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_low0_effort0.1",
+      "fraction": 29,
+      "method": "constrained",
+      "low_emphasis": 0,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.068595980148973584,
+      "dc_gain": -0.01847759447991848,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 1.0021600203295002,
+          "band_db": 0.68281435367928678,
+          "outband_db": 1.1605482085442507,
+          "peak_dac": 0.00062666271310396493,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.90021866443952958,
+          "band_db": 1.3459249091894385,
+          "outband_db": 0.042822395756850748,
+          "peak_dac": 0.0004203157347340003,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.38756414919164434,
+          "band_db": 0.61241942091021662,
+          "outband_db": 0.046546020404309774,
+          "peak_dac": 0.00034011267794942235,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.67161347966412155,
+          "band_db": 0.834288252539928,
+          "outband_db": 0.19955630184089176,
+          "peak_dac": 0.00038529470204728972,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.46039109550936652,
+          "band_db": 0.5168596947842572,
+          "outband_db": 0.078221139214304916,
+          "peak_dac": 0.00059795379638671875,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5016,
+            0,
+            2.692880947785E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.1455532285354766,
+          "band_db": 1.3334437167131155,
+          "outband_db": 0.13526357380097612,
+          "peak_dac": 0.00075852870941162109,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6363,
+            0,
+            3.415935012771E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_zero_dc_low0_effort0.1",
+      "fraction": 29,
+      "method": "constrained_zero_dc",
+      "low_emphasis": 0,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.084276878760573423,
+      "dc_gain": 0,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.95289026735691018,
+          "band_db": 0.588191050046206,
+          "outband_db": 1.1332282409022962,
+          "peak_dac": 0.00070181040361849689,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.81622106116408688,
+          "band_db": 1.2571441260475915,
+          "outband_db": -0.01756834043494878,
+          "peak_dac": 0.00038931072305636855,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.30900722037916006,
+          "band_db": 0.53312678149893322,
+          "outband_db": -0.01035334764765382,
+          "peak_dac": 0.00037455404420905225,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.55167122136355884,
+          "band_db": 0.72177075777306932,
+          "outband_db": 0.10739990081817745,
+          "peak_dac": 0.00037479302764187317,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.38895375348546279,
+          "band_db": 0.45218959134791009,
+          "outband_db": -0.0052266962105868521,
+          "peak_dac": 0.00066411495208740234,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5571,
+            0,
+            2.990640689837E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.0576194621381765,
+          "band_db": 1.2525094480282997,
+          "outband_db": 0.032593570830551033,
+          "peak_dac": 0.00079858303070068359,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6699,
+            0,
+            3.596611063601E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "radial_low1_effort0.01",
+      "fraction": 30,
+      "method": "radial",
+      "low_emphasis": 1,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.32253626069355895,
+      "dc_gain": -0.10192444827407598,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 0,
+        "certificate_pass": true,
+        "method": "fit then radial scaling"
+      },
+      "training": [
+        {
+          "overall_db": 0.94119600606442466,
+          "band_db": 0.93311684865306377,
+          "outband_db": 0.975714788266308,
+          "peak_dac": 0.0012887946822669472,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 1.2030477307803742,
+          "band_db": 1.835649876637566,
+          "outband_db": 0.056635661595478434,
+          "peak_dac": 0.0011848453386484881,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.54794572223321825,
+          "band_db": 0.88552703215016293,
+          "outband_db": 0.048696757959991704,
+          "peak_dac": 0.0010346946458406059,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 1.2041268891783767,
+          "band_db": 1.4791992305668145,
+          "outband_db": 0.38228880148057465,
+          "peak_dac": 0.0012717979076419805,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.59930410504037224,
+          "band_db": 0.62613925261155567,
+          "outband_db": 0.2753724271944995,
+          "peak_dac": 0.001549839973449707,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            13001,
+            0,
+            1.3959527356063E+13,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.659485462054725,
+          "band_db": 1.8467651735173489,
+          "outband_db": 0.46770147240046844,
+          "peak_dac": 0.0015441179275512695,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            12953,
+            0,
+            1.3907856125606E+13,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_low1_effort0.01",
+      "fraction": 29,
+      "method": "constrained",
+      "low_emphasis": 1,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.0692835660495101,
+      "dc_gain": -0.018477587029337883,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.77527183106065756,
+          "band_db": 0.42273223149488126,
+          "outband_db": 0.953053243991856,
+          "peak_dac": 0.00065841978740621709,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.92991011264219514,
+          "band_db": 1.4058914777825029,
+          "outband_db": 0.012737729420959179,
+          "peak_dac": 0.00043313432401137492,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.31701059683508775,
+          "band_db": 0.53763760384224168,
+          "outband_db": -0.023219764044142416,
+          "peak_dac": 0.00035705243622530236,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.698900149320084,
+          "band_db": 0.89858449438957133,
+          "outband_db": 0.16848043628055831,
+          "peak_dac": 0.00040499603964994069,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.23015483757143743,
+          "band_db": 0.2647825166471105,
+          "outband_db": -0.006698875714675547,
+          "peak_dac": 0.00070750713348388672,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5935,
+            0,
+            3.186546801401E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.2908512260315845,
+          "band_db": 1.4910569167326093,
+          "outband_db": 0.15425632844344911,
+          "peak_dac": 0.00082528591156005859,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6923,
+            0,
+            3.716765895646E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_zero_dc_low1_effort0.01",
+      "fraction": 29,
+      "method": "constrained_zero_dc",
+      "low_emphasis": 1,
+      "effort": 0.01,
+      "radial_scale": 1,
+      "feedback_bound": 0.08561089170137455,
+      "dc_gain": 0,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.70466969292119042,
+          "band_db": 0.32498578854137211,
+          "outband_db": 0.89770500034132794,
+          "peak_dac": 0.00073998458209745266,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.85214820515232947,
+          "band_db": 1.3229808739559648,
+          "outband_db": -0.0457794436078791,
+          "peak_dac": 0.00042633754327270346,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.2397890726702987,
+          "band_db": 0.46024587674424805,
+          "outband_db": -0.082897751585279955,
+          "peak_dac": 0.0003943103823105254,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.58574552527506607,
+          "band_db": 0.79242380188990114,
+          "outband_db": 0.078991214084254718,
+          "peak_dac": 0.00041052103789129818,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.15290496670031409,
+          "band_db": 0.19579538896146947,
+          "outband_db": -0.10090882971291187,
+          "peak_dac": 0.00078988075256347656,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            6626,
+            0,
+            3.557224228675E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.2122352388088005,
+          "band_db": 1.421533931198915,
+          "outband_db": 0.049605455121308956,
+          "peak_dac": 0.00086331367492675781,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            7242,
+            0,
+            3.887752073617E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "radial_low1_effort0.1",
+      "fraction": 30,
+      "method": "radial",
+      "low_emphasis": 1,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.24299502966936917,
+      "dc_gain": -0.075965731404721737,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 0,
+        "certificate_pass": true,
+        "method": "fit then radial scaling"
+      },
+      "training": [
+        {
+          "overall_db": 0.86051952002597454,
+          "band_db": 0.74880225017433322,
+          "outband_db": 0.93156272497570647,
+          "peak_dac": 0.0008107777749851719,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 1.1248135619413897,
+          "band_db": 1.6812053184875184,
+          "outband_db": 0.081379466810264756,
+          "peak_dac": 0.00081410656889535638,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.500695794120856,
+          "band_db": 0.78049982656259265,
+          "outband_db": 0.065454672123126834,
+          "peak_dac": 0.00054026770398574175,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 1.0685135909074985,
+          "band_db": 1.2921953119471783,
+          "outband_db": 0.35752851007103764,
+          "peak_dac": 0.000781659682664082,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.4702469911989503,
+          "band_db": 0.4854833098453632,
+          "outband_db": 0.2510311847247847,
+          "peak_dac": 0.0010194778442382812,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            8552,
+            0,
+            9.182144881092E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.5340607214735957,
+          "band_db": 1.71283639403981,
+          "outband_db": 0.43719605565163266,
+          "peak_dac": 0.0011466741561889648,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            9619,
+            0,
+            1.0328384082789E+13,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_low1_effort0.1",
+      "fraction": 29,
+      "method": "constrained",
+      "low_emphasis": 1,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.068301235767771612,
+      "dc_gain": -0.018477568402886391,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.725696541050393,
+          "band_db": 0.38432783662830683,
+          "outband_db": 0.89517509561357755,
+          "peak_dac": 0.00059404629559600707,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.92848695032837658,
+          "band_db": 1.3781659132616246,
+          "outband_db": 0.03979320242014793,
+          "peak_dac": 0.00042469712018200489,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.32754444477453543,
+          "band_db": 0.524741364396734,
+          "outband_db": 0.0013393093228176698,
+          "peak_dac": 0.00035006064881026866,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.71821442312925532,
+          "band_db": 0.89314705705111352,
+          "outband_db": 0.20121108324104403,
+          "peak_dac": 0.00040277341873351513,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.20401410528640804,
+          "band_db": 0.2291202777128109,
+          "outband_db": 0.021992095609231526,
+          "peak_dac": 0.00069797039031982422,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            5855,
+            0,
+            3.143386327267E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.2777617222743267,
+          "band_db": 1.4645102376223456,
+          "outband_db": 0.19847874645598956,
+          "peak_dac": 0.00080800056457519531,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            6778,
+            0,
+            3.638723374433E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "constrained_zero_dc_low1_effort0.1",
+      "fraction": 29,
+      "method": "constrained_zero_dc",
+      "low_emphasis": 1,
+      "effort": 0.1,
+      "radial_scale": 1,
+      "feedback_bound": 0.082644803941104641,
+      "dc_gain": 0,
+      "solver": {
+        "exitflag": 1,
+        "iterations": 1,
+        "certificate_pass": true,
+        "method": "QP with inscribed eight-facet frequency constraints, low-frequency suppression, temporal peak cuts and continuous-bound refinement"
+      },
+      "training": [
+        {
+          "overall_db": 0.65600490876574091,
+          "band_db": 0.2803492627432142,
+          "outband_db": 0.84396518539650478,
+          "peak_dac": 0.00066392629431244465,
+          "name": "train_off"
+        },
+        {
+          "overall_db": 0.84530701127692187,
+          "band_db": 1.2887360469520193,
+          "outband_db": -0.021143532250317183,
+          "peak_dac": 0.00041936382664853344,
+          "name": "airplaneinterior_r1_off"
+        },
+        {
+          "overall_db": 0.24629272541691882,
+          "band_db": 0.44261639627554478,
+          "outband_db": -0.0610214558153975,
+          "peak_dac": 0.00038698436516160239,
+          "name": "citynoise_r1_off"
+        },
+        {
+          "overall_db": 0.60116529618006764,
+          "band_db": 0.78103471935348823,
+          "outband_db": 0.10997216336838361,
+          "peak_dac": 0.000400329986370851,
+          "name": "factoryfan_r1_off"
+        }
+      ],
+      "selection": [
+        {
+          "overall_db": 0.11851205915078095,
+          "band_db": 0.15107506912108537,
+          "outband_db": -0.075793257071626513,
+          "peak_dac": 0.00078082084655761719,
+          "name": "selection_flat",
+          "stats": [
+            0,
+            0,
+            0,
+            6550,
+            0,
+            3.516374096971E+12,
+            0
+          ]
+        },
+        {
+          "overall_db": 1.1946894699442872,
+          "band_db": 1.3890643653295824,
+          "outband_db": 0.092780527524381137,
+          "peak_dac": 0.00085210800170898438,
+          "name": "selection_low",
+          "stats": [
+            0,
+            0,
+            0,
+            7148,
+            0,
+            3.837435883545E+12,
+            0
+          ]
+        }
+      ],
+      "eligible": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "overall_db": 0.85906768255464183,
+      "band_db": 0.93708627396650968,
+      "outband_db": 0.27449133991538671,
+      "peak_dac": 0.0016101598739624023,
+      "variant": "measured_secondary_repeat",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13507,
+        0,
+        7.251572886324E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.6310706168089093,
+      "band_db": 1.8305071738458658,
+      "outband_db": 0.41426678676513717,
+      "peak_dac": 0.0015847682952880859,
+      "variant": "measured_secondary_repeat",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13294,
+        0,
+        7.13696611124E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.7782246847673171,
+      "band_db": 0.83218143063340877,
+      "outband_db": 0.29873482593592349,
+      "peak_dac": 0.0016101598739624023,
+      "variant": "gain_minus10pct",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13507,
+        0,
+        7.251572886324E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5096885028566049,
+      "band_db": 1.6785891456385194,
+      "outband_db": 0.42702596673615034,
+      "peak_dac": 0.0015847682952880859,
+      "variant": "gain_minus10pct",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13294,
+        0,
+        7.13696611124E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.76750271266562653,
+      "band_db": 0.83106057933011068,
+      "outband_db": 0.25254243936208604,
+      "peak_dac": 0.0016101598739624023,
+      "variant": "gain_plus10pct",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13507,
+        0,
+        7.251572886324E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.58102177382325,
+      "band_db": 1.7906029485159518,
+      "outband_db": 0.37978648754600197,
+      "peak_dac": 0.0015847682952880859,
+      "variant": "gain_plus10pct",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13294,
+        0,
+        7.13696611124E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.68860442476255612,
+      "band_db": 0.73761164951726343,
+      "outband_db": 0.23009110249844947,
+      "peak_dac": 0.0016101598739624023,
+      "variant": "delay_plus1",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13507,
+        0,
+        7.251572886324E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5711793590897269,
+      "band_db": 1.7492890606069169,
+      "outband_db": 0.44044424321526487,
+      "peak_dac": 0.0015847682952880859,
+      "variant": "delay_plus1",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13294,
+        0,
+        7.13696611124E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.84716819682745,
+      "band_db": 0.922646847096517,
+      "outband_db": 0.30603667446995841,
+      "peak_dac": 0.0016101598739624023,
+      "variant": "delay_minus1",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13507,
+        0,
+        7.251572886324E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5294962525636842,
+      "band_db": 1.7264463399670416,
+      "outband_db": 0.38090828535633392,
+      "peak_dac": 0.0015847682952880859,
+      "variant": "delay_minus1",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13294,
+        0,
+        7.13696611124E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.78453727686475017,
+      "band_db": 0.85061938240588919,
+      "outband_db": 0.25143567127700689,
+      "peak_dac": 0.0015232563018798828,
+      "variant": "feedback_times2",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        12778,
+        0,
+        6.920777106581E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5631132193865873,
+      "band_db": 1.7633498496103037,
+      "outband_db": 0.36441175654905478,
+      "peak_dac": 0.0015276670455932617,
+      "variant": "feedback_times2",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        12815,
+        0,
+        6.880246413147E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.79633527864287545,
+      "band_db": 0.856271961519764,
+      "outband_db": 0.29678512292359377,
+      "peak_dac": 0.0016497373580932617,
+      "variant": "reference_repeat",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        13839,
+        0,
+        7.429807878943E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5715706418256166,
+      "band_db": 1.7614888374198221,
+      "outband_db": 0.42894948629421537,
+      "peak_dac": 0.0016192197799682617,
+      "variant": "reference_repeat",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        13583,
+        0,
+        7.29212503594E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.735977405881493,
+      "band_db": 0.78376522537376536,
+      "outband_db": 0.28071611683967357,
+      "peak_dac": 0.0015295743942260742,
+      "variant": "reference_third",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        12831,
+        0,
+        6.900756595534E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.5386716875998849,
+      "band_db": 1.7232022708226955,
+      "outband_db": 0.41286006501821176,
+      "peak_dac": 0.0014952421188354492,
+      "variant": "reference_third",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        12543,
+        0,
+        6.73394615808E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 0.76576876418100315,
+      "band_db": 0.82250903733889014,
+      "outband_db": 0.26716829973129491,
+      "peak_dac": 0.001511693000793457,
+      "variant": "reference_fourth",
+      "record": "selection_flat",
+      "stats": [
+        0,
+        0,
+        0,
+        12681,
+        0,
+        6.902269378669E+12,
+        0
+      ]
+    },
+    {
+      "overall_db": 1.55224388132673,
+      "band_db": 1.7401420261097387,
+      "outband_db": 0.39737368321705263,
+      "peak_dac": 0.0014673471450805664,
+      "variant": "reference_fourth",
+      "record": "selection_low",
+      "stats": [
+        0,
+        0,
+        0,
+        12309,
+        0,
+        6.608076515542E+12,
+        0
+      ]
+    }
+  ],
+  "path_quality": {
+    "fit_seconds_per_run": 20,
+    "average_reference_runs": [
+      "delay_reference",
+      "delay_reference_repeat"
+    ],
+    "independent_reference_validation": {
+      "delay_reference_third": {
+        "r2": 0.0025878080032591955,
+        "band_prediction_snr_db": 0.042744803453875005,
+        "fir_relative_difference": 0.84134404308025013
+      },
+      "delay_reference_fourth": {
+        "r2": 0.0016550498942440317,
+        "band_prediction_snr_db": 0.028262498238918934,
+        "fir_relative_difference": 0.83874930101160072
+      }
+    },
+    "secondary_repeat_validation": {
+      "r2": 0.88764230685491619,
+      "band_prediction_snr_db": 4.69441785632501,
+      "fir_relative_difference": 0.019824969341531412
+    },
+    "secondary_peak_samples": 24,
+    "feedback_measurement_adequate": false,
+    "quality_gate": {
+      "minimum_r2": 0.2,
+      "minimum_band_prediction_snr_db": 3,
+      "maximum_fir_relative_difference": 0.5
+    },
+    "scope": "Fresh synchronized path evidence; averaging does not remove systematic probe/background correlation. These thresholds gate model confidence, not guaranteed physical stability."
+  },
+  "limits": "Selection uses fresh recordings but historical source clips were inspected previously. This is development, not final acoustic acceptance. Training objective neglects feedback; selection and sensitivity use quantized closed-loop feedback."
+}
