@@ -16,23 +16,175 @@ layers, built in this order:
    numbered sections -- read the latest few sections first, they're
    appended chronologically and record the most recent bugs/fixes).
 
-## Current state (as of 2026-09)
+## Start here: ANC3 handoff (updated 2026-11-21)
 
-Three KR260 FPGA designs exist under `kr260_dma/fpga/`, in the order
-they were built:
+**The current development target is ANC3**, a separate persistent Vivado project
+with exactly three ANC controllers: reference-only FIR, FxLMS and anc-engine.
+The older designs and deployment notes below are historical context. Do not
+choose FXE3/Aurras or the original combined project merely because a later
+historical paragraph calls it "current". Hardware state below was last verified
+on **2026-11-17**, not on this document's update date; rediscover it before use.
+
+### Project, build and source entry points
+
+- Vivado **2024.2** project:
+  `/data/fxlms/kr260_dma/fpga/kr260_anc3/kr260_anc3.xpr`.
+- Top: `kr260_dma/fpga/rtl/kr260_anc3_top.sv`, module `kr260_anc3_top`.
+- Matching tool source: `kr260_dma/sw/kr260_anc3_tool.c`. It checks ANC3 before
+  register writes and rejects Aurras commands before opening hardware devices.
+- Build: `kr260_dma/fpga/build_anc3.tcl`; package:
+  `kr260_dma/fpga/package_anc3.py`. `create_anc3_project.py` creates the project
+  only if absent; normally open/build the existing project. See
+  `docs/kr260_anc3_project.md` for exact commands and interfaces.
+- Bundle: `kr260_dma/fpga/app_anc3/`; XSA:
+  `kr260_dma/fpga/kr260_anc3_top.xsa`.
+  The bundle deliberately retains `kr260_axil_dma_top.bit.bin` because that
+  filename is embedded in its device-tree overlay. Do not rename it alone.
+- Build commit: **`a7a662e`** (`Add separate ANC3 Vivado project with three ANC cores`).
+- Version: **`0x414e4333` (ANC3)**. Bitstream SHA-256:
+  `4c0f5c878493ce085f76c46df6ffdc7f9413c6b2a1fafe42c1649f6e11a4e792`.
+- Vivado setup/hold slack: **1.283/0.010 ns**. Synthesis checks exactly one
+  instance each of `anc_fxlms_24k_bram`, `anc_engine_core` and
+  `reference_only_fir_core`, and no Aurras instance.
+
+| Controller | CW_MODE | Coefficient bank |
+|---|---:|---:|
+| FxLMS | 2 | 0 |
+| anc-engine | 6 | 2 |
+| Reference-only FIR | 7 | 3 |
+
+Mode **5 is reserved and muted**, and bank 1 reads zero. WAV/DMA and Phase4
+remain available. Three-signal synchronized replay supports FxLMS and
+reference-only; engine uses its existing capture/diagnostic interface.
+Reference-only is a frozen **256-tap Q29 FIR** with a typed manifest. Its
+output gain word is an enable: **0** silent or **8388607** enabled, not an
+additional amplitude multiplier. Error mic data is analysis-only for this core.
+Engine retains objective 0 and default mu 24576 Q15. Do not weaken guards.
+
+### Last verified board state and validation
+
+- Board: **192.168.2.226**, SSH `ubuntu` using the credentials/procedure in
+  the Hardware/RUNBOOK sections below (Paramiko password authentication).
+- Loaded app: **`kr260_anc3`**. On-board matching tool:
+  `/home/ubuntu/kr260_anc3/test/kr260_anc_tool`.
+- Last UIO mapping: registers `/dev/uio5`, DMA `/dev/uio4`. Discover names
+  under `/sys/class/uio/` after every reload; never assume numbering persists.
+- Final state: mode 0, output gain 0, mute 1, input gains reference 1.0/error
+  0.5; host playback stopped, host master 50%. Check these again before testing.
+- Previous active app was `kr260_axil_dma_drain`. Its bundle and other apps
+  remain available; boot defaults were not changed.
+
+Evidence: `lab/results/2026-11-17_anc3_project/` (build/RTL),
+`lab/results/2026-11-17_anc3_board/` (deployment and hardware).
+The package manifest records predeployment status; the board directory's
+`deployment.json` records the subsequent successful deployment.
+
+Passed aarch64 compile with `-Wall -Wextra -Werror`, installed image hash/version,
+selftest, clock check and 513-frame DDR recording. Phase4 matched all 48,000
+output/error samples exactly (14.17 dB **digital** attenuation). Muted captures
+passed for all three cores, including 720,000-frame/30-second reference and
+engine captures. Reference integer replay matched **600,012 transactions**;
+FxLMS replay matched **24,004**, with zero mismatches. At zero output gain,
+engine effective SHAT is zero, so its muted validation proves transport and
+execution, not nonzero adaptive convergence. Digital checks do not establish
+acoustic cancellation.
+
+Focused RTL regression: `bash kr260_dma/fpga/sim/run_anc3.sh`. It checks reference
+output, coefficient readback, mute/protection, controller handover, reserved
+mode/bank behavior and engine guard retention. Board reproduction scripts are
+`deploy_board.py` and `validate_board.py` in the board evidence directory;
+**deployment switches the app**, so read them before executing. Prefer read-only
+status/version checks first, following `lab/guides/RUNBOOK.md`.
+
+### Latest acoustic comparison and interpretation
+
+Read `lab/results/2026-11-17_anc3_real_noise/README.md` and `analysis.json` before
+making performance claims. Four real WAVs from `wave/` were tested twice with
+rotating core order: airplaneinterior, citynoise, citypark and factoryfan.
+The remaining synthetic WAV was excluded. **32/32 captures were valid**, without
+clipping, guard trips or transport faults. Each capture was 3 seconds off,
+24 seconds on, 3 seconds off; analysis used seconds 5–26.
+
+Settings: host master 50% (verified after opening playback and throughout each
+run), stimulus mono peak 0.02 FS, reference/error gains 1.0/0.5, limiter 65536,
+external DAC guard 58982 Q23. FxLMS output was **-131072** Q23 and engine
+**+131072** Q23; signs follow their existing update conventions. Reference-only
+used its existing frozen full FIR, output enable 8388607 and ramp step 64.
+These are tested configurations, not universally accepted tuning defaults.
+
+Two fresh 20-second secondary-path IDs at +131072 Q23 had tap correlation
+0.998221 and 6.02% relative L2 difference. Both adaptive cores used
+`identify_b_shat.hex`; engine ID gain/error gain were 0.015625/0.5. Reference-only
+was not redesigned for these recordings. Preserve the gain/path provenance.
+
+Median **off-window-adjusted 180–1000 Hz estimates**, positive means reduction:
+
+| Recording | Ref-only | FxLMS | anc-engine |
+|---|---:|---:|---:|
+| Airplane interior | 1.42 dB | 1.22 dB | 1.45 dB |
+| City noise | 1.50 dB | 2.24 dB | 0.75 dB |
+| City park | 0.52 dB | 0.01 dB | 0.20 dB |
+| Factory fan | 0.55 dB | 0.38 dB | 0.85 dB |
+
+**No clear overall winner or reliable strong broadband cancellation is
+established.** ANC-off levels drifted by several dB; exact waveform alignment
+passed for only 12/24 active trials. Off-window correction removes only a
+constant level shift, not within-run nonstationarity. FxLMS city-noise adjusted
+results ranged from +5.19 to -0.70 dB. Reference-only was more repeatable, but
+benefits were modest. Raw paired results, both repetitions, validity markers,
+volume checks and plots are retained. Do not present this table as precise
+accepted attenuation or the large first-run raw differences as algorithm gains.
+
+### Algorithm work, next steps and workspace preservation
+
+- `fb83eb5` implemented the constrained reference-only improvement workflow.
+  Read `lab/results/2026-11-17_reference_only_improvement/README.md`,
+  `matlab/design_reference_only_fir_improved.m` and
+  `lab/results/2026-11-17_reference_only_paths/`. **None of 12 candidates passed
+  the predeclared selection gates**; the frozen baseline remains. Do not load
+  a diagnostic candidate as an accepted improvement or retune on selection data
+  and then call it independent validation.
+- Recommended next measurement: establish stable ANC-off levels and adequate
+  source-to-background ratio before further algorithm ranking. Preserve guards,
+  verify levels after opening playback, and use repeated/interleaved baselines.
+  Recalibrate when mic/speaker placement or gains change. Investigate drift
+  before treating corrected fractions of a dB as improvements.
+- As of this handoff, `2026-11-17_anc3_board/`,
+  `2026-11-17_anc3_real_noise/` and `2026-11-17_setup_calibration/` under
+  `lab/results/` are **untracked local evidence**. The ANC3 project/build is
+  committed, but deployment/acoustic results are not. Preserve these directories;
+  they are not disposable generated caches. Commit only when the user asks.
+- Existing unrelated deletions include `BOOT.BIN`, `boot.scr`, `image.ub` and
+  several synthetic WAVs; unrelated Oct-23 result directories are untracked.
+  Do not restore, delete or stage them as part of ANC3 work. Always inspect
+  `git status` first; this snapshot can change with other sessions.
+- Use `/usr/bin/python3` for NumPy/SciPy/Paramiko scripts; the default Python may
+  be the PetaLinux SDK interpreter without dependencies. Clear SDK
+  `LD_LIBRARY_PATH` and incompatible `OPENSSL_*` overrides for board scripts.
+  MATLAB is `/home/harry/bin/matlab`. Never bypass transport/guard validity checks
+  or treat a failed record as a valid attenuation result.
+
+## Historical platform state (2026-09 onward)
+
+The following sections record earlier milestones. Their "current", "loaded"
+and "deployed" labels describe those dates; the ANC3 handoff above takes
+precedence for new work.
+
+
+The original KR260 FPGA designs under `kr260_dma/fpga/`, in build order:
 
 | Design | Bitstream dir | Tool | Status |
 |---|---|---|---|
 | `kr260_fxlms` | `app_fxlms/` | `kr260_fxlms_tool.c` | Superseded/historical -- an early live-ANC-only port with an open status-readback bug (`docs/kr260_fxlms_live_anc_port.md`). Not the current target. |
 | `kr260_axil` | `app_axil/` | `kr260_axil_tool.c` | Standalone live ANC + Phase4 regression (no DMA). Still valid and deployed. |
 | `kr260_audio` | `app_audio/` | `kr260_audio_tool.c` | Standalone WAV record/playback via `axi_dma`. Still valid and deployed. |
-| **`kr260_axil_dma`** | `app_axil_dma/` | `kr260_anc_tool.c` | **Current/latest**: merges `kr260_axil` + `kr260_audio` into one bitstream, mode-switched via the `CW_MODE` register (`MODE=2` live ANC/loopback default, `MODE=1` Phase4, `MODE=4` WAV). One shared Pmod I2S2 front end. Design writeup: `docs/kr260_axil_live_anc_port.md` §11; architecture/build flow: `docs/kr260_axil_dma_design_report.md`. |
+| **`kr260_axil_dma`** | `app_axil_dma/` | `kr260_anc_tool.c` | **Original combined platform**: merges `kr260_axil` + `kr260_audio` into one bitstream, mode-switched via the `CW_MODE` register (`MODE=2` live ANC/loopback default, `MODE=1` Phase4, `MODE=4` WAV). One shared Pmod I2S2 front end. Design writeup: `docs/kr260_axil_live_anc_port.md` §11; architecture/build flow: `docs/kr260_axil_dma_design_report.md`. |
 
 `kr260_anc_tool.c` is a superset of `kr260_axil_tool.c` (same live/
 loopback/identify/phase4 commands, same flags) plus `kr260_audio_tool.c`'s
-WAV commands (`play`, `record`, `wav-loopback`). Prefer working on
-`kr260_axil_dma`/`kr260_anc_tool.c` for anything new; the standalone tools
-still get bugfixes mirrored into them when the bug is shared (see below).
+WAV commands (`play`, `record`, `wav-loopback`). New three-core work now uses
+`kr260_anc3`/`kr260_anc3_tool.c` as described above. The legacy combined and
+standalone tools still need mirrored fixes when the bug is shared (see below).
 The combined design also has `live-record`: it captures both raw ADC
 channels into DDR while live ANC runs, with ANC-on frame markers and a
 30-second total capture limit. Lab procedure:
