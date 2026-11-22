@@ -1,0 +1,13 @@
+             name: "reference_short"
+          samples: 24002
+       mismatches: 0
+    max_error_q23: 0
+            stats: [0 0 0 5492 0 2.9487e+12 0]
+
+             name: "reference_long"
+          samples: 576010
+       mismatches: 0
+    max_error_q23: 0
+            stats: [0 0 0 5703 0 3.0620e+12 0]
+
+ANC3_REFERENCE_REPLAY_PASS

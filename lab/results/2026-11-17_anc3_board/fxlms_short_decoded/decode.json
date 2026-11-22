@@ -1,0 +1,24 @@
+{
+  "frames": 168000,
+  "transactions": 24004,
+  "first_frame": 0,
+  "last_frame": 167999,
+  "latency_cycles_min": 1052,
+  "latency_cycles_max": 1052,
+  "raw_pair_match_count_by_frame_offset": {
+    "-3": 0,
+    "-2": 0,
+    "-1": 24004,
+    "0": 0,
+    "1": 0
+  },
+  "nonzero_core_outputs": 23994,
+  "max_abs_dac_q23": 0,
+  "steady_dac_alignment": {
+    "frames": 23996,
+    "mismatches": 0,
+    "maximum_error_q23": 0,
+    "excludes_anc_edge_frames": 4,
+    "scope": "fixed gain/limiter only; not transient mute/ramp verification"
+  }
+}

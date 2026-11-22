@@ -1,0 +1,182 @@
+{
+  "measurements": [
+    {
+      "name": "quiet_before",
+      "left": {
+        "settled_peak_fs": 0.03214550018310547,
+        "settled_ac_rms_fs": 0.009648003271704142,
+        "all_capture_peak_fs": 0.04938077926635742,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 0.0,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.03364837169647217,
+        "settled_ac_rms_fs": 0.007784188037805611,
+        "all_capture_peak_fs": 0.35031938552856445,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 0.0,
+        "metric": "band180_1000_rms_fs"
+      }
+    },
+    {
+      "name": "host_tone_30",
+      "left": {
+        "settled_peak_fs": 0.03423941135406494,
+        "settled_ac_rms_fs": 0.010063635929621293,
+        "all_capture_peak_fs": 0.05486011505126953,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 27.412060436472082,
+        "metric": "tone440_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.03666412830352783,
+        "settled_ac_rms_fs": 0.009365991646572662,
+        "all_capture_peak_fs": 0.3510763645172119,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 23.305357560280633,
+        "metric": "tone440_rms_fs"
+      }
+    },
+    {
+      "name": "host_tone_40",
+      "left": {
+        "settled_peak_fs": 0.03893911838531494,
+        "settled_ac_rms_fs": 0.011844503014967821,
+        "all_capture_peak_fs": 0.04957473278045654,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 34.88311855465018,
+        "metric": "tone440_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.05318009853363037,
+        "settled_ac_rms_fs": 0.013894847166461891,
+        "all_capture_peak_fs": 0.33392417430877686,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 30.937637358262393,
+        "metric": "tone440_rms_fs"
+      }
+    },
+    {
+      "name": "host_tone_50",
+      "left": {
+        "settled_peak_fs": 0.04887509346008301,
+        "settled_ac_rms_fs": 0.01675506863334033,
+        "all_capture_peak_fs": 0.0580519437789917,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 40.948464496456,
+        "metric": "tone440_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.06172645092010498,
+        "settled_ac_rms_fs": 0.023665265610768735,
+        "all_capture_peak_fs": 0.3919023275375366,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 36.9029489853779,
+        "metric": "tone440_rms_fs"
+      }
+    },
+    {
+      "name": "host_noise",
+      "left": {
+        "settled_peak_fs": 0.054523468017578125,
+        "settled_ac_rms_fs": 0.013321739171659585,
+        "all_capture_peak_fs": 0.054523468017578125,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 8.535775747428966,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.05540060997009277,
+        "settled_ac_rms_fs": 0.013116974367394413,
+        "all_capture_peak_fs": 0.3608747720718384,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 5.14355330920886,
+        "metric": "band180_1000_rms_fs"
+      }
+    },
+    {
+      "name": "anc_speaker_32768",
+      "left": {
+        "settled_peak_fs": 0.03130388259887695,
+        "settled_ac_rms_fs": 0.009659405708682962,
+        "all_capture_peak_fs": 0.04194486141204834,
+        "clipped_samples": 0,
+        "level_above_quiet_db": -0.14373621819971377,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.04595911502838135,
+        "settled_ac_rms_fs": 0.009820235394633855,
+        "all_capture_peak_fs": 0.34778881072998047,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 0.6322350196254658,
+        "metric": "band180_1000_rms_fs"
+      }
+    },
+    {
+      "name": "anc_speaker_65536",
+      "left": {
+        "settled_peak_fs": 0.03374135494232178,
+        "settled_ac_rms_fs": 0.009473490721068949,
+        "all_capture_peak_fs": 0.046814799308776855,
+        "clipped_samples": 0,
+        "level_above_quiet_db": -2.1016825182562453,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.06413984298706055,
+        "settled_ac_rms_fs": 0.013962670799383438,
+        "all_capture_peak_fs": 0.3616454601287842,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 1.7051796889520983,
+        "metric": "band180_1000_rms_fs"
+      }
+    },
+    {
+      "name": "anc_speaker_131072",
+      "left": {
+        "settled_peak_fs": 0.029111146926879883,
+        "settled_ac_rms_fs": 0.009695815790797833,
+        "all_capture_peak_fs": 0.0335010290145874,
+        "clipped_samples": 0,
+        "level_above_quiet_db": -0.029072175646985082,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.10209047794342041,
+        "settled_ac_rms_fs": 0.024518512092369157,
+        "all_capture_peak_fs": 0.35939931869506836,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 5.150647640309067,
+        "metric": "band180_1000_rms_fs"
+      }
+    },
+    {
+      "name": "quiet_after",
+      "left": {
+        "settled_peak_fs": 0.03206157684326172,
+        "settled_ac_rms_fs": 0.009725244986460536,
+        "all_capture_peak_fs": 0.054955244064331055,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 0.31153585232937053,
+        "metric": "band180_1000_rms_fs"
+      },
+      "right": {
+        "settled_peak_fs": 0.03878593444824219,
+        "settled_ac_rms_fs": 0.008714945829326871,
+        "all_capture_peak_fs": 0.35682523250579834,
+        "clipped_samples": 0,
+        "level_above_quiet_db": 1.2003574559999084,
+        "metric": "band180_1000_rms_fs"
+      }
+    }
+  ],
+  "error_vs_reference_440hz_db": 4.280670603476541,
+  "interpretation": "Level-above-quiet is measured total band/tone contrast, not isolated signal-to-noise ratio. ADC recordings are raw; digital gain does not repair analog clipping.",
+  "selected_host_volume_percent": 50,
+  "configured_digital_gains": {
+    "reference": 1,
+    "error": 0.5
+  }
+}

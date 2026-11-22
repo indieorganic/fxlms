@@ -175,11 +175,10 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
   verify levels after opening playback, and use repeated/interleaved baselines.
   Recalibrate when mic/speaker placement or gains change. Investigate drift
   before treating corrected fractions of a dB as improvements.
-- As of this handoff, `2026-11-17_anc3_board/`,
-  `2026-11-17_anc3_real_noise/` and `2026-11-17_setup_calibration/` under
-  `lab/results/` are **untracked local evidence**. The ANC3 project/build is
-  committed, but deployment/acoustic results are not. Preserve these directories;
-  they are not disposable generated caches. Commit only when the user asks.
+- The 2026-11-17 and 2026-11-21 result directories under `lab/results/` are
+  committed (2026-11-22). As with other evidence, `*.log` and `*.bin` (marker)
+  files are excluded by `.gitignore` and exist only in the local working tree.
+  Preserve them; they are not disposable generated caches. Commit only when the user asks.
 - Existing unrelated deletions include `BOOT.BIN`, `boot.scr`, `image.ub` and
   several synthetic WAVs; unrelated Oct-23 result directories are untracked.
   Do not restore, delete or stage them as part of ANC3 work. Always inspect

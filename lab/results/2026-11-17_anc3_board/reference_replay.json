@@ -1,0 +1,32 @@
+[
+  {
+    "name": "reference_short",
+    "samples": 24002,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5492,
+      0,
+      2.948677231491E+12,
+      0
+    ]
+  },
+  {
+    "name": "reference_long",
+    "samples": 576010,
+    "mismatches": 0,
+    "max_error_q23": 0,
+    "stats": [
+      0,
+      0,
+      0,
+      5703,
+      0,
+      3.061982839798E+12,
+      0
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "tap_count": 750,
+  "repeat_tap_correlation": 0.9982207009238051,
+  "relative_l2_difference": 0.060181342624734596,
+  "probe_gain_q23": 131072,
+  "err_gain": 0.5,
+  "selected": "identify_b_shat.hex",
+  "scope": "Online SHAT repeatability, not independent physical model validation"
+}

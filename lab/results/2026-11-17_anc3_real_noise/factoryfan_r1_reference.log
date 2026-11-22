@@ -1,0 +1,4 @@
+output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607
+recording baseline 3s, ANC 24s, baseline 3s
+Captured 720000 stereo frames; files /home/ubuntu/kr260_anc3/real_noise_20261117/factoryfan_r1_reference_left.wav /home/ubuntu/kr260_anc3/real_noise_20261117/factoryfan_r1_reference_right.wav /home/ubuntu/kr260_anc3/real_noise_20261117/factoryfan_r1_reference_markers.txt
+GUARD {"dac_limit_q23": 58982, "tripped": false, "max_dac_peak_q23": 6621, "max_ref_peak_q23": 390036, "exit_code": 0, "elapsed_seconds": 30.21725486900141}

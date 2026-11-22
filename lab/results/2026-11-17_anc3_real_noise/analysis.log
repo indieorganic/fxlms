@@ -1,0 +1,218 @@
+[
+  {
+    "pattern": "airplaneinterior",
+    "core": "reference",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 0.8174027932347786,
+    "total_ac_db": 0.25240172369661323,
+    "repeat_band_db": [
+      0.03933518370712835,
+      1.595470402762429
+    ],
+    "off_adjusted_band_db": 1.4202279418985997,
+    "repeat_adjusted_band_db": [
+      1.2676769917196549,
+      1.5727788920775443
+    ],
+    "off_matching_repeats": 1
+  },
+  {
+    "pattern": "airplaneinterior",
+    "core": "fxlms",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 1.1309820397366983,
+    "total_ac_db": 0.8005427690456104,
+    "repeat_band_db": [
+      2.6160742189523596,
+      -0.35411013947896286
+    ],
+    "off_adjusted_band_db": 1.2217454420402745,
+    "repeat_adjusted_band_db": [
+      2.826143479968636,
+      -0.38265259588808714
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "airplaneinterior",
+    "core": "engine",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 1.0424609571924401,
+    "total_ac_db": 0.4263946788869515,
+    "repeat_band_db": [
+      1.8883785276664498,
+      0.1965433867184303
+    ],
+    "off_adjusted_band_db": 1.4485000231622385,
+    "repeat_adjusted_band_db": [
+      2.696682232524786,
+      0.20031781379969074
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "citynoise",
+    "core": "reference",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 4.835124218230601,
+    "total_ac_db": 3.1179615640995904,
+    "repeat_band_db": [
+      8.658968767354791,
+      1.0112796691064116
+    ],
+    "off_adjusted_band_db": 1.5029232619434716,
+    "repeat_adjusted_band_db": [
+      2.006708700863838,
+      0.9991378230231054
+    ],
+    "off_matching_repeats": 1
+  },
+  {
+    "pattern": "citynoise",
+    "core": "fxlms",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 3.0953856040975274,
+    "total_ac_db": 2.365016293921903,
+    "repeat_band_db": [
+      6.838831433672489,
+      -0.6480602254774341
+    ],
+    "off_adjusted_band_db": 2.244498150656532,
+    "repeat_adjusted_band_db": [
+      5.186344284225137,
+      -0.6973479829120728
+    ],
+    "off_matching_repeats": 1
+  },
+  {
+    "pattern": "citynoise",
+    "core": "engine",
+    "valid_repeats": 2,
+    "aligned_repeats": 1,
+    "band180_1000_db": 3.8101528617437723,
+    "total_ac_db": 2.872975364187501,
+    "repeat_band_db": [
+      7.58062418543124,
+      0.039681538056303936
+    ],
+    "off_adjusted_band_db": 0.748031960177497,
+    "repeat_adjusted_band_db": [
+      1.4171227730113651,
+      0.07894114734362877
+    ],
+    "off_matching_repeats": 1
+  },
+  {
+    "pattern": "citypark",
+    "core": "reference",
+    "valid_repeats": 2,
+    "aligned_repeats": 0,
+    "band180_1000_db": 0.3105552786870903,
+    "total_ac_db": -0.38888881094341093,
+    "repeat_band_db": [
+      0.23546141782495444,
+      0.38564913954922625
+    ],
+    "off_adjusted_band_db": 0.5217957976785588,
+    "repeat_adjusted_band_db": [
+      0.07580849835510381,
+      0.9677830970020138
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "citypark",
+    "core": "fxlms",
+    "valid_repeats": 2,
+    "aligned_repeats": 0,
+    "band180_1000_db": -0.5873173154508484,
+    "total_ac_db": -0.3017527021751541,
+    "repeat_band_db": [
+      -0.03222027861080133,
+      -1.1424143522908956
+    ],
+    "off_adjusted_band_db": 0.011289866660418126,
+    "repeat_adjusted_band_db": [
+      0.024292612350957546,
+      -0.0017128790301212948
+    ],
+    "off_matching_repeats": 1
+  },
+  {
+    "pattern": "citypark",
+    "core": "engine",
+    "valid_repeats": 2,
+    "aligned_repeats": 0,
+    "band180_1000_db": -0.34079962463268293,
+    "total_ac_db": -0.8282277165381822,
+    "repeat_band_db": [
+      -0.27241828655897327,
+      -0.4091809627063926
+    ],
+    "off_adjusted_band_db": 0.2001401694144604,
+    "repeat_adjusted_band_db": [
+      0.047669234901698165,
+      0.3526111039272226
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "factoryfan",
+    "core": "reference",
+    "valid_repeats": 2,
+    "aligned_repeats": 2,
+    "band180_1000_db": 0.5248821878029365,
+    "total_ac_db": -0.13451710022402263,
+    "repeat_band_db": [
+      0.3714745519911114,
+      0.6782898236147615
+    ],
+    "off_adjusted_band_db": 0.5479025588650982,
+    "repeat_adjusted_band_db": [
+      0.48312327672929856,
+      0.6126818410008978
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "factoryfan",
+    "core": "fxlms",
+    "valid_repeats": 2,
+    "aligned_repeats": 2,
+    "band180_1000_db": 0.22391369066041417,
+    "total_ac_db": -0.09030633474859039,
+    "repeat_band_db": [
+      0.2370986118853261,
+      0.21072876943550223
+    ],
+    "off_adjusted_band_db": 0.38313665534649155,
+    "repeat_adjusted_band_db": [
+      0.4465191686491053,
+      0.31975414204387775
+    ],
+    "off_matching_repeats": 2
+  },
+  {
+    "pattern": "factoryfan",
+    "core": "engine",
+    "valid_repeats": 2,
+    "aligned_repeats": 2,
+    "band180_1000_db": 0.6682791552365395,
+    "total_ac_db": 0.2784227533371698,
+    "repeat_band_db": [
+      0.6015075074423949,
+      0.7350508030306839
+    ],
+    "off_adjusted_band_db": 0.8487343587697104,
+    "repeat_adjusted_band_db": [
+      0.7737135571887063,
+      0.9237551603507145
+    ],
+    "off_matching_repeats": 2
+  }
+]
