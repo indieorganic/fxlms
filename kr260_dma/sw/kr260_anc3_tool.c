@@ -91,6 +91,15 @@ static const char *coef_manifest;
 static int trace_output, id_reference;
 static unsigned manifest_limiter, manifest_ramp;
 static unsigned engine_mu = 24576;
+// FxLMS NLMS normalized step (Q1.23, 0 = original fixed-mu update). Upload
+// address 1004; readback 850 mu, 851 capability 'NLM', 852 gain Q19, 853/854 power.
+// Default 25166 (~0.003): best tested real-noise setting without guard trips
+// (lab/results/2026-11-21_fxlms_nlms). Images without NLMS fall back to legacy
+// unless a nonzero mu was given explicitly.
+#define FXLMS_NLMS_DEFAULT_MU 25166u
+static unsigned fxlms_nlms_mu = FXLMS_NLMS_DEFAULT_MU;
+static int fxlms_nlms_mu_explicit;
+#define FXLMS_NLMS_MAGIC 0x4E4C4Du
 static double engine_shat_scale;
 static uint32_t engine_source_hash, engine_effective_hash;
 static uint32_t ref_input_gain_q16 = 65536, err_input_gain_q16 = 65536;
@@ -338,6 +347,31 @@ static void load_shat(const int32_t *coefs, size_t count) {
 static int32_t read_shat(unsigned addr) {
     reg_w(CW_SHAT_READ_ADDR, addr);
     return sext24(reg_r(SW_SHAT_READ_DATA));
+}
+
+static int fxlms_nlms_capable(void) {
+    return reg_r(SW_VERSION) == VERSION_ENGINE3 && (uint32_t)read_shat(851) == FXLMS_NLMS_MAGIC;
+}
+// Must run after safe_init() (DMA reset clears the register) while the core is idle.
+static int fxlms_nlms_configure(void) {
+    if (!fxlms_nlms_capable()) {
+        if (fxlms_nlms_mu_explicit && fxlms_nlms_mu) { fprintf(stderr, "--fxlms-nlms-mu requires an ANC3 image with FxLMS NLMS (capability word 851 missing)\n"); return -1; }
+        fxlms_nlms_mu = 0;
+        printf("fxlms_update=legacy (image has no NLMS)\n");
+        return 0;
+    }
+    reg_w(CW_COEF_ADDR, 1004); reg_w(CW_COEF_DATA, fxlms_nlms_mu);
+    reg_w(CW_COEF_COMMIT, next_doorbell());
+    if ((uint32_t)read_shat(850) != fxlms_nlms_mu) { fprintf(stderr, "FxLMS NLMS mu readback mismatch\n"); return -1; }
+    printf("fxlms_update=%s fxlms_nlms_mu_q23=%u\n", fxlms_nlms_mu ? "nlms" : "legacy", fxlms_nlms_mu);
+    return 0;
+}
+static void fxlms_nlms_telemetry(FILE *f) {
+    if (!fxlms_nlms_capable()) { fprintf(f, "fxlms_update=legacy\n"); return; }
+    uint64_t pwr = ((uint64_t)((uint32_t)read_shat(854) & 0xFFFFFFu) << 24) | ((uint32_t)read_shat(853) & 0xFFFFFFu);
+    fprintf(f, "fxlms_update=%s\nfxlms_nlms_mu_q23=%u\nfxlms_nlms_gain_q19=%u\nfxlms_xf_power_q23=%llu\n",
+            fxlms_nlms_mu ? "nlms" : "legacy", (uint32_t)read_shat(850) & 0xFFFFFFu,
+            (uint32_t)read_shat(852) & 0xFFFFFFu, (unsigned long long)pwr);
 }
 
 // FNV-1a over little-endian 24-bit words: detects wrong files, not authentication.
@@ -769,6 +803,7 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
         if (algorithm == CORE_ENGINE && engine_verify(coefs,n2)) { free(coefs); return 1; }
         free(coefs);
     }
+    if (algorithm == CORE_FXLMS && fxlms_nlms_configure()) return 2;
     reg_w(CW_MODE, algorithm == CORE_ENGINE ? MODE_ENGINE : algorithm == CORE_AURRAS ? MODE_AURRAS : MODE_LIVE);
     reg_w(CW_OUTPUT_GAIN, (uint32_t)gain_q23 & 0xFFFFFFu);
     if (algorithm == CORE_ENGINE) printf("anc-engine output_gain_q23=%d\n", sext24(reg_r(CW_OUTPUT_GAIN)));
@@ -792,6 +827,7 @@ static int cmd_live(int32_t gain_q23, uint32_t limiter, uint8_t ramp_step, unsig
     delay_ms(1);
     if (algorithm == CORE_ENGINE) engine_telemetry(stdout);
     else if(algorithm==CORE_AURRAS) guard_telemetry(stdout);
+    else fxlms_nlms_telemetry(stdout);
     reg_w(CW_MODE, MODE_LIVE);
     return (algorithm != CORE_FXLMS && read_shat(800)) ? 3 : 0;
 }
@@ -1092,6 +1128,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
         if (algorithm != CORE_FXLMS && verify_bank(coefs,ncoefs,algorithm==CORE_AURRAS?1:algorithm==CORE_REFERENCE?3:2)) { free(coefs);goto done; }
         if(algorithm==CORE_REFERENCE && ((read_shat(841)&1)==0 || read_shat(840) || read_shat(842)!=(int)reference_fraction || read_shat(843)!=(int)reference_ramp)){fprintf(stderr,"reference core load/status mismatch\n");free(coefs);goto done;}
         if (algorithm == CORE_ENGINE && engine_verify(coefs,ncoefs)) { free(coefs); goto done; }
+        if (algorithm == CORE_FXLMS && fxlms_nlms_configure()) { free(coefs); rc = 2; goto done; }
     }
     free(coefs);
     if(trace_output) { reg_w(CW_COEF_ADDR,1002);reg_w(CW_COEF_DATA,trace_output);reg_w(CW_COEF_COMMIT,next_doorbell()); }
@@ -1169,6 +1206,7 @@ static int cmd_live_record(const char *out, const char *shat_path, unsigned live
                     shat_path,gain_q23,ref_input_gain_q16,err_input_gain_q16);
             engine_telemetry(mf); engine_telemetry(stdout);
         }
+        if (algorithm == CORE_FXLMS) { fxlms_nlms_telemetry(mf); fxlms_nlms_telemetry(stdout); }
         fprintf(mf, "anc_first_frame=%zu\nanc_last_frame=%zu\n", first_on, last_on);
     }
     if (identification) {
@@ -1316,7 +1354,12 @@ static void usage(const char *p) {
     fprintf(stderr,"  ANC3 provides FxLMS, anc-engine and reference-only; mode5 is reserved.\n"
                    "  --id-reference: identify DAC-to-reference path; raw WAV order unchanged.\n"
                    "  reference-record: requires256 coefficients and --coef-manifest; -g0 silent or -g8388607 enabled; MODE7.\n  --trace-three: raw reference/error, DAC command and exact controller replay transactions (ANC3).\n  --trace-output: live capture of held y/DAC instead of microphones (ANC3).\n  --trace-dac-error / --trace-dac-reference: DAC command + raw selected mic (ANC3).\n"
-                   "  Capture exit 3=guard, 4=invalid transport/markers; completed data preserved.\n");
+                   "  Capture exit 3=guard, 4=invalid transport/markers; completed data preserved.\n"
+                   "  --fxlms-nlms-mu N: FxLMS live/live-record normalized (NLMS) step, Q1.23 integer\n"
+                   "    1..8388607 (e.g. 83886=0.01); default 25166 (~0.003) on NLMS-capable ANC3 images,\n"
+                   "    0 = original fixed-mu update. Images without NLMS use the original update unless a\n"
+                   "    nonzero value is given explicitly (then rejected). Live gain must be negative when SHAT was identified at\n"
+                   "    positive gain (the core converges for path = -SHAT).\n");
 }
 
 int main(int argc, char **argv) {
@@ -1348,6 +1391,7 @@ int main(int argc, char **argv) {
         {"trace-dac-error", no_argument, NULL, 1008},
         {"trace-dac-reference", no_argument, NULL, 1009},
         {"id-reference", no_argument, NULL, 1007},
+        {"fxlms-nlms-mu", required_argument, NULL, 1011},
         {NULL, 0, NULL, 0}
     };
     int opt; optind = 2;
@@ -1359,6 +1403,13 @@ int main(int argc, char **argv) {
         case 1008: trace_output=2;break;
             case 1009: trace_output=3;break;
             case 1007: id_reference=1;break;
+            case 1011: {
+                char *end; long v = strtol(optarg, &end, 0);
+                if (end == optarg || *end || v < 0 || v > 8388607) {
+                    fprintf(stderr, "--fxlms-nlms-mu must be an integer Q1.23 step 0..8388607\n"); return 2;
+                }
+                fxlms_nlms_mu = (unsigned)v; fxlms_nlms_mu_explicit = 1; break;
+            }
             case 1002: case 1003: case 1004: {
                 char *end; double v=strtod(optarg,&end);
                 if (*end || end==optarg || !isfinite(v) ||

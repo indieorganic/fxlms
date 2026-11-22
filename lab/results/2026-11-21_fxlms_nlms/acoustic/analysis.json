@@ -1,0 +1,270 @@
+{
+  "complete": true,
+  "disabled": {},
+  "calibration_repeatability": null,
+  "baselines": [
+    {
+      "rep": "r1",
+      "label": "noise_r1_off0",
+      "order": 0,
+      "err_band_rms": 0.008234719905084988,
+      "ref_band_rms": 0.007069356862296227
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off1",
+      "order": 2,
+      "err_band_rms": 0.00818331000013508,
+      "ref_band_rms": 0.007061869238745511
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off2",
+      "order": 4,
+      "err_band_rms": 0.008201669470562932,
+      "ref_band_rms": 0.007089591507001277
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off3",
+      "order": 6,
+      "err_band_rms": 0.008230913655259844,
+      "ref_band_rms": 0.007069905910201266
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off0",
+      "order": 0,
+      "err_band_rms": 0.008196879460989154,
+      "ref_band_rms": 0.0070717109344405225
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off1",
+      "order": 2,
+      "err_band_rms": 0.008212201350187943,
+      "ref_band_rms": 0.007077047551650401
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off2",
+      "order": 4,
+      "err_band_rms": 0.008178264153916566,
+      "ref_band_rms": 0.007062150674858745
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off3",
+      "order": 6,
+      "err_band_rms": 0.008207149024212507,
+      "ref_band_rms": 0.007059072565636606
+    }
+  ],
+  "baseline_spread_db": 0.05975395531633118,
+  "trials": [
+    {
+      "rep": "r1",
+      "core": "nlms_mu8389",
+      "label": "noise_r1_nlms_mu8389",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off0",
+        "noise_r1_off1"
+      ],
+      "raw_band_db": 2.0423928979581776,
+      "off_window_shift_db": 0.0009966894142318266,
+      "bracket_drift_db": -0.054396565573575514,
+      "within_trial_db": 2.3310201698900106,
+      "ref_band_change_db": 0.01883130460760898,
+      "raw_peak_ref": 0.06308436393737793,
+      "raw_peak_err": 0.47054147720336914,
+      "guard_dac_peak": 6400,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "8389",
+        "fxlms_nlms_gain_q19": "18616",
+        "fxlms_xf_power_q23": "236260"
+      },
+      "off_adjusted_band_db": 2.0433895873724093
+    },
+    {
+      "rep": "r1",
+      "core": "nlms_mu25166",
+      "label": "noise_r1_nlms_mu25166",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off1",
+        "noise_r1_off2"
+      ],
+      "raw_band_db": 2.7722330732966305,
+      "off_window_shift_db": 0.07787486274302495,
+      "bracket_drift_db": 0.01946519383489973,
+      "within_trial_db": 3.1877205340703414,
+      "ref_band_change_db": 0.05094600285917698,
+      "raw_peak_ref": 0.054409146308898926,
+      "raw_peak_err": 0.46049439907073975,
+      "guard_dac_peak": 11154,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "56388",
+        "fxlms_xf_power_q23": "233987"
+      },
+      "off_adjusted_band_db": 2.8501079360396555
+    },
+    {
+      "rep": "r1",
+      "core": "nlms_mu83886",
+      "label": "noise_r1_nlms_mu83886",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off2",
+        "noise_r1_off3"
+      ],
+      "raw_band_db": 3.340255529671258,
+      "off_window_shift_db": -0.020694935976332297,
+      "bracket_drift_db": 0.030915654228163565,
+      "within_trial_db": 3.639264766516715,
+      "ref_band_change_db": 0.022586086146001712,
+      "raw_peak_ref": 0.06438517570495605,
+      "raw_peak_err": 0.49886107444763184,
+      "guard_dac_peak": 21010,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "83886",
+        "fxlms_nlms_gain_q19": "174725",
+        "fxlms_xf_power_q23": "251711"
+      },
+      "off_adjusted_band_db": 3.3195605936949257
+    },
+    {
+      "rep": "r2",
+      "core": "nlms_mu83886",
+      "label": "noise_r2_nlms_mu83886",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off0",
+        "noise_r2_off1"
+      ],
+      "raw_band_db": 3.354434841211015,
+      "off_window_shift_db": -0.04387083045199133,
+      "bracket_drift_db": 0.01622080832394899,
+      "within_trial_db": 3.6567375314654003,
+      "ref_band_change_db": 0.04713833855377291,
+      "raw_peak_ref": 0.048728346824645996,
+      "raw_peak_err": 0.5020096302032471,
+      "guard_dac_peak": 19689,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "83886",
+        "fxlms_nlms_gain_q19": "185968",
+        "fxlms_xf_power_q23": "236493"
+      },
+      "off_adjusted_band_db": 3.3105640107590237
+    },
+    {
+      "rep": "r2",
+      "core": "nlms_mu25166",
+      "label": "noise_r2_nlms_mu25166",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off1",
+        "noise_r2_off2"
+      ],
+      "raw_band_db": 2.8835427336519204,
+      "off_window_shift_db": 0.0603402623094423,
+      "bracket_drift_db": -0.03596910198972601,
+      "within_trial_db": 3.2763209495000556,
+      "ref_band_change_db": 0.026434278376429386,
+      "raw_peak_ref": 0.05597853660583496,
+      "raw_peak_err": 0.5050951242446899,
+      "guard_dac_peak": 12033,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "56290",
+        "fxlms_xf_power_q23": "234393"
+      },
+      "off_adjusted_band_db": 2.9438829959613626
+    },
+    {
+      "rep": "r2",
+      "core": "nlms_mu8389",
+      "label": "noise_r2_nlms_mu8389",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off2",
+        "noise_r2_off3"
+      ],
+      "raw_band_db": 1.9081594756816922,
+      "off_window_shift_db": -0.048490407166636565,
+      "bracket_drift_db": 0.03062370814374244,
+      "within_trial_db": 2.2181442357452545,
+      "ref_band_change_db": 0.05444611813634277,
+      "raw_peak_ref": 0.0574641227722168,
+      "raw_peak_err": 0.4963635206222534,
+      "guard_dac_peak": 6317,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "8389",
+        "fxlms_nlms_gain_q19": "19427",
+        "fxlms_xf_power_q23": "226387"
+      },
+      "off_adjusted_band_db": 1.8596690685150556
+    }
+  ],
+  "summary": {
+    "nlms_mu8389": {
+      "raw_band_db": [
+        2.0423928979581776,
+        1.9081594756816922
+      ],
+      "off_adjusted_band_db": [
+        2.0433895873724093,
+        1.8596690685150556
+      ],
+      "within_trial_db": [
+        2.3310201698900106,
+        2.2181442357452545
+      ],
+      "raw_band_db_median": 1.9752761868199349,
+      "off_adjusted_band_db_median": 1.9515293279437325,
+      "within_trial_db_median": 2.2745822028176326
+    },
+    "nlms_mu25166": {
+      "raw_band_db": [
+        2.7722330732966305,
+        2.8835427336519204
+      ],
+      "off_adjusted_band_db": [
+        2.8501079360396555,
+        2.9438829959613626
+      ],
+      "within_trial_db": [
+        3.1877205340703414,
+        3.2763209495000556
+      ],
+      "raw_band_db_median": 2.8278879034742754,
+      "off_adjusted_band_db_median": 2.896995466000509,
+      "within_trial_db_median": 3.2320207417851985
+    },
+    "nlms_mu83886": {
+      "raw_band_db": [
+        3.340255529671258,
+        3.354434841211015
+      ],
+      "off_adjusted_band_db": [
+        3.3195605936949257,
+        3.3105640107590237
+      ],
+      "within_trial_db": [
+        3.639264766516715,
+        3.6567375314654003
+      ],
+      "raw_band_db_median": 3.3473451854411365,
+      "off_adjusted_band_db_median": 3.3150623022269747,
+      "within_trial_db_median": 3.6480011489910575
+    }
+  },
+  "notes": "raw_band_db: bracketing-off 5-26 s band RMS vs trial 5-26 s. off_adjusted adds the trial-vs-baseline off-window level shift. within_trial_db: trial off windows vs its own ANC-on window (independent of baselines, but mixes pre/post edges). Positive = reduction."
+}

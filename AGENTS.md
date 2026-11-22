@@ -16,7 +16,7 @@ layers, built in this order:
    numbered sections -- read the latest few sections first, they're
    appended chronologically and record the most recent bugs/fixes).
 
-## Start here: ANC3 handoff (updated 2026-11-21)
+## Start here: ANC3 handoff (updated 2026-11-22)
 
 **The current development target is ANC3**, a separate persistent Vivado project
 with exactly three ANC controllers: reference-only FIR, FxLMS and anc-engine.
@@ -134,6 +134,32 @@ results ranged from +5.19 to -0.70 dB. Reference-only was more repeatable, but
 benefits were modest. Raw paired results, both repetitions, validity markers,
 volume checks and plots are retained. Do not present this table as precise
 accepted attenuation or the large first-run raw differences as algorithm gains.
+
+### FxLMS NLMS image and default (2026-11-21/22)
+
+- Separate app **`kr260_anc3_nlms`** (bundle `kr260_dma/fpga/app_anc3_nlms/`, XSA
+  `kr260_dma/fpga/kr260_anc3_nlms_top.xsa`, bitstream SHA-256
+  `72c30491c98a548c4cffa8013ee8a73ef2b89f32b8137ea0a94354df0ec7eea6`, setup/hold
+  1.080/0.010 ns) adds a normalized FxLMS update in mode 2 only. Version stays
+  `0x414e4333`; distinguish it by hash or by readback 851 = `0x4E4C4D`. mu is upload
+  address 1004 and is cleared by every DMA reset, so the tool writes it each run.
+  mu 0 is bit-exact legacy; Phase4 is always legacy and stays 48000/48000 exact.
+- **Tool default `--fxlms-nlms-mu` is 25166 (~0.003)** on NLMS-capable images. Use
+  `--fxlms-nlms-mu 0` for the legacy update. On the plain `kr260_anc3` image the tool
+  falls back to legacy unless a nonzero mu is given explicitly (then it errors).
+  Live FxLMS gain must be **negative** (−131072) when SHAT was identified at +131072.
+- Why 0.003: mu 0.01 was best on stationary synthetic noise (+3.35 dB) but tripped
+  the external DAC guard on 3 of 4 real WAVs. At 0.003, 24/24 real-noise captures
+  were valid. A same-session interleaved comparison (42/42 valid) gave
+  180–1000 Hz medians of NLMS +3.03, reference-only +1.15, engine +1.47 dB; NLMS was
+  best on airplane, city noise and factory fan, and close to reference-only on city
+  noise. Reference-only and engine were not retuned, so this ranks tested configs only.
+- Board 192.168.2.226 has `kr260_anc3_nlms` loaded (regs `/dev/uio5`, DMA `/dev/uio4`
+  on 2026-11-22), tool `/home/ubuntu/kr260_anc3_nlms/test/kr260_anc_tool`; left muted,
+  output gain 0. Roll back with `xmutil unloadapp; xmutil loadapp kr260_anc3`.
+- Evidence, scripts and caveats: `lab/results/2026-11-21_fxlms_nlms/README.md`.
+  The tracked `tb_phase4_integration.sv` hangs since the drain fix (pre-existing);
+  see that directory's `regressions/README.md`.
 
 ### Algorithm work, next steps and workspace preservation
 

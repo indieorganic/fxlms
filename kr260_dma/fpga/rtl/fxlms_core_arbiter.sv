@@ -34,7 +34,10 @@
 module fxlms_core_arbiter #(
   parameter int DW = 24,
   parameter int PATH_LEN = 750,
-  parameter int CTRL_LEN = 1050
+  parameter int CTRL_LEN = 1050,
+  // NLMS (see anc_fxlms_24k_bram). Only the live (p5) path may enable it;
+  // Phase3/Phase4 always run the original fixed-mu update.
+  parameter bit NLMS_ENABLE = 1'b0
 ) (
   input logic clk,
   input logic rst_n,
@@ -65,7 +68,10 @@ module fxlms_core_arbiter #(
   output logic id_done,
   output logic idle,
   output logic signed [DW-1:0] y_out,
-  output logic y_valid
+  output logic y_valid,
+  input  logic [DW-1:0] p5_nlms_mu_q23,
+  output logic [DW-1:0] nlms_gain,
+  output logic [63:0] xf_pwr
 );
 
   logic sample_tick, start_anc;
@@ -100,11 +106,14 @@ module fxlms_core_arbiter #(
     endcase
   end
 
-  anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN)) core (
+  wire [DW-1:0] nlms_mu = (NLMS_ENABLE && selected_mode == 2'd2) ? p5_nlms_mu_q23 : '0;
+
+  anc_fxlms_24k_bram #(.DW(DW), .PATH_LEN(PATH_LEN), .CTRL_LEN(CTRL_LEN), .NLMS_ENABLE(NLMS_ENABLE)) core (
     .clk(clk), .rst_n(rst_n), .sample_tick(sample_tick), .start_id(selected_mode==2 ? p5_start_id : 1'b0),
     .start_anc(start_anc), .load_shat(load_shat), .shat_load_addr(shat_load_addr),
     .shat_load_data(shat_load_data), .id_done(id_done), .shat_read_addr(shat_read_addr), .shat_read_data(shat_read_data), .anc_active(), .idle(idle),
     .probe_in(p5_probe_in), .mic_in(p5_mic_in), .x_in(x_in), .err_in(err_in), .err_valid(err_valid),
-    .y_out(y_out), .y_valid(y_valid)
+    .y_out(y_out), .y_valid(y_valid),
+    .anc_nlms_mu_q23(nlms_mu), .anc_nlms_gain(nlms_gain), .anc_xf_pwr(xf_pwr)
   );
 endmodule

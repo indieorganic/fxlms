@@ -1,0 +1,25 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_anc3_nlms",
+  "uio": "-r /dev/uio5 -u /dev/uio4",
+  "phase4_before": "48000/48000 exact",
+  "v_live_mu0": {
+    "fxlms_update": "legacy",
+    "fxlms_nlms_mu_q23": "0",
+    "fxlms_nlms_gain_q19": "0",
+    "fxlms_xf_power_q23": "0",
+    "live_faults": "0x0",
+    "record_ovf": "0"
+  },
+  "v_live_mu83886": {
+    "fxlms_update": "nlms",
+    "fxlms_nlms_mu_q23": "83886",
+    "fxlms_nlms_gain_q19": "6944642",
+    "fxlms_xf_power_q23": "6332",
+    "live_faults": "0x0",
+    "record_ovf": "0"
+  },
+  "reject_out_of_range_mu": "exit 2",
+  "phase4_after_nlms": "48000/48000 exact",
+  "final_status": "output_gain_requested_q23=8388607 output_gain_interpreted_q23=8388607\nversion=0x414e4333 (ok)\naudio_clk_locked=1 adc_ovf=0 adc_udf=0 dac_ovf=0 dac_udf=0\nwav_playback_ovf=0 wav_playback_udf=0 wav_record_ovf=0 wav_record_udf=0\nrecord_caps=0x52454332 record_frames=192000\nid_completed=0 live_faults=0x0\nadc_peak_q23=0 dac_peak_q23=0\nref_input_gain=1.0000 err_input_gain=1.0000\ncapture_drop_count=0"
+}

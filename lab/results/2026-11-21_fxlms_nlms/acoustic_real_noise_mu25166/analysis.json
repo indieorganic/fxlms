@@ -1,0 +1,351 @@
+{
+  "complete": true,
+  "disabled": {},
+  "calibration_repeatability": {
+    "tap_correlation": 0.9991575552658287,
+    "relative_l2": 0.04115870261703225,
+    "vs_morning_shat_correlation": 0.9989365660379961,
+    "vs_morning_shat_relative_l2": 0.04653669003812982
+  },
+  "trials": [
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_nlms",
+      "valid": true,
+      "baselines": [
+        "airplaneinterior_r1_off0",
+        "airplaneinterior_r1_off1"
+      ],
+      "raw_band_db": 3.0442669846059456,
+      "off_window_shift_db": 0.1388480555141004,
+      "bracket_drift_db": -0.08479078879564754,
+      "within_trial_db": 3.442351788575897,
+      "wide_raw_db": 2.3377543251578703,
+      "ref_band_change_db": 0.07111391553231315,
+      "raw_peaks": {
+        "left": 0.047121524810791016,
+        "right": 0.5103257894515991
+      },
+      "guard_dac_peak": 9795,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "44019",
+        "fxlms_xf_power_q23": "299733"
+      },
+      "off_adjusted_band_db": 3.183115040120046,
+      "disturbed_bracket": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_nlms",
+      "valid": true,
+      "baselines": [
+        "citynoise_r1_off0",
+        "citynoise_r1_off1"
+      ],
+      "raw_band_db": 0.9412065798968337,
+      "off_window_shift_db": -0.08027021303928795,
+      "bracket_drift_db": -0.01731914649964851,
+      "within_trial_db": 0.9023750688373454,
+      "wide_raw_db": 0.6072309373536561,
+      "ref_band_change_db": 0.6867510963017448,
+      "raw_peaks": {
+        "left": 0.052281737327575684,
+        "right": 0.4836437702178955
+      },
+      "guard_dac_peak": 10320,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "248002",
+        "fxlms_xf_power_q23": "53201"
+      },
+      "off_adjusted_band_db": 0.8609363668575457,
+      "disturbed_bracket": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citypark",
+      "label": "citypark_r1_nlms",
+      "valid": true,
+      "baselines": [
+        "citypark_r1_off0",
+        "citypark_r1_off1"
+      ],
+      "raw_band_db": 2.238457958727885,
+      "off_window_shift_db": 0.055269166173044934,
+      "bracket_drift_db": 2.8202720511246793,
+      "within_trial_db": 0.4816397018077907,
+      "wide_raw_db": 1.403836900730398,
+      "ref_band_change_db": -1.6747395899946937,
+      "raw_peaks": {
+        "left": 0.04519164562225342,
+        "right": 0.4842379093170166
+      },
+      "guard_dac_peak": 10298,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "1361352",
+        "fxlms_xf_power_q23": "9691"
+      },
+      "off_adjusted_band_db": 2.29372712490093,
+      "disturbed_bracket": true
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_nlms",
+      "valid": true,
+      "baselines": [
+        "factoryfan_r1_off0",
+        "factoryfan_r1_off1"
+      ],
+      "raw_band_db": 3.175809949030369,
+      "off_window_shift_db": -0.17688816279679265,
+      "bracket_drift_db": 0.280084536541031,
+      "within_trial_db": 2.7682096660308715,
+      "wide_raw_db": 2.4313149216754955,
+      "ref_band_change_db": 0.19819042315915547,
+      "raw_peaks": {
+        "left": 0.05526137351989746,
+        "right": 0.4893202781677246
+      },
+      "guard_dac_peak": 10664,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "44588",
+        "fxlms_xf_power_q23": "295907"
+      },
+      "off_adjusted_band_db": 2.998921786233576,
+      "disturbed_bracket": false
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_nlms",
+      "valid": true,
+      "baselines": [
+        "factoryfan_r2_off0",
+        "factoryfan_r2_off1"
+      ],
+      "raw_band_db": 3.4822620684217225,
+      "off_window_shift_db": 0.13740948488607851,
+      "bracket_drift_db": 0.8335965513423573,
+      "within_trial_db": 3.259213921996235,
+      "wide_raw_db": 1.0736718429822893,
+      "ref_band_change_db": -0.12113543888004422,
+      "raw_peaks": {
+        "left": 0.051076412200927734,
+        "right": 0.5037122964859009
+      },
+      "guard_dac_peak": 13398,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "37266",
+        "fxlms_xf_power_q23": "354048"
+      },
+      "off_adjusted_band_db": 3.6196715533078008,
+      "disturbed_bracket": true
+    },
+    {
+      "rep": "r2",
+      "wav": "citypark",
+      "label": "citypark_r2_nlms",
+      "valid": true,
+      "baselines": [
+        "citypark_r2_off0",
+        "citypark_r2_off1"
+      ],
+      "raw_band_db": 2.994401051079063,
+      "off_window_shift_db": -0.33196544205267847,
+      "bracket_drift_db": -3.9824631317700527,
+      "within_trial_db": 2.8801117108982774,
+      "wide_raw_db": 2.1268009636948673,
+      "ref_band_change_db": -2.344202779836671,
+      "raw_peaks": {
+        "left": 0.051698923110961914,
+        "right": 0.46223723888397217
+      },
+      "guard_dac_peak": 8705,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "1326720",
+        "fxlms_xf_power_q23": "9944"
+      },
+      "off_adjusted_band_db": 2.6624356090263848,
+      "disturbed_bracket": true
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "label": "citynoise_r2_nlms",
+      "valid": true,
+      "baselines": [
+        "citynoise_r2_off0",
+        "citynoise_r2_off1"
+      ],
+      "raw_band_db": 1.5783693741135532,
+      "off_window_shift_db": 0.05803716522022203,
+      "bracket_drift_db": 0.019693177476788958,
+      "within_trial_db": 1.6032963535950817,
+      "wide_raw_db": 1.283778099189531,
+      "ref_band_change_db": 0.07255725099986383,
+      "raw_peaks": {
+        "left": 0.046790122985839844,
+        "right": 0.4585745334625244
+      },
+      "guard_dac_peak": 9892,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "207075",
+        "fxlms_xf_power_q23": "63716"
+      },
+      "off_adjusted_band_db": 1.6364065393337752,
+      "disturbed_bracket": false
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r2_nlms",
+      "valid": true,
+      "baselines": [
+        "airplaneinterior_r2_off0",
+        "airplaneinterior_r2_off1"
+      ],
+      "raw_band_db": 3.135679558338582,
+      "off_window_shift_db": 0.033411365741306695,
+      "bracket_drift_db": -0.040528132561871835,
+      "within_trial_db": 3.4666610449478714,
+      "wide_raw_db": 2.3932299147062777,
+      "ref_band_change_db": 0.08043974768594836,
+      "raw_peaks": {
+        "left": 0.05253744125366211,
+        "right": 0.49534738063812256
+      },
+      "guard_dac_peak": 10010,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "25166",
+        "fxlms_nlms_gain_q19": "50593",
+        "fxlms_xf_power_q23": "260788"
+      },
+      "off_adjusted_band_db": 3.169090924079889,
+      "disturbed_bracket": false
+    }
+  ],
+  "summary": {
+    "airplaneinterior": {
+      "raw_band_db": [
+        3.0442669846059456,
+        3.135679558338582
+      ],
+      "off_adjusted_band_db": [
+        3.183115040120046,
+        3.169090924079889
+      ],
+      "within_trial_db": [
+        3.442351788575897,
+        3.4666610449478714
+      ],
+      "wide_raw_db": [
+        2.3377543251578703,
+        2.3932299147062777
+      ],
+      "bracket_drift_db": [
+        -0.08479078879564754,
+        -0.040528132561871835
+      ],
+      "raw_band_db_median": 3.089973271472264,
+      "off_adjusted_band_db_median": 3.1761029820999673,
+      "within_trial_db_median": 3.454506416761884,
+      "wide_raw_db_median": 2.3654921199320738
+    },
+    "citynoise": {
+      "raw_band_db": [
+        0.9412065798968337,
+        1.5783693741135532
+      ],
+      "off_adjusted_band_db": [
+        0.8609363668575457,
+        1.6364065393337752
+      ],
+      "within_trial_db": [
+        0.9023750688373454,
+        1.6032963535950817
+      ],
+      "wide_raw_db": [
+        0.6072309373536561,
+        1.283778099189531
+      ],
+      "bracket_drift_db": [
+        -0.01731914649964851,
+        0.019693177476788958
+      ],
+      "raw_band_db_median": 1.2597879770051934,
+      "off_adjusted_band_db_median": 1.2486714530956604,
+      "within_trial_db_median": 1.2528357112162136,
+      "wide_raw_db_median": 0.9455045182715935
+    },
+    "citypark": {
+      "raw_band_db": [
+        2.238457958727885,
+        2.994401051079063
+      ],
+      "off_adjusted_band_db": [
+        2.29372712490093,
+        2.6624356090263848
+      ],
+      "within_trial_db": [
+        0.4816397018077907,
+        2.8801117108982774
+      ],
+      "wide_raw_db": [
+        1.403836900730398,
+        2.1268009636948673
+      ],
+      "bracket_drift_db": [
+        2.8202720511246793,
+        -3.9824631317700527
+      ],
+      "raw_band_db_median": 2.616429504903474,
+      "off_adjusted_band_db_median": 2.478081366963657,
+      "within_trial_db_median": 1.6808757063530342,
+      "wide_raw_db_median": 1.7653189322126326
+    },
+    "factoryfan": {
+      "raw_band_db": [
+        3.175809949030369,
+        3.4822620684217225
+      ],
+      "off_adjusted_band_db": [
+        2.998921786233576,
+        3.6196715533078008
+      ],
+      "within_trial_db": [
+        2.7682096660308715,
+        3.259213921996235
+      ],
+      "wide_raw_db": [
+        2.4313149216754955,
+        1.0736718429822893
+      ],
+      "bracket_drift_db": [
+        0.280084536541031,
+        0.8335965513423573
+      ],
+      "raw_band_db_median": 3.329036008726046,
+      "off_adjusted_band_db_median": 3.3092966697706885,
+      "within_trial_db_median": 3.0137117940135534,
+      "wide_raw_db_median": 1.7524933823288924
+    }
+  },
+  "notes": "raw_band_db: bracketing same-WAV off 5-26 s band RMS vs trial. off_adjusted adds the trial-vs-baseline off-window shift. within_trial: trial off windows vs its own ANC-on window. wide = 50-4000 Hz. Positive = reduction."
+}

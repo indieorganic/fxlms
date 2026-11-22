@@ -1,0 +1,9 @@
+{
+  "trial": "noise_r2_nlms_mu83886",
+  "excluded_baseline": "noise_r2_off4",
+  "reason": "external disturbance about 3-15 s, both mics about +1 dB (err band 0.927% vs 0.810-0.816% for the other 9 baselines)",
+  "pre_baseline_only": {
+    "raw_band_db": 3.375189197546108,
+    "off_adjusted_band_db": 3.4827111182606543
+  }
+}

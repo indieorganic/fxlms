@@ -478,6 +478,23 @@ module kr260_anc3_top #(
   wire signed [23:0] engine_y_out, fxlms_shat_read_data;
   wire [23:0] engine_debug_data, engine_path_data;
   logic [1:0] coefficient_read_bank;
+  // Reserved upload 1004: FxLMS NLMS normalized step (Q1.23, 1..8388607;
+  // 0 = original fixed-mu FxLMS). Accepted only while the shared core is idle;
+  // the core latches it at start_anc and applies it to live (MODE 2) only.
+  logic [23:0] fxlms_nlms_mu_q23;
+  wire  [23:0] fxlms_nlms_gain;
+  wire  [63:0] fxlms_xf_pwr;
+  always_ff @(posedge pl_clk) begin
+    if(!dma_resetn) fxlms_nlms_mu_q23<='0;
+    else if(load_shat && shat_load_addr==1004 && core_idle)
+      fxlms_nlms_mu_q23<=shat_load_data[23] ? 24'd0 : shat_load_data;
+  end
+  // NLMS readback: 850 mu, 851 capability magic 'NLM', 852 last gain (Q19),
+  // 853/854 running xf power low/high 24 bits. Coherent after a run stops.
+  wire [23:0] fxlms_nlms_read = shat_read_addr==850 ? fxlms_nlms_mu_q23 :
+                                shat_read_addr==851 ? 24'h4E4C4D :
+                                shat_read_addr==852 ? fxlms_nlms_gain :
+                                shat_read_addr==853 ? fxlms_xf_pwr[23:0] : fxlms_xf_pwr[47:24];
   // Reserved upload 1001 selects readback only. It never changes coefficients.
   always_ff @(posedge pl_clk) begin
     if(!dma_resetn) coefficient_read_bank<=0;
@@ -493,7 +510,8 @@ module kr260_anc3_top #(
   wire [319:0] engine_guard_telemetry;
   wire [31:0] engine_guard_word = engine_guard_sync2 >> (((shat_read_addr-800)>>1)*32);
   wire [23:0] engine_guard_data = shat_read_addr[0] ? {16'b0,engine_guard_word[31:24]} : engine_guard_word[23:0];
-  assign shat_read_data = (shat_read_addr>=840 && shat_read_addr<=843) ? reference_path_data : (shat_read_addr>=800 && shat_read_addr<820) ? engine_guard_data :
+  assign shat_read_data = (shat_read_addr>=850 && shat_read_addr<=854) ? fxlms_nlms_read :
+                         (shat_read_addr>=840 && shat_read_addr<=843) ? reference_path_data : (shat_read_addr>=800 && shat_read_addr<820) ? engine_guard_data :
                          (shat_read_addr >= 750) ? engine_debug_data :
                          coefficient_read_bank==1 ? 24'd0 :
                          coefficient_read_bank==2 ? engine_path_data : coefficient_read_bank==3 ? reference_path_data : fxlms_shat_read_data;
@@ -512,7 +530,7 @@ module kr260_anc3_top #(
   wire signed [23:0] p4_x_in_w, p4_err_in_w;
   wire p4_err_valid_w;
 
-  fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050)) core_arb_i (
+  fxlms_core_arbiter #(.DW(24), .PATH_LEN(750), .CTRL_LEN(1050), .NLMS_ENABLE(1'b1)) core_arb_i (
     .clk(pl_clk), .rst_n(dma_resetn), .mode(arbiter_mode),
     .load_shat(load_shat && shat_load_addr<750), .shat_load_addr(shat_load_addr), .shat_load_data(shat_load_data),
     .p3_sample_tick(1'b0), .p4_sample_tick(p4_sample_tick_w), .p5_sample_tick(core_sample_tick),
@@ -522,7 +540,8 @@ module kr260_anc3_top #(
     .p3_err_valid(1'b1), .p4_err_valid(p4_err_valid_w), .p5_err_valid(core_err_valid),
     .p5_start_id(core_start_id), .p5_probe_in(core_probe_in), .p5_mic_in(core_mic_in),
     .shat_read_addr(shat_read_addr), .shat_read_data(fxlms_shat_read_data), .id_done(core_id_done),
-    .idle(fxlms_idle), .y_out(fxlms_y_out), .y_valid(fxlms_y_valid)
+    .idle(fxlms_idle), .y_out(fxlms_y_out), .y_valid(fxlms_y_valid),
+    .p5_nlms_mu_q23(fxlms_nlms_mu_q23), .nlms_gain(fxlms_nlms_gain), .xf_pwr(fxlms_xf_pwr)
   );
 
   anc_engine_core #(.UPDATE_OBJECTIVE(ENGINE_UPDATE_OBJECTIVE)) engine_i (

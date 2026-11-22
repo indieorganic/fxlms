@@ -1,0 +1,17 @@
+{
+  "board": "192.168.2.226",
+  "app": "kr260_anc3_nlms",
+  "tool": "/home/ubuntu/kr260_anc3_nlms/test/kr260_anc_tool",
+  "register_uio": "/dev/uio5",
+  "dma_uio": "/dev/uio4",
+  "bitstream_sha256": "72c30491c98a548c4cffa8013ee8a73ef2b89f32b8137ea0a94354df0ec7eea6",
+  "checks": [
+    "ANC3 version",
+    "aarch64 compile",
+    "selftest",
+    "clock-check",
+    "513-frame DDR record",
+    "zero faults and record overflow",
+    "installed bitstream hash"
+  ]
+}

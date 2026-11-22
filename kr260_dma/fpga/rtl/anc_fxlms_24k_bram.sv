@@ -6,7 +6,18 @@ module anc_fxlms_24k_bram #(
   parameter logic signed [DW-1:0] MU_ID_Q23  = 24'sd838861,
   parameter logic signed [DW-1:0] MU_ANC_Q23 = 24'sd280,
   parameter int EPSILON  = 64'd1,
-  parameter int PWR_SHIFT = 23
+  parameter int PWR_SHIFT = 23,
+  // Optional normalized FxLMS (NLMS) for live ANC. With NLMS_ENABLE=0, or a
+  // zero/negative anc_nlms_mu_q23 latched at start_anc, the ANC update is the
+  // original bit-exact fixed-mu update. When active:
+  //   P  = NLMS_EPS + sum_{k<CTRL_LEN} sat24(xf[k]*xf[k] >>> 23)  (exact running sum)
+  //   g  = min(8388607, floor(floor(max(P,1024) ... see nlms_gain_div_q23) >>> (23-NLMS_GAIN_FRAC)))
+  //   w += sat24(round(g * sat24(round(e*xf >>> 23)) >>> NLMS_GAIN_FRAC))
+  // g is Q(NLMS_GAIN_FRAC), so the gain can exceed 1.0 at low signal levels.
+  // Round-to-nearest (ties up) removes the floor-shift negative drift.
+  parameter bit NLMS_ENABLE = 1'b0,
+  parameter int NLMS_GAIN_FRAC = 19,
+  parameter longint NLMS_EPS = 64'd1
 )(
   input  logic clk,
   input  logic rst_n,
@@ -38,7 +49,12 @@ module anc_fxlms_24k_bram #(
   input  logic err_valid,
 
   output logic signed [DW-1:0] y_out,
-  output logic y_valid
+  output logic y_valid,
+
+  // NLMS control/telemetry (ignored/zero when NLMS_ENABLE=0).
+  input  logic [DW-1:0] anc_nlms_mu_q23,
+  output logic [DW-1:0] anc_nlms_gain,
+  output logic [63:0]   anc_xf_pwr
 );
 
   // ---------------------------
@@ -136,13 +152,25 @@ module anc_fxlms_24k_bram #(
   // lengths.
   logic [CAW-1:0] clr_idx;
   logic pending_start_id, pending_start_anc;
+  // NLMS state: mu latched at start_anc, exact running xf power, gain.
+  logic [DW-1:0] nlms_mu_r;
+  logic nlms_on_r, anc_div_done;
+  logic signed [DW-1:0] xf_old;
+  logic [63:0] xf_pwr_sum;
+  logic [DW-1:0] nlms_gain_r;
+  wire  nlms_mu_ok = NLMS_ENABLE && (anc_nlms_mu_q23 != '0) && !anc_nlms_mu_q23[DW-1];
+  assign anc_nlms_gain = nlms_gain_r;
+  assign anc_xf_pwr = xf_pwr_sum;
+  localparam longint NLMS_ROUND = 64'sd1 <<< (NLMS_GAIN_FRAC-1);
+  initial if (NLMS_ENABLE && (CTRL_LEN < PATH_LEN + 8 || NLMS_GAIN_FRAC < 1 || NLMS_GAIN_FRAC > 23))
+    $fatal(1,"NLMS requires CTRL_LEN>=PATH_LEN+8 and 1<=NLMS_GAIN_FRAC<=23");
   // FSM
   typedef enum logic [3:0] {
     IDLE, DONE,
     ID_DIV_WAIT,
     ID_DIV_LATCH,
     ID_DOT, ID_ERR, ID_UPDATE,
-    ANC_DOT, ANC_ERR_WAIT, ANC_ERR, ANC_UPDATE,
+    ANC_DOT, ANC_ERR_WAIT, ANC_ERR, ANC_GAIN_WAIT, ANC_UPDATE,
     CLR_ALL, CLR_ID, CLR_ANC
   } st_t;
 
@@ -281,8 +309,8 @@ module anc_fxlms_24k_bram #(
       .clk            (clk),
       .rst_n          (rst_n),
       .start          (div_start),
-      .mu_q23         (MU_ID_Q23),
-      .pwr_q23        (pwr_acc),
+      .mu_q23         (anc_active ? nlms_mu_r : MU_ID_Q23),
+      .pwr_q23        (anc_active ? (xf_pwr_sum + 64'(NLMS_EPS)) : pwr_acc),
       .busy           (div_busy),
       .done           (div_done),
       .valid          (div_valid),
@@ -361,6 +389,8 @@ module anc_fxlms_24k_bram #(
         end
       end
       ANC_DOT: begin
+        // NLMS: read the xf_hist entry about to be overwritten (oldest).
+        if (nlms_on_r && idx <= 2) fa_addr = xf_wr_ptr;
         anc_dot_tap = (idx < CTRL_LEN) ? int'(idx) : (CTRL_LEN - 1);
         xa_addr = mod_addr(x_wr_ptr, anc_dot_tap, CTRL_LEN);
         wa_addr = (idx < CTRL_LEN) ? idx[CAW-1:0] : (CTRL_LEN - 1);
@@ -394,9 +424,11 @@ module anc_fxlms_24k_bram #(
         fb_addr = mod_addr(xf_wr_ptr, idx + 1, CTRL_LEN);
         if (upd_stage == 2'd3) begin
           wa_we = 1'b1; wa_addr = idx[CAW-1:0];
-          wa_din = satcoef($signed(wa_dout) + sat24(mac0_raw >>> 23));
+          wa_din = nlms_on_r ? satcoef($signed(wa_dout) + sat24((mac0_raw + NLMS_ROUND) >>> NLMS_GAIN_FRAC))
+                             : satcoef($signed(wa_dout) + sat24(mac0_raw >>> 23));
           wb_we = 1'b1; wb_addr = idx_plus1[CAW-1:0];
-          wb_din = satcoef($signed(wb_dout) + sat24(mac1_raw >>> 23));
+          wb_din = nlms_on_r ? satcoef($signed(wb_dout) + sat24((mac1_raw + NLMS_ROUND) >>> NLMS_GAIN_FRAC))
+                             : satcoef($signed(wb_dout) + sat24(mac1_raw >>> 23));
         end
       end
       default: ;
@@ -421,6 +453,8 @@ module anc_fxlms_24k_bram #(
       clr_idx <= 0;
       pending_start_id <= 1'b0;
       pending_start_anc <= 1'b0;
+      nlms_mu_r <= '0; nlms_on_r <= 1'b0; anc_div_done <= 1'b0;
+      xf_old <= '0; xf_pwr_sum <= '0; nlms_gain_r <= '0;
 
     end else begin
       y_valid <= 0;
@@ -432,6 +466,7 @@ module anc_fxlms_24k_bram #(
       IDLE: begin
         if (start_id) begin
           anc_active <= 0;
+          nlms_on_r <= 1'b0;
           u_wr_ptr <= 0;
           clr_idx <= 0;
           st <= CLR_ID;
@@ -440,6 +475,8 @@ module anc_fxlms_24k_bram #(
           anc_active <= 1;
           // Preserve learned shat; establish a fresh ANC history epoch.
           x_wr_ptr<=0;xf_wr_ptr<=0;
+          nlms_mu_r <= anc_nlms_mu_q23; nlms_on_r <= nlms_mu_ok;
+          xf_pwr_sum <= '0; nlms_gain_r <= '0; anc_div_done <= 1'b0;
           clr_idx <= 0;
           st <= CLR_ANC;
         end
@@ -567,6 +604,19 @@ module anc_fxlms_24k_bram #(
       ANC_DOT: begin
         mac0_a = wa_dout; mac0_b = xa_dout;
         mac1_a = sa_dout; mac1_b = xa_dout;
+        // NLMS: MAC1 is free after the xf dot (idx > PATH_LEN+1). Square the
+        // new xf and the outgoing oldest xf, then start the gain division.
+        if (nlms_on_r) begin
+          if (idx == 2) xf_old <= fa_dout;
+          if (idx == PATH_LEN + 2) begin mac1_a = xf_reg; mac1_b = xf_reg; end
+          if (idx == PATH_LEN + 3) begin
+            mac1_a = xf_old; mac1_b = xf_old;
+            xf_pwr_sum <= xf_pwr_sum + 64'(sat24(mac1_raw >>> 23));
+          end
+          if (idx == PATH_LEN + 4) xf_pwr_sum <= xf_pwr_sum - 64'(sat24(mac1_raw >>> 23));
+          if (idx == PATH_LEN + 5) begin div_start <= 1'b1; anc_div_done <= 1'b0; end
+          if (idx == PATH_LEN + 6) div_start <= 1'b0;
+        end
 
         y_term  = (idx >= 2) ? $signed(sat24(mac0_raw >>> 23)) : 64'sd0;
         xf_term = (idx >= 2 && idx <= PATH_LEN + 1) ? $signed(sat24(mac1_raw >>> 23)) : 64'sd0;
@@ -609,7 +659,17 @@ module anc_fxlms_24k_bram #(
       ANC_ERR: begin
         e_reg <= err_in;
         upd_stage <= 2'd0;
-        st <= ANC_UPDATE;
+        st <= nlms_on_r ? ANC_GAIN_WAIT : ANC_UPDATE;
+      end
+
+      // NLMS: wait for the (normally already finished) gain division.
+      // gain_q23 = floor((mu<<23)/max(P,1024)); convert to Q(NLMS_GAIN_FRAC).
+      ANC_GAIN_WAIT: begin
+        if (anc_div_done) begin
+          nlms_gain_r <= ((gain_q23 >> (23 - NLMS_GAIN_FRAC)) > 64'd8388607) ? 24'd8388607
+                         : 24'(gain_q23 >> (23 - NLMS_GAIN_FRAC));
+          st <= ANC_UPDATE;
+        end
       end
 
       // ========================
@@ -634,8 +694,13 @@ module anc_fxlms_24k_bram #(
             upd_stage <= 2'd2;
           end
           2'd2: begin
-            mac0_a = MU_ANC_Q23; mac0_b = sat24(mac0_raw >>> 23);
-            mac1_a = MU_ANC_Q23; mac1_b = sat24(mac1_raw >>> 23);
+            if (nlms_on_r) begin
+              mac0_a = nlms_gain_r; mac0_b = sat24((mac0_raw + 64'sd4194304) >>> 23);
+              mac1_a = nlms_gain_r; mac1_b = sat24((mac1_raw + 64'sd4194304) >>> 23);
+            end else begin
+              mac0_a = MU_ANC_Q23; mac0_b = sat24(mac0_raw >>> 23);
+              mac1_a = MU_ANC_Q23; mac1_b = sat24(mac1_raw >>> 23);
+            end
             upd_stage <= 2'd3;
           end
           2'd3: begin
@@ -674,6 +739,8 @@ module anc_fxlms_24k_bram #(
             anc_active <= 0; u_wr_ptr <= 0; pending_start_id <= 0; st <= CLR_ID;
           end else if (start_anc || pending_start_anc) begin
             anc_active <= 1; x_wr_ptr <= 0; xf_wr_ptr <= 0; pending_start_anc <= 0; st <= CLR_ANC;
+            nlms_mu_r <= anc_nlms_mu_q23; nlms_on_r <= nlms_mu_ok;
+            xf_pwr_sum <= '0; nlms_gain_r <= '0; anc_div_done <= 1'b0;
           end else begin
             st <= IDLE;
           end
@@ -701,6 +768,7 @@ module anc_fxlms_24k_bram #(
       // (states that don't use a given lane simply leave its operands
       // holding their previous value -- harmless, since nothing reads a
       // lane's registered product outside the states that loaded it).
+      if (anc_active && div_valid) anc_div_done <= 1'b1;
       mac0_raw     <= mac0_a * mac0_b;
       mac1_raw     <= mac1_a * mac1_b;
       gain_mul_raw <= gain_mul_a * gain_mul_b;

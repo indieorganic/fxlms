@@ -1,0 +1,34 @@
+[
+  {
+    "name": "airplaneinterior",
+    "source_sha256": "4de72a49d1ea4067a3945ee9d8195a7991865a7f77c5993af36678a35c72fa52",
+    "seconds": 40.0,
+    "scale": 0.420777170864278,
+    "rms_fs": 0.008433657071302263,
+    "stimulus_sha256": "56bf88f2fd4f545082476db81d47ff54838891c3a69f797d096f25b3e7d71a3f"
+  },
+  {
+    "name": "citynoise",
+    "source_sha256": "88ad301539f2c182eaf17639b3e60c8ec19b53d891dd5b813cff3c2f09a12960",
+    "seconds": 40.0,
+    "scale": 0.2717380141575005,
+    "rms_fs": 0.00910242236714049,
+    "stimulus_sha256": "098333c5cbd66f1a0369ca7451f5f78a42b9d1b8329e66189f61652747ad9a13"
+  },
+  {
+    "name": "citypark",
+    "source_sha256": "106143f51f1852c9948a8775dcaa7d26da8abe3bf99b01adef04b056140b8769",
+    "seconds": 40.0,
+    "scale": 0.3332924665596066,
+    "rms_fs": 0.002359241715061111,
+    "stimulus_sha256": "e46e737bb14093e3a86f1f6139739265557b9d7edc3a199430dce779cf9debfe"
+  },
+  {
+    "name": "factoryfan",
+    "source_sha256": "71092454a8be843c80a28cc1709f06656eb9d1de22596f2e554d85405ef133bd",
+    "seconds": 40.0,
+    "scale": 0.067316689670901,
+    "rms_fs": 0.009480069303114756,
+    "stimulus_sha256": "5d5fcd5acc93164eadb99185559216136b1a9494e01a13fdd16fdd300b7785e0"
+  }
+]

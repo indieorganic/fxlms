@@ -1,0 +1,6 @@
+rep,wav,valid,raw_band_db,off_adjusted_band_db,within_trial_db,wide_raw_db,bracket_drift_db,ref_band_change_db
+r1,airplaneinterior,False,,,,,,
+r1,citynoise,False,,,,,,
+r1,citypark,False,,,,,,
+r1,factoryfan,True,2.67,2.18,2.00,2.10,-0.73,-0.01
+r2,factoryfan,True,2.56,2.58,2.66,1.97,-0.06,0.19

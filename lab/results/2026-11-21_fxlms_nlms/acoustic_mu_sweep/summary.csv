@@ -1,0 +1,9 @@
+rep,core,valid,raw_band_db,off_adjusted_band_db,within_trial_db,bracket_drift_db,ref_band_change_db
+r1,nlms_mu83886,True,3.25,3.21,3.60,-0.02,0.03
+r1,nlms_mu125829,True,3.12,2.96,3.44,0.01,0.08
+r1,nlms_mu167772,True,2.57,2.47,2.87,-0.01,0.06
+r1,nlms_mu209715,True,1.56,1.53,1.85,0.04,0.04
+r2,nlms_mu209715,True,1.65,1.68,2.00,0.03,0.07
+r2,nlms_mu167772,True,2.59,2.50,2.84,0.02,0.04
+r2,nlms_mu125829,True,2.95,2.89,3.24,-0.04,0.15
+r2,nlms_mu83886,True,3.99,4.08,3.73,1.15,-0.12

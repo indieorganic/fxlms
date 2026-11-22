@@ -1,0 +1,35 @@
+{
+  "app": "kr260_anc3_nlms",
+  "version": "0x414e4333",
+  "nlms_magic_readback_851": "0x4e4c4d",
+  "distinguish": "same version register as kr260_anc3; identify by bitstream hash and readback 851",
+  "top": "kr260_anc3_top",
+  "fxlms_nlms": "NLMS_ENABLE=1; mu via upload addr 1004 (0 = legacy update, the default after reset)",
+  "modes": {
+    "2": "fxlms",
+    "6": "anc_engine",
+    "7": "reference_only"
+  },
+  "reserved_muted_modes": [
+    5
+  ],
+  "engine_update_objective": 0,
+  "core_inventory": "anc_fxlms_24k_bram core_arb_i/core anc_engine_core engine_i reference_only_fir_core reference_i/core",
+  "timing": {
+    "wns_ns": 1.08,
+    "whs_ns": 0.01
+  },
+  "build_root": "isolated scratch copy of working-tree RTL",
+  "rtl_regressions": "lab/results/2026-11-21_fxlms_nlms/regressions (ALL_REGRESSIONS_PASS)",
+  "board_image_deployed": false,
+  "acoustic_validation": "not performed",
+  "sha256": {
+    "kr260_dma/fpga/app_anc3_nlms/kr260_axil_dma_top.bit.bin": "72c30491c98a548c4cffa8013ee8a73ef2b89f32b8137ea0a94354df0ec7eea6",
+    "kr260_dma/fpga/app_anc3_nlms/kr260_axil_dma_top.dtbo": "606111afa6ce6cbf636d6b87b06b98b013ae56d8f37ba2d9e036c7d9548fae0c",
+    "kr260_dma/fpga/kr260_anc3_nlms_top.xsa": "d18ab19e70fb71ca34baa9573e27165e6abe16f05af35b5531210fe67ac8a910",
+    "kr260_dma/fpga/rtl/kr260_anc3_top.sv": "4721b9e46f6313b37708200ae7cfd79c99f6615c8960ae59c69be13d71ab6413",
+    "kr260_dma/fpga/rtl/fxlms_core_arbiter.sv": "356cf0f71c03d172308f73e82acfdd7ebba34e45b06f6d8f07d14bac7e523de4",
+    "kr260_dma/fpga/rtl/anc_fxlms_24k_bram.sv": "b649fb94c0dd3b147324aa71fa360254103f44d0d7a5092ab74b15268fbe07c5",
+    "kr260_dma/sw/kr260_anc3_tool.c": "26b585a51079784ce43d55e17958efc6dbce85656510d86ac262254a2d83374c"
+  }
+}

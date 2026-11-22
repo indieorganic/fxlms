@@ -1,0 +1,842 @@
+{
+  "complete": true,
+  "disabled": {},
+  "calibration_repeatability": {
+    "tap_correlation": 0.9993998727537061,
+    "relative_l2": 0.034656159132984345,
+    "vs_morning_shat_correlation": 0.9989319466767725,
+    "vs_morning_shat_relative_l2": 0.04635551112808809
+  },
+  "baseline_spread_db_per_wav": {
+    "airplaneinterior": 0.061027266527711975,
+    "citynoise": 0.3200674655564646,
+    "factoryfan": 0.39513172404695734
+  },
+  "summary": {
+    "airplaneinterior": {
+      "nlms": {
+        "off_adjusted_band_db": [
+          3.248844783788483,
+          3.2243499499689388
+        ],
+        "raw_band_db": [
+          3.137750324188019,
+          3.243271940608372
+        ],
+        "within_trial_db": [
+          3.5213582785328796,
+          3.487415193679192
+        ],
+        "wide_raw_db": [
+          2.445148766026057,
+          2.5092000850557152
+        ],
+        "off_adjusted_band_db_median": 3.236597366878711,
+        "raw_band_db_median": 3.1905111323981954,
+        "within_trial_db_median": 3.504386736106036,
+        "wide_raw_db_median": 2.477174425540886,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "reference": {
+        "off_adjusted_band_db": [
+          1.5180667473087892,
+          1.615344062666571
+        ],
+        "raw_band_db": [
+          1.4794380933636853,
+          1.5205193638001446
+        ],
+        "within_trial_db": [
+          1.8738444170922806,
+          1.8424673079478824
+        ],
+        "wide_raw_db": [
+          0.7883007038485979,
+          0.8156987496920791
+        ],
+        "off_adjusted_band_db_median": 1.56670540498768,
+        "raw_band_db_median": 1.4999787285819148,
+        "within_trial_db_median": 1.8581558625200816,
+        "wide_raw_db_median": 0.8019997267703385,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "engine": {
+        "off_adjusted_band_db": [
+          1.5128189559798018,
+          1.4194319841817356
+        ],
+        "raw_band_db": [
+          1.56279689172085,
+          1.5347508430068815
+        ],
+        "within_trial_db": [
+          1.846928543768621,
+          1.7798982728324297
+        ],
+        "wide_raw_db": [
+          1.1288670616474057,
+          1.1202954630871185
+        ],
+        "off_adjusted_band_db_median": 1.4661254700807687,
+        "raw_band_db_median": 1.5487738673638658,
+        "within_trial_db_median": 1.8134134083005253,
+        "wide_raw_db_median": 1.1245812623672622,
+        "n_valid": 2,
+        "n_disturbed": 0
+      }
+    },
+    "citynoise": {
+      "nlms": {
+        "off_adjusted_band_db": [
+          1.1635031543907557,
+          1.640164969525547
+        ],
+        "raw_band_db": [
+          0.8559258570719588,
+          1.7135721447856611
+        ],
+        "within_trial_db": [
+          2.027750479255496,
+          1.7450833900172653
+        ],
+        "wide_raw_db": [
+          0.4125131950396804,
+          1.430619450065946
+        ],
+        "off_adjusted_band_db_median": 1.4018340619581513,
+        "raw_band_db_median": 1.28474900092881,
+        "within_trial_db_median": 1.8864169346363806,
+        "wide_raw_db_median": 0.9215663225528132,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "reference": {
+        "off_adjusted_band_db": [
+          1.1992064530160167,
+          1.0991200985388383
+        ],
+        "raw_band_db": [
+          1.060695021904981,
+          1.052873276575648
+        ],
+        "within_trial_db": [
+          1.1860994097334667,
+          1.1228015781855263
+        ],
+        "wide_raw_db": [
+          0.03325418079098765,
+          0.048310735583667545
+        ],
+        "off_adjusted_band_db_median": 1.1491632757774275,
+        "raw_band_db_median": 1.0567841492403147,
+        "within_trial_db_median": 1.1544504939594966,
+        "wide_raw_db_median": 0.0407824581873276,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "engine": {
+        "off_adjusted_band_db": [
+          0.6303680307327939,
+          0.45557467514389394
+        ],
+        "raw_band_db": [
+          -0.2989126702661564,
+          0.3871510510738199
+        ],
+        "within_trial_db": [
+          1.175861868917262,
+          0.5240270829182305
+        ],
+        "wide_raw_db": [
+          -0.4248670068849302,
+          0.2771987827003263
+        ],
+        "off_adjusted_band_db_median": 0.542971352938344,
+        "raw_band_db_median": 0.04411919040383175,
+        "within_trial_db_median": 0.8499444759177462,
+        "wide_raw_db_median": -0.07383411209230195,
+        "n_valid": 2,
+        "n_disturbed": 0
+      }
+    },
+    "factoryfan": {
+      "nlms": {
+        "off_adjusted_band_db": [
+          2.8320387645698624,
+          3.48367317976349
+        ],
+        "raw_band_db": [
+          2.867159243401982,
+          3.293538438175825
+        ],
+        "within_trial_db": [
+          2.6443942460787606,
+          3.1278968589934077
+        ],
+        "wide_raw_db": [
+          1.9812665272516652,
+          2.6777928657074472
+        ],
+        "off_adjusted_band_db_median": 3.157855972166676,
+        "raw_band_db_median": 3.0803488407889033,
+        "within_trial_db_median": 2.8861455525360844,
+        "wide_raw_db_median": 2.329529696479556,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "reference": {
+        "off_adjusted_band_db": [
+          0.519386364247448,
+          0.6258083172444684
+        ],
+        "raw_band_db": [
+          0.5019853245763782,
+          0.591609565252212
+        ],
+        "within_trial_db": [
+          0.3005646782754346,
+          0.26663900592984324
+        ],
+        "wide_raw_db": [
+          -0.2809381836112201,
+          -0.17064284583386624
+        ],
+        "off_adjusted_band_db_median": 0.5725973407459581,
+        "raw_band_db_median": 0.5467974449142952,
+        "within_trial_db_median": 0.28360184210263895,
+        "wide_raw_db_median": -0.22579051472254316,
+        "n_valid": 2,
+        "n_disturbed": 0
+      },
+      "engine": {
+        "off_adjusted_band_db": [
+          1.8592629903952314,
+          2.109509605068714
+        ],
+        "raw_band_db": [
+          1.8808012728368395,
+          2.1124746232246787
+        ],
+        "within_trial_db": [
+          1.576103911610469,
+          1.6455073400695888
+        ],
+        "wide_raw_db": [
+          1.2056308034249115,
+          1.537272255915734
+        ],
+        "off_adjusted_band_db_median": 1.9843862977319726,
+        "raw_band_db_median": 1.996637948030759,
+        "within_trial_db_median": 1.6108056258400287,
+        "wide_raw_db_median": 1.3714515296703227,
+        "n_valid": 2,
+        "n_disturbed": 0
+      }
+    }
+  },
+  "overall_median_off_adjusted_db": {
+    "nlms": 3.028194357269401,
+    "reference": 1.1491632757774275,
+    "engine": 1.4661254700807687
+  },
+  "trials": [
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "core": "nlms",
+      "label": "airplaneinterior_r1_nlms",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "airplaneinterior_r1_off0",
+        "airplaneinterior_r1_off1"
+      ],
+      "raw_band_db": 3.137750324188019,
+      "off_window_shift_db": 0.11109445960046387,
+      "bracket_drift_db": -0.026366699830791145,
+      "within_trial_db": 3.5213582785328796,
+      "wide_raw_db": 2.445148766026057,
+      "ref_band_change_db": 0.08685411915935255,
+      "guard_dac_peak": 10349,
+      "raw_peaks": {
+        "left": 0.05268383026123047,
+        "right": 0.46224892139434814
+      },
+      "off_adjusted_band_db": 3.248844783788483,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "core": "reference",
+      "label": "airplaneinterior_r1_reference",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "airplaneinterior_r1_off1",
+        "airplaneinterior_r1_off2"
+      ],
+      "raw_band_db": 1.4794380933636853,
+      "off_window_shift_db": 0.03862865394510406,
+      "bracket_drift_db": 0.026701334635663987,
+      "within_trial_db": 1.8738444170922806,
+      "wide_raw_db": 0.7883007038485979,
+      "ref_band_change_db": 0.06404070454706239,
+      "guard_dac_peak": 7158,
+      "raw_peaks": {
+        "left": 0.05536508560180664,
+        "right": 0.48110949993133545
+      },
+      "off_adjusted_band_db": 1.5180667473087892,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "core": "engine",
+      "label": "airplaneinterior_r1_engine",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "airplaneinterior_r1_off2",
+        "airplaneinterior_r1_off3"
+      ],
+      "raw_band_db": 1.56279689172085,
+      "off_window_shift_db": -0.04997793574104811,
+      "bracket_drift_db": 0.01858773051103796,
+      "within_trial_db": 1.846928543768621,
+      "wide_raw_db": 1.1288670616474057,
+      "ref_band_change_db": 0.05441640190093722,
+      "guard_dac_peak": 3052,
+      "raw_peaks": {
+        "left": 0.05335652828216553,
+        "right": 0.46667587757110596
+      },
+      "off_adjusted_band_db": 1.5128189559798018,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "core": "reference",
+      "label": "citynoise_r1_reference",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "citynoise_r1_off0",
+        "citynoise_r1_off1"
+      ],
+      "raw_band_db": 1.060695021904981,
+      "off_window_shift_db": 0.1385114311110356,
+      "bracket_drift_db": -0.13323578138788433,
+      "within_trial_db": 1.1860994097334667,
+      "wide_raw_db": 0.03325418079098765,
+      "ref_band_change_db": 0.032559987450882955,
+      "guard_dac_peak": 6582,
+      "raw_peaks": {
+        "left": 0.05043959617614746,
+        "right": 0.49554407596588135
+      },
+      "off_adjusted_band_db": 1.1992064530160167,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "core": "engine",
+      "label": "citynoise_r1_engine",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "citynoise_r1_off1",
+        "citynoise_r1_off2"
+      ],
+      "raw_band_db": -0.2989126702661564,
+      "off_window_shift_db": 0.9292807009989503,
+      "bracket_drift_db": 0.2089557349881119,
+      "within_trial_db": 1.175861868917262,
+      "wide_raw_db": -0.4248670068849302,
+      "ref_band_change_db": 0.8432802890353388,
+      "guard_dac_peak": 1680,
+      "raw_peaks": {
+        "left": 0.04751944541931152,
+        "right": 0.4714951515197754
+      },
+      "off_adjusted_band_db": 0.6303680307327939,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "core": "nlms",
+      "label": "citynoise_r1_nlms",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "citynoise_r1_off2",
+        "citynoise_r1_off3"
+      ],
+      "raw_band_db": 0.8559258570719588,
+      "off_window_shift_db": 0.307577297318797,
+      "bracket_drift_db": -0.2435895514664826,
+      "within_trial_db": 2.027750479255496,
+      "wide_raw_db": 0.4125131950396804,
+      "ref_band_change_db": 0.9008914531477913,
+      "guard_dac_peak": 8480,
+      "raw_peaks": {
+        "left": 0.05657792091369629,
+        "right": 0.4852832555770874
+      },
+      "off_adjusted_band_db": 1.1635031543907557,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "core": "engine",
+      "label": "factoryfan_r1_engine",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "factoryfan_r1_off0",
+        "factoryfan_r1_off1"
+      ],
+      "raw_band_db": 1.8808012728368395,
+      "off_window_shift_db": -0.021538282441608242,
+      "bracket_drift_db": 0.05924387165500149,
+      "within_trial_db": 1.576103911610469,
+      "wide_raw_db": 1.2056308034249115,
+      "ref_band_change_db": 0.0037526756180873027,
+      "guard_dac_peak": 3220,
+      "raw_peaks": {
+        "left": 0.05461001396179199,
+        "right": 0.4903801679611206
+      },
+      "off_adjusted_band_db": 1.8592629903952314,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "core": "nlms",
+      "label": "factoryfan_r1_nlms",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "factoryfan_r1_off1",
+        "factoryfan_r1_off2"
+      ],
+      "raw_band_db": 2.867159243401982,
+      "off_window_shift_db": -0.035120478832119724,
+      "bracket_drift_db": 0.33588785239195584,
+      "within_trial_db": 2.6443942460787606,
+      "wide_raw_db": 1.9812665272516652,
+      "ref_band_change_db": 0.34736303844419253,
+      "guard_dac_peak": 10179,
+      "raw_peaks": {
+        "left": 0.04691517353057861,
+        "right": 0.4824180603027344
+      },
+      "off_adjusted_band_db": 2.8320387645698624,
+      "disturbed": false
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "core": "reference",
+      "label": "factoryfan_r1_reference",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "factoryfan_r1_off2",
+        "factoryfan_r1_off3"
+      ],
+      "raw_band_db": 0.5019853245763782,
+      "off_window_shift_db": 0.017401039671069787,
+      "bracket_drift_db": -0.37310439172362797,
+      "within_trial_db": 0.3005646782754346,
+      "wide_raw_db": -0.2809381836112201,
+      "ref_band_change_db": 0.10511284330861541,
+      "guard_dac_peak": 8341,
+      "raw_peaks": {
+        "left": 0.051213622093200684,
+        "right": 0.48676252365112305
+      },
+      "off_adjusted_band_db": 0.519386364247448,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "core": "engine",
+      "label": "factoryfan_r2_engine",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "factoryfan_r2_off0",
+        "factoryfan_r2_off1"
+      ],
+      "raw_band_db": 2.1124746232246787,
+      "off_window_shift_db": -0.0029650181559650337,
+      "bracket_drift_db": -0.18243073504702026,
+      "within_trial_db": 1.6455073400695888,
+      "wide_raw_db": 1.537272255915734,
+      "ref_band_change_db": -0.0654168394897118,
+      "guard_dac_peak": 3112,
+      "raw_peaks": {
+        "left": 0.047702670097351074,
+        "right": 0.4870181083679199
+      },
+      "off_adjusted_band_db": 2.109509605068714,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "core": "reference",
+      "label": "factoryfan_r2_reference",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "factoryfan_r2_off1",
+        "factoryfan_r2_off2"
+      ],
+      "raw_band_db": 0.591609565252212,
+      "off_window_shift_db": 0.03419875199225643,
+      "bracket_drift_db": 0.018889492664816626,
+      "within_trial_db": 0.26663900592984324,
+      "wide_raw_db": -0.17064284583386624,
+      "ref_band_change_db": 0.02916558954597782,
+      "guard_dac_peak": 8032,
+      "raw_peaks": {
+        "left": 0.04746973514556885,
+        "right": 0.516655683517456
+      },
+      "off_adjusted_band_db": 0.6258083172444684,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "core": "nlms",
+      "label": "factoryfan_r2_nlms",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "factoryfan_r2_off2",
+        "factoryfan_r2_off3"
+      ],
+      "raw_band_db": 3.293538438175825,
+      "off_window_shift_db": 0.19013474158766488,
+      "bracket_drift_db": -0.05496243403637249,
+      "within_trial_db": 3.1278968589934077,
+      "wide_raw_db": 2.6777928657074472,
+      "ref_band_change_db": 0.032408977774329814,
+      "guard_dac_peak": 11912,
+      "raw_peaks": {
+        "left": 0.04577028751373291,
+        "right": 0.499666690826416
+      },
+      "off_adjusted_band_db": 3.48367317976349,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "core": "nlms",
+      "label": "citynoise_r2_nlms",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "citynoise_r2_off0",
+        "citynoise_r2_off1"
+      ],
+      "raw_band_db": 1.7135721447856611,
+      "off_window_shift_db": -0.07340717526011423,
+      "bracket_drift_db": 0.019461275575330214,
+      "within_trial_db": 1.7450833900172653,
+      "wide_raw_db": 1.430619450065946,
+      "ref_band_change_db": 0.04083116495007335,
+      "guard_dac_peak": 9876,
+      "raw_peaks": {
+        "left": 0.0471186637878418,
+        "right": 0.4810190200805664
+      },
+      "off_adjusted_band_db": 1.640164969525547,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "core": "engine",
+      "label": "citynoise_r2_engine",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "citynoise_r2_off1",
+        "citynoise_r2_off2"
+      ],
+      "raw_band_db": 0.3871510510738199,
+      "off_window_shift_db": 0.068423624070074,
+      "bracket_drift_db": 0.05720689646173634,
+      "within_trial_db": 0.5240270829182305,
+      "wide_raw_db": 0.2771987827003263,
+      "ref_band_change_db": 0.013222066383740258,
+      "guard_dac_peak": 1024,
+      "raw_peaks": {
+        "left": 0.05288887023925781,
+        "right": 0.47412657737731934
+      },
+      "off_adjusted_band_db": 0.45557467514389394,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "core": "reference",
+      "label": "citynoise_r2_reference",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "citynoise_r2_off2",
+        "citynoise_r2_off3"
+      ],
+      "raw_band_db": 1.052873276575648,
+      "off_window_shift_db": 0.04624682196319029,
+      "bracket_drift_db": -0.10269207103915279,
+      "within_trial_db": 1.1228015781855263,
+      "wide_raw_db": 0.048310735583667545,
+      "ref_band_change_db": 0.016319543319140876,
+      "guard_dac_peak": 6402,
+      "raw_peaks": {
+        "left": 0.04161858558654785,
+        "right": 0.48958563804626465
+      },
+      "off_adjusted_band_db": 1.0991200985388383,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "core": "reference",
+      "label": "airplaneinterior_r2_reference",
+      "valid": true,
+      "order": 0,
+      "baselines": [
+        "airplaneinterior_r2_off0",
+        "airplaneinterior_r2_off1"
+      ],
+      "raw_band_db": 1.5205193638001446,
+      "off_window_shift_db": 0.0948246988664262,
+      "bracket_drift_db": 0.01465121895460382,
+      "within_trial_db": 1.8424673079478824,
+      "wide_raw_db": 0.8156987496920791,
+      "ref_band_change_db": 0.050375900849044086,
+      "guard_dac_peak": 7237,
+      "raw_peaks": {
+        "left": 0.056426048278808594,
+        "right": 0.4748440980911255
+      },
+      "off_adjusted_band_db": 1.615344062666571,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "core": "nlms",
+      "label": "airplaneinterior_r2_nlms",
+      "valid": true,
+      "order": 1,
+      "baselines": [
+        "airplaneinterior_r2_off1",
+        "airplaneinterior_r2_off2"
+      ],
+      "raw_band_db": 3.243271940608372,
+      "off_window_shift_db": -0.018921990639433176,
+      "bracket_drift_db": -0.01714300171715712,
+      "within_trial_db": 3.487415193679192,
+      "wide_raw_db": 2.5092000850557152,
+      "ref_band_change_db": 0.10052152393003631,
+      "guard_dac_peak": 10125,
+      "raw_peaks": {
+        "left": 0.047834157943725586,
+        "right": 0.4598066806793213
+      },
+      "off_adjusted_band_db": 3.2243499499689388,
+      "disturbed": false
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "core": "engine",
+      "label": "airplaneinterior_r2_engine",
+      "valid": true,
+      "order": 2,
+      "baselines": [
+        "airplaneinterior_r2_off2",
+        "airplaneinterior_r2_off3"
+      ],
+      "raw_band_db": 1.5347508430068815,
+      "off_window_shift_db": -0.11531885882514598,
+      "bracket_drift_db": -0.012380286081959018,
+      "within_trial_db": 1.7798982728324297,
+      "wide_raw_db": 1.1202954630871185,
+      "ref_band_change_db": 0.04986108424423516,
+      "guard_dac_peak": 3092,
+      "raw_peaks": {
+        "left": 0.06347966194152832,
+        "right": 0.4843095541000366
+      },
+      "off_adjusted_band_db": 1.4194319841817356,
+      "disturbed": false
+    }
+  ],
+  "baselines": [
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_off0",
+      "err_band": 0.007633028559568601
+    },
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_off1",
+      "err_band": 0.0076098930348066345
+    },
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_off2",
+      "err_band": 0.007633322637243202
+    },
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_off3",
+      "err_band": 0.007649675374375834
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_off0",
+      "err_band": 0.005232115268357309
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_off1",
+      "err_band": 0.005152470503772405
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_off2",
+      "err_band": 0.0052779260508033325
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_off3",
+      "err_band": 0.0051319666261582155
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_off0",
+      "err_band": 0.00796237168391543
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_off1",
+      "err_band": 0.008016866289131234
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_off2",
+      "err_band": 0.008332954928562107
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_off3",
+      "err_band": 0.007982589807334638
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_off0",
+      "err_band": 0.0081726491147449
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_off1",
+      "err_band": 0.008002788078798296
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_off2",
+      "err_band": 0.00802021094599277
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_off3",
+      "err_band": 0.007969621012867606
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "label": "citynoise_r2_off0",
+      "err_band": 0.005102242813909851
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "label": "citynoise_r2_off1",
+      "err_band": 0.0051136875225492534
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "label": "citynoise_r2_off2",
+      "err_band": 0.005147478380938679
+    },
+    {
+      "rep": "r2",
+      "wav": "citynoise",
+      "label": "citynoise_r2_off3",
+      "err_band": 0.005086978800268804
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r2_off0",
+      "err_band": 0.007609134235464773
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r2_off1",
+      "err_band": 0.0076219800317181875
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r2_off2",
+      "err_band": 0.007606951662241229
+    },
+    {
+      "rep": "r2",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r2_off3",
+      "err_band": 0.007596116945553237
+    }
+  ]
+}

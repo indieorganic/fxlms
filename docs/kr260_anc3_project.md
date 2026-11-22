@@ -64,6 +64,22 @@ gcc -O2 -Wall -Wextra -Werror -o kr260_anc3_tool kr260_anc3_tool.c -lm -lpthread
 Rediscover UIO devices after any future image load. Earlier tools/images remain
 separate; this work does not load a new image on the board.
 
+### FxLMS NLMS variant (`app_anc3_nlms`, 2026-11-21)
+
+A second bundle, `kr260_dma/fpga/app_anc3_nlms/` (app `kr260_anc3_nlms`, XSA
+`kr260_anc3_nlms_top.xsa`), adds a normalized FxLMS step in live mode 2:
+P = 1 + sum(sat24(xf^2 >>> 23)), gain = min(2^23-1, floor(mu*2^23/max(P,1024)) >> 4).
+It keeps version `0x414e4333`; detect it by coefficient readback 851 = `0x4E4C4D`.
+Upload address 1004 sets mu (cleared by DMA reset); readback 850 mu, 852 gain Q19,
+853/854 filtered-reference power. mu 0 is the original update, bit-exact.
+
+The same `kr260_anc3_tool.c` drives both images. `--fxlms-nlms-mu` defaults to
+**25166 (~0.003)** on NLMS-capable images; `--fxlms-nlms-mu 0` selects the original
+update. On the plain ANC3 image the tool uses the original update unless a nonzero
+mu is given explicitly, which is rejected. Use a negative live gain (−131072) when SHAT
+was identified at +131072. Selection and evidence:
+`lab/results/2026-11-21_fxlms_nlms/README.md`.
+
 ## Verification
 
 Evidence is in `lab/results/2026-11-17_anc3_project/`.

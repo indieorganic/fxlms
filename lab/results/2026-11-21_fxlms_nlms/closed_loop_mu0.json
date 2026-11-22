@@ -1,0 +1,13 @@
+{
+  "mu_q23": 0,
+  "mu": 0.0,
+  "seconds": 24.0,
+  "band_reduction_db_0_2s": -0.04119841894295977,
+  "band_reduction_db_2_6s": -0.13826952675932547,
+  "band_reduction_db_6_12s": -0.324571042977546,
+  "band_reduction_db_12_24.0s": -0.7765804983523534,
+  "final_gain_q19": 0,
+  "max_abs_w": 322889,
+  "y_peak_fs": 0.07333016395568848,
+  "dac_peak_q23_at_131072": 9611.53125
+}

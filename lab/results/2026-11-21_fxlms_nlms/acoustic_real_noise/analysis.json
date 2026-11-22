@@ -1,0 +1,154 @@
+{
+  "complete": true,
+  "disabled": {
+    "airplaneinterior": "Failed guarded capture airplaneinterior_r1_nlms",
+    "citynoise": "Failed guarded capture citynoise_r1_nlms",
+    "citypark": "Failed guarded capture citypark_r1_nlms"
+  },
+  "calibration_repeatability": {
+    "tap_correlation": 0.9969836425401641,
+    "relative_l2": 0.07806620305962848,
+    "vs_morning_shat_correlation": 0.9974833306766169,
+    "vs_morning_shat_relative_l2": 0.0713571947660187
+  },
+  "trials": [
+    {
+      "rep": "r1",
+      "wav": "airplaneinterior",
+      "label": "airplaneinterior_r1_nlms",
+      "valid": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citynoise",
+      "label": "citynoise_r1_nlms",
+      "valid": false
+    },
+    {
+      "rep": "r1",
+      "wav": "citypark",
+      "label": "citypark_r1_nlms",
+      "valid": false
+    },
+    {
+      "rep": "r1",
+      "wav": "factoryfan",
+      "label": "factoryfan_r1_nlms",
+      "valid": true,
+      "baselines": [
+        "factoryfan_r1_off0",
+        "factoryfan_r1_off1"
+      ],
+      "raw_band_db": 2.670808873704626,
+      "off_window_shift_db": -0.4861156982209399,
+      "bracket_drift_db": -0.7317623885837055,
+      "within_trial_db": 1.9961357198422969,
+      "wide_raw_db": 2.097813160346662,
+      "ref_band_change_db": -0.013203599935834814,
+      "raw_peaks": {
+        "left": 0.05607903003692627,
+        "right": 0.4908043146133423
+      },
+      "guard_dac_peak": 32110,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "83886",
+        "fxlms_nlms_gain_q19": "112438",
+        "fxlms_xf_power_q23": "391150"
+      },
+      "off_adjusted_band_db": 2.184693175483686,
+      "disturbed_bracket": true
+    },
+    {
+      "rep": "r2",
+      "wav": "factoryfan",
+      "label": "factoryfan_r2_nlms",
+      "valid": true,
+      "baselines": [
+        "factoryfan_r2_off0",
+        "factoryfan_r2_off1"
+      ],
+      "raw_band_db": 2.5609709191092316,
+      "off_window_shift_db": 0.018708783431973627,
+      "bracket_drift_db": -0.06046993324471166,
+      "within_trial_db": 2.6633422914640663,
+      "wide_raw_db": 1.9660932741318677,
+      "ref_band_change_db": 0.19038297622308784,
+      "raw_peaks": {
+        "left": 0.056112051010131836,
+        "right": 0.4846910238265991
+      },
+      "guard_dac_peak": 19894,
+      "nlms": {
+        "fxlms_update": "nlms",
+        "fxlms_nlms_mu_q23": "83886",
+        "fxlms_nlms_gain_q19": "119939",
+        "fxlms_xf_power_q23": "366688"
+      },
+      "off_adjusted_band_db": 2.5796797025412053,
+      "disturbed_bracket": false
+    }
+  ],
+  "summary": {
+    "airplaneinterior": {
+      "raw_band_db": [],
+      "off_adjusted_band_db": [],
+      "within_trial_db": [],
+      "wide_raw_db": [],
+      "bracket_drift_db": [],
+      "raw_band_db_median": null,
+      "off_adjusted_band_db_median": null,
+      "within_trial_db_median": null,
+      "wide_raw_db_median": null
+    },
+    "citynoise": {
+      "raw_band_db": [],
+      "off_adjusted_band_db": [],
+      "within_trial_db": [],
+      "wide_raw_db": [],
+      "bracket_drift_db": [],
+      "raw_band_db_median": null,
+      "off_adjusted_band_db_median": null,
+      "within_trial_db_median": null,
+      "wide_raw_db_median": null
+    },
+    "citypark": {
+      "raw_band_db": [],
+      "off_adjusted_band_db": [],
+      "within_trial_db": [],
+      "wide_raw_db": [],
+      "bracket_drift_db": [],
+      "raw_band_db_median": null,
+      "off_adjusted_band_db_median": null,
+      "within_trial_db_median": null,
+      "wide_raw_db_median": null
+    },
+    "factoryfan": {
+      "raw_band_db": [
+        2.670808873704626,
+        2.5609709191092316
+      ],
+      "off_adjusted_band_db": [
+        2.184693175483686,
+        2.5796797025412053
+      ],
+      "within_trial_db": [
+        1.9961357198422969,
+        2.6633422914640663
+      ],
+      "wide_raw_db": [
+        2.097813160346662,
+        1.9660932741318677
+      ],
+      "bracket_drift_db": [
+        -0.7317623885837055,
+        -0.06046993324471166
+      ],
+      "raw_band_db_median": 2.615889896406929,
+      "off_adjusted_band_db_median": 2.382186439012446,
+      "within_trial_db_median": 2.3297390056531815,
+      "wide_raw_db_median": 2.031953217239265
+    }
+  },
+  "notes": "raw_band_db: bracketing same-WAV off 5-26 s band RMS vs trial. off_adjusted adds the trial-vs-baseline off-window shift. within_trial: trial off windows vs its own ANC-on window. wide = 50-4000 Hz. Positive = reduction."
+}

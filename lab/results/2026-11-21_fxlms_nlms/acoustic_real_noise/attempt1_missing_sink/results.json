@@ -1,0 +1,123 @@
+{
+  "complete": false,
+  "runs": {},
+  "disabled": {},
+  "calibration": {
+    "identify_a": {
+      "valid": true,
+      "exit_code": 0,
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "414e4333",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "49152",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480007",
+        "dac_peak_q23": "16384"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 16384,
+        "max_ref_peak_q23": 422099,
+        "exit_code": 0,
+        "elapsed_seconds": 26.194597867000994
+      },
+      "raw_peaks": {
+        "left": 0.050318121910095215,
+        "right": 0.4770090579986572
+      }
+    },
+    "identify_b": {
+      "valid": true,
+      "exit_code": 0,
+      "markers": {
+        "capture_layout": "REC2_RAW_STEREO",
+        "capture_valid": "1",
+        "transport_valid": "1",
+        "markers_valid": "0",
+        "requested_frames": "624000",
+        "completed_frames": "624000",
+        "on_count": "0",
+        "live_faults": "0",
+        "audio_status": "1",
+        "guard_trip": "0",
+        "image_version": "414e4333",
+        "output_gain_q23": "131072",
+        "ref_gain_q16": "65536",
+        "err_gain_q16": "49152",
+        "limiter_q23": "65536",
+        "ramp_step": "0",
+        "identified_path": "error",
+        "sample_rate": "24000",
+        "frames": "624000",
+        "id_completed": "480007",
+        "dac_peak_q23": "16384"
+      },
+      "guard": {
+        "dac_limit_q23": 58982,
+        "tripped": false,
+        "max_dac_peak_q23": 16384,
+        "max_ref_peak_q23": 299363,
+        "exit_code": 0,
+        "elapsed_seconds": 26.196185781998793
+      },
+      "raw_peaks": {
+        "left": 0.03568685054779053,
+        "right": 0.503705620765686
+      }
+    },
+    "repeatability": {
+      "tap_correlation": 0.9982519583214913,
+      "relative_l2": 0.05927521492288016,
+      "vs_morning_shat_correlation": 0.9984099990305926,
+      "vs_morning_shat_relative_l2": 0.05694777626170582
+    }
+  },
+  "deployment": {
+    "board": "192.168.2.226",
+    "app": "kr260_anc3_nlms",
+    "tool": "/home/ubuntu/kr260_anc3_nlms/test/kr260_anc_tool",
+    "register_uio": "/dev/uio5",
+    "dma_uio": "/dev/uio4"
+  },
+  "settings": {
+    "host_volume_percent": 50,
+    "host_pcm_peak": 0.04,
+    "ref_gain": 1,
+    "err_gain": 0.75,
+    "fxlms_gain_q23": -131072,
+    "fxlms_nlms_mu_q23": 83886,
+    "sources": [
+      "airplaneinterior",
+      "citynoise",
+      "citypark",
+      "factoryfan"
+    ],
+    "limiter_q23": 65536,
+    "guard_q23": 58982,
+    "seed": 20261121
+  },
+  "schedule": {
+    "r1": [
+      "airplaneinterior",
+      "citynoise",
+      "citypark",
+      "factoryfan"
+    ]
+  }
+}
