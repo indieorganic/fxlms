@@ -1,8 +1,0 @@
-scratch echo: wrote=0xdeadbeef got=0xdeadbeef OK
-version: 0x46584531 (OK)
-iter 1: wrote=0x01010101 got=0x01010101 OK
-iter 2: wrote=0x02020202 got=0x02020202 OK
-iter 3: wrote=0x03030303 got=0x03030303 OK
-iter 4: wrote=0x04040404 got=0x04040404 OK
-iter 5: wrote=0x05050505 got=0x05050505 OK
-SELFTEST_PASS

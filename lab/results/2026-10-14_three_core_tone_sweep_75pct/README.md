@@ -2,8 +2,8 @@
 
 Rerun requested after the host-to-microphone signal was restored. Board
 `192.168.2.226`, FXE1 image, matching `engine_test/kr260_anc_tool`.
-The prior incomplete/cancelled sweep remains in
-`../2026-10-14_three_core_tone_sweep/`.
+The prior incomplete/cancelled sweep `../2026-10-14_three_core_tone_sweep/` was
+removed from the working tree on 2026-11-22 (in git history at `5fff5bf`).
 
 ## Procedure
 

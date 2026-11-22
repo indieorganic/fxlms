@@ -1,1 +1,0 @@
-Recorded 96000 frames to /home/ubuntu/kr260_axil_dma/ref_check_20261014_093140/tone_440hz_left, /home/ubuntu/kr260_axil_dma/ref_check_20261014_093140/tone_440hz_right

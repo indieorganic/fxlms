@@ -1,1 +1,0 @@
-Recorded 24000 frames to /home/ubuntu/kr260_axil_dma/fxlms_noise_matched_20261014_143137/noise2_fxlms_preflight_left, /home/ubuntu/kr260_axil_dma/fxlms_noise_matched_20261014_143137/noise2_fxlms_preflight_right

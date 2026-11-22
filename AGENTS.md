@@ -182,7 +182,12 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
 - Existing unrelated deletions include `BOOT.BIN`, `boot.scr`, `image.ub` and
   several synthetic WAVs. Do not restore, delete or stage them as part of ANC3
   work. The untracked Oct-23 result directories were deleted at the user's
-  request on 2026-11-22; the committed Oct-23 directories remain. Always inspect
+  request on 2026-11-22; the committed Oct-23 directories remain. Also removed
+  on 2026-11-22 (in history at `5fff5bf`): the 2026-10-14 `ref_mic_check*`
+  microphone-troubleshooting runs, the cancelled `2026-10-14_three_core_tone_sweep`,
+  the two guard-tripped `2026-10-14_fxlms_noise_*` runs and the 2026-10-15
+  `err_mic_replacement_check` / `host_noise_mic_check` / `host_noise_mono_check`
+  setup checks. Always inspect
   `git status` first; this snapshot can change with other sessions.
 - Use `/usr/bin/python3` for NumPy/SciPy/Paramiko scripts; the default Python may
   be the PetaLinux SDK interpreter without dependencies. Clear SDK
@@ -340,7 +345,8 @@ limiter. Both captures failed marker validation and saved no ANC WAVs, so no
 FxLMS attenuation result is available. The matched-gain reference peak reached
 scaled full-scale. A transient preflight DMA failure recovered on retry.
 Evidence: `lab/results/2026-10-14_fxlms_noise_comparison/` and
-`lab/results/2026-10-14_fxlms_noise_matched_gain/`. The raw-error hardware
+`lab/results/2026-10-14_fxlms_noise_matched_gain/` were removed from the working
+tree on 2026-11-22. Retrieve them with `git show 5fff5bf:<path>`. The raw-error hardware
 guard is engine-only; FxLMS used the external DAC guard. Playback/ANC are off.
 
 **Previous third-core image, anc-engine (2026-10-14):** The previous combined image is **FXE1**
