@@ -180,8 +180,9 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
   files are excluded by `.gitignore` and exist only in the local working tree.
   Preserve them; they are not disposable generated caches. Commit only when the user asks.
 - Existing unrelated deletions include `BOOT.BIN`, `boot.scr`, `image.ub` and
-  several synthetic WAVs; unrelated Oct-23 result directories are untracked.
-  Do not restore, delete or stage them as part of ANC3 work. Always inspect
+  several synthetic WAVs. Do not restore, delete or stage them as part of ANC3
+  work. The untracked Oct-23 result directories were deleted at the user's
+  request on 2026-11-22; the committed Oct-23 directories remain. Always inspect
   `git status` first; this snapshot can change with other sessions.
 - Use `/usr/bin/python3` for NumPy/SciPy/Paramiko scripts; the default Python may
   be the PetaLinux SDK interpreter without dependencies. Clear SDK
