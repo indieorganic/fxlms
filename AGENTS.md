@@ -187,7 +187,8 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
   microphone-troubleshooting runs, the cancelled `2026-10-14_three_core_tone_sweep`,
   the two guard-tripped `2026-10-14_fxlms_noise_*` runs and the 2026-10-15
   `err_mic_replacement_check` / `host_noise_mic_check` / `host_noise_mono_check`
-  setup checks. Always inspect
+  setup checks, and the 2026-10-15 `tcar_engine_gain` / `tcar_engine_tuning`
+  engine sweeps. Those sweeps kept the engine defaults (gain +0.015625, mu 24576). Always inspect
   `git status` first; this snapshot can change with other sessions.
 - Use `/usr/bin/python3` for NumPy/SciPy/Paramiko scripts; the default Python may
   be the PetaLinux SDK interpreter without dependencies. Clear SDK
