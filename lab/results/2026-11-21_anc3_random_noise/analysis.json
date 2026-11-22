@@ -1,0 +1,231 @@
+{
+  "complete": true,
+  "disabled": {},
+  "calibration_repeatability": {
+    "tap_correlation": 0.9992831427220922,
+    "relative_l2": 0.03808831456840393
+  },
+  "baselines": [
+    {
+      "rep": "r1",
+      "label": "noise_r1_off0",
+      "order": 0,
+      "err_band_rms": 0.00827617197229335,
+      "ref_band_rms": 0.007303830394258822
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off1",
+      "order": 2,
+      "err_band_rms": 0.008267487092098635,
+      "ref_band_rms": 0.007290832994817836
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off2",
+      "order": 4,
+      "err_band_rms": 0.008254146131238975,
+      "ref_band_rms": 0.0072732827812513525
+    },
+    {
+      "rep": "r1",
+      "label": "noise_r1_off3",
+      "order": 6,
+      "err_band_rms": 0.008288734247952003,
+      "ref_band_rms": 0.007299350854638591
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off0",
+      "order": 0,
+      "err_band_rms": 0.008243341238125782,
+      "ref_band_rms": 0.0072844993060693615
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off1",
+      "order": 2,
+      "err_band_rms": 0.00826383024747267,
+      "ref_band_rms": 0.007274954768433542
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off2",
+      "order": 4,
+      "err_band_rms": 0.008257093247494976,
+      "ref_band_rms": 0.007269524473904699
+    },
+    {
+      "rep": "r2",
+      "label": "noise_r2_off3",
+      "order": 6,
+      "err_band_rms": 0.008269680092527829,
+      "ref_band_rms": 0.007273358303991038
+    }
+  ],
+  "baseline_spread_db": 0.047698749605947326,
+  "trials": [
+    {
+      "rep": "r1",
+      "core": "reference",
+      "label": "noise_r1_reference",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off0",
+        "noise_r1_off1"
+      ],
+      "raw_band_db": 2.0151914236194206,
+      "off_window_shift_db": -0.04147654359388542,
+      "bracket_drift_db": -0.009119617072295064,
+      "within_trial_db": 2.2877765603158013,
+      "ref_band_change_db": 0.02406490627648162,
+      "raw_peak_ref": 0.051045775413513184,
+      "raw_peak_err": 0.46927106380462646,
+      "off_adjusted_band_db": 1.9737148800255353
+    },
+    {
+      "rep": "r1",
+      "core": "fxlms",
+      "label": "noise_r1_fxlms",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off1",
+        "noise_r1_off2"
+      ],
+      "raw_band_db": -0.5143993056021698,
+      "off_window_shift_db": -0.03875181989324974,
+      "bracket_drift_db": -0.014027443571916879,
+      "within_trial_db": -0.17399091938437947,
+      "ref_band_change_db": -0.005086414159059086,
+      "raw_peak_ref": 0.055129408836364746,
+      "raw_peak_err": 0.5082838535308838,
+      "off_adjusted_band_db": -0.5531511254954196
+    },
+    {
+      "rep": "r1",
+      "core": "engine",
+      "label": "noise_r1_engine",
+      "valid": true,
+      "baselines": [
+        "noise_r1_off2",
+        "noise_r1_off3"
+      ],
+      "raw_band_db": 0.8779301680984598,
+      "off_window_shift_db": 0.0034681681769845023,
+      "bracket_drift_db": 0.036321244601698534,
+      "within_trial_db": 1.2040703563566402,
+      "ref_band_change_db": 0.011781234871099236,
+      "raw_peak_ref": 0.05896461009979248,
+      "raw_peak_err": 0.46808671951293945,
+      "off_adjusted_band_db": 0.8813983362754443
+    },
+    {
+      "rep": "r2",
+      "core": "reference",
+      "label": "noise_r2_reference",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off0",
+        "noise_r2_off1"
+      ],
+      "raw_band_db": 2.0023706501249143,
+      "off_window_shift_db": -0.11686747269681788,
+      "bracket_drift_db": 0.021562187747090823,
+      "within_trial_db": 2.269316412758639,
+      "ref_band_change_db": 0.007965557506402323,
+      "raw_peak_ref": 0.061676740646362305,
+      "raw_peak_err": 0.48043906688690186,
+      "off_adjusted_band_db": 1.8855031774280964
+    },
+    {
+      "rep": "r2",
+      "core": "engine",
+      "label": "noise_r2_engine",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off1",
+        "noise_r2_off2"
+      ],
+      "raw_band_db": 0.8978635844699906,
+      "off_window_shift_db": 0.08179886935687486,
+      "bracket_drift_db": -0.007083967377404997,
+      "within_trial_db": 1.340545360649406,
+      "ref_band_change_db": 0.028179756869127662,
+      "raw_peak_ref": 0.053929686546325684,
+      "raw_peak_err": 0.4921809434890747,
+      "off_adjusted_band_db": 0.9796624538268655
+    },
+    {
+      "rep": "r2",
+      "core": "fxlms",
+      "label": "noise_r2_fxlms",
+      "valid": true,
+      "baselines": [
+        "noise_r2_off2",
+        "noise_r2_off3"
+      ],
+      "raw_band_db": -0.5056792730153794,
+      "off_window_shift_db": -0.05963566527223348,
+      "bracket_drift_db": 0.013230406896210998,
+      "within_trial_db": -0.26455485195103196,
+      "ref_band_change_db": 0.004771478553814176,
+      "raw_peak_ref": 0.059470295906066895,
+      "raw_peak_err": 0.5075696706771851,
+      "off_adjusted_band_db": -0.5653149382876129
+    }
+  ],
+  "summary": {
+    "reference": {
+      "raw_band_db": [
+        2.0151914236194206,
+        2.0023706501249143
+      ],
+      "off_adjusted_band_db": [
+        1.9737148800255353,
+        1.8855031774280964
+      ],
+      "within_trial_db": [
+        2.2877765603158013,
+        2.269316412758639
+      ],
+      "raw_band_db_median": 2.0087810368721675,
+      "off_adjusted_band_db_median": 1.9296090287268157,
+      "within_trial_db_median": 2.2785464865372203
+    },
+    "fxlms": {
+      "raw_band_db": [
+        -0.5143993056021698,
+        -0.5056792730153794
+      ],
+      "off_adjusted_band_db": [
+        -0.5531511254954196,
+        -0.5653149382876129
+      ],
+      "within_trial_db": [
+        -0.17399091938437947,
+        -0.26455485195103196
+      ],
+      "raw_band_db_median": -0.5100392893087746,
+      "off_adjusted_band_db_median": -0.5592330318915162,
+      "within_trial_db_median": -0.2192728856677057
+    },
+    "engine": {
+      "raw_band_db": [
+        0.8779301680984598,
+        0.8978635844699906
+      ],
+      "off_adjusted_band_db": [
+        0.8813983362754443,
+        0.9796624538268655
+      ],
+      "within_trial_db": [
+        1.2040703563566402,
+        1.340545360649406
+      ],
+      "raw_band_db_median": 0.8878968762842252,
+      "off_adjusted_band_db_median": 0.9305303950511549,
+      "within_trial_db_median": 1.272307858503023
+    }
+  },
+  "notes": "raw_band_db: bracketing-off 5-26 s band RMS vs trial 5-26 s. off_adjusted adds the trial-vs-baseline off-window level shift. within_trial_db: trial off windows vs its own ANC-on window (independent of baselines, but mixes pre/post edges). Positive = reduction."
+}

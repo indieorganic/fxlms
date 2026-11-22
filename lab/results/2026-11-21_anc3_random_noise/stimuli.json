@@ -1,0 +1,14 @@
+{
+  "name": "random_noise",
+  "seed": 20261121,
+  "band_hz": [
+    180,
+    1000
+  ],
+  "filter": "butter4 bandpass, 1 s settle discarded",
+  "fs": 48000,
+  "seconds": 40,
+  "peak_fs": 0.04,
+  "rms_fs": 0.00834605554319758,
+  "sha256": "bb4266c412125a5c2db6a410a7da9d8ead66bcdba8f8853efe8333fc43899a38"
+}
