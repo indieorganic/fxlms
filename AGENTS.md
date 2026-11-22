@@ -179,8 +179,8 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
   committed (2026-11-22). As with other evidence, `*.log` and `*.bin` (marker)
   files are excluded by `.gitignore` and exist only in the local working tree.
   Preserve them; they are not disposable generated caches. Commit only when the user asks.
-- Existing unrelated deletions include several synthetic WAVs under `wave/`.
-  Do not restore, delete or stage them as part of ANC3 work. The original
+- Seven unused synthetic WAV variants under `wave/` were removed on 2026-11-22.
+  `synthetic_noise_mono_24khz_24bit.wav` and the real-noise WAVs remain. The original
   ZU15MINI (xczu15eg) platform was removed on 2026-11-22: the top-level `fpga/`
   Vivado/PetaLinux projects, the `fpga/*.bit` and `bitfile/` bitstreams, and the
   root `BOOT.BIN`/`boot.scr`/`image.ub`. Tracked parts remain in history at
