@@ -179,9 +179,14 @@ accepted attenuation or the large first-run raw differences as algorithm gains.
   committed (2026-11-22). As with other evidence, `*.log` and `*.bin` (marker)
   files are excluded by `.gitignore` and exist only in the local working tree.
   Preserve them; they are not disposable generated caches. Commit only when the user asks.
-- Existing unrelated deletions include `BOOT.BIN`, `boot.scr`, `image.ub` and
-  several synthetic WAVs. Do not restore, delete or stage them as part of ANC3
-  work. The untracked Oct-23 result directories were deleted at the user's
+- Existing unrelated deletions include several synthetic WAVs under `wave/`.
+  Do not restore, delete or stage them as part of ANC3 work. The original
+  ZU15MINI (xczu15eg) platform was removed on 2026-11-22: the top-level `fpga/`
+  Vivado/PetaLinux projects, the `fpga/*.bit` and `bitfile/` bitstreams, and the
+  root `BOOT.BIN`/`boot.scr`/`image.ub`. Tracked parts remain in history at
+  `7f8e812`; the untracked builds and bitstreams are gone. The root core IP
+  (`rtl/`, `tb/`, `sim/`, `sw/`) and the board PDFs are kept, and older docs
+  still mention `fpga/audio_dma` as history. The untracked Oct-23 result directories were deleted at the user's
   request on 2026-11-22; the committed Oct-23 directories remain. Also removed
   on 2026-11-22 (in history at `5fff5bf`): the 2026-10-14 `ref_mic_check*`
   microphone-troubleshooting runs, the cancelled `2026-10-14_three_core_tone_sweep`,
