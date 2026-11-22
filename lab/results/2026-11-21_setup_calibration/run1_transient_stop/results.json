@@ -1,0 +1,333 @@
+{
+  "captures": {
+    "quiet_before": {
+      "left": {
+        "peak_fs": 0.03641963005065918,
+        "dc_fs": -0.007395334189136823,
+        "ac_rms_fs": 0.011666803763606511,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 8.580763811763714e-05,
+        "band180_1000_rms_fs": 0.0014600290813096537,
+        "settled": {
+          "peak_fs": 0.03425717353820801,
+          "dc_fs": -0.006896016934514046,
+          "ac_rms_fs": 0.01130883846442228,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 9.053736911646823e-05,
+          "band180_1000_rms_fs": 0.0014500017994888838
+        }
+      },
+      "right": {
+        "peak_fs": 0.598090648651123,
+        "dc_fs": -0.007019082707663377,
+        "ac_rms_fs": 0.013579968198967163,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.00021489123776307278,
+        "band180_1000_rms_fs": 0.002484941492940127,
+        "settled": {
+          "peak_fs": 0.03143584728240967,
+          "dc_fs": -0.009315063176552455,
+          "ac_rms_fs": 0.005596948519298103,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.00020685855915560108,
+          "band180_1000_rms_fs": 0.002458003976883426
+        }
+      }
+    },
+    "host_tone_30": {
+      "left": {
+        "peak_fs": 0.046846985816955566,
+        "dc_fs": -0.00517861662308375,
+        "ac_rms_fs": 0.011994381561043642,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0024758213559462477,
+        "band180_1000_rms_fs": 0.0028764827407144074,
+        "settled": {
+          "peak_fs": 0.03359508514404297,
+          "dc_fs": -0.006399810496966044,
+          "ac_rms_fs": 0.011042556727676367,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.0024777028467124814,
+          "band180_1000_rms_fs": 0.002871229512897436
+        }
+      },
+      "right": {
+        "peak_fs": 0.49142324924468994,
+        "dc_fs": -0.005992336764103837,
+        "ac_rms_fs": 0.008303395099639687,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0019317291115843657,
+        "band180_1000_rms_fs": 0.006565458479812432,
+        "settled": {
+          "peak_fs": 0.0254213809967041,
+          "dc_fs": -0.007052899661660194,
+          "ac_rms_fs": 0.004758846906567628,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.001791933539047491,
+          "band180_1000_rms_fs": 0.0030818908434782836
+        }
+      }
+    },
+    "host_tone_40": {
+      "left": {
+        "peak_fs": 0.048122406005859375,
+        "dc_fs": -0.004951583945916759,
+        "ac_rms_fs": 0.01303491227601739,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.005867174880480738,
+        "band180_1000_rms_fs": 0.006047047106905756,
+        "settled": {
+          "peak_fs": 0.03707098960876465,
+          "dc_fs": -0.006198730005820593,
+          "ac_rms_fs": 0.01219587492862836,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.005861315371795645,
+          "band180_1000_rms_fs": 0.0060357966567977425
+        }
+      },
+      "right": {
+        "peak_fs": 0.4988071918487549,
+        "dc_fs": -0.005859537529448668,
+        "ac_rms_fs": 0.009179790082048426,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.004331211817536103,
+        "band180_1000_rms_fs": 0.007581367434394853,
+        "settled": {
+          "peak_fs": 0.03144049644470215,
+          "dc_fs": -0.006982020118832588,
+          "ac_rms_fs": 0.006093694155159199,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.004212389706070186,
+          "band180_1000_rms_fs": 0.0048922910832876025
+        }
+      }
+    },
+    "host_tone_50": {
+      "left": {
+        "peak_fs": 0.06060683727264404,
+        "dc_fs": -0.0037595999646517966,
+        "ac_rms_fs": 0.01707989149911859,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.011745096427524472,
+        "band180_1000_rms_fs": 0.011833380575560402,
+        "settled": {
+          "peak_fs": 0.043056368827819824,
+          "dc_fs": -0.006149359256029129,
+          "ac_rms_fs": 0.015836741597183776,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.011737818621134294,
+          "band180_1000_rms_fs": 0.011826203899752962
+        }
+      },
+      "right": {
+        "peak_fs": 0.49518871307373047,
+        "dc_fs": -0.004695896377166112,
+        "ac_rms_fs": 0.013061799284266873,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.008531470802081912,
+        "band180_1000_rms_fs": 0.01053355880632617,
+        "settled": {
+          "peak_fs": 0.03411674499511719,
+          "dc_fs": -0.007325545973579089,
+          "ac_rms_fs": 0.009425615910346635,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.008511896205432705,
+          "band180_1000_rms_fs": 0.008843660234731139
+        }
+      }
+    },
+    "host_noise": {
+      "left": {
+        "peak_fs": 0.057718873023986816,
+        "dc_fs": -0.004604527831905418,
+        "ac_rms_fs": 0.014763475938582694,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0009334728413193683,
+        "band180_1000_rms_fs": 0.00849112444651284,
+        "settled": {
+          "peak_fs": 0.04955601692199707,
+          "dc_fs": -0.006157156188289325,
+          "ac_rms_fs": 0.013734028394798307,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.0009181221837701252,
+          "band180_1000_rms_fs": 0.008513953355028367
+        }
+      },
+      "right": {
+        "peak_fs": 0.49627387523651123,
+        "dc_fs": -0.005763055231836107,
+        "ac_rms_fs": 0.012505248865763707,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0010298527062100858,
+        "band180_1000_rms_fs": 0.011085668843154832,
+        "settled": {
+          "peak_fs": 0.048105478286743164,
+          "dc_fs": -0.006928365017970403,
+          "ac_rms_fs": 0.010553822058751234,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.0009720113350842113,
+          "band180_1000_rms_fs": 0.009609370814657226
+        }
+      }
+    },
+    "anc_speaker_32768": {
+      "left": {
+        "peak_fs": 0.04355275630950928,
+        "dc_fs": -0.0030835062535036176,
+        "ac_rms_fs": 0.011208088215375826,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0001011527380902399,
+        "band180_1000_rms_fs": 0.0014614530998628811,
+        "settled": {
+          "peak_fs": 0.025965452194213867,
+          "dc_fs": -0.003142542550133334,
+          "ac_rms_fs": 0.010643725637978685,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 9.82817761767741e-05,
+          "band180_1000_rms_fs": 0.0014802532148863162
+        },
+        "before": {
+          "peak_fs": 0.028807759284973145,
+          "dc_fs": -0.008390161062280337,
+          "ac_rms_fs": 0.010612101851712113,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.00010740169745930462,
+          "band180_1000_rms_fs": 0.001488774405955374
+        }
+      },
+      "right": {
+        "peak_fs": 0.5085264444351196,
+        "dc_fs": -0.0036225947897349084,
+        "ac_rms_fs": 0.009033088335610246,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0005170913293691682,
+        "band180_1000_rms_fs": 0.005136000845283755,
+        "settled": {
+          "peak_fs": 0.04311060905456543,
+          "dc_fs": -0.003511704789267646,
+          "ac_rms_fs": 0.009443463560235364,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.00043755485406364776,
+          "band180_1000_rms_fs": 0.004185152150915067
+        },
+        "before": {
+          "peak_fs": 0.02536940574645996,
+          "dc_fs": -0.009642430618405341,
+          "ac_rms_fs": 0.003866710360747771,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.00023411634988474485,
+          "band180_1000_rms_fs": 0.0024891028639707
+        }
+      }
+    },
+    "quiet_after": {
+      "left": {
+        "peak_fs": 0.049565911293029785,
+        "dc_fs": -0.0038336653949485886,
+        "ac_rms_fs": 0.012848351870063095,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 7.901093893786428e-05,
+        "band180_1000_rms_fs": 0.001466601812117706,
+        "settled": {
+          "peak_fs": 0.028609395027160645,
+          "dc_fs": -0.006370971921086311,
+          "ac_rms_fs": 0.010649252762471082,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 7.800483554200656e-05,
+          "band180_1000_rms_fs": 0.001446183454699819
+        }
+      },
+      "right": {
+        "peak_fs": 0.4795476198196411,
+        "dc_fs": -0.00472956157144573,
+        "ac_rms_fs": 0.009606687612598194,
+        "clipped_samples": 0,
+        "tone440_rms_fs": 0.0005456121553454466,
+        "band180_1000_rms_fs": 0.006231331157802754,
+        "settled": {
+          "peak_fs": 0.02619481086730957,
+          "dc_fs": -0.007104845945040385,
+          "ac_rms_fs": 0.004122185607794806,
+          "clipped_samples": 0,
+          "tone440_rms_fs": 0.0002056657174243304,
+          "band180_1000_rms_fs": 0.00241159586716383
+        }
+      }
+    }
+  },
+  "adaptive_anc_enabled": false,
+  "complete": true,
+  "apps": "                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot\n\n                  kr260_axil_dma            XRT_FLAT                  kr260_axil_dma            XRT_FLAT               (0+0)                  -1\n                       kr260_top            XRT_FLAT                       kr260_top            XRT_FLAT               (0+0)                  -1\n        kr260_axil_dma_reference            XRT_FLAT        kr260_axil_dma_reference            XRT_FLAT               (0+0)                  -1\n     kr260_axil_dma_engine3_obj1            XRT_FLAT     kr260_axil_dma_engine3_obj1            XRT_FLAT               (0+0)                  -1\n                     kr260_fxlms            XRT_FLAT                     kr260_fxlms            XRT_FLAT               (0+0)                  -1\n            kr260_axil_dma_drain            XRT_FLAT            kr260_axil_dma_drain            XRT_FLAT               (0+0)                  -1\n                     kr260_audio            XRT_FLAT                     kr260_audio            XRT_FLAT               (0+0)                  -1\n                kr260-xgspon-olt            XRT_FLAT                kr260-xgspon-olt            XRT_FLAT               (0+0)                  -1\n           kr260_axil_dma_trace3            XRT_FLAT           kr260_axil_dma_trace3            XRT_FLAT               (0+0)                  -1\n               kr260-dma-test-sg            XRT_FLAT               kr260-dma-test-sg            XRT_FLAT               (0+0)                  -1\n          kr260_axil_dma_engine2            XRT_FLAT          kr260_axil_dma_engine2            XRT_FLAT               (0+0)                  -1\n                  kr260-dma-test            XRT_FLAT                  kr260-dma-test            XRT_FLAT               (0+0)                  -1\n             kr260_axil_dma_rec2            XRT_FLAT             kr260_axil_dma_rec2            XRT_FLAT               (0+0)                  -1\n                      kr260_axil            XRT_FLAT                      kr260_axil            XRT_FLAT               (0+0)                  -1\n                kr260-xgspon-onu            XRT_FLAT                kr260-xgspon-onu            XRT_FLAT               (0+0)                  -1\n       kr260_axil_dma_delaytrace            XRT_FLAT       kr260_axil_dma_delaytrace            XRT_FLAT               (0+0)                  -1\n          kr260_axil_dma_engine3            XRT_FLAT          kr260_axil_dma_engine3            XRT_FLAT               (0+0)                  -1\n           kr260_axil_dma_aurras            XRT_FLAT           kr260_axil_dma_aurras            XRT_FLAT               (0+0)                  -1\n                      kr260_anc3            XRT_FLAT                      kr260_anc3            XRT_FLAT               (0+0)                  0,\n                           OLT_1            XRT_FLAT                           OLT_1            XRT_FLAT               (0+0)                  -1\n                   KR260_ONU_TOP            XRT_FLAT                   KR260_ONU_TOP            XRT_FLAT               (0+0)                  -1\n           kr260_axil_dma_engine            XRT_FLAT           kr260_axil_dma_engine            XRT_FLAT               (0+0)                  -1\n",
+  "sink": "alsa_output.pci-0000_00_1f.3.analog-stereo",
+  "host_volume_before": "Volume: front-left: 29274 /  45% / -21.00 dB,   front-right: 29274 /  45% / -21.00 dB\n        balance 0.00",
+  "host_tone_30_volume_checks": [
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00",
+    "Volume: front-left: 19660 /  30% / -31.37 dB,   front-right: 19660 /  30% / -31.37 dB\n        balance 0.00"
+  ],
+  "host_tone_40_volume_checks": [
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00",
+    "Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB\n        balance 0.00"
+  ],
+  "host_tone_50_volume_checks": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "selected_host_volume_percent": 50,
+  "host_noise_volume_checks": [
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00",
+    "Volume: front-left: 32768 /  50% / -18.06 dB,   front-right: 32768 /  50% / -18.06 dB\n        balance 0.00"
+  ],
+  "final_controls": "{'8': 0, '16': 0, '20': 1, '152': 65536, '156': 32768}\n",
+  "configured_digital_gains": {
+    "reference": 1,
+    "error": 0.5
+  }
+}

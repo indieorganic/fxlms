@@ -1,0 +1,73 @@
+{
+  "noise_r1_off0": {
+    "x_rms_fs": 0.013001094746832349,
+    "e_rms_fs": 0.0070774878959757,
+    "xf_rms_fs": 0.004824968622720208,
+    "p_median_abs": 104.0,
+    "p_999pct_abs": 1954.0,
+    "dead_zone_threshold": 29959,
+    "update_value_fractions": {
+      "-1": 0.403531746031746,
+      "0": 0.596468253968254
+    },
+    "ideal_update_rms_lsb": 0.01011783356778331,
+    "ideal_update_mean_lsb": 0.0028677742368186424,
+    "actual_update_mean_lsb": -0.403531746031746,
+    "ideal_time_constant_hours": 7.447305059181769,
+    "band_coherence_mean": 0.7108245556417339,
+    "wiener_bound_db": 5.970624839587478
+  },
+  "noise_r1_fxlms": {
+    "x_rms_fs": 0.012955219258167592,
+    "e_rms_fs": 0.007471019135758829,
+    "xf_rms_fs": 0.00480576140977084,
+    "p_median_abs": 109.0,
+    "p_999pct_abs": 1933.002000000095,
+    "dead_zone_threshold": 29959,
+    "update_value_fractions": {
+      "-1": 0.4201865079365079,
+      "0": 0.5798134920634921
+    },
+    "ideal_update_rms_lsb": 0.010420516132975526,
+    "ideal_update_mean_lsb": 0.0024928085490060667,
+    "actual_update_mean_lsb": -0.4201865079365079,
+    "ideal_time_constant_hours": 7.506953389704391
+  },
+  "drift_prediction": [
+    {
+      "seconds_of_anc": 1.0,
+      "mean_w_fs": -0.0014187033971150716,
+      "y_rms_fs": 0.0017663754247047917,
+      "pred_dac_rms_q23": 231.52235966690645,
+      "pred_dac_peak_q23": 1356.828125
+    },
+    {
+      "seconds_of_anc": 6.0,
+      "mean_w_fs": -0.008524341015588669,
+      "y_rms_fs": 0.0106176796388691,
+      "pred_dac_rms_q23": 1391.6805056258506,
+      "pred_dac_peak_q23": 4448.8125
+    },
+    {
+      "seconds_of_anc": 12.0,
+      "mean_w_fs": -0.017064764953794935,
+      "y_rms_fs": 0.021254480391977675,
+      "pred_dac_rms_q23": 2785.867253937298,
+      "pred_dac_peak_q23": 5829.34375
+    },
+    {
+      "seconds_of_anc": 23.000291666666666,
+      "mean_w_fs": -0.03271003462019421,
+      "y_rms_fs": 0.041003491492372826,
+      "pred_dac_rms_q23": 5374.409636888291,
+      "pred_dac_peak_q23": 9003.9375
+    }
+  ],
+  "observed_guard_dac_peak_q23": 9777,
+  "noise_r2_off2": {
+    "band_coherence_mean": 0.7134933388993113,
+    "wiener_bound_db": 6.0630668272183215
+  },
+  "matlab_design_x_rms_fs": 0.19709070330274894,
+  "matlab_design_d_rms_fs": 0.5565278714132528
+}

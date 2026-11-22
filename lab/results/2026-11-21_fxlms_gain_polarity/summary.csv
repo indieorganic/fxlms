@@ -1,0 +1,7 @@
+rep,core,valid,raw_band_db,off_adjusted_band_db,within_trial_db,bracket_drift_db,ref_band_change_db
+r1,fxlms_p131072,True,0.12,-0.00,0.18,0.63,-0.23
+r1,fxlms_p65536,True,-0.73,-0.14,0.06,-0.62,0.22
+r1,fxlms_m65536,True,-0.16,-0.15,0.15,0.12,-0.01
+r2,fxlms_m65536,True,-0.20,-0.24,0.10,-0.01,-0.02
+r2,fxlms_p65536,True,0.10,0.08,0.36,0.05,0.02
+r2,fxlms_p131072,True,-0.19,-0.16,0.11,-0.06,0.06
